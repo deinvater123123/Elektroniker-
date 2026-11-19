@@ -1,0 +1,999 @@
+<title>Kleinsteuerung Basketballkörbe</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: Lehrbuchseite auf Schaltplanpapier. Textspalte ~720px, Schaltpläne und Simulator nutzen die volle Breite bis 1160px. */
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#16202a; --ink-2:#4b5967; --rule:#d4dbe2; --grid:#e7ebef;
+  --wire:#2b3540; --sig0:#8a96a3; --live:#d9480f; --live-soft:#fde4d7;
+  --block:#f6e3a3; --block-edge:#ad8720; --block-ink:#3b2f06;
+  --new:#1b5fd0; --new-soft:#e2ecfb; --ok:#1f7a45; --ok-soft:#dcefe3;
+  --go:#2c7a3a; --go-edge:#1d5528; --stop:#c62828; --stop-edge:#8e1b1b; --on-solid:#ffffff;
+  --lcd-bg:#cdd6c3; --lcd-ink:#1b2715;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1317; --paper:#161d24; --ink:#e3e8ed; --ink-2:#9ba8b5; --rule:#2a3540; --grid:#1b232b;
+    --wire:#cfd7df; --sig0:#5d6a78; --live:#ff7a3c; --live-soft:#3a2116;
+    --block:#3a3116; --block-edge:#c7a13a; --block-ink:#f4e4a8;
+    --new:#6ea8ff; --new-soft:#16294a; --ok:#55c483; --ok-soft:#14301f;
+    --go:#2f7d3c; --go-edge:#1c4d25; --stop:#c13a36; --stop-edge:#7d211e; --on-solid:#ffffff;
+    --lcd-bg:#1b2418; --lcd-ink:#c6e2b4;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1317; --paper:#161d24; --ink:#e3e8ed; --ink-2:#9ba8b5; --rule:#2a3540; --grid:#1b232b;
+  --wire:#cfd7df; --sig0:#5d6a78; --live:#ff7a3c; --live-soft:#3a2116;
+  --block:#3a3116; --block-edge:#c7a13a; --block-ink:#f4e4a8;
+  --new:#6ea8ff; --new-soft:#16294a; --ok:#55c483; --ok-soft:#14301f;
+  --go:#2f7d3c; --go-edge:#1c4d25; --stop:#c13a36; --stop-edge:#7d211e; --on-solid:#ffffff;
+  --lcd-bg:#1b2418; --lcd-ink:#c6e2b4;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-text-size-adjust:100%}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--new)}
+:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+
+header.top{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--rule)}
+header.top .wrap{padding-block:52px 36px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font:700 clamp(34px,6vw,56px)/1.02 var(--f-display);letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(27px,4vw,38px)/1.08 var(--f-display);margin:0 0 14px;text-wrap:balance}
+h3{font:700 clamp(20px,2.6vw,24px)/1.2 var(--f-display);margin:0 0 10px;text-wrap:balance}
+.lead{font-size:18px;max-width:700px;color:var(--ink-2);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font:500 13px/1 var(--f-mono);color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--bg);padding:8px 11px;border-radius:999px}
+.toc a:hover{border-color:var(--new);color:var(--new)}
+
+main section{padding-block:56px;border-top:1px solid var(--rule)}
+main section:first-child{border-top:0}
+.prose{max-width:720px}
+.prose p,.prose ul,.prose ol{margin:0 0 14px}
+.prose li{margin-bottom:6px}
+.sub{margin-top:44px}
+.muted{color:var(--ink-2)}
+.ov{text-decoration:overline;text-decoration-thickness:1.5px}
+code,.mono{font-family:var(--f-mono);font-size:.92em}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:780px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:20px;min-width:0}
+.card p{margin:0 0 10px}
+.card ul{margin:0 0 10px;padding-left:20px}
+.sym-row{display:flex;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.sym{flex:1 1 120px;text-align:center;font-size:13px;color:var(--ink-2)}
+.sym svg{width:100%;max-width:130px;height:auto;display:block;margin:0 auto}
+
+.tt{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.tt th,.tt td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+.tt th{font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tt td.c,.tt th.c{text-align:center}
+.tt .mono{font-size:13px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+
+.answer{background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:18px 20px 8px;margin:22px 0;max-width:780px}
+.answer .tag{display:inline-block;font:600 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:2px;margin-bottom:10px}
+.answer p{margin:0 0 12px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+@media (max-width:700px){.two{grid-template-columns:minmax(0,1fr)}}
+.two h4{font:600 14px/1.3 var(--f-body);margin:0 0 6px}
+.two p{font-size:15px}
+
+.fig{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px;min-width:0}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--ink-2);margin:0 0 10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:20px;height:3px;border-radius:2px}
+.figcap{font-size:13px;color:var(--ink-2);margin:10px 2px 0}
+
+/* Hauptstromkreis */
+.mcwrap{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:start;margin-top:18px}
+@media (max-width:820px){.mcwrap{grid-template-columns:minmax(0,1fr)}}
+.mcwrap svg{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.mcmsg{font-size:15px;min-height:4.8em;margin:12px 0 0}
+.mcmsg.bad{color:var(--stop);font-weight:600}
+
+.seg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--paper)}
+.seg button{flex:1 1 0;min-width:0;background:transparent;border:0;border-left:1px solid var(--rule);padding:9px 6px;font:600 13px/1.25 var(--f-body);color:var(--ink-2);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.seg button.warn[aria-pressed="true"]{background:var(--stop);color:var(--on-solid)}
+
+/* SVG: allgemeine Texte */
+svg text{font-family:var(--f-mono)}
+.lbl{font-size:13px;font-weight:600;fill:var(--ink)}
+.tl{font-size:10.5px;fill:var(--ink-2)}
+.tiny{font-size:9.5px;fill:var(--ink-2)}
+
+/* Verdrahtungsplan */
+.wd path{fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wd :is(path,rect).g{stroke:var(--wire)}
+.wd :is(path,rect).nw{stroke:var(--new);stroke-width:2.2}
+.wd :is(path,rect).ok{stroke:var(--ok);stroke-width:2.2}
+.wd path.dash{stroke-dasharray:3 3;stroke-width:1.3}
+.wd circle.dot,.wd circle.fill{stroke:none}
+.wd circle.g{fill:var(--wire)} .wd circle.nw{fill:var(--new)} .wd circle.ok{fill:var(--ok)}
+.wd .box{fill:var(--paper);stroke:var(--wire);stroke-width:1.5}
+.wd path.boxline{stroke:var(--rule);stroke-width:1.2}
+.wd .term{fill:var(--paper);stroke:var(--wire);stroke-width:1.3}
+.wd .lcdr{fill:var(--lcd-bg);stroke:var(--rule)}
+.wd .key{fill:var(--bg);stroke:var(--rule)}
+.wd .coil{fill:var(--paper)}
+.wd .dim{opacity:.4}
+.wd text.tag{font-size:12.5px;font-weight:600}
+.wd text.g{fill:var(--ink)} .wd text.nw{fill:var(--new)} .wd text.ok{fill:var(--ok)}
+.wd .boxt{font-family:var(--f-body);font-size:13px;font-weight:600;fill:var(--ink)}
+.wd .boxs{font-family:var(--f-body);font-size:11px;fill:var(--ink-2)}
+.wd .mk circle{fill:var(--new)}
+.wd .mk text{fill:var(--paper);font-size:12px;font-weight:600}
+.wd .rail{stroke-width:2.2}
+
+.steps{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;max-width:780px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--new);color:var(--paper);font:600 13px/26px var(--f-mono);text-align:center}
+.steps b{font-weight:600}
+
+.check{display:grid;gap:8px;margin:18px 0 0;max-width:780px}
+.check div{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.pillmark{font:600 11px/1.3 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;text-align:center;padding:4px 6px;border-radius:999px}
+.pillmark.ok{background:var(--ok-soft);color:var(--ok)}
+.pillmark.fix{background:var(--new-soft);color:var(--new)}
+
+/* Formel-Kasten */
+.formula{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:16px 0;max-width:780px;display:grid;gap:12px}
+.formula .ln{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;align-items:baseline}
+@media (max-width:560px){.formula .ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+.formula .k{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.formula .v{font-size:15px}
+.formula .eq{display:block;font-family:var(--f-mono);font-size:14px;color:var(--ink);margin-top:4px}
+
+/* Simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;margin-top:20px;align-items:start}
+@media (max-width:1000px){.sim{grid-template-columns:minmax(0,1fr)}}
+.fup .scroll svg{display:block;width:100%;min-width:640px;height:auto}
+.fup .w{fill:none;stroke:var(--sig0);stroke-width:1.6;stroke-linejoin:round}
+.fup .w.on{stroke:var(--live);stroke-width:2.6}
+.fup circle.jd{fill:var(--sig0)} .fup circle.jd.on{fill:var(--live)}
+.fup .blk rect{fill:var(--block);stroke:var(--block-edge);stroke-width:1.3}
+.fup .blk.on rect{stroke:var(--live);stroke-width:2.6}
+.fup .bsym{font-size:15px;font-weight:600;fill:var(--block-ink)}
+.fup .pinl{font-size:10px;font-weight:600;fill:var(--block-ink)}
+.fup .bid{font-size:11px;fill:var(--ink-2)}
+.fup .cap{font-family:var(--f-body);font-size:11px;fill:var(--ink-2)}
+.fup .grp{font-family:var(--f-display);font-size:17px;font-weight:700;fill:var(--ink)}
+.fup .pill rect{fill:var(--paper);stroke:var(--rule)}
+.fup .pill text{font-size:10.5px;fill:var(--ink-2)}
+.fup .pill .pn{font-weight:600;fill:var(--ink)}
+.fup .pill.on rect{fill:var(--live-soft);stroke:var(--live)}
+.fup .pill.on text,.fup .pill.on .pn{fill:var(--live)}
+.fup .neg{fill:var(--paper);stroke:var(--block-edge);stroke-width:1.5}
+.fup .sep{stroke:var(--rule);stroke-dasharray:4 4;fill:none}
+.fup .qb rect{fill:var(--paper);stroke:var(--wire);stroke-width:1.4}
+.fup .qb text{font-size:13px;font-weight:600;fill:var(--ink)}
+.fup .qb.on rect{fill:var(--live-soft);stroke:var(--live);stroke-width:2.4}
+
+.panel{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.ph{font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 8px}
+.shafts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.shaft{display:flex;flex-direction:column;gap:6px;min-width:0}
+.shaft .nm{font:700 16px/1.2 var(--f-display);text-align:center}
+.lim{display:flex;justify-content:space-between;gap:6px;font:500 11px/1.3 var(--f-mono);padding:3px 7px;border:1px solid var(--rule);border-radius:4px;color:var(--ink-2)}
+.lim.act{border-color:var(--live);color:var(--live);background:var(--live-soft)}
+.track{position:relative;height:170px;margin:0 18px;border-left:3px solid var(--rule);border-right:3px solid var(--rule);background-image:repeating-linear-gradient(0deg,var(--grid) 0 1px,transparent 1px 17px)}
+.korb{position:absolute;left:50%;width:58px;margin-left:-29px;height:46px;bottom:0}
+.korb .board{height:30px;border:2px solid var(--ink);background:var(--paper);border-radius:2px;position:relative}
+.korb .board::after{content:"";position:absolute;left:50%;bottom:3px;width:18px;height:12px;margin-left:-9px;border:2px solid var(--ink)}
+.korb .rim{height:3px;width:30px;margin:0 auto;background:var(--ink-2)}
+.korb .net{height:11px;width:24px;margin:0 auto;border:1px solid var(--ink-2);border-top:0;background:repeating-linear-gradient(90deg,transparent 0 5px,var(--ink-2) 5px 6px);clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);opacity:.7}
+.korb.hang .board{border-color:var(--stop)}
+.mchip{font:600 12px/1.3 var(--f-mono);text-align:center;padding:4px 6px;border-radius:4px;background:var(--bg);color:var(--ink-2);border:1px solid var(--rule)}
+.mchip.run{background:var(--live-soft);color:var(--live);border-color:var(--live)}
+
+.pult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.btn{appearance:none;border:0;border-radius:10px;padding:10px 6px 9px;font:600 14px/1.15 var(--f-body);cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .05s,box-shadow .05s}
+.btn small{font:500 11px/1.2 var(--f-mono);opacity:.9}
+.btn.go{background:var(--go);color:var(--on-solid);box-shadow:0 3px 0 var(--go-edge)}
+.btn.stop{grid-column:1 / -1;background:var(--stop);color:var(--on-solid);box-shadow:0 3px 0 var(--stop-edge)}
+.btn.down{transform:translateY(3px);box-shadow:0 0 0 transparent}
+.s4row{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.s4row .k{font:600 12px var(--f-mono);color:var(--ink-2)}
+.togs{display:grid;gap:8px}
+.tog{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--stop);margin:0}
+.lcd{background:var(--lcd-bg);color:var(--lcd-ink);border-radius:6px;padding:10px 12px;font-family:var(--f-mono)}
+.lcd .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 4px}
+.lcd .row + .row{margin-top:6px}
+.lcd .io{display:flex;flex-direction:column;align-items:center;font-size:10.5px;line-height:1.3}
+.lcd .io b{display:block;min-width:24px;text-align:center;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:2px;margin-top:2px}
+.lcd .io.on b{background:var(--lcd-ink);color:var(--lcd-bg)}
+.lcd .sep{height:1px;background:currentColor;opacity:.25;margin:8px 0}
+.ghost{appearance:none;background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:8px;padding:8px 12px;font:500 13px var(--f-body);cursor:pointer}
+.ghost:hover{border-color:var(--ink-2)}
+
+.why{display:grid;gap:8px;margin-top:14px}
+.why .r{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:10px;align-items:start;font-size:14px;padding:9px 12px;background:var(--paper);border:1px solid var(--rule);border-radius:6px}
+.why .q{font:600 13px/1.5 var(--f-mono);min-width:3.2em}
+.chip{font:600 10.5px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;border-radius:999px;text-align:center;white-space:nowrap}
+.chip.run{background:var(--live-soft);color:var(--live)}
+.chip.lock{background:var(--bg);color:var(--ink-2);border:1px solid var(--rule)}
+.chip.ready{background:var(--ok-soft);color:var(--ok)}
+
+.errs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:780px){.errs{grid-template-columns:minmax(0,1fr)}}
+.errs div{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px 16px;font-size:15px}
+.errs b{display:block;font-weight:600;margin-bottom:4px}
+
+footer{border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+footer .wrap{padding-block:26px 40px}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Prüfungsauszug · Kleinsteuerung · Anlage 3 und 4</p>
+    <h1>Basketballkörbe mit der LOGO! steuern</h1>
+    <p class="lead">Die komplette Lösung zu deinem Prüfungsauszug: Antworten zu 3.1.1, 3.1.2 und 3.3.1, der fertige Verdrahtungsplan und das FUP-Programm mit genau deinen Bausteinen B001 bis B012. Das Programm kannst du unten direkt ausprobieren, bevor du es in LOGO!Soft Comfort nachbaust.</p>
+    <nav class="toc" aria-label="Inhalt">
+      <a href="#grundlagen">Grundlagen</a>
+      <a href="#verriegelung">3.1 Verriegelung</a>
+      <a href="#verdrahtung">3.2 Verdrahtung</a>
+      <a href="#funktionsplan">3.3 Funktionsplan</a>
+      <a href="#simulator">Simulator</a>
+      <a href="#softcomfort">In LOGO!Soft Comfort</a>
+      <a href="#fehler">Typische Fehler</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ============ GRUNDLAGEN ============ -->
+<section id="grundlagen">
+  <p class="eyebrow">Vorwissen aus dem 1. Lehrjahr</p>
+  <h2>Das brauchst du, um die Aufgabe zu verstehen</h2>
+  <div class="prose"><p>Für diese Aufgabe reichen vier Grundlagen. Wenn die sitzen, ist der Rest Fleißarbeit.</p></div>
+
+  <div class="cards">
+    <article class="card">
+      <h3>Schließer und Öffner</h3>
+      <div class="sym-row">
+        <div class="sym"><svg id="symNO" viewBox="0 0 130 120" role="img" aria-label="Schaltzeichen Taster mit Schließer"></svg>Schließer (S1)</div>
+        <div class="sym"><svg id="symNC" viewBox="0 0 130 120" role="img" aria-label="Schaltzeichen Taster mit Öffner"></svg>Öffner (S0)</div>
+      </div>
+      <p>Ein <b>Schließer</b> ist in Ruhe offen. Erst wenn du ihn betätigst, fließt Strom. Ein <b>Öffner</b> ist in Ruhe geschlossen und unterbricht, sobald er betätigt wird.</p>
+      <div class="tscroll"><table class="tt">
+        <thead><tr><th>Kontakt</th><th class="c">nicht betätigt</th><th class="c">betätigt</th></tr></thead>
+        <tbody>
+          <tr><td>Schließer: S1, S2, S3, S4</td><td class="c mono">0</td><td class="c mono">1</td></tr>
+          <tr><td>Öffner: S0, B1 bis B6</td><td class="c mono">1</td><td class="c mono">0</td></tr>
+        </tbody>
+      </table></div>
+      <p class="muted" style="margin-top:10px">Merke: An einem Öffner-Eingang liegt im Normalbetrieb dauerhaft 1. „Betätigt“ heißt 0. Klemmen-Endziffern: 1-2 ist ein Öffner, 3-4 ein Schließer.</p>
+    </article>
+
+    <article class="card">
+      <h3>Die LOGO! in drei Buchstaben</h3>
+      <ul>
+        <li><b class="mono">I</b> = Eingang, oben an der LOGO. Kommt über einen geschlossenen Kontakt L1 an die Klemme, ist das Signal 1.</li>
+        <li><b class="mono">Q</b> = Ausgang, unten. Bei deiner LOGO ist das ein Relaiskontakt mit zwei Klemmen. Er ist <b>potentialfrei</b>: Er schaltet nur durch, was du an die eine Klemme anlegst. Deshalb muss L1 an jeden Ausgang.</li>
+        <li><b class="mono">B</b> = Baustein im Programm (B001, B002 …). Die Nummern vergibt LOGO!Soft Comfort selbst.</li>
+      </ul>
+      <p>Programmiert wird im <b>Funktionsplan (FUP)</b>: Du verbindest Bausteine mit Linien, die Signale laufen von links nach rechts.</p>
+    </article>
+
+    <article class="card">
+      <h3>ODER-Baustein (≥1) und Negation</h3>
+      <p>Der Ausgang ist 1, sobald <b>mindestens ein</b> Eingang 1 ist.</p>
+      <div class="tscroll"><table class="tt" style="max-width:280px">
+        <thead><tr><th class="c">A</th><th class="c">B</th><th class="c">A ≥1 B</th></tr></thead>
+        <tbody class="mono">
+          <tr><td class="c">0</td><td class="c">0</td><td class="c">0</td></tr>
+          <tr><td class="c">0</td><td class="c">1</td><td class="c">1</td></tr>
+          <tr><td class="c">1</td><td class="c">0</td><td class="c">1</td></tr>
+          <tr><td class="c">1</td><td class="c">1</td><td class="c">1</td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px">Ein <b>kleiner Kreis</b> am Eingang negiert das Signal: aus 1 wird 0, aus 0 wird 1. In Texten schreibt man das mit einem Strich darüber, zum Beispiel <span class="ov mono">I1</span>.</p>
+      <p class="muted">Unbenutzte Eingänge zählen beim ODER als 0. Du musst sie nicht beschalten.</p>
+    </article>
+
+    <article class="card">
+      <h3>RS-Speicher (Selbsthalterelais)</h3>
+      <p>Funktioniert wie die Selbsthaltung beim Schütz: Ein kurzer Impuls an <b class="mono">S</b> schaltet den Ausgang ein, und er bleibt an. Eine 1 an <b class="mono">R</b> schaltet ihn wieder aus.</p>
+      <div class="tscroll"><table class="tt" style="max-width:340px">
+        <thead><tr><th class="c">S</th><th class="c">R</th><th>Ausgang</th></tr></thead>
+        <tbody>
+          <tr><td class="c mono">0</td><td class="c mono">0</td><td>bleibt, wie er ist</td></tr>
+          <tr><td class="c mono">1</td><td class="c mono">0</td><td>wird 1 (setzen)</td></tr>
+          <tr><td class="c mono">0</td><td class="c mono">1</td><td>wird 0 (rücksetzen)</td></tr>
+          <tr><td class="c mono">1</td><td class="c mono">1</td><td><b>wird 0, Reset hat Vorrang</b></td></tr>
+        </tbody>
+      </table></div>
+      <p style="margin-top:10px">Liegt an R eine 1, hilft auch kein Starttaster. Stopp gewinnt immer. <span class="mono">Rem = off</span> (Remanenz aus) lässt du so stehen: Nach einem Stromausfall fährt der Korb dann nicht von selbst weiter.</p>
+    </article>
+  </div>
+</section>
+
+<!-- ============ 3.1 ============ -->
+<section id="verriegelung">
+  <p class="eyebrow">Aufgabe 3.1</p>
+  <h2>Warum Q1 und Q2 nie gleichzeitig an sein dürfen</h2>
+  <div class="prose">
+    <p>Jeder Korb hat einen Drehstrommotor mit zwei Schützen: eins für AUF, eins für AB. Das nennt man <b>Wendeschützschaltung</b>. Schalte im Hauptstromkreis die Schütze und schau, wo der Strom fließt.</p>
+  </div>
+
+  <div class="mcwrap">
+    <div class="fig">
+      <svg id="mcSvg" viewBox="0 0 380 392" role="img" aria-label="Hauptstromkreis einer Wendeschützschaltung mit Q1 und Q2"></svg>
+    </div>
+    <div>
+      <div class="seg" role="group" aria-label="Schütze schalten">
+        <button type="button" id="mc-off" data-mode="off" aria-pressed="true">Aus</button>
+        <button type="button" id="mc-q1" data-mode="q1" aria-pressed="false">Q1 an (AUF)</button>
+        <button type="button" id="mc-q2" data-mode="q2" aria-pressed="false">Q2 an (AB)</button>
+        <button type="button" id="mc-both" data-mode="both" class="warn" aria-pressed="false">Beide (Fehler)</button>
+      </div>
+      <p class="mcmsg" id="mcMsg" aria-live="polite"></p>
+
+      <div class="answer">
+        <span class="tag">Prüfungsantwort 3.1.1</span>
+        <p>Q1 und Q2 schalten denselben Motor, aber Q2 vertauscht zwei Außenleiter (hier L1 und L3). Nur so ändert sich die Drehrichtung. Würden beide Schütze gleichzeitig anziehen, wären L1 und L3 über die Hauptkontakte direkt miteinander verbunden: ein <b>Außenleiterkurzschluss</b>. Folgen wären ein Lichtbogen, verschweißte Schützkontakte und das Auslösen der Sicherung. Die Verriegelung sorgt dafür, dass immer nur eines der beiden Schütze eingeschaltet sein kann. Für Q3 und Q4 am linken Korb gilt dasselbe.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="answer" style="max-width:none">
+    <span class="tag">Prüfungsantwort 3.1.2</span>
+    <p><b>Auf beide Arten:</b> im Programm und in der Beschaltung der Ausgänge.</p>
+    <div class="two">
+      <div>
+        <h4>Im Programm (Softwareverriegelung)</h4>
+        <p>Q1 hängt am Reset von Q2 und umgekehrt. So schaltet die LOGO nie beide Ausgänge ein. Außerdem wird ein Gegenbefehl nicht „gespeichert“: Ohne Programmverriegelung würde der RS-Speicher von Q2 gesetzt bleiben und Q2 sofort anlaufen, sobald Q1 abfällt.</p>
+      </div>
+      <div>
+        <h4>In der Verdrahtung (Schützverriegelung)</h4>
+        <p>Vor jede Schützspule kommt ein Hilfsöffner des anderen Schützes. Die LOGO kennt nur ihre eigenen Ausgänge, nicht den echten Zustand der Schütze. Ein Schütz fällt mechanisch verzögert ab, ein Hauptkontakt kann verschweißen oder ein Ausgangsrelais der LOGO kann kleben. Dann verhindert nur noch die Hardware-Verriegelung den Kurzschluss. Eine Sicherheitsfunktion darf sich nie allein auf Software verlassen.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3.2 ============ -->
+<section id="verdrahtung">
+  <p class="eyebrow">Aufgabe 3.2 · Anlage 3</p>
+  <h2>Der fertige Verdrahtungsplan</h2>
+  <div class="prose">
+    <p>Blau ist alles, was du auf dem Vorgabeblatt noch ergänzen musst. Die Nummern im Plan gehören zur Liste darunter.</p>
+  </div>
+  <div class="fig" style="margin-top:14px">
+    <div class="legend">
+      <span><i style="background:var(--wire)"></i>vorgegeben</span>
+      <span><i style="background:var(--ok)"></i>hast du schon richtig gezeichnet</span>
+      <span><i style="background:var(--new)"></i>ergänzen oder korrigieren</span>
+    </div>
+    <div class="scroll"><svg id="wdSvg" class="wd" viewBox="0 0 900 790" style="display:block;width:100%;min-width:720px;height:auto" role="img" aria-label="Vervollständigter Verdrahtungsplan der Kleinsteuerung"></svg></div>
+    <p class="figcap">An L1 schließt du mit Verbindungspunkt an. Die N-Schiene wird von den Eingangsleitungen nur gekreuzt (kein Punkt).</p>
+  </div>
+
+  <ol class="steps">
+    <li><span><b>Basismodul versorgen:</b> Klemme L1 an L1, Klemme N an N. Beim Erweiterungsmodul ist das schon gezeichnet, beim Basismodul fehlt es.</span></li>
+    <li><span><b>S0 bis S3 an L1:</b> S0 als Taster mit Öffner auf I1, S1, S2, S3 als Taster mit Schließer auf I2, I3, I4.</span></li>
+    <li><span><b>B1 und B2 an L1:</b> Positionsschalter mit Öffner auf I7 (oben) und I8 (unten).</span></li>
+    <li><span><b>L1 auf die Ausgänge:</b> Je eine Klemme von Q1 bis Q4 bekommt L1. Die Relaisausgänge sind potentialfrei und liefern selbst keine Spannung.</span></li>
+    <li><span><b>Linker Korb (Q3/Q4):</b> Q3 über einen Hilfsöffner von Q4 auf die Spule Q3, Q4 über einen Hilfsöffner von Q3 auf die Spule Q4. Beide Spulen (A2) an N. Genau wie du es bei Q1/Q2 schon gemacht hast.</span></li>
+  </ol>
+
+  <h3 class="sub">Check deiner Zeichnung</h3>
+  <div class="check">
+    <div><span class="pillmark ok">passt</span><span>Die Kontaktarten stimmen: S0, B1 und B2 als Öffner, S1 bis S3 als Schließer.</span></div>
+    <div><span class="pillmark ok">passt</span><span>Die Schützverriegelung von Q1 und Q2 mit den Hilfsöffnern (11/12) des jeweils anderen Schützes ist richtig.</span></div>
+    <div><span class="pillmark fix">ändern</span><span>Deine Leitungen von S0 bis S3 und B1/B2 beginnen an der <b>unteren</b> Schiene. Das ist N. Ein Eingang bekommt nur dann 1, wenn L1 über den Kontakt an der Klemme ankommt. Zieh die Leitungen bis zur oberen Schiene L1 und setz dort einen Verbindungspunkt.</span></div>
+    <div><span class="pillmark fix">ändern</span><span>Zeichne die Betätigungsart dazu: Taster bekommen das „E“ (Betätigung durch Drücken), die Endtaster B1/B2 den Positionsschalter-Betätiger wie bei B3/B4.</span></div>
+    <div><span class="pillmark fix">fehlt</span><span>Versorgung des Basismoduls, L1 an den Ausgangsklemmen und der komplette Q3/Q4-Zweig.</span></div>
+  </div>
+</section>
+
+<!-- ============ 3.3 ============ -->
+<section id="funktionsplan">
+  <p class="eyebrow">Aufgabe 3.3 · Anlage 4</p>
+  <h2>Der Funktionsplan</h2>
+
+  <div class="answer">
+    <span class="tag">Prüfungsantwort 3.3.1</span>
+    <p><b>Drahtbruchsicherheit (Ruhestromprinzip).</b> Im Normalzustand ist der Öffner geschlossen, am Eingang liegt 1. Die Fahrt wird gestoppt, sobald das Signal auf 0 geht. Das passiert, wenn der Sensor anspricht, aber genauso bei Drahtbruch, einer gelösten Klemme oder fehlender Spannung. Jeder dieser Fehler führt also in den sicheren Zustand: Der Korb bleibt stehen.</p>
+    <p>Mit einem Schließer würde ein Drahtbruch nicht auffallen. Der Sensor könnte im Ernstfall gar kein Signal mehr melden, und der Korb würde weiterfahren, obwohl zum Beispiel jemand daran hängt. Aus demselben Grund sind auch S0 und die Endtaster B1 bis B4 Öffner.</p>
+  </div>
+
+  <h3 class="sub">Die Idee hinter dem Programm (3.3.2)</h3>
+  <div class="prose">
+    <p>Jeder der vier Ausgänge bekommt einen RS-Speicher. Das Prinzip ist bei allen gleich: <b>S</b> bekommt die passenden Starttaster, <b>R</b> bekommt alles, was die Fahrt verbieten soll. Am Beispiel Q1 (rechter Korb AUF):</p>
+  </div>
+  <div class="formula">
+    <div class="ln"><span class="k">Setzen S</span><span class="v">S1 gedrückt oder S2 gedrückt<span class="eq">I2 ≥1 I3</span></span></div>
+    <div class="ln"><span class="k">Rücksetzen R</span><span class="v">S0 gedrückt oder B5 meldet Gewicht oder B1 oben erreicht oder S4 steht nicht auf AUF oder Q2 läuft<span class="eq"><span class="ov">I1</span> ≥1 <span class="ov">I11</span> ≥1 <span class="ov">I7</span> ≥1 <span class="ov">I5</span> ≥1 Q2</span></span></div>
+  </div>
+  <div class="prose">
+    <p>Das sind fünf Rücksetzgründe, aber ein ODER-Baustein hat nur vier Eingänge. Deshalb fasst <b>B005</b> die beiden Gründe zusammen, die AUF und AB gemeinsam haben: Stopp und Gewicht. Links macht <b>B006</b> dasselbe. So kommt man genau auf die acht ODER-Bausteine aus deinem Vorgabeblatt.</p>
+    <p><b>Der Trick mit dem Wahlschalter:</b> Eigentlich bräuchte man „Start UND S4 auf AUF“. Im Vorgabeblatt gibt es aber nur ODER-Bausteine. Deshalb kommt S4 negiert an den Reset. Steht S4 nicht auf AUF, liegt am Reset von Q1 dauerhaft 1, und weil Reset Vorrang hat, kann Q1 gar nicht starten. Das wirkt wie ein UND. Als Bonus bleibt der Korb sofort stehen, wenn jemand S4 während der Fahrt umdreht. In die andere Richtung fährt er erst nach einem neuen Startbefehl. Genau das verlangt die Aufgabe mit „kein direktes Umschalten“.</p>
+  </div>
+
+  <!-- ===== Simulator ===== -->
+  <h3 class="sub" id="simulator">Live-Funktionsplan zum Ausprobieren</h3>
+  <div class="prose"><p class="muted">Bediene die Anlage im Pult. Beide Körbe stehen am Anfang unten, S4 steht auf AUF. Drück S1 und schau, wie das Signal durch den Plan läuft.</p></div>
+
+  <div class="sim">
+    <div style="min-width:0">
+      <div class="fig fup">
+        <div class="legend">
+          <span><i style="background:var(--live)"></i>Signal 1</span>
+          <span><i style="background:var(--sig0)"></i>Signal 0</span>
+          <span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="var(--paper)" stroke="var(--block-edge)" stroke-width="1.5"/></svg>negierter Eingang</span>
+        </div>
+        <div class="scroll"><svg id="fupSvg" viewBox="0 0 760 792" role="img" aria-label="Funktionsplan mit den Bausteinen B001 bis B012"></svg></div>
+      </div>
+      <div class="why" id="why" aria-live="polite"></div>
+    </div>
+
+    <aside class="panel" aria-label="Bedienpult und Anlage">
+      <div>
+        <p class="ph">Anlage</p>
+        <div class="shafts">
+          <div class="shaft">
+            <div class="nm">Linker Korb</div>
+            <div class="lim" id="limB3"><span>B3 oben</span><span>frei</span></div>
+            <div class="track"><div class="korb" id="korbL"><div class="board"></div><div class="rim"></div><div class="net"></div></div></div>
+            <div class="lim" id="limB4"><span>B4 unten</span><span>frei</span></div>
+            <div class="mchip" id="motL">steht</div>
+          </div>
+          <div class="shaft">
+            <div class="nm">Rechter Korb</div>
+            <div class="lim" id="limB1"><span>B1 oben</span><span>frei</span></div>
+            <div class="track"><div class="korb" id="korbR"><div class="board"></div><div class="rim"></div><div class="net"></div></div></div>
+            <div class="lim" id="limB2"><span>B2 unten</span><span>frei</span></div>
+            <div class="mchip" id="motR">steht</div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="ph">Bedienpult</p>
+        <div class="pult">
+          <button type="button" class="btn go" id="bS3">Links<small>S3 · I4</small></button>
+          <button type="button" class="btn go" id="bS1">Beide<small>S1 · I2</small></button>
+          <button type="button" class="btn go" id="bS2">Rechts<small>S2 · I3</small></button>
+          <button type="button" class="btn stop" id="bS0">Stopp<small>S0 · I1 · Öffner</small></button>
+        </div>
+        <div class="s4row">
+          <span class="k">S4</span>
+          <div class="seg" role="group" aria-label="Wahlschalter S4">
+            <button type="button" id="s4auf" aria-pressed="true">1 · AUF</button>
+            <button type="button" id="s4ab" aria-pressed="false">2 · AB</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <p class="ph">Gewichtssensoren</p>
+        <div class="togs">
+          <label class="tog"><input type="checkbox" id="w6"> B6: jemand hängt am linken Korb</label>
+          <label class="tog"><input type="checkbox" id="w5"> B5: jemand hängt am rechten Korb</label>
+          <label class="tog"><input type="checkbox" id="br5"> Drahtbruch in der Leitung zu B5</label>
+        </div>
+      </div>
+
+      <div>
+        <p class="ph">LOGO-Anzeige</p>
+        <div class="lcd" id="lcd"></div>
+      </div>
+
+      <button type="button" class="ghost" id="simReset">Anlage zurücksetzen</button>
+    </aside>
+  </div>
+
+  <!-- ===== Soft Comfort ===== -->
+  <h3 class="sub" id="softcomfort">So baust du es in LOGO!Soft Comfort nach</h3>
+  <div class="prose">
+    <p>Dein Bildschirm hat schon alle Bausteine mit den richtigen Nummern: B001 bis B008 sind ODER, B009 bis B012 sind RS. Du musst nur noch verbinden und negieren.</p>
+  </div>
+  <ol class="steps">
+    <li><span><b>Verbinden:</b> Mit dem Verbindungswerkzeug vom Ausgang eines Bausteins (Strich rechts) zum Eingang des Zielbausteins ziehen. Ein Ausgang darf auf mehrere Eingänge gehen.</span></li>
+    <li><span><b>Negieren:</b> Bei allen Eingängen mit Überstrich in der Tabelle. Je nach Version per Rechtsklick auf den Eingang oder mit dem Werkzeug „Negieren“ in der Werkzeugleiste. Danach siehst du am Eingang einen kleinen Kreis.</span></li>
+    <li><span><b>Verriegelung:</b> Für „Q2“ in B003 ziehst du die Leitung vom Ausgang von B010. Das ist dasselbe Signal wie Q2. Genauso für die anderen drei.</span></li>
+    <li><span><b>Remanenz:</b> Bei B009 bis B012 bleibt <span class="mono">Rem = off</span>.</span></li>
+    <li><span><b>Testen:</b> Simulation starten und die Testfälle weiter unten durchklicken.</span></li>
+  </ol>
+
+  <div class="fig" style="margin-top:18px">
+    <div class="tscroll">
+      <table class="tt" style="min-width:640px">
+        <thead><tr><th>Baustein</th><th>Eingang 1</th><th>Eingang 2</th><th>Eingang 3</th><th>Eingang 4</th><th>Ausgang geht an</th></tr></thead>
+        <tbody class="mono">
+          <tr><td><b>B001</b> ≥1</td><td>I2</td><td>I3</td><td>–</td><td>–</td><td>B009 S, B010 S</td></tr>
+          <tr><td><b>B002</b> ≥1</td><td>I2</td><td>I4</td><td>–</td><td>–</td><td>B011 S, B012 S</td></tr>
+          <tr><td><b>B005</b> ≥1</td><td><span class="ov">I1</span></td><td><span class="ov">I11</span></td><td>–</td><td>–</td><td>B003 E1, B004 E1</td></tr>
+          <tr><td><b>B006</b> ≥1</td><td><span class="ov">I1</span></td><td><span class="ov">I12</span></td><td>–</td><td>–</td><td>B007 E1, B008 E1</td></tr>
+          <tr><td><b>B003</b> ≥1</td><td>B005</td><td><span class="ov">I7</span></td><td><span class="ov">I5</span></td><td>B010 (Q2)</td><td>B009 R</td></tr>
+          <tr><td><b>B004</b> ≥1</td><td>B005</td><td><span class="ov">I8</span></td><td><span class="ov">I6</span></td><td>B009 (Q1)</td><td>B010 R</td></tr>
+          <tr><td><b>B007</b> ≥1</td><td>B006</td><td><span class="ov">I9</span></td><td><span class="ov">I5</span></td><td>B012 (Q4)</td><td>B011 R</td></tr>
+          <tr><td><b>B008</b> ≥1</td><td>B006</td><td><span class="ov">I10</span></td><td><span class="ov">I6</span></td><td>B011 (Q3)</td><td>B012 R</td></tr>
+          <tr><td><b>B009</b> RS</td><td>S: B001</td><td>R: B003</td><td colspan="2">Rem = off</td><td>Q1</td></tr>
+          <tr><td><b>B010</b> RS</td><td>S: B001</td><td>R: B004</td><td colspan="2">Rem = off</td><td>Q2</td></tr>
+          <tr><td><b>B011</b> RS</td><td>S: B002</td><td>R: B007</td><td colspan="2">Rem = off</td><td>Q3</td></tr>
+          <tr><td><b>B012</b> RS</td><td>S: B002</td><td>R: B008</td><td colspan="2">Rem = off</td><td>Q4</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap">Überstrich = Eingang negieren. E1 bis E4 sind die Eingänge des ODER-Bausteins von oben nach unten.</p>
+  </div>
+
+  <h3 class="sub">Testen in der Simulation</h3>
+  <div class="prose">
+    <p>Wichtig: Bevor du startest, setz in der Simulation <b>I1 und I7 bis I12 auf 1</b>. Das sind Öffner, im Normalzustand liefern sie 1 (Körbe stehen in der Mitte, niemand hängt dran). Und I5 auf 1, also S4 auf AUF. Am einfachsten stellst du diese Eingänge in der Simulation als Schalter statt als Taster ein, dann bleiben sie stehen.</p>
+  </div>
+  <div class="fig" style="margin-top:10px">
+    <div class="tscroll">
+      <table class="tt" style="min-width:560px">
+        <thead><tr><th>Nr.</th><th>Das machst du</th><th>Das muss passieren</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">1</td><td>I2 kurz auf 1 (S1)</td><td>Q1 und Q3 gehen an, beide Körbe fahren AUF</td></tr>
+          <tr><td class="mono">2</td><td>I7 auf 0 (B1: rechts oben angekommen)</td><td>Q1 geht aus, Q3 läuft weiter</td></tr>
+          <tr><td class="mono">3</td><td>I1 kurz auf 0 (S0 drücken)</td><td>Alle Ausgänge aus</td></tr>
+          <tr><td class="mono">4</td><td>I7 wieder 1, dann I3 kurz auf 1 (S2)</td><td>Nur Q1 geht an</td></tr>
+          <tr><td class="mono">5</td><td>Während Q1 läuft: I5 auf 0 und I6 auf 1 (S4 auf AB)</td><td>Q1 geht aus, Q2 bleibt aus. Kein direktes Umschalten.</td></tr>
+          <tr><td class="mono">6</td><td>I3 kurz auf 1 (S2)</td><td>Q2 geht an, Korb rechts fährt AB</td></tr>
+          <tr><td class="mono">7</td><td>I11 auf 0 (B5 meldet Gewicht)</td><td>Q2 geht aus. Ein neuer Start mit I3 bewirkt nichts.</td></tr>
+          <tr><td class="mono">8</td><td>I12 auf 0, dann I4 kurz auf 1 (S3)</td><td>Q4 bleibt aus</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FEHLER ============ -->
+<section id="fehler">
+  <p class="eyebrow">Damit es in der Prüfung klappt</p>
+  <h2>Typische Fehler</h2>
+  <div class="errs">
+    <div><b>Öffner nicht negiert</b>S0 liefert in Ruhe 1. Ohne Negation läge am Reset dauerhaft 1, und kein Korb würde je starten.</div>
+    <div><b>Verriegelung im Programm vergessen</b>Eingang 4 von B003 und B004 (bzw. B007 und B008) muss das jeweils andere Q bekommen.</div>
+    <div><b>Eigenen statt fremden Öffner verwendet</b>Vor die Spule Q1 gehört der Hilfsöffner von Q2, nicht der von Q1. Sonst schaltet sich Q1 selbst ab und flattert.</div>
+    <div><b>Set und Reset vertauscht</b>Starttaster gehören an S, alle Abschaltgründe an R. Nur so wirkt der Reset-Vorrang als Sicherheit.</div>
+    <div><b>Remanenz eingeschaltet</b>Mit <span class="mono">Rem = on</span> würde ein Korb nach Stromausfall von selbst weiterfahren. Das ist gefährlich.</div>
+    <div><b>Eingänge an N oder Ausgänge ohne L1</b>Eingänge brauchen L1 über den Kontakt. Relaisausgänge sind potentialfrei und brauchen ebenfalls L1.</div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Blocknummern wie auf deinem LOGO!Soft-Comfort-Bildschirm. Der Simulator rechnet genau die Logik aus der Tabelle, mit Reset-Vorrang der RS-Speicher und 6 Sekunden Fahrzeit von unten nach oben.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------- SVG-Helfer ---------- */
+  function P(d, c){ return '<path d="' + d + '" class="' + (c||'') + '"/>'; }
+  function Dt(x, y, c){ return '<circle cx="' + x + '" cy="' + y + '" r="3.3" class="dot ' + (c||'') + '"/>'; }
+  function T(x, y, t, c, a){ return '<text x="' + x + '" y="' + y + '" class="' + (c||'') + '" text-anchor="' + (a||'start') + '">' + t + '</text>'; }
+
+  /* Kontakt senkrecht zwischen y1 (oben) und y2 (unten). kind: no | nc. act: push | pos | weight */
+  function contact(kind, x, y1, y2, act, c){
+    var s = '', mx, my;
+    if (kind === 'no'){ s += P('M' + x + ' ' + y2 + ' L' + (x-12) + ' ' + (y1+4), c); mx = x-6; my = (y1+4+y2)/2; }
+    else { s += P('M' + x + ' ' + y1 + ' H' + (x+10), c); s += P('M' + x + ' ' + y2 + ' L' + (x+14) + ' ' + (y1-4), c); mx = x+7; my = (y1-4+y2)/2; }
+    var ax = x - 22;
+    if (act){
+      s += P('M' + mx + ' ' + my + ' H' + ax, c + ' dash');
+      if (act === 'push') s += P('M' + (ax+4) + ' ' + (my-6) + ' H' + ax + ' V' + (my+6) + ' H' + (ax+4), c);
+      if (act === 'pos') s += P('M' + ax + ' ' + (my-6) + ' L' + (ax+7) + ' ' + my + ' L' + ax + ' ' + (my+6), c);
+      if (act === 'weight') s += '<circle cx="' + ax + '" cy="' + my + '" r="3.2" class="fill ' + c + '"/>';
+    }
+    return s;
+  }
+
+  /* ---------- Grundlagen-Symbole ---------- */
+  function smallSym(kind){
+    var s = P('M76 6 V40', 'g') + contact(kind, 76, 40, 82, 'push', 'g') + P('M76 82 V114', 'g');
+    s += T(38, 30, kind === 'no' ? 'S1' : 'S0', 'tag g', 'end');
+    s += T(84, 16, kind === 'no' ? '13' : '11', 'tl') + T(84, 110, kind === 'no' ? '14' : '12', 'tl');
+    return s;
+  }
+  $('#symNO').setAttribute('class', 'wd'); $('#symNO').innerHTML = smallSym('no');
+  $('#symNC').setAttribute('class', 'wd'); $('#symNC').innerHTML = smallSym('nc');
+
+  /* ---------- Verdrahtungsplan ---------- */
+  function wiring(){
+    var s = '';
+    var L1 = 40, N = 72;
+    function mk(x, y, n){ return '<g class="mk"><circle cx="' + x + '" cy="' + y + '" r="10"/>' + T(x, y+4, n, '', 'middle') + '</g>'; }
+    function inp(x, kind, act, tag, c){
+      return Dt(x, L1, c) + P('M' + x + ' ' + L1 + ' V150', c) + contact(kind, x, 150, 200, act, c) + P('M' + x + ' 200 V282', c) + T(x-6, 142, tag, 'tag ' + c, 'end');
+    }
+    function term(x, y, extra){ return '<circle cx="' + x + '" cy="' + y + '" r="6" class="term ' + (extra||'') + '"/>'; }
+
+    /* Schienen */
+    s += P('M40 ' + L1 + ' H880', 'g rail') + T(14, L1+5, 'L1', 'lbl');
+    s += P('M40 ' + N + ' H880', 'g rail') + T(14, N+5, 'N', 'lbl');
+
+    /* Eingangsseite Basismodul */
+    s += Dt(175, L1, 'nw') + P('M175 ' + L1 + ' V282', 'nw');
+    s += Dt(215, N, 'nw') + P('M215 ' + N + ' V282', 'nw');
+    s += inp(255, 'nc', 'push', 'S0', 'nw');
+    s += inp(295, 'no', 'push', 'S1', 'nw');
+    s += inp(335, 'no', 'push', 'S2', 'nw');
+    s += inp(375, 'no', 'push', 'S3', 'nw');
+    /* S4 Wahlschalter (vorgegeben) */
+    s += Dt(435, L1, 'g') + P('M435 ' + L1 + ' V150', 'g') + P('M435 150 L417 194', 'g');
+    s += P('M411 196 H419', 'g') + P('M451 196 H459', 'g') + P('M415 196 V282', 'g') + P('M455 196 V282', 'g');
+    s += P('M426 172 H402', 'g dash') + P('M407 166 H402 V178', 'g');
+    s += T(442, 142, 'S4', 'tag g') + T(409, 214, '1', 'tl', 'end') + T(461, 214, '2', 'tl');
+    s += inp(495, 'nc', 'pos', 'B1', 'nw');
+    s += inp(535, 'nc', 'pos', 'B2', 'nw');
+
+    /* Erweiterung (vorgegeben) */
+    s += Dt(612, L1, 'g') + P('M612 ' + L1 + ' V282', 'g');
+    s += Dt(650, N, 'g') + P('M650 ' + N + ' V282', 'g');
+    s += inp(688, 'nc', 'pos', 'B3', 'g');
+    s += inp(726, 'nc', 'pos', 'B4', 'g');
+    s += inp(764, 'nc', 'weight', 'B5', 'g');
+    s += inp(802, 'nc', 'weight', 'B6', 'g');
+
+    /* Gehäuse */
+    s += '<rect x="150" y="288" width="410" height="194" rx="3" class="box"/>';
+    s += '<rect x="592" y="288" width="230" height="194" rx="3" class="box"/>';
+    s += P('M150 318 H560', 'boxline') + P('M150 452 H560', 'boxline') + P('M592 318 H822', 'boxline') + P('M592 452 H822', 'boxline');
+    s += '<rect x="176" y="340" width="122" height="80" rx="2" class="lcdr"/>';
+    s += '<rect x="318" y="352" width="22" height="14" rx="2" class="key"/><rect x="318" y="376" width="22" height="14" rx="2" class="key"/><rect x="346" y="364" width="22" height="14" rx="2" class="key"/>';
+    s += T(462, 378, 'Basismodul', 'boxt', 'middle') + T(462, 396, 'Relaisausgänge', 'boxs', 'middle');
+    s += T(707, 378, 'Erweiterung', 'boxt', 'middle') + T(707, 396, 'I9 bis I12, Q5 bis Q8', 'boxs', 'middle');
+    [['L1',175],['N',215],['I1',255],['I2',295],['I3',335],['I4',375],['I5',415],['I6',455],['I7',495],['I8',535],['L1',612],['N',650],['I9',688],['I10',726],['I11',764],['I12',802]].forEach(function(t){
+      s += term(t[1], 288) + T(t[1], 310, t[0], 'tl', 'middle');
+    });
+    [['Q1',185,215],['Q2',285,315],['Q3',385,415],['Q4',485,515]].forEach(function(q){
+      s += term(q[1], 482) + term(q[2], 482) + T((q[1]+q[2])/2, 470, q[0], 'tl', 'middle');
+    });
+    [['Q5',612,637],['Q6',667,692],['Q7',722,747],['Q8',777,802]].forEach(function(q){
+      s += '<g class="dim">' + term(q[1], 482) + term(q[2], 482) + T((q[1]+q[2])/2, 470, q[0], 'tl', 'middle') + '</g>';
+    });
+
+    /* L1 auf die Ausgänge */
+    s += Dt(100, L1, 'nw') + P('M100 ' + L1 + ' V505 H485 V488', 'nw');
+    [185, 285, 385].forEach(function(x){ s += P('M' + x + ' 505 V488', 'nw') + Dt(x, 505, 'nw'); });
+
+    /* Ausgangszweige */
+    function branch(x, ncTag, coilTag, cw, cc, ccoil){
+      var r = P('M' + x + ' 488 V560', cw) + contact('nc', x, 560, 600, null, cc) + P('M' + x + ' 600 V670', cw);
+      r += '<rect x="' + (x-17) + '" y="670" width="34" height="18" class="coil ' + ccoil + '"/>' + P('M' + x + ' 688 V760', ccoil);
+      r += T(x-8, 586, '−' + ncTag, 'tag ' + cc, 'end') + T(x+18, 562, '11', 'tiny') + T(x+8, 612, '12', 'tiny');
+      r += T(x-24, 684, '−' + coilTag, 'tag ' + ccoil, 'end') + T(x+22, 672, 'A1', 'tiny') + T(x+22, 698, 'A2', 'tiny');
+      return r;
+    }
+    s += branch(215, 'Q2', 'Q1', 'ok', 'ok', 'g');
+    s += branch(315, 'Q1', 'Q2', 'ok', 'ok', 'g');
+    s += branch(415, 'Q4', 'Q3', 'nw', 'nw', 'nw');
+    s += branch(515, 'Q3', 'Q4', 'nw', 'nw', 'nw');
+
+    /* N-Rückleiter */
+    s += Dt(60, N, 'g') + P('M60 ' + N + ' V760 H315', 'g') + Dt(215, 760, 'g') + Dt(315, 760, 'g');
+    s += P('M315 760 H515', 'nw') + Dt(415, 760, 'nw');
+
+    /* Marker */
+    s += mk(195, 236, '1') + mk(315, 108, '2') + mk(515, 108, '3') + mk(140, 532, '4') + mk(465, 640, '5');
+    return s;
+  }
+  $('#wdSvg').innerHTML = wiring();
+
+  /* ---------- Hauptstromkreis (Wendeschütz) ---------- */
+  function mainCircuit(){
+    var s = '';
+    s += '<defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" style="fill:var(--live)"/></marker></defs>';
+    [['L1',36,'1'],['L2',54,'0'],['L3',72,'1']].forEach(function(b){
+      s += '<path d="M40 ' + b[1] + ' H330" class="mw" data-on="any" data-sc="' + b[2] + '"/>' + T(14, b[1]+5, b[0], 'lbl');
+    });
+    var fy = [36, 54, 72];
+    var groups = {q1: [110,140,170], q2: [240,270,300]};
+    var outY = {q1: [200,218,236], q2: [236,218,200]};
+    var scP = [1, 0, 1];
+    ['q1','q2'].forEach(function(g){
+      var xs = groups[g];
+      xs.forEach(function(x, i){
+        var a = 'data-on="' + g + '" data-sc="' + scP[i] + '"';
+        s += '<circle cx="' + x + '" cy="' + fy[i] + '" r="3.2" class="md" ' + a + '/>';
+        s += '<path d="M' + x + ' ' + fy[i] + ' V120" class="mw" ' + a + '/>';
+        s += '<path d="M' + x + ' 160 L' + (x-11) + ' 124" class="mw blade" data-g="' + g + '" data-x="' + x + '" ' + a + '/>';
+        s += '<path d="M' + x + ' 160 V' + outY[g][i] + '" class="mw" ' + a + '/>';
+        s += '<circle cx="' + x + '" cy="' + outY[g][i] + '" r="3.2" class="md" ' + a + '/>';
+      });
+      s += '<path d="M' + (xs[0]-26) + ' 141 H' + (xs[2]-4) + '" class="mlink"/>' + T(xs[0]-30, 145, g.toUpperCase(), 'lbl', 'end');
+    });
+    s += '<path d="M110 200 H300" class="mw" data-on="any" data-sc="1"/>';
+    s += '<path d="M140 218 H270" class="mw" data-on="any" data-sc="0"/>';
+    s += '<path d="M170 236 H240" class="mw" data-on="any" data-sc="1"/>';
+    [[190,200,287,'U'],[205,218,284,'V'],[220,236,287,'W']].forEach(function(d){
+      s += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="3.2" class="md" data-on="any" data-sc="0"/>';
+      s += '<path d="M' + d[0] + ' ' + d[1] + ' V' + d[2] + '" class="mw" data-on="any" data-sc="0"/>';
+      s += T(d[0]+3, 268, d[3], 'tiny');
+    });
+    s += '<circle cx="205" cy="320" r="36" class="motor"/>';
+    s += T(205, 322, 'M', 'mtxt', 'middle') + T(205, 340, '3~', 'tl', 'middle');
+    s += '<path id="rotCW" d="M241 290 A46 46 0 0 1 241 350" class="rot" marker-end="url(#arr)"/>';
+    s += '<path id="rotCCW" d="M241 350 A46 46 0 0 0 241 290" class="rot" marker-end="url(#arr)"/>';
+    s += T(205, 384, 'KURZSCHLUSS L1 ↔ L3', 'scw', 'middle');
+    return s;
+  }
+  var mcSvg = $('#mcSvg');
+  mcSvg.innerHTML = mainCircuit();
+  var mcStyle = document.createElement('style');
+  mcStyle.textContent =
+    '#mcSvg .mw{fill:none;stroke:var(--wire);stroke-width:1.8;stroke-linecap:round}' +
+    '#mcSvg .mw.live{stroke:var(--live);stroke-width:2.6}' +
+    '#mcSvg .mw.sc{stroke:var(--stop);stroke-width:3.2}' +
+    '#mcSvg .md{fill:var(--wire)} #mcSvg .md.live{fill:var(--live)} #mcSvg .md.sc{fill:var(--stop)}' +
+    '#mcSvg .mlink{fill:none;stroke:var(--ink-2);stroke-dasharray:3 3;stroke-width:1.2}' +
+    '#mcSvg .motor{fill:var(--paper);stroke:var(--wire);stroke-width:1.8}' +
+    '#mcSvg .mtxt{font-size:20px;font-weight:600;fill:var(--ink)}' +
+    '#mcSvg .rot{fill:none;stroke:var(--live);stroke-width:2}' +
+    '#mcSvg .scw{font-size:13px;font-weight:600;fill:var(--stop)}';
+  document.head.appendChild(mcStyle);
+
+  var mcMsgs = {
+    off: 'Beide Schütze sind aus. Der Motor steht.',
+    q1: 'Q1 zieht an: L1 geht auf U, L2 auf V, L3 auf W. Der Motor dreht in die eine Richtung, der Korb fährt AUF.',
+    q2: 'Q2 zieht an: L1 geht auf W, L2 auf V, L3 auf U. L1 und L3 sind getauscht, deshalb dreht der Motor andersherum. Der Korb fährt AB.',
+    both: 'Beide Schütze gleichzeitig: L1 und L3 sind über die Hauptkontakte direkt verbunden, ohne Verbraucher dazwischen. Das ist ein Außenleiterkurzschluss mit 400 V. Die Sicherung löst aus, Kontakte können verschweißen.'
+  };
+  function mcSet(mode){
+    mcSvg.querySelectorAll('[data-on]').forEach(function(el){
+      var on = el.getAttribute('data-on'), live = false, sc = false;
+      if (mode === 'both'){ live = true; sc = el.getAttribute('data-sc') === '1'; }
+      else if (mode !== 'off'){ live = (on === 'any' || on === mode); }
+      el.classList.toggle('live', live && !sc);
+      el.classList.toggle('sc', sc);
+    });
+    mcSvg.querySelectorAll('.blade').forEach(function(b){
+      var x = +b.getAttribute('data-x'), g = b.getAttribute('data-g');
+      var closed = (mode === g || mode === 'both');
+      b.setAttribute('d', closed ? ('M' + x + ' 160 L' + (x-1) + ' 121') : ('M' + x + ' 160 L' + (x-11) + ' 124'));
+    });
+    $('#rotCW').style.display = mode === 'q1' ? '' : 'none';
+    $('#rotCCW').style.display = mode === 'q2' ? '' : 'none';
+    mcSvg.querySelector('.scw').style.display = mode === 'both' ? '' : 'none';
+    var m = $('#mcMsg'); m.textContent = mcMsgs[mode]; m.classList.toggle('bad', mode === 'both');
+    document.querySelectorAll('[data-mode]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
+  }
+  document.querySelectorAll('[data-mode]').forEach(function(b){ b.addEventListener('click', function(){ mcSet(b.getAttribute('data-mode')); }); });
+  mcSet('off');
+
+  /* ---------- Funktionsplan ---------- */
+  function W(d, sig){ return '<path d="' + d + '" class="w" data-sig="' + sig + '"/>'; }
+  function JD(x, y, sig){ return '<circle cx="' + x + '" cy="' + y + '" r="3.4" class="jd" data-sig="' + sig + '"/>'; }
+  function orB(x, t, n, id, cap){
+    var h = 20*n + 10;
+    return '<g class="blk" data-sig="' + id + '"><rect x="' + x + '" y="' + t + '" width="56" height="' + h + '" rx="2"/>' +
+      T(x+28, t + h/2 + 5, '≥1', 'bsym', 'middle') + '</g>' + T(x, t-5, id, 'bid') + T(x+28, t+h+14, cap, 'cap', 'middle');
+  }
+  function rsB(x, t, id, q, cap){
+    return '<g class="blk" data-sig="' + q + '"><rect x="' + x + '" y="' + t + '" width="64" height="110" rx="2"/>' +
+      T(x+32, t+60, 'RS', 'bsym', 'middle') + T(x+6, t+24, 'S', 'pinl') + T(x+6, t+94, 'R', 'pinl') + '</g>' +
+      T(x, t-5, id, 'bid') + T(x+32, t+124, cap, 'cap', 'middle');
+  }
+  function qB(x, t, id, cap){
+    return '<g class="qb" data-sig="' + id + '"><rect x="' + x + '" y="' + t + '" width="52" height="36" rx="2"/>' +
+      T(x+26, t+23, id, '', 'middle') + '</g>' + T(x+26, t+51, cap, 'cap', 'middle');
+  }
+  function pin(xr, bx, y, def, neg){
+    var sig = def[0], lab = def[1], w = 62, x = xr - w;
+    var s = '<g class="pill" data-sig="' + sig + '"><rect x="' + x + '" y="' + (y-8) + '" width="' + w + '" height="16" rx="8"/>' +
+      '<text x="' + (x + w/2) + '" y="' + (y+4) + '" text-anchor="middle"><tspan class="pn">' + sig + '</tspan>' + (lab ? ' ' + lab : '') + '</text></g>';
+    s += W('M' + xr + ' ' + y + ' H' + (neg ? bx-8 : bx), sig);
+    if (neg) s += '<circle cx="' + (bx-4) + '" cy="' + y + '" r="4" class="neg"/>';
+    return s;
+  }
+  function group(o, c){
+    var s = T(14, o+20, c.title, 'grp');
+    /* Leitungen zuerst */
+    s += W('M206 ' + (o+60) + ' H560', c.st) + W('M520 ' + (o+60) + ' V' + (o+250) + ' H560', c.st) + JD(520, o+60, c.st);
+    s += W('M206 ' + (o+195) + ' H300 V' + (o+100) + ' H400', c.sp) + W('M300 ' + (o+195) + ' V' + (o+290) + ' H400', c.sp) + JD(300, o+195, c.sp);
+    s += W('M456 ' + (o+130) + ' H560', c.ru) + W('M456 ' + (o+320) + ' H560', c.rd);
+    s += W('M624 ' + (o+95) + ' H680', c.qu) + W('M624 ' + (o+285) + ' H680', c.qd);
+    /* Bausteine */
+    s += orB(150, o+35, 2, c.st, c.capSt);
+    s += orB(150, o+170, 2, c.sp, 'Stopp oder Gewicht');
+    s += orB(400, o+85, 4, c.ru, 'Abschaltgründe AUF');
+    s += orB(400, o+275, 4, c.rd, 'Abschaltgründe AB');
+    s += rsB(560, o+40, c.rsu, c.qu, 'merkt sich AUF');
+    s += rsB(560, o+230, c.rsd, c.qd, 'merkt sich AB');
+    s += qB(680, o+77, c.qu, c.capU);
+    s += qB(680, o+267, c.qd, c.capD);
+    /* Eingänge */
+    s += pin(140, 150, o+50, c.stIn[0], false) + pin(140, 150, o+70, c.stIn[1], false);
+    s += pin(140, 150, o+185, c.spIn[0], true) + pin(140, 150, o+205, c.spIn[1], true);
+    s += pin(386, 400, o+120, c.ruIn[0], true) + pin(386, 400, o+140, c.ruIn[1], true) + pin(386, 400, o+160, c.ruIn[2], false);
+    s += pin(386, 400, o+310, c.rdIn[0], true) + pin(386, 400, o+330, c.rdIn[1], true) + pin(386, 400, o+350, c.rdIn[2], false);
+    return s;
+  }
+  var fupS = group(0, {
+    title: 'Rechter Korb', st: 'B001', capSt: 'Start rechts', stIn: [['I2','S1'],['I3','S2']],
+    sp: 'B005', spIn: [['I1','S0'],['I11','B5']],
+    ru: 'B003', ruIn: [['I7','B1'],['I5','S4.1'],['Q2','']],
+    rd: 'B004', rdIn: [['I8','B2'],['I6','S4.2'],['Q1','']],
+    rsu: 'B009', rsd: 'B010', qu: 'Q1', qd: 'Q2', capU: 'Korb rechts AUF', capD: 'Korb rechts AB'
+  });
+  fupS += '<path d="M10 396 H750" class="sep"/>';
+  fupS += group(400, {
+    title: 'Linker Korb', st: 'B002', capSt: 'Start links', stIn: [['I2','S1'],['I4','S3']],
+    sp: 'B006', spIn: [['I1','S0'],['I12','B6']],
+    ru: 'B007', ruIn: [['I9','B3'],['I5','S4.1'],['Q4','']],
+    rd: 'B008', rdIn: [['I10','B4'],['I6','S4.2'],['Q3','']],
+    rsu: 'B011', rsd: 'B012', qu: 'Q3', qd: 'Q4', capU: 'Korb links AUF', capD: 'Korb links AB'
+  });
+  var fupSvg = $('#fupSvg');
+  fupSvg.innerHTML = fupS;
+  var sigEls = Array.prototype.slice.call(fupSvg.querySelectorAll('[data-sig]'));
+
+  /* ---------- LOGO-Anzeige aufbauen ---------- */
+  var lcd = $('#lcd'), lcdHtml = '<div class="row">';
+  for (var i = 1; i <= 12; i++){
+    if (i === 7) lcdHtml += '</div><div class="row">';
+    lcdHtml += '<div class="io" id="io-I' + i + '">I' + i + '<b>0</b></div>';
+  }
+  lcdHtml += '</div><div class="sep"></div><div class="row">';
+  for (var q = 1; q <= 4; q++) lcdHtml += '<div class="io" id="io-Q' + q + '">Q' + q + '<b>0</b></div>';
+  lcdHtml += '</div>';
+  lcd.innerHTML = lcdHtml;
+
+  /* ---------- Simulation ---------- */
+  var TRAVEL_MS = 6000;
+  var st;
+  function freshState(){ return { s0:false, s1:false, s2:false, s3:false, s4:'auf', w5:false, w6:false, br5:false, posR:0, posL:0, q:{Q1:0,Q2:0,Q3:0,Q4:0} }; }
+  st = freshState();
+
+  function inputs(){
+    return {
+      I1: !st.s0, I2: st.s1, I3: st.s2, I4: st.s3,
+      I5: st.s4 === 'auf', I6: st.s4 === 'ab',
+      I7: st.posR < 100, I8: st.posR > 0, I9: st.posL < 100, I10: st.posL > 0,
+      I11: !st.w5 && !st.br5, I12: !st.w6
+    };
+  }
+  function evaluate(){
+    var I = inputs(), sig = null;
+    function rs(R, S, old){ return R ? 0 : (S ? 1 : old); }
+    for (var k = 0; k < 2; k++){
+      var q = st.q;
+      var B001 = I.I2 || I.I3, B002 = I.I2 || I.I4;
+      var B005 = !I.I1 || !I.I11, B006 = !I.I1 || !I.I12;
+      var B003 = B005 || !I.I7 || !I.I5 || !!q.Q2;
+      var B004 = B005 || !I.I8 || !I.I6 || !!q.Q1;
+      var B007 = B006 || !I.I9 || !I.I5 || !!q.Q4;
+      var B008 = B006 || !I.I10 || !I.I6 || !!q.Q3;
+      var n = { Q1: rs(B003, B001, q.Q1), Q2: rs(B004, B001, q.Q2), Q3: rs(B007, B002, q.Q3), Q4: rs(B008, B002, q.Q4) };
+      st.q = n;
+      sig = { B001:B001, B002:B002, B003:B003, B004:B004, B005:B005, B006:B006, B007:B007, B008:B008, Q1:!!n.Q1, Q2:!!n.Q2, Q3:!!n.Q3, Q4:!!n.Q4 };
+      for (var key in I) sig[key] = I[key];
+    }
+    return sig;
+  }
+
+  function reasons(sig, which){
+    var r = [];
+    if (!sig.I1) r.push('S0 Stopp gedrückt');
+    if (which === 'R'){ if (!sig.I11) r.push(st.br5 ? 'Drahtbruch zu B5 (Öffner meldet 0)' : 'B5 meldet Gewicht am rechten Korb'); }
+    else { if (!sig.I12) r.push('B6 meldet Gewicht am linken Korb'); }
+    return r;
+  }
+  var whyDefs = [
+    { q:'Q1', txt:'rechts AUF', side:'R', lim:'I7', limTxt:'B1: oben angekommen', sel:'I5', selTxt:'S4 steht nicht auf AUF', lock:'Q2', start:'S1 oder S2' },
+    { q:'Q2', txt:'rechts AB', side:'R', lim:'I8', limTxt:'B2: unten angekommen', sel:'I6', selTxt:'S4 steht nicht auf AB', lock:'Q1', start:'S1 oder S2' },
+    { q:'Q3', txt:'links AUF', side:'L', lim:'I9', limTxt:'B3: oben angekommen', sel:'I5', selTxt:'S4 steht nicht auf AUF', lock:'Q4', start:'S1 oder S3' },
+    { q:'Q4', txt:'links AB', side:'L', lim:'I10', limTxt:'B4: unten angekommen', sel:'I6', selTxt:'S4 steht nicht auf AB', lock:'Q3', start:'S1 oder S3' }
+  ];
+  var whyEl = $('#why');
+  whyEl.innerHTML = whyDefs.map(function(d){
+    return '<div class="r"><span class="q">' + d.q + '</span><span class="chip" id="chip-' + d.q + '"></span><span id="why-' + d.q + '"></span></div>';
+  }).join('');
+
+  function render(sig){
+    sigEls.forEach(function(el){ el.classList.toggle('on', !!sig[el.getAttribute('data-sig')]); });
+    for (var i = 1; i <= 12; i++){
+      var c = document.getElementById('io-I' + i); var v = !!sig['I' + i];
+      c.classList.toggle('on', v); c.lastChild.textContent = v ? '1' : '0';
+    }
+    for (var q = 1; q <= 4; q++){
+      var cq = document.getElementById('io-Q' + q); var vq = !!sig['Q' + q];
+      cq.classList.toggle('on', vq); cq.lastChild.textContent = vq ? '1' : '0';
+    }
+    whyDefs.forEach(function(d){
+      var chip = document.getElementById('chip-' + d.q), t = document.getElementById('why-' + d.q);
+      var r = reasons(sig, d.side);
+      if (!sig[d.lim]) r.push(d.limTxt);
+      if (!sig[d.sel]) r.push(d.selTxt);
+      if (sig[d.lock]) r.push('Verriegelung: ' + d.lock + ' läuft');
+      if (sig[d.q]){ chip.className = 'chip run'; chip.textContent = 'läuft'; t.textContent = 'Korb ' + d.txt + '. Start ist gespeichert, am Reset liegt 0.'; }
+      else if (r.length){ chip.className = 'chip lock'; chip.textContent = 'gesperrt'; t.textContent = 'Reset aktiv: ' + r.join(', ') + '.'; }
+      else { chip.className = 'chip ready'; chip.textContent = 'bereit'; t.textContent = 'Korb ' + d.txt + ' startet mit ' + d.start + '.'; }
+    });
+    function lim(id, act){ var e = document.getElementById(id); e.classList.toggle('act', act); e.lastChild.textContent = act ? 'betätigt' : 'frei'; }
+    lim('limB1', !sig.I7); lim('limB2', !sig.I8); lim('limB3', !sig.I9); lim('limB4', !sig.I10);
+    function mot(id, up, dn){ var e = document.getElementById(id); e.classList.toggle('run', up || dn); e.textContent = up ? 'fährt AUF ▲' : (dn ? 'fährt AB ▼' : 'steht'); }
+    mot('motR', sig.Q1, sig.Q2); mot('motL', sig.Q3, sig.Q4);
+    $('#korbR').classList.toggle('hang', st.w5); $('#korbL').classList.toggle('hang', st.w6);
+    $('#s4auf').setAttribute('aria-pressed', String(st.s4 === 'auf'));
+    $('#s4ab').setAttribute('aria-pressed', String(st.s4 === 'ab'));
+  }
+  function place(){
+    var tr = $('#korbR').parentNode, H = tr.clientHeight - 46;
+    $('#korbR').style.bottom = (st.posR / 100 * H) + 'px';
+    $('#korbL').style.bottom = (st.posL / 100 * H) + 'px';
+  }
+
+  var lastKey = '';
+  function step(dt){
+    var sig = evaluate();
+    var v = 100 / TRAVEL_MS * dt, moved = false;
+    if (dt > 0){
+      if (sig.Q1 && st.posR < 100){ st.posR = Math.min(100, st.posR + v); moved = true; }
+      if (sig.Q2 && st.posR > 0){ st.posR = Math.max(0, st.posR - v); moved = true; }
+      if (sig.Q3 && st.posL < 100){ st.posL = Math.min(100, st.posL + v); moved = true; }
+      if (sig.Q4 && st.posL > 0){ st.posL = Math.max(0, st.posL - v); moved = true; }
+      if (moved) sig = evaluate();
+    }
+    var key = JSON.stringify(sig) + st.w5 + st.w6 + st.s4;
+    if (key !== lastKey){ render(sig); lastKey = key; }
+    place();
+  }
+
+  /* Taster (tastend) */
+  function bindMomentary(btn, k){
+    function down(e){
+      if (e.type === 'keydown'){ if (e.repeat || (e.key !== ' ' && e.key !== 'Enter')) return; e.preventDefault(); }
+      else if (e.pointerId !== undefined && btn.setPointerCapture){ try { btn.setPointerCapture(e.pointerId); } catch (_){ } }
+      if (st[k]) return;
+      st[k] = true; btn.classList.add('down'); step(0);
+    }
+    function up(e){
+      if (e.type === 'keyup' && e.key !== ' ' && e.key !== 'Enter') return;
+      if (!st[k]) return;
+      st[k] = false; btn.classList.remove('down'); step(0);
+    }
+    btn.addEventListener('pointerdown', down);
+    btn.addEventListener('pointerup', up);
+    btn.addEventListener('pointercancel', up);
+    btn.addEventListener('lostpointercapture', up);
+    btn.addEventListener('keydown', down);
+    btn.addEventListener('keyup', up);
+    btn.addEventListener('blur', up);
+    btn.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+  }
+  bindMomentary($('#bS0'), 's0');
+  bindMomentary($('#bS1'), 's1');
+  bindMomentary($('#bS2'), 's2');
+  bindMomentary($('#bS3'), 's3');
+  $('#s4auf').addEventListener('click', function(){ st.s4 = 'auf'; step(0); });
+  $('#s4ab').addEventListener('click', function(){ st.s4 = 'ab'; step(0); });
+  ['w5','w6','br5'].forEach(function(id){ $('#' + id).addEventListener('change', function(e){ st[id] = e.target.checked; step(0); }); });
+  $('#simReset').addEventListener('click', function(){
+    st = freshState(); ['w5','w6','br5'].forEach(function(id){ $('#' + id).checked = false; });
+    ['#bS0','#bS1','#bS2','#bS3'].forEach(function(s){ $(s).classList.remove('down'); });
+    lastKey = ''; step(0);
+  });
+
+  /* gespeicherte Formularwerte nach Reload übernehmen */
+  ['w5','w6','br5'].forEach(function(id){ st[id] = $('#' + id).checked; });
+
+  step(0);
+  var last = performance.now();
+  function frame(t){ var dt = Math.min(64, Math.max(0, t - last)); last = t; step(dt); requestAnimationFrame(frame); }
+  requestAnimationFrame(frame);
+})();
+</script>
