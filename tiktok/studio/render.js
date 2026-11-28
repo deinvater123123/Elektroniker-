@@ -1,6 +1,7 @@
 // Volti Studio – Renderer
-//   node tiktok/studio/render.js <video>                  -> tiktok/videos/<video>.mp4
-//   node tiktok/studio/render.js <video> --frames 1,5.5   -> Testbilder in tiktok/studio/out/
+//   node tiktok/studio/render.js <video>                      -> tiktok/videos/<video>.mp4
+//   node tiktok/studio/render.js <video> --lang en,de         -> tiktok/videos/<video>_en.mp4 + _de.mp4 (+ Sprechertexte)
+//   node tiktok/studio/render.js <video> --frames 1,5.5 [--lang de]  -> Testbilder in tiktok/studio/out/
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -9,18 +10,20 @@ const { renderAudio, wavBuffer } = require('./sfx');
 
 const FPS = 30;
 const name = process.argv[2];
-if (!name) { console.error('Usage: node render.js <video> [--frames t1,t2,...]'); process.exit(1); }
-const fi = process.argv.indexOf('--frames');
-const frameTimes = fi > -1 ? process.argv[fi + 1].split(',').map(Number) : null;
+if (!name) { console.error('Usage: node render.js <video> [--lang en,de] [--frames t1,t2,...]'); process.exit(1); }
+const arg = k => { const i = process.argv.indexOf(k); return i > -1 ? process.argv[i + 1] : null; };
+const frameTimes = arg('--frames') ? arg('--frames').split(',').map(Number) : null;
+const langs = arg('--lang') ? arg('--lang').split(',') : [null];
 const ROOT = __dirname;
 const OUT_DIR = path.join(ROOT, 'out');
 const VIDEO_DIR = path.join(ROOT, '..', 'videos');
+const SCRIPT_DIR = path.join(ROOT, '..', 'scripts');
 
-(async () => {
-  const browser = await chromium.launch();
+async function openPage(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('Page error:', e.message); process.exitCode = 1; });
   await page.goto('file://' + path.join(ROOT, 'page.html'));
+  await page.evaluate(l => { window.LANG = l || 'en'; }, lang);
   const font = w => fs.readFileSync(path.join(ROOT, 'fonts', `fredoka-latin-${w}-normal.woff2`)).toString('base64');
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
@@ -29,25 +32,43 @@ const VIDEO_DIR = path.join(ROOT, '..', 'videos');
   }
   await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(ROOT, 'videos', name + '.js') });
-  const info = await page.evaluate(() => ({ total: SPEC.total, sfx: SPEC.sfxEvents }));
+  return page;
+}
+
+async function renderLang(browser, lang) {
+  const suffix = lang ? `_${lang}` : '';
+  const page = await openPage(browser, lang);
+  const info = await page.evaluate(() => ({ total: SPEC.total, sfx: SPEC.sfxEvents, script: narrationScript() }));
+  fs.mkdirSync(OUT_DIR, { recursive: true });
 
   if (frameTimes) {
-    fs.mkdirSync(OUT_DIR, { recursive: true });
     for (const t of frameTimes) {
       await page.evaluate(t => renderFrame(t), t);
-      const file = path.join(OUT_DIR, `${name}_${t.toFixed(2)}.png`);
+      const file = path.join(OUT_DIR, `${name}${suffix}_${t.toFixed(2)}.png`);
       await page.screenshot({ path: file });
       console.log(file);
     }
-    await browser.close();
+    await page.close();
     return;
   }
 
   fs.mkdirSync(VIDEO_DIR, { recursive: true });
-  const wav = path.join(OUT_DIR, `${name}.wav`);
-  fs.mkdirSync(OUT_DIR, { recursive: true });
+  if (lang) {
+    fs.mkdirSync(SCRIPT_DIR, { recursive: true });
+    fs.writeFileSync(path.join(SCRIPT_DIR, `${name}${suffix}.txt`), info.script + '\n');
+  }
+  const wav = path.join(OUT_DIR, `${name}${suffix}.wav`);
   fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total)));
-  const outFile = path.join(VIDEO_DIR, `${name}.mp4`);
+  const outFile = path.join(VIDEO_DIR, `${name}${suffix}.mp4`);
+  if (process.argv.includes('--audio-only')) {   // nur Tonspur neu erzeugen, Bild bleibt
+    const tmp = outFile.replace(/\.mp4$/, '.tmp.mp4');
+    await new Promise(r => spawn('ffmpeg', ['-y', '-loglevel', 'error', '-i', outFile, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+      '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', tmp], { stdio: 'inherit' }).on('close', r));
+    fs.renameSync(tmp, outFile);
+    await page.close();
+    console.log('Ton erneuert:', outFile);
+    return;
+  }
   const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'png', '-i', '-',
     '-i', wav, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-r', String(FPS),
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -56,10 +77,16 @@ const VIDEO_DIR = path.join(ROOT, '..', 'videos');
     await page.evaluate(t => renderFrame(t), i / FPS);
     const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
-    if (i % 150 === 0) console.log(`frame ${i}/${n} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
+    if (i % 300 === 0) console.log(`${lang || ''} frame ${i}/${n} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   }
   ff.stdin.end();
   await new Promise(r => ff.on('close', r));
-  await browser.close();
+  await page.close();
   console.log('fertig:', outFile, `${info.total} s`);
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  for (const lang of langs) await renderLang(browser, lang);
+  await browser.close();
 })();

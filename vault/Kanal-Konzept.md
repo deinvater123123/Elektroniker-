@@ -28,13 +28,24 @@ Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
 Platzhalter im Video: **Gusto Explains** (`@gusto.explains`). Alternativen: „Me Gusta Facts“, „Why Though?“.
 Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
 
-## Format jedes Videos
-1. **Hook (0 bis 2 s):** eine Frage oder ein Bild, das sofort neugierig macht.
-2. **Erklärung in 3 Schritten**, mit Cartoon-Szenen.
-3. **Überraschender Fakt** oder eine Zahl.
-4. **Call-to-Action:** „Follow for a new WHY every day!“
+## Format jedes Videos: Story-Format (seit 2026-11-28)
+- **Länge: 1:05 Minuten (65 s).** Damit ist das Video länger als 1 Minute und zählt fürs Creator Rewards Program.
+- **Das erste Wort ist „You“**, in der deutschen Version „Du“.
+- **Du-Perspektive:** Der Zuschauer schlüpft in die Haut der Figur. Ein personal-auktorialer Erzähler spricht ihn direkt als die Figur an und erzählt das Thema anhand ihres Lebens.
+  Beispiel: „You crawl into bed after the longest day of your life…“
+- **Ablauf:**
+  1. Hook: eine Alltagssituation der Figur, sofort mit Spannung
+  2. Das Phänomen passiert der Figur (dramatischer Höhepunkt)
+  3. Erklärung, was im Körper oder in der Welt passiert (z. B. der Kontrollraum im Kopf), mit Zahl und Quelle
+  4. Rückbezug auf das Leben der Figur (z. B. „Denk an deinen Tag: …“)
+  5. Auflösung
+  6. **Ganz kurzer Abo-Aufruf** am Ende: „Follow for more.“ bzw. „Folgen für mehr.“
+- **Spannend und filmisch:** Kamerafahrten, Zooms, Licht-Stimmungen, Kinobalken, Comic-Effekte („BAM!“), Rückblenden, Comic-Panels
+- **Die Figur macht Geräusche wie ein Schauspieler, aber keine echten Wörter:** Seufzen, Gähnen, Schnarchen, Schreien, Keuchen, „Huh?!“, „Hm?“, „Mmm“, „Puh“, „Ooh“
+- **Tonspur:** Erzählerstimme (ElevenLabs), Figurengeräusche, Soundeffekte und leise Filmmusik
+- Der Erzählertext steht als Untertitel im Video und als Skript mit Zeitmarken in `tiktok/scripts/` (zum Einsprechen)
 
-Titelmuster:
+Titel fürs Posting:
 - „Why…?“
 - „What happens if…?“
 - „How does … actually work?“
@@ -68,6 +79,9 @@ Titelmuster:
 ## Technik
 - Generator: `tiktok/studio/` (SVG-Cartoons → Chromium/Playwright → ffmpeg, Soundeffekte werden synthetisch erzeugt)
 - Flat-Stil und Gusto: `tiktok/studio/styles/flat.js` (`gusto()`, `brainFlat()`, `bedroomFlat()`, `controlRoomFlat()`, `skyFlat()`)
-- Vorlage für neue Videos im aktuellen Stil: `tiktok/studio/videos/hypnic_jerk_gusto.js`
+- **Vorlage für neue Videos (Story-Format):** `tiktok/studio/videos/hypnic_jerk_story.js`
+- Rendern in beiden Sprachen: `node tiktok/studio/render.js <name> --lang en,de` → `tiktok/videos/<name>_en.mp4` + `_de.mp4` und Sprechertexte in `tiktok/scripts/`
+- Nur Ton neu erzeugen: zusätzlich `--audio-only`
+- Kulissen und Effekte: `tiktok/studio/styles/props.js`; Figurengeräusche und Musik: `tiktok/studio/sfx.js`
 - Neues Video = neue Datei in `tiktok/studio/videos/` mit Szenen, Untertiteln und Sounds
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4`

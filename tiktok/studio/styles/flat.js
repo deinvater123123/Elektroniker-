@@ -17,6 +17,14 @@ const GMOODS = {
   shock:  { eyes: 'wide',   mouth: 'o',     brow: -14 },
   scared: { eyes: 'wide',   mouth: 'wavy',  brow: -9 },
   think:  { eyes: 'open',   mouth: 'smirk', brow: -5 },
+  tired:  { eyes: 'half',   mouth: 'purse', brow: 6 },
+  sigh:   { eyes: 'half',   mouth: 'smallo', brow: 6 },
+  yawn:   { eyes: 'closed', mouth: 'yawn',  brow: -6, noChin: true },
+  scream: { eyes: 'wide',   mouth: 'scream', brow: -16, noChin: true },
+  huh:    { eyes: 'wide',   mouth: 'smallo', brow: -12 },
+  ooh:    { eyes: 'wide',   mouth: 'smallo', brow: -10 },
+  content:{ eyes: 'closed', mouth: 'purse', brow: 2 },
+  worried:{ eyes: 'wide',   mouth: 'wavy',  brow: -6 },
 };
 
 function gEye(cx, cy, r, ring, look, state, left) {
@@ -32,13 +40,13 @@ function gEye(cx, cy, r, ring, look, state, left) {
     g += lineP(`M ${cx - r - 6} ${cy - 2} C ${cx - r / 2} ${cy + 12} ${cx + r / 2} ${cy + 12} ${cx + r + 6} ${cy - 2}`, 6);
     return g + `<g transform="translate(0 10)">${fillP(lid, LN, 2)}</g>`;
   }
-  const wide = state === 'wide', rr = wide ? r + 9 : r, pr = wide ? 3.8 : (left ? 6 : 7);
-  const px = cx + look[0] * rr * 0.45 + (wide ? 0 : (left ? -3 : 9)), py = cy + look[1] * rr * 0.45 + (wide ? 0 : 1);
+  const wide = state === 'wide', half = state === 'half', rr = wide ? r + 9 : r, pr = wide ? 3.8 : (left ? 6 : 7);
+  const px = cx + look[0] * rr * 0.45 + (wide ? 0 : (left ? -3 : 9)), py = cy + look[1] * rr * 0.45 + (wide ? 0 : 1) + (half ? 6 : 0);
   g += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="#fff" stroke="${LN}" stroke-width="${ring}"/>`;
   g += lineP(`M ${cx - rr + 4} ${cy - 4} l 7 2 M ${cx - rr + 5} ${cy + 7} l 6 -2 M ${cx + rr - 4} ${cy - 5} l -6 3 M ${cx + rr - 5} ${cy + 7} l -6 -2`, 2);
   g += `<circle cx="${px}" cy="${py}" r="${pr}" fill="${LN}"/>`;
   if (!wide) g += `<circle cx="${px - pr * 0.35}" cy="${py - pr * 0.4}" r="${pr * 0.33}" fill="#fff"/>`;
-  return g + `<g transform="translate(0 ${wide ? -13 : 0})">${fillP(lid, LN, 2)}</g>`;
+  return g + `<g transform="translate(0 ${wide ? -13 : half ? 12 : 0})">${fillP(lid, LN, 2)}</g>`;
 }
 
 function gMouth(kind) {
@@ -49,8 +57,18 @@ function gMouth(kind) {
     case 'o': return fillP('M 224 298 C 254 298 258 346 224 346 C 190 346 194 298 224 298 Z', '#5A1020', 5) + `<ellipse cx="224" cy="335" rx="12" ry="6" fill="#E8556B"/>`;
     case 'wavy': return lineP('M 160 320 Q 175 306 190 320 T 220 320 T 250 320 T 280 320', 6);
     case 'smirk': return lineP('M 168 320 C 200 326 252 320 292 302', 6);
+    case 'smallo': return fillP('M 224 302 C 240 302 242 334 224 334 C 206 334 208 302 224 302 Z', '#5A1020', 5);
+    case 'yawn': return fillP('M 224 290 C 260 290 264 374 224 374 C 184 374 188 290 224 290 Z', '#5A1020', 5) + `<ellipse cx="224" cy="358" rx="16" ry="8" fill="#E8556B"/>`;
+    case 'scream': return fillP('M 176 298 C 200 288 248 288 272 298 C 282 336 262 380 224 382 C 186 380 166 336 176 298 Z', '#5A1020', 5) +
+      `<path d="M 184 301 C 205 295 243 295 264 301 L 262 313 C 240 307 208 307 186 313 Z" fill="#fff"/><ellipse cx="224" cy="364" rx="22" ry="9" fill="#E8556B"/>`;
   }
   return '';
+}
+
+function heartPath(cx, cy, s) {
+  return `M ${cx} ${cy + 0.9 * s} C ${cx - 0.2 * s} ${cy + 0.6 * s} ${cx - 1.1 * s} ${cy + 0.1 * s} ${cx - 1.1 * s} ${cy - 0.4 * s} ` +
+    `C ${cx - 1.1 * s} ${cy - 0.95 * s} ${cx - 0.35 * s} ${cy - 1.1 * s} ${cx} ${cy - 0.55 * s} C ${cx + 0.35 * s} ${cy - 1.1 * s} ${cx + 1.1 * s} ${cy - 0.95 * s} ${cx + 1.1 * s} ${cy - 0.4 * s} ` +
+    `C ${cx + 1.1 * s} ${cy + 0.1 * s} ${cx + 0.2 * s} ${cy + 0.6 * s} ${cx} ${cy + 0.9 * s} Z`;
 }
 
 function gustoFace(mood, look, t, blinkOn) {
@@ -65,7 +83,7 @@ function gustoFace(mood, look, t, blinkOn) {
   g += lineP('M 66 298 C 84 290 120 294 146 308', 5) + lineP('M 96 334 C 104 340 112 346 116 354', 4);
   g += lineP('M 300 306 C 316 300 330 304 338 318', 5) + lineP('M 318 334 C 324 340 328 348 328 356', 4);
   g += gMouth(M.mouth);
-  g += lineP('M 196 348 C 206 358 226 360 240 350', 4) + lineP('M 212 370 C 218 374 226 374 232 370', 3);
+  if (!M.noChin) g += lineP('M 196 348 C 206 358 226 360 240 350', 4) + lineP('M 212 370 C 218 374 226 374 232 370', 3);
   return `<g transform="scale(1.04) translate(-200 -262)">${g}</g>`;
 }
 
@@ -87,7 +105,7 @@ function shoeFlat(x, y, side, ang) {
 function gusto(o = {}) {
   const { x = 540, y = 960, s = 1, rot = 0, sx = 1, sy = 1, mood = 'gusta', t = 0, look = [0, 0],
     armL = 12, armR = 12, handL = null, handR = null, legL = 4, legR = 4, hat = null, hatLift = 0, hatRot = 0,
-    blink = true, body = true } = o;
+    blink = true, body = true, heart = 0, prop = '' } = o;
   let g = '';
   if (body) {
     for (const side of [-1, 1]) {
@@ -101,18 +119,26 @@ function gusto(o = {}) {
     g += fillP('M -8 204 L 16 204 L 3 226 L 18 226 L -14 262 L -2 236 L -18 236 Z', '#FFD23F', 4);
     for (const side of [-1, 1]) {
       const sh = [side * 62, 184], hp = (side < 0 ? handL : handR) || limbEnd(side, side < 0 ? armL : armR, 122, sh[0], sh[1]);
-      const d = limbPath(sh[0], sh[1], hp[0], hp[1], -side * 14), sv = [sh[0] + (hp[0] - sh[0]) * 0.3, sh[1] + (hp[1] - sh[1]) * 0.3];
+      const L = Math.hypot(hp[0] - sh[0], hp[1] - sh[1]) || 1, kk = Math.min(0.3, 40 / L);
+      const d = limbPath(sh[0], sh[1], hp[0], hp[1], -side * 14), sv = [sh[0] + (hp[0] - sh[0]) * kk, sh[1] + (hp[1] - sh[1]) * kk];
       g += lineP(d, 25) + lineP(d, 14, SKIN);
       g += lineP(`M ${sh} L ${sv}`, 46) + lineP(`M ${sh} L ${sv}`, 35, GC.shirt);
       g += `<circle cx="${hp[0]}" cy="${hp[1]}" r="19" fill="${SKIN}" stroke="${LN}" stroke-width="5"/>`;
     }
+    if (heart > 0) g += fillP(heartPath(0, 232, 36 * heart), '#FF3B4E', 5) + `<ellipse cx="-14" cy="${232 - 16 * heart}" rx="${7 * heart}" ry="${4 * heart}" fill="#fff" opacity="0.7"/>`;
     g += `<rect x="-20" y="128" width="40" height="40" fill="${SKIN}" stroke="${LN}" stroke-width="6"/>`;
     g += fillP('M -32 158 Q 0 182 32 158 L 36 168 Q 0 198 -36 168 Z', GC.shirtDark, 5);
   }
   g += `<circle cx="0" cy="0" r="150" fill="${SKIN}" stroke="${LN}" stroke-width="7"/>`;
   g += gustoFace(mood, look, t, blink);
   if (hat === 'nightcap') g += nightcapFlat(hatLift, hatRot);
+  g += prop;
   return `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s * sx} ${s * sy})">${g}</g>`;
+}
+// Bildschirm-Punkt -> lokale Gusto-Koordinaten (z. B. für Hand-Ziele)
+function gustoLocal(px, py, o) {
+  const a = -(o.rot || 0) * Math.PI / 180, dx = (px - o.x) / o.s, dy = (py - o.y) / o.s;
+  return [dx * Math.cos(a) - dy * Math.sin(a), dx * Math.sin(a) + dy * Math.cos(a)];
 }
 
 // ---------- Gehirn im Flat-Stil ----------
@@ -121,6 +147,7 @@ const BFLAT = {
   alarm:      { ry: 32, lid: 0, brows: ['M -48 -48 Q -26 -62 -6 -50', 'M 6 -50 Q 26 -62 48 -48'], mouth: 'o' },
   determined: { ry: 24, lid: 0.42, brows: ['M -50 -36 L -6 -18', 'M 6 -18 L 50 -36'], mouth: 'grit' },
   relieved:   { closed: true, brows: ['M -46 -38 Q -26 -46 -8 -38', 'M 8 -38 Q 26 -46 46 -38'], mouth: 'smile' },
+  yawn:       { closed: true, brows: ['M -46 -30 Q -26 -34 -8 -30', 'M 8 -30 Q 26 -34 46 -30'], mouth: 'o' },
 };
 function brainFlat(o = {}) {
   const { x = 540, y = 960, s = 1, rot = 0, mood = 'calm', t = 0, look = [0, 0], armL = 20, armR = 20, handL = null, handR = null, sweat = -1, only = null } = o;
@@ -211,7 +238,7 @@ function bedroomFlatFront(t, b = 0) {
 }
 
 function controlRoomFlat(t, o = {}) {
-  const { alarm = 0, screen = '', press = 0 } = o;
+  const { alarm = 0, screen = '', press = 0, btnLabel = 'JOLT' } = o;
   let b = `<rect width="1080" height="1920" fill="#2E3A6E"/><rect width="1080" height="1250" fill="url(#grid)" opacity="0.35"/>`;
   for (const px of [34, 976]) {
     b += `<rect x="${px}" y="430" width="70" height="330" rx="12" fill="#24305C" stroke="${LN}" stroke-width="5"/>`;
@@ -257,7 +284,7 @@ function controlRoomFlat(t, o = {}) {
   let btn = `<rect x="792" y="1012" width="136" height="40" rx="10" fill="#2B2E45" stroke="${LN}" stroke-width="5"/>`;
   btn += `<rect x="806" y="${by}" width="108" height="${1024 - by}" fill="#B81C30" stroke="${LN}" stroke-width="5"/>`;
   btn += `<ellipse cx="860" cy="${by}" rx="54" ry="22" fill="#FF3B4E" stroke="${LN}" stroke-width="5"/><ellipse cx="844" cy="${by - 6}" rx="18" ry="6" fill="#fff" opacity="0.6"/>`;
-  btn += txt(860, 1033, 'JOLT', { size: 22, fill: YELLOW, sw: 0, ls: 2 });
+  btn += txt(860, 1033, btnLabel, { size: 22, fill: YELLOW, sw: 0, ls: 2 });
   const ov = alarm > 0 ? `<rect width="1080" height="1920" fill="#FF1E3C" opacity="${alarm * (0.06 + 0.1 * (0.5 + 0.5 * Math.sin(t * 14)))}"/>` : '';
   return { back: b, front: f, button: btn, overlay: ov };
 }

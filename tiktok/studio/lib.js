@@ -8,12 +8,14 @@ const INK = '#1E1B2E';
 const YELLOW = '#FFD23F';
 
 const PILLARS = {
-  mind:    { label: 'BODY & MIND',     color: '#FF5C8A', icon: 'brain' },
-  science: { label: 'SCIENCE & SPACE', color: '#7B61FF', icon: 'planet' },
-  tech:    { label: 'TECH & BUILD',    color: '#FF9F1C', icon: 'gear' },
-  money:   { label: 'MONEY',           color: '#2EC27E', icon: 'coin' },
-  court:   { label: 'CRIME & COURT',   color: '#3A86FF', icon: 'scale' },
+  mind:    { label: 'BODY & MIND',     de: 'KÖRPER & PSYCHE',     color: '#FF5C8A', icon: 'brain' },
+  science: { label: 'SCIENCE & SPACE', de: 'WISSEN & WELTALL',    color: '#7B61FF', icon: 'planet' },
+  tech:    { label: 'TECH & BUILD',    de: 'TECHNIK & BAU',       color: '#FF9F1C', icon: 'gear' },
+  money:   { label: 'MONEY',           de: 'GELD',                color: '#2EC27E', icon: 'coin' },
+  court:   { label: 'CRIME & COURT',   de: 'VERBRECHEN & JUSTIZ', color: '#3A86FF', icon: 'scale' },
 };
+// Sprache: render.js setzt window.LANG ('en' oder 'de'); tr(englisch, deutsch)
+const tr = (en, de) => ((window.LANG || 'en') === 'de' ? de : en);
 
 // ---------- Mathe & Easing ----------
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
@@ -51,6 +53,8 @@ const DEFS = `<defs>
  <linearGradient id="roomBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1A2650"/><stop offset="1" stop-color="#0C1330"/></linearGradient>
  <radialGradient id="screenGlow" cx="0.5" cy="0.5" r="0.7"><stop offset="0" stop-color="#1D5A63"/><stop offset="1" stop-color="#0B2A33"/></radialGradient>
  <radialGradient id="statBg" cx="0.5" cy="0.35" r="0.85"><stop offset="0" stop-color="#3D2D84"/><stop offset="1" stop-color="#141136"/></radialGradient>
+ <radialGradient id="redVignette" cx="0.5" cy="0.5" r="0.72"><stop offset="0.5" stop-color="#FF1E3C" stop-opacity="0"/>
+  <stop offset="1" stop-color="#FF1E3C" stop-opacity="0.75"/></radialGradient>
  <radialGradient id="outroBg" cx="0.5" cy="0.36" r="0.8"><stop offset="0" stop-color="#5A2A8C"/><stop offset="1" stop-color="#1D1040"/></radialGradient>
  <pattern id="grid" width="90" height="90" patternUnits="userSpaceOnUse"><path d="M 90 0 H 0 V 90" fill="none" stroke="#2D3D72" stroke-width="2"/></pattern>
  <pattern id="dots" width="60" height="60" patternUnits="userSpaceOnUse"><circle cx="30" cy="30" r="3.2" fill="#FFFFFF"/></pattern>
@@ -413,11 +417,12 @@ function pillarIcon(kind, cx, cy) {
   return '';
 }
 function pillHeader(P) {
+  const label = tr(P.label, P.de || P.label);
   MC.font = '700 38px Fredoka';
-  const tw = MC.measureText(P.label).width + P.label.length * 2, w = tw + 120, h = 70, x = 540 - w / 2, y = 205;
+  const tw = MC.measureText(label).width + label.length * 2, w = tw + 120, h = 70, x = 540 - w / 2, y = 205;
   return card(x, y, w, h, P.color, { rx: 35, shadow: 7, sw: 7 }) +
     `<circle cx="${x + 42}" cy="${y + 35}" r="25" fill="#fff" stroke="${INK}" stroke-width="5"/>` + pillarIcon(P.icon, x + 42, y + 35) +
-    txt(x + 84 + tw / 2, y + 37, P.label, { size: 38, fill: '#fff', sw: 7, ls: 2 });
+    txt(x + 84 + tw / 2, y + 37, label, { size: 38, fill: '#fff', sw: 7, ls: 2 });
 }
 
 function parseWords(str) {
@@ -469,6 +474,14 @@ function captionLayer(sc, lt, P) {
 
 function irisLayer(t, P) {
   for (const sc of SPEC.scenes) {
+    if (sc.trans === 'flash' && sc.start > 0) {
+      const b = sc.start;
+      if (t >= b - 0.12 && t < b + 0.35) {
+        const k = t < b ? prog(t, b - 0.12, 0.12) : 1 - prog(t, b, 0.35);
+        return `<rect x="-20" y="-20" width="1120" height="1960" fill="${sc.transColor || '#fff'}" opacity="${k}"/>`;
+      }
+      continue;
+    }
     if (sc.trans !== 'iris' || sc.start === 0) continue;
     const b = sc.start, R = 1180;
     if (t >= b - 0.24 && t < b) {
@@ -495,20 +508,40 @@ function VIDEO(spec) {
     if (sc.trans === 'iris' && sc.start > 0) spec.sfxEvents.push({ type: 'whoosh', t: sc.start - 0.24, args: [] });
     for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + at, args });
   }
+  for (const [type, at, ...args] of (spec.globalSfx || [])) spec.sfxEvents.push({ type, t: at, args });
   spec.total = Math.round(acc * 1000) / 1000;
+}
+
+// Sprechertext mit Zeitmarken (für ElevenLabs)
+function narrationScript() {
+  const lines = [];
+  for (const sc of SPEC.scenes) {
+    const chunks = sc.cap || [];
+    if (!chunks.length) continue;
+    const counts = chunks.map(c => parseWords(c).length), tot = counts.reduce((a, b) => a + b, 0);
+    let a = 0;
+    const starts = sc.capT || counts.map(c => { const s0 = a; a += sc.dur * c / tot; return s0; });
+    chunks.forEach((c, i) => {
+      const ts = sc.start + starts[i], m = Math.floor(ts / 60), s = (ts % 60).toFixed(1).padStart(4, '0');
+      lines.push(`[${m}:${s}] ${c.replace(/\*/g, '')}`);
+    });
+  }
+  return lines.join('\n');
 }
 window.renderFrame = function (t) {
   const P = PILLARS[SPEC.pillar];
   let sc = SPEC.scenes[SPEC.scenes.length - 1];
   for (const s of SPEC.scenes) if (t < s.start + s.dur) { sc = s; break; }
   const lt = t - sc.start;
-  const zoom = 1 + (sc.zoom ?? 0.035) * lt / sc.dur;
+  let cx = 540, cy = 960, z = 1 + (sc.zoom ?? 0.035) * lt / sc.dur, r = 0;
+  if (sc.camera) { const c = sc.camera(lt, t); cx = c.x ?? 540; cy = c.y ?? 960; z = c.z ?? 1; r = c.r ?? 0; }
   let shx = 0, shy = 0;
   for (const [a, d, amp] of (sc.shake || [])) {
     if (lt >= a && lt < a + d) { const k = 1 - (lt - a) / d; shx += Math.sin(t * 91) * amp * k; shy += Math.cos(t * 77) * amp * k; }
   }
   let svg = DEFS;
-  svg += `<g transform="translate(${540 + shx} ${960 + shy}) scale(${zoom}) translate(-540 -960)">${sc.draw(lt, t, sc)}</g>`;
+  svg += `<g transform="translate(${540 + shx} ${960 + shy}) rotate(${r}) scale(${z}) translate(${-cx} ${-cy})">${sc.draw(lt, t, sc)}</g>`;
+  if (sc.fx) svg += sc.fx(lt, t, sc);
   svg += captionLayer(sc, lt, P);
   svg += irisLayer(t, P);
   svg += pillHeader(P);

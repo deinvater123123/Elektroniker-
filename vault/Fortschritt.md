@@ -6,6 +6,8 @@
 | 2026-11-27 | Wie funktioniert ein FI-Schalter? (`tiktok/videos/fi_schalter.mp4`) | 3 Tech & Bau | DE | Probe, alter Stil | Fachwissen |
 | 2026-11-28 | Why do you jolt awake when falling asleep? (`tiktok/videos/hypnic_jerk.mp4`) | 1 Body & Mind | EN | Probe für den Grafikstil (34,8 s, nur Soundeffekte, noch ohne Stimme) | Sleep Foundation: sleepfoundation.org/sleep-disorders/hypnic-jerks (bis zu 70 %; Auslöser Koffein, Stress, Schlafmangel; Ursache nicht sicher geklärt) |
 | 2026-11-28 | Gleiches Thema, neuer Look (`tiktok/videos/hypnic_jerk_gusto.mp4`) | 1 Body & Mind | EN | **Aktueller Stil:** Gusto + Flat-Cartoon (34,8 s, noch ohne Stimme) | wie oben |
+| 2026-11-28 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | **Aktuelles Format:** 65 s, Figurengeräusche, Filmmusik; Erzählerstimme fehlt noch (Skript: `tiktok/scripts/hypnic_jerk_story_en.txt`) | wie oben |
+| 2026-11-28 | **Story-Format:** „Du kriechst ins Bett…“ (`tiktok/videos/hypnic_jerk_story_de.mp4`) | 1 Körper & Psyche | DE | wie EN (Skript: `tiktok/scripts/hypnic_jerk_story_de.txt`) | wie oben |
 
 ## Entscheidungen
 - 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
@@ -13,10 +15,13 @@
 - 2026-11-28: Hauptfigur ist jetzt **Gusto** (Me-Gusta-Gesicht) im **Flat-Cartoon-Stil** (angelehnt an „Willkommen bei den Louds“). Volti bleibt als Alternative.
 - 2026-11-28: **Beide Sprachen:** jedes Video auf Deutsch (TikTok-Hauptkanal) und Englisch (YouTube Shorts, optional zweites TikTok-Konto).
 - 2026-11-28: Ziel-Takt **14 neue Videos pro Woche** (2 pro Tag), jeweils in beiden Sprachen. Rechnung: `vault/Finanzplan.md`.
+- 2026-11-28: **Story-Format:** 65 s, erstes Wort „You“/„Du“, Du-Perspektive (Zuschauer = Figur), filmischer Stil, Figur macht wortlose Geräusche, ganz kurzer Abo-Aufruf am Ende. Details in `vault/Kanal-Konzept.md`.
 
 ## Nächste Schritte
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)
-1. [ ] Generator auf zwei Sprachen umbauen (ein Skript → Video DE + Video EN)
+1. [x] Generator auf zwei Sprachen umbauen (`--lang en,de`)
+1. [x] Hypnic Jerk im Story-Format (65 s, DE + EN, Figurengeräusche, Filmmusik)
+1. [ ] Erzählerstimme mit ElevenLabs einsprechen und Untertitel-Timing daran anpassen
 2. [ ] Kanalname festlegen und Accounts sichern
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs-Stimme einbinden (API-Schlüssel über das sichere Formular)
