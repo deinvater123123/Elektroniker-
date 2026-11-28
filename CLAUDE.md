@@ -1,0 +1,18 @@
+# Projekt-Gedächtnis
+
+Der Nutzer spricht **Deutsch**. Antworte auf Deutsch.
+
+Dieses Repository enthält zwei Dinge:
+1. Lernmaterial für die Elektroniker-Ausbildung (z. B. `basketballkoerbe-logo.html`)
+2. Ein **TikTok-Kanal-Projekt**: Claude erstellt Cartoon-Erklärvideos, mit denen der Nutzer Geld verdienen will (Ziel: 1.000 € netto im Monat)
+
+## Bevor du am Kanal arbeitest, lies den Vault
+- `vault/Kanal-Konzept.md`: Idee, Maskottchen Volti, Format, Stil-Leitfaden, Regeln
+- `vault/Themensaeulen.md`: die 5 Themensäulen (Body & Mind, Science & Space, Tech & Build, Money, Crime & Court) mit Themenideen und Pflichtregeln für Säule 5
+- `vault/Fortschritt.md`: fertige Videos, Entscheidungen und nächste Schritte. **Nach jedem neuen Video aktualisieren.**
+
+## Video-Generator
+- `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
+- Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4` (Chromium via Playwright, ffmpeg)
+- Testbilder: `node tiktok/studio/render.js <name> --frames 1.5,6,12` → PNGs in `tiktok/studio/out/`
+- Keine Text-zu-Sprache in dieser Umgebung; die Stimme kommt später von ElevenLabs (API-Schlüssel nur über das sichere Formular, nie im Chat)
