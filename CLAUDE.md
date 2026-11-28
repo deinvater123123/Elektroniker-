@@ -13,6 +13,7 @@ Dieses Repository enthält zwei Dinge:
 
 ## Video-Generator
 - `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
+- **Aktueller Stil:** Hauptfigur Gusto (Me-Gusta-Gesicht) im Flat-Cartoon-Stil aus `tiktok/studio/styles/flat.js`; Vorlage: `tiktok/studio/videos/hypnic_jerk_gusto.js`
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4` (Chromium via Playwright, ffmpeg)
 - Testbilder: `node tiktok/studio/render.js <name> --frames 1.5,6,12` → PNGs in `tiktok/studio/out/`
 - Keine Text-zu-Sprache in dieser Umgebung; die Stimme kommt später von ElevenLabs (API-Schlüssel nur über das sichere Formular, nie im Chat)

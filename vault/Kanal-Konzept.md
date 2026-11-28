@@ -8,14 +8,18 @@ Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
 Plattformen: TikTok, YouTube Shorts und Instagram Reels (gleiches Video überall).
 Später möglich: dieselben Videos auf Deutsch oder Spanisch als zusätzliche Kanäle.
 
-## Maskottchen: Volti
-- Eine Glühbirne = Symbol für die Idee und den „Aha-Moment“.
-- Neugierig, freundlich, ein bisschen tollpatschig.
-- Leuchtet hell, wenn es etwas versteht; gedimmt, wenn es schläft oder traurig ist.
-- Hat Arme, Beine mit roten Schuhen und kann Hüte tragen (z. B. Schlafmütze).
+## Hauptfigur: Gusto (seit 2026-11-28, Wunsch des Nutzers)
+- Figur mit dem **„Me Gusta“-Meme-Gesicht** (als Vektorgrafik nachgezeichnet): Glubschaugen mit schweren Lidern, große Nase, gespitzte Lippen.
+- Kleiner Körper mit großem Kopf: grünes T-Shirt mit gelbem Blitz, dunkelblaue Hose, weiße Sneaker mit roten Streifen.
+- Gesichtsausdrücke: `gusta` (Standard, „Me gusta“), `sleep`, `shock`, `scared`, `think`.
+- Kann eine Schlafmütze tragen. Nebenfigur: das Gehirn (rosa, Kontrollraum im Kopf).
+- **Rechte-Hinweis:** Das Meme-Gesicht gehört nicht uns, der Urheber ist unbekannt. Bei anderen Memes (z. B. Trollface) hat der Urheber später Lizenzgebühren verlangt.
+  Folgen: Das Gesicht lässt sich nicht als Marke schützen, andere dürfen es ebenfalls nutzen, und ein Restrisiko bleibt.
+  Plan B, falls der Kanal groß wird: eine eigene Figur mit ähnlichem Ausdruck.
+- Altes Maskottchen **Volti** (Glühbirne) bleibt im Generator als Alternative (`volti()` in `lib.js`).
 
 ## Kanalname (noch offen)
-Vorschlag: **Volti Explains** (`@volti.explains`). Alternativen: „Ask Volti“, „Lightbulb Moment“, „Why Though?“.
+Platzhalter im Video: **Gusto Explains** (`@gusto.explains`). Alternativen: „Me Gusta Facts“, „Why Though?“.
 Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
 
 ## Format jedes Videos
@@ -30,12 +34,12 @@ Titelmuster:
 - „How does … actually work?“
 
 ## Stil-Leitfaden
+- **Flat-Cartoon-Stil**, angelehnt an moderne TV-Cartoons wie „Willkommen bei den Louds“: dünne schwarze Konturen (`#1A1A1A`), flache Farben ohne Verläufe, Pastell-Kulissen, große Köpfe.
+  Wir übernehmen nur den Stil, **keine Figuren, Orte oder Logos** aus fremden Serien.
 - Format 9:16, 1080×1920, 30 fps
 - Schrift: **Fredoka** (fett, rund)
-- Konturfarbe `#1E1B2E`, Volti-Gelb `#FFD23F`, Schuhe `#FF5A5F`
 - Jede Säule hat eine eigene Farbe (Label oben, Wort-Markierung in den Untertiteln, Übergänge)
 - Untertitel eingebrannt, Wort-für-Wort-Markierung, wichtige Wörter gelb
-- Harte Cartoon-Schatten statt weicher Schatten
 - Übergänge: Iris-Blende in Säulenfarbe mit Whoosh-Sound
 - **TikTok-Safe-Zones:** oben ca. 200 px frei, unten ca. 420 px frei, rechts ca. 160 px frei
 
@@ -57,5 +61,7 @@ Titelmuster:
 
 ## Technik
 - Generator: `tiktok/studio/` (SVG-Cartoons → Chromium/Playwright → ffmpeg, Soundeffekte werden synthetisch erzeugt)
+- Flat-Stil und Gusto: `tiktok/studio/styles/flat.js` (`gusto()`, `brainFlat()`, `bedroomFlat()`, `controlRoomFlat()`, `skyFlat()`)
+- Vorlage für neue Videos im aktuellen Stil: `tiktok/studio/videos/hypnic_jerk_gusto.js`
 - Neues Video = neue Datei in `tiktok/studio/videos/` mit Szenen, Untertiteln und Sounds
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4`

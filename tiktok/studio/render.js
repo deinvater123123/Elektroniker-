@@ -24,6 +24,9 @@ const VIDEO_DIR = path.join(ROOT, '..', 'videos');
   const font = w => fs.readFileSync(path.join(ROOT, 'fonts', `fredoka-latin-${w}-normal.woff2`)).toString('base64');
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
+  for (const f of fs.readdirSync(path.join(ROOT, 'styles')).filter(f => f.endsWith('.js')).sort()) {
+    await page.addScriptTag({ path: path.join(ROOT, 'styles', f) });
+  }
   await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(ROOT, 'videos', name + '.js') });
   const info = await page.evaluate(() => ({ total: SPEC.total, sfx: SPEC.sfxEvents }));
