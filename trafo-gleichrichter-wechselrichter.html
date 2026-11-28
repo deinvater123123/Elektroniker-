@@ -1,0 +1,989 @@
+<title>Trafo, Gleichrichter, Wechselrichter</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: Lehrbuchseite auf Schaltplanpapier (wie die Seite zur Kleinsteuerung). Text ~720px, Versuche als zweispaltige Werkbank bis 1160px. */
+:root{
+  --bg:#eef1f4; --paper:#ffffff; --ink:#16202a; --ink-2:#4b5967; --rule:#d4dbe2; --grid:#e7ebef;
+  --wire:#2b3540; --sig0:#8a96a3; --live:#d9480f; --live-soft:#fde4d7;
+  --new:#1b5fd0; --new-soft:#e2ecfb; --ok:#1f7a45; --ok-soft:#dcefe3; --stop:#c62828; --stop-soft:#fbe1e1;
+  --copper:#9a5a1e; --core:#c6ced8; --core-edge:#8f9aa7; --on-solid:#ffffff;
+  --f-display:"Barlow Semi Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e1317; --paper:#161d24; --ink:#e3e8ed; --ink-2:#9ba8b5; --rule:#2a3540; --grid:#1b232b;
+    --wire:#cfd7df; --sig0:#5d6a78; --live:#ff7a3c; --live-soft:#3a2116;
+    --new:#6ea8ff; --new-soft:#16294a; --ok:#55c483; --ok-soft:#14301f; --stop:#ef5350; --stop-soft:#3a1818;
+    --copper:#d4914f; --core:#34404c; --core-edge:#56636f; --on-solid:#ffffff;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e1317; --paper:#161d24; --ink:#e3e8ed; --ink-2:#9ba8b5; --rule:#2a3540; --grid:#1b232b;
+  --wire:#cfd7df; --sig0:#5d6a78; --live:#ff7a3c; --live-soft:#3a2116;
+  --new:#6ea8ff; --new-soft:#16294a; --ok:#55c483; --ok-soft:#14301f; --stop:#ef5350; --stop-soft:#3a1818;
+  --copper:#d4914f; --core:#34404c; --core-edge:#56636f; --on-solid:#ffffff;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--f-body);-webkit-text-size-adjust:100%;margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+a{color:var(--new)}
+:focus-visible{outline:3px solid var(--new);outline-offset:2px}
+
+header.top{background-color:var(--paper);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;border-bottom:1px solid var(--rule)}
+header.top .wrap{padding-block:52px 36px}
+.eyebrow{font:500 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+h1{font:700 clamp(34px,6vw,56px)/1.02 var(--f-display);letter-spacing:-.01em;margin:0 0 16px;text-wrap:balance}
+h2{font:700 clamp(27px,4vw,38px)/1.08 var(--f-display);margin:0 0 14px;text-wrap:balance}
+h3{font:700 clamp(20px,2.6vw,24px)/1.2 var(--f-display);margin:0 0 10px;text-wrap:balance}
+h4{font:600 15px/1.35 var(--f-body);margin:0 0 6px}
+.lead{font-size:18px;max-width:700px;color:var(--ink-2);margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.toc a{font:500 13px/1 var(--f-mono);color:var(--ink);text-decoration:none;border:1px solid var(--rule);background:var(--bg);padding:8px 11px;border-radius:999px}
+.toc a:hover{border-color:var(--new);color:var(--new)}
+
+main section{padding-block:56px;border-top:1px solid var(--rule)}
+main section:first-child{border-top:0}
+.prose{max-width:720px}
+.prose p,.prose ul,.prose ol{margin:0 0 14px}
+.prose li{margin-bottom:6px}
+.sub{margin-top:40px}
+.muted{color:var(--ink-2)}
+.mono{font-family:var(--f-mono);font-size:.92em}
+
+/* Überblick */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+@media (max-width:860px){.tiles{grid-template-columns:minmax(0,1fr)}}
+.tile{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:18px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.tile svg{width:120px;height:70px;display:block}
+.tile .io{font:600 13px var(--f-mono);color:var(--ink-2)}
+.tile p{margin:0}
+.tile ul{margin:0;padding-left:18px;font-size:15px}
+.tile a{font-size:14px}
+.sym path,.sym circle,.sym rect{fill:none;stroke:var(--ink);stroke-width:2}
+.sym text{font-family:var(--f-mono);font-size:15px;font-weight:600;fill:var(--ink)}
+
+/* Schritte */
+.steps{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:10px;max-width:760px;counter-reset:st}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start}
+.steps li::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);font:600 13px/26px var(--f-mono);text-align:center}
+
+/* Werkbank (Versuch) */
+.bench{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;margin-top:22px;align-items:start}
+@media (max-width:920px){.bench{grid-template-columns:minmax(0,1fr)}}
+.fig{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:14px;min-width:0}
+.fig svg.ckt{display:block;width:100%;height:auto}
+.scope{display:block;width:100%;height:190px;margin-top:10px;border-top:1px solid var(--rule);padding-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin:8px 0 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px}
+.figcap{font-size:13px;color:var(--ink-2);margin:8px 2px 0}
+.ctrl{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.ph{font:600 11px/1.3 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);margin:0 0 6px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--rule);border-radius:8px;overflow:hidden;background:var(--paper)}
+.seg button{flex:1 1 0;min-width:0;background:transparent;border:0;border-left:1px solid var(--rule);padding:9px 6px;font:600 13px/1.25 var(--f-body);color:var(--ink-2);cursor:pointer}
+.seg button:first-child{border-left:0}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sl{display:grid;gap:4px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.sl output{font:600 13px var(--f-mono);color:var(--ink)}
+.sl input[type=range]{width:100%;accent-color:var(--new);margin:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--stop);margin:0}
+.chk.c-new input{accent-color:var(--new)}
+.ro{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ro div{background:var(--bg);border-radius:6px;padding:8px 10px;min-width:0}
+.ro span{display:block;font:500 11px/1.3 var(--f-mono);color:var(--ink-2)}
+.ro b{display:block;font:600 16px/1.3 var(--f-mono);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.msg{font-size:14px;margin:0;padding:10px 12px;border-radius:6px;background:var(--bg)}
+.msg.bad{background:var(--stop-soft);color:var(--stop);font-weight:600}
+.msg.good{background:var(--live-soft);color:var(--ink)}
+.ghost{appearance:none;background:transparent;border:1px solid var(--rule);color:var(--ink);border-radius:8px;padding:7px 12px;font:500 13px var(--f-body);cursor:pointer;align-self:flex-start}
+.ghost:hover{border-color:var(--ink-2)}
+.swrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.swbtn{appearance:none;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:10px 4px;font:600 14px var(--f-mono);cursor:pointer}
+.swbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Schaltungen in SVG */
+.ckt text{font-family:var(--f-mono);font-size:13px;fill:var(--ink)}
+.ckt .sm{font-size:11px;fill:var(--ink-2)}
+.ckt [data-p]{transition:none}
+.ckt path{fill:none;stroke:var(--wire);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ckt .dio{fill:var(--wire)}
+.ckt .plate{fill:var(--wire);stroke:none}
+.ckt .body{fill:var(--paper)}
+.ckt rect.body{stroke:var(--wire);stroke-width:2}
+.ckt circle.dot{fill:var(--wire);stroke:none}
+.ckt circle.srcc{fill:var(--paper);stroke:var(--wire);stroke-width:2}
+.ckt .live,.ckt .live path,.ckt .live circle.srcc,.ckt .live rect{stroke:var(--live);stroke-width:3}
+.ckt .live .dio,.ckt .live .plate{fill:var(--live)}
+.ckt .cap,.ckt .cap path,.ckt .cap rect,.ckt .cap circle.srcc{stroke:var(--new);stroke-width:3}
+.ckt .cap .plate{fill:var(--new)}
+.ckt .sc,.ckt .sc path,.ckt .sc circle.srcc{stroke:var(--stop);stroke-width:3.4}
+.ckt .sc .plate{fill:var(--stop)}
+.ckt .hide{display:none}
+.ckt .hit{fill:transparent;stroke:none;cursor:pointer}
+.ckt path.arrow{stroke:var(--live);stroke-width:2.4}
+.ckt path.arrow.fw{stroke:var(--new)}
+.ckt path.varrow{stroke:var(--ink-2);stroke-width:1.5}
+/* Trafo */
+.ckt .core{fill:var(--core);stroke:var(--core-edge);stroke-width:1.5}
+.ckt .lam{stroke:var(--core-edge);stroke-width:1;opacity:.55}
+.ckt path.flux{stroke:var(--new);stroke-width:2.4;stroke-dasharray:10 8}
+.ckt path.turn{stroke:var(--copper);stroke-width:3.2}
+.ckt path.cur{stroke:var(--live);stroke-width:3.2}
+.ckt circle.lamp{stroke:var(--wire);stroke-width:2}
+.ckt .lampx{stroke:var(--wire);stroke-width:1.6}
+.ckt .vl{font-size:14px;font-weight:600}
+.ckt .fl{font-size:12px;fill:var(--ink-2)}
+.ckt .flb{font-size:12px;fill:var(--new);font-weight:600}
+
+/* Formel- und Praxis-Kästen */
+.formula{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px;margin:20px 0 0;max-width:780px;display:grid;gap:10px}
+.formula .ln{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:baseline}
+@media (max-width:560px){.formula .ln{grid-template-columns:minmax(0,1fr);gap:2px}}
+.formula .k{font:600 12px var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.formula .eq{font-family:var(--f-mono);font-size:15px}
+.example{max-width:780px;margin:16px 0 0;padding:14px 18px;background:var(--bg);border:1px dashed var(--rule);border-radius:6px;font-size:15px}
+.example b{font-weight:600}
+.praxis{margin-top:26px;background:var(--paper);border:1.5px solid var(--ink);border-radius:4px;padding:18px 20px}
+.praxis .tag{display:inline-block;font:600 11px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;background:var(--ink);color:var(--paper);padding:3px 8px;border-radius:2px;margin-bottom:12px}
+.praxis .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 22px}
+@media (max-width:760px){.praxis .grid{grid-template-columns:minmax(0,1fr)}}
+.praxis .grid div{min-width:0;font-size:15px}
+.praxis .warn h4{color:var(--stop)}
+.praxis p{margin:0}
+
+.tt{border-collapse:collapse;font-size:14px;width:100%;font-variant-numeric:tabular-nums}
+.tt th,.tt td{border-bottom:1px solid var(--rule);padding:7px 8px;text-align:left;vertical-align:top}
+.tt th{font:600 11px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;min-width:0}
+
+/* Ketten */
+.chains{display:grid;gap:18px;margin-top:20px}
+.chain-card{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:16px 18px}
+.chain-card h3{margin-bottom:12px}
+.chain{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.cn{flex:1 1 120px;min-width:0;border:1px solid var(--rule);border-radius:6px;padding:8px 10px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.cn b{font:600 14px/1.3 var(--f-mono)}
+.cn span{font-size:13px;color:var(--ink-2);line-height:1.35}
+.cn em{font-style:normal;font:600 10.5px/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;align-self:flex-start;padding:2px 6px;border-radius:3px;margin-bottom:2px}
+.k-tr{background:var(--paper);color:var(--copper);border:1px solid var(--copper)}
+.k-gr{background:var(--live-soft);color:var(--live)}
+.k-wr{background:var(--new-soft);color:var(--new)}
+.k-sp{background:var(--ok-soft);color:var(--ok)}
+.ar{align-self:center;font:600 18px var(--f-mono);color:var(--ink-2)}
+@media (max-width:700px){.chain{flex-direction:column}.cn{flex:none}.ar{transform:rotate(90deg);align-self:center;line-height:1}}
+.chain-card p{margin:12px 0 0;font-size:15px}
+
+/* Selbsttest */
+.quiz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:760px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.quiz details{background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:12px 16px}
+.quiz summary{cursor:pointer;font-weight:600;font-size:15px}
+.quiz details[open] summary{margin-bottom:8px}
+.quiz details p{margin:0;font-size:15px}
+
+footer{border-top:1px solid var(--rule);color:var(--ink-2);font-size:13px}
+footer .wrap{padding-block:26px 40px}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <p class="eyebrow">Grundlagen für die Praxis · 2. Lehrjahr</p>
+    <h1>Trafo, Gleichrichter, Wechselrichter</h1>
+    <p class="lead">Diese drei Bauteile begegnen dir ständig: im Schaltschrank, in jedem Netzteil, im Frequenzumrichter und an der PV-Anlage. Hier siehst du, was in ihnen passiert, kannst es selbst ausprobieren und bekommst die Regeln für die Arbeit auf der Baustelle dazu.</p>
+    <nav class="toc" aria-label="Inhalt">
+      <a href="#ueberblick">Überblick</a>
+      <a href="#trafo">Transformator</a>
+      <a href="#gleichrichter">Gleichrichter</a>
+      <a href="#wechselrichter">Wechselrichter</a>
+      <a href="#zusammen">Alle drei in einem Gerät</a>
+      <a href="#test">Formeln und Selbsttest</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ================= ÜBERBLICK ================= -->
+<section id="ueberblick">
+  <p class="eyebrow">Auf einen Blick</p>
+  <h2>Drei Bauteile, drei Aufgaben</h2>
+  <div class="prose"><p>Die Schaltzeichen sind die Blocksymbole aus dem Schaltplan. Oben links steht, was reingeht, unten rechts, was rauskommt.</p></div>
+  <div class="tiles">
+    <article class="tile">
+      <svg class="sym" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35 H28 M92 35 H114"/><circle cx="48" cy="35" r="20"/><circle cx="72" cy="35" r="20"/></svg>
+      <h3>Transformator</h3>
+      <span class="io">~ → ~ (andere Spannung, gleiche Frequenz)</span>
+      <p>Macht aus einer Wechselspannung eine höhere oder niedrigere Wechselspannung. Funktioniert nur mit Wechselspannung.</p>
+      <ul><li>Steuertrafo 230/24 V im Schaltschrank</li><li>Klingeltrafo, Halogen- und Sicherheitstrafo</li><li>Ortsnetztrafo 20 kV/400 V</li></ul>
+      <a href="#trafo">Zum Versuch</a>
+    </article>
+    <article class="tile">
+      <svg class="sym" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35 H35 M85 35 H114"/><rect x="35" y="6" width="50" height="58"/><path d="M35 64 L85 6"/><text x="42" y="28">~</text><text x="66" y="56">=</text></svg>
+      <h3>Gleichrichter</h3>
+      <span class="io">~ → = (aus Wechsel- wird Gleichspannung)</span>
+      <p>Lässt den Strom nur noch in eine Richtung fließen. Mit einem Kondensator wird daraus eine fast glatte Gleichspannung.</p>
+      <ul><li>Netzteile für 24 V DC</li><li>LED-Treiber, Ladegeräte</li><li>Eingang jedes Frequenzumrichters</li></ul>
+      <a href="#gleichrichter">Zum Versuch</a>
+    </article>
+    <article class="tile">
+      <svg class="sym" viewBox="0 0 120 70" aria-hidden="true"><path d="M6 35 H35 M85 35 H114"/><rect x="35" y="6" width="50" height="58"/><path d="M35 64 L85 6"/><text x="42" y="28">=</text><text x="66" y="56">~</text></svg>
+      <h3>Wechselrichter</h3>
+      <span class="io">= → ~ (Frequenz frei wählbar)</span>
+      <p>Schaltet Gleichspannung so schnell hin und her, dass eine Wechselspannung entsteht. Spannung und Frequenz lassen sich einstellen.</p>
+      <ul><li>PV-Wechselrichter</li><li>Frequenzumrichter für Motoren</li><li>USV-Anlagen, E-Auto</li></ul>
+      <a href="#wechselrichter">Zum Versuch</a>
+    </article>
+  </div>
+</section>
+
+<!-- ================= TRANSFORMATOR ================= -->
+<section id="trafo">
+  <p class="eyebrow">Teil 1</p>
+  <h2>Transformator: Wechselspannung rauf oder runter</h2>
+  <div class="prose">
+    <p>Ein Trafo hat zwei Wicklungen auf einem gemeinsamen Eisenkern. Die Wicklungen sind elektrisch <b>nicht</b> miteinander verbunden. Die Energie kommt nur über das Magnetfeld von einer Seite auf die andere. Das nennt man <b>galvanische Trennung</b>.</p>
+  </div>
+  <ol class="steps">
+    <li><span>Wechselstrom in der <b>Primärwicklung</b> (Eingang) baut ein Magnetfeld auf.</span></li>
+    <li><span>Der <b>Eisenkern</b> bündelt dieses Feld und führt es durch die <b>Sekundärwicklung</b> (Ausgang). Er ist aus dünnen, isolierten Blechen geschichtet, damit sich darin keine großen Wirbelströme bilden.</span></li>
+    <li><span>Bei 50 Hz dreht das Feld 100-mal pro Sekunde seine Richtung um. Ein Magnetfeld, das sich ändert, <b>induziert</b> in jeder Windung eine Spannung.</span></li>
+    <li><span>Jede Windung bekommt gleich viel Spannung ab. Weniger Windungen auf der Sekundärseite heißt kleinere Spannung, mehr Windungen heißt größere Spannung.</span></li>
+  </ol>
+
+  <div class="bench">
+    <div class="fig">
+      <svg id="trSvg" class="ckt" viewBox="0 0 590 300" role="img" aria-label="Transformator mit Primär- und Sekundärwicklung auf einem Eisenkern">
+        <text class="sm" x="190" y="26" text-anchor="middle">Primärwicklung N1</text>
+        <text class="sm" x="370" y="26" text-anchor="middle">Sekundärwicklung N2</text>
+        <path class="core" fill-rule="evenodd" d="M170 40 H390 V260 H170 Z M210 80 V220 H350 V80 Z"/>
+        <path class="lam" d="M170 50 H390 M170 250 H390"/>
+        <path id="trFlux" class="flux" d="M190 60 H370 V240 H190 Z"/>
+        <text class="flb" x="280" y="146" text-anchor="middle">magnetischer</text>
+        <text class="flb" x="280" y="162" text-anchor="middle">Fluss Φ</text>
+        <text class="fl" x="280" y="234" text-anchor="middle" style="font-size:11px">Eisenkern, geblecht</text>
+        <path id="trPL"/><path id="trPLc" class="cur"/>
+        <path id="trPT" class="turn"/>
+        <path id="trSL"/><path id="trSLc" class="cur"/>
+        <path id="trST" class="turn"/>
+        <circle class="srcc" cx="80" cy="150" r="24"/>
+        <text id="trSrcT" x="80" y="158" text-anchor="middle" style="font-size:22px;font-weight:600">~</text>
+        <circle id="trLamp" class="lamp" cx="490" cy="150" r="18" style="fill:var(--live-soft)"/>
+        <path class="lampx" d="M477 137 L503 163 M503 137 L477 163"/>
+        <text id="trU1" class="vl" x="48" y="154" text-anchor="end">230 V</text>
+        <text id="trU2" class="vl" x="516" y="154">24 V</text>
+        <text id="trN1" class="sm" x="190" y="284" text-anchor="middle">N1 = 1150</text>
+        <text id="trN2" class="sm" x="370" y="284" text-anchor="middle">N2 = 120</text>
+      </svg>
+      <canvas id="trScope" class="scope" aria-label="Oszilloskop: Eingangs- und Ausgangsspannung"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--sig0)"></i>u1 Eingang</span>
+        <span><i style="background:var(--live)"></i>u2 Ausgang</span>
+        <span><i style="background:var(--new)"></i>Magnetfluss im Kern</span>
+      </div>
+      <p class="figcap">Ideales Modell ohne Verluste. Zeitlupe: eine Periode (20 ms) dauert hier 2 Sekunden. Im Oszilloskop siehst du die Scheitelwerte: 230 V Effektivwert schwingen bis ±325 V.</p>
+    </div>
+
+    <div class="ctrl">
+      <div>
+        <p class="ph">Beispiel aus der Praxis</p>
+        <div class="seg" role="group" aria-label="Trafo-Beispiel">
+          <button type="button" id="trP0" aria-pressed="true">Steuertrafo 230/24 V</button>
+          <button type="button" id="trP1" aria-pressed="false">Klingeltrafo 230/12 V</button>
+          <button type="button" id="trP2" aria-pressed="false">Trenntrafo 230/230 V</button>
+        </div>
+      </div>
+      <div class="sl"><label for="trN1in">Windungen primär N1 <output id="trN1o">1150</output></label><input type="range" id="trN1in" min="100" max="2000" step="10" value="1150"></div>
+      <div class="sl"><label for="trN2in">Windungen sekundär N2 <output id="trN2o">120</output></label><input type="range" id="trN2in" min="20" max="2000" step="10" value="120"></div>
+      <div class="sl"><label for="trRin">Last (Widerstand) <output id="trRo">5,8 Ω</output></label><input type="range" id="trRin" min="0" max="100" step="1" value="25"></div>
+      <label class="chk"><input type="checkbox" id="trDC"> Gleichspannung anlegen (Fehlerfall)</label>
+      <div class="ro">
+        <div><span>ü = N1 : N2</span><b id="trRu">9,58</b></div>
+        <div><span>U2 Ausgang</span><b id="trRU2">24,0 V</b></div>
+        <div><span>S Leistung</span><b id="trRS">100 VA</b></div>
+        <div><span>I1 primär</span><b id="trRI1">0,43 A</b></div>
+        <div><span>I2 sekundär</span><b id="trRI2">4,17 A</b></div>
+        <div><span>U1 Netz</span><b>230 V</b></div>
+      </div>
+      <p class="msg" id="trMsg">Die Spannung sinkt im Verhältnis der Windungen, der Strom steigt im gleichen Verhältnis. Die Leistung bleibt (fast) gleich.</p>
+      <button type="button" class="ghost" id="trPlay">Pause</button>
+    </div>
+  </div>
+
+  <div class="formula">
+    <div class="ln"><span class="k">Übersetzung</span><span class="eq">ü = U1 / U2 = N1 / N2</span></div>
+    <div class="ln"><span class="k">Ströme</span><span class="eq">I1 / I2 = N2 / N1 (umgekehrt!)</span></div>
+    <div class="ln"><span class="k">Leistung</span><span class="eq">S = U1 · I1 ≈ U2 · I2 (in VA)</span></div>
+  </div>
+  <div class="example"><b>Rechenbeispiel Steuertrafo:</b> 230 V / 24 V, 100 VA. ü = 230 / 24 ≈ 9,6. Bei Nennlast fließen sekundär I2 = 100 VA / 24 V ≈ 4,2 A und primär nur I1 = 100 VA / 230 V ≈ 0,43 A. Deshalb hat die Wicklung mit der hohen Spannung viele Windungen aus dünnem Draht und die Niederspannungsseite wenige Windungen aus dickem Draht.</div>
+  <div class="prose" style="margin-top:18px">
+    <p><b>Warum kein Gleichstrom?</b> Bei Gleichspannung baut sich das Magnetfeld einmal auf und bleibt dann konstant. Ein Feld, das sich nicht ändert, induziert keine Spannung, also kommt sekundär nichts an. Primär begrenzt dann nur noch der kleine Drahtwiderstand der Wicklung den Strom. Der Strom wird riesig, die Sicherung löst aus oder die Wicklung brennt durch. Probier es oben mit dem Haken „Gleichspannung anlegen“.</p>
+  </div>
+
+  <div class="praxis">
+    <span class="tag">Trafo in der Praxis</span>
+    <div class="grid">
+      <div><h4>Leistung steht in VA</h4><p>Auf dem Typenschild steht die Scheinleistung in VA. Addiere alle Verbraucher (Schützspulen, Relais, Meldeleuchten). Schützspulen ziehen beim Anziehen ein Vielfaches ihrer Halteleistung, das muss der Steuertrafo kurz mitmachen.</p></div>
+      <div><h4>Leerlauf ist höher als Nennspannung</h4><p>Die Nennspannung gilt bei Nennlast. Ohne Last misst du an einem kleinen 24-V-Trafo oft 26 V oder mehr. Das ist kein Defekt.</p></div>
+      <div><h4>Einschaltstrom</h4><p>Beim Einschalten zieht ein Trafo kurz ein Vielfaches seines Nennstroms. Absicherung nach Herstellerangabe wählen, oft ein Leitungsschutzschalter mit C-Charakteristik statt B.</p></div>
+      <div><h4>Sicherheits- und Trenntrafo</h4><p>Ein Sicherheitstransformator liefert Kleinspannung (z. B. Klingel, 24-V-Steuerung). Ein Trenntrafo 230/230 V trennt galvanisch vom Netz (z. B. Rasiersteckdose). Bei Schutztrennung darf nur <b>ein</b> Verbraucher angeschlossen sein.</p></div>
+      <div class="warn"><h4>Stromwandler nie offen betreiben</h4><p>Stromwandler im Zählerschrank sind auch Trafos. Ihre Sekundärseite muss immer kurzgeschlossen oder an ein Messgerät angeschlossen sein. Offen entstehen gefährlich hohe Spannungen. Vor dem Abklemmen über die Prüfklemmen kurzschließen.</p></div>
+      <div><h4>Messen</h4><p>Am Trafo misst du Wechselspannung: Multimeter auf V~ (AC). Die Anzeige ist der Effektivwert. Der Scheitelwert ist um den Faktor 1,41 höher.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GLEICHRICHTER ================= -->
+<section id="gleichrichter">
+  <p class="eyebrow">Teil 2</p>
+  <h2>Gleichrichter: aus ~ wird =</h2>
+  <div class="prose">
+    <p>Steuerungen mit 24 V DC, LED-Treiber, Elektronik und Akkus brauchen Gleichspannung. Aus dem Netz kommt aber Wechselspannung. Der Gleichrichter sortiert die Halbwellen so, dass der Strom am Ausgang nur noch in eine Richtung fließt.</p>
+    <p>Das Bauteil dafür ist die <b>Diode</b>. Sie wirkt wie ein Rückschlagventil: Strom fließt nur in Pfeilrichtung des Schaltzeichens, von der Anode zur Kathode. In der Gegenrichtung sperrt sie. Eine Siliziumdiode „verbraucht“ im Durchlass etwa 0,7 V.</p>
+  </div>
+  <ol class="steps">
+    <li><span><b>M1U, eine Diode (Einweggleichrichter):</b> Nur die positive Halbwelle kommt durch, die negative fehlt einfach. Das ergibt eine stark pulsierende Gleichspannung mit Lücken.</span></li>
+    <li><span><b>B2U, Brückengleichrichter mit vier Dioden:</b> Die Brücke klappt die negative Halbwelle nach oben. Pro Halbwelle leiten immer zwei Dioden über Kreuz. Beide Halbwellen werden genutzt.</span></li>
+    <li><span><b>Ladekondensator (Glättung):</b> Ein Elko parallel zur Last lädt sich an jeder Spitze auf und liefert dazwischen den Strom. Die Spannung bleibt fast auf dem Scheitelwert stehen. Übrig bleibt eine kleine Schwankung, die <b>Brummspannung</b>.</span></li>
+  </ol>
+
+  <div class="bench">
+    <div class="fig">
+      <svg id="reSvg" class="ckt" viewBox="0 0 520 300" role="img" aria-label="Gleichrichterschaltung mit Dioden, Ladekondensator und Last">
+        <path data-p="P1" d="M200 50 H300"/><path data-p="P2" d="M300 50 H380"/><path data-p="P3" d="M380 50 H450"/>
+        <path data-p="N1" d="M200 250 H300"/><path data-p="N2" d="M300 250 H380"/><path data-p="N3" d="M380 250 H450"/>
+        <path data-p="d1a" d="M200 50 V85"/><g data-p="D1"><path class="dio" d="M191 105 L209 105 L200 85 Z"/><path d="M190 85 H210"/></g><path data-p="d1b" d="M200 105 V150"/>
+        <path data-p="d3a" d="M200 150 V190"/><g data-p="D3"><path class="dio" d="M191 210 L209 210 L200 190 Z"/><path d="M190 190 H210"/></g><path data-p="d3b" d="M200 210 V250"/>
+        <path data-p="d2a" d="M300 50 V85"/><g data-p="D2"><path class="dio" d="M291 105 L309 105 L300 85 Z"/><path d="M290 85 H310"/></g><path data-p="d2b" d="M300 105 V150"/>
+        <path data-p="d4a" d="M300 150 V190"/><g data-p="D4"><path class="dio" d="M291 210 L309 210 L300 190 Z"/><path d="M290 190 H310"/></g><path data-p="d4b" d="M300 210 V250"/>
+        <path data-p="m1w" d="M300 150 V250"/>
+        <path data-p="sM1" d="M200 150 H235"/><path data-p="sM2" d="M265 150 H300"/>
+        <g data-p="src"><circle class="srcc" cx="250" cy="150" r="15"/></g>
+        <text x="250" y="156" text-anchor="middle" style="font-size:16px;font-weight:600">~</text>
+        <text id="reSrcL" class="sm" x="250" y="128" text-anchor="middle">24 V~</text>
+        <path data-p="cA" d="M380 50 V143"/><g data-p="C"><path d="M364 143 H396"/><rect class="plate" x="364" y="150" width="32" height="6"/></g><path data-p="cB" d="M380 156 V250"/>
+        <path data-p="lA" d="M450 50 V110"/><g data-p="R"><rect class="body" x="443" y="110" width="14" height="80"/></g><path data-p="lB" d="M450 190 V250"/>
+        <circle class="dot b2" cx="300" cy="50" r="3.5"/><circle class="dot b2" cx="300" cy="250" r="3.5"/>
+        <circle class="dot b2" cx="200" cy="150" r="3.5"/><circle class="dot b2" cx="300" cy="150" r="3.5"/>
+        <circle class="dot cd" cx="380" cy="50" r="3.5"/><circle class="dot cd" cx="380" cy="250" r="3.5"/>
+        <text x="216" y="100">D1</text><text class="b2t" x="316" y="100">D2</text><text class="b2t" x="216" y="205">D3</text><text class="b2t" x="316" y="205">D4</text>
+        <text class="ct" x="352" y="140" text-anchor="end">+</text><text class="ct" x="352" y="168" text-anchor="end">C</text>
+        <text x="464" y="146">Last</text>
+        <text x="462" y="44" style="font-size:16px;font-weight:600">+</text><text x="462" y="270" style="font-size:16px;font-weight:600">−</text>
+        <path class="varrow" d="M496 64 V232 M490 222 L496 234 L502 222"/><text class="sm" x="506" y="154" text-anchor="middle" transform="rotate(-90 506 150)">U an der Last</text>
+      </svg>
+      <canvas id="reScope" class="scope" aria-label="Oszilloskop: Eingangsspannung und gleichgerichtete Spannung"></canvas>
+      <div class="legend">
+        <span><i style="background:var(--sig0)"></i>Wechselspannung vom Trafo</span>
+        <span><i style="background:var(--live)"></i>Spannung an der Last</span>
+        <span><i style="background:var(--live-soft);height:10px"></i>Dioden leiten</span>
+        <span><i style="background:var(--new)"></i>Kondensator liefert den Strom</span>
+      </div>
+      <p class="figcap">Zeitlupe: 20 ms dauern hier 2 Sekunden. Mit Kondensator leiten die Dioden nur noch in kurzen Spitzen, in denen sie den Elko nachladen.</p>
+    </div>
+
+    <div class="ctrl">
+      <div>
+        <p class="ph">Schaltung</p>
+        <div class="seg" role="group" aria-label="Gleichrichterschaltung">
+          <button type="button" id="reM1" aria-pressed="false">M1U · 1 Diode</button>
+          <button type="button" id="reB2" aria-pressed="true">B2U · Brücke</button>
+        </div>
+      </div>
+      <div>
+        <p class="ph">Wechselspannung vom Trafo (Effektivwert)</p>
+        <div class="seg" role="group" aria-label="Eingangsspannung">
+          <button type="button" id="reU12" aria-pressed="false">12 V</button>
+          <button type="button" id="reU24" aria-pressed="true">24 V</button>
+          <button type="button" id="reU230" aria-pressed="false">230 V Netz</button>
+        </div>
+      </div>
+      <label class="chk c-new"><input type="checkbox" id="reCap"> Ladekondensator (Elko) einbauen</label>
+      <div class="sl"><label for="reCin">Kapazität C <output id="reCo">4700 µF</output></label><input type="range" id="reCin" min="0" max="5" step="1" value="4"></div>
+      <div class="sl"><label for="reIin">Laststrom I <output id="reIo">1,0 A</output></label><input type="range" id="reIin" min="1" max="30" step="1" value="10"></div>
+      <div class="ro">
+        <div><span>Û Scheitel ein</span><b id="reRUp">33,9 V</b></div>
+        <div><span>Spitze an Last</span><b id="reRPk">32,5 V</b></div>
+        <div><span>Mittelwert U_d</span><b id="reRMean">20,7 V</b></div>
+        <div><span>Brummen ΔU</span><b id="reRRip">32,5 V</b></div>
+        <div><span>Brummfrequenz</span><b id="reRF">100 Hz</b></div>
+        <div><span>Faustformel ΔU</span><b id="reRFF">–</b></div>
+      </div>
+      <p class="msg" id="reMsg"></p>
+      <button type="button" class="ghost" id="rePlay">Pause</button>
+    </div>
+  </div>
+
+  <div class="fig" style="margin-top:20px">
+    <div class="tscroll">
+      <table class="tt" style="min-width:600px">
+        <thead><tr><th>Schaltung</th><th>Dioden</th><th>Pulse je Periode</th><th>U_d ohne Glättung</th><th>Brummfrequenz</th><th>Wo?</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">M1U</td><td>1</td><td>1</td><td class="mono">0,45 · U</td><td>50 Hz</td><td>kleine Hilfsspannungen, selten</td></tr>
+          <tr><td class="mono">B2U</td><td>4</td><td>2</td><td class="mono">0,9 · U</td><td>100 Hz</td><td>Netzteile, Wechselstrom</td></tr>
+          <tr><td class="mono">B6U</td><td>6</td><td>6</td><td class="mono">1,35 · U<sub>L</sub></td><td>300 Hz</td><td>Drehstrom, Eingang Frequenzumrichter: 400 V → rund 540 V</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap">U ist der Effektivwert der Wechselspannung, U<sub>L</sub> die Außenleiterspannung. Mit Ladekondensator und wenig Last steigt U_d bis fast zum Scheitelwert Û = 1,41 · U.</p>
+  </div>
+
+  <div class="praxis">
+    <span class="tag">Gleichrichter in der Praxis</span>
+    <div class="grid">
+      <div><h4>Aus 24 V~ werden rund 32 V=</h4><p>Nach Brücke und Elko liegt fast der Scheitelwert an: 24 V · 1,41 − 1,4 V ≈ 32,5 V. Ein einfaches Netzteil „24 V~ mit Gleichrichter“ ist also kein 24-V-DC-Netzteil. Prüf das, bevor du empfindliche 24-V-DC-Geräte anschließt.</p></div>
+      <div><h4>Multimeter richtig einstellen</h4><p>Hinter dem Gleichrichter misst du auf V= (DC). Im AC-Bereich zeigen die meisten Messgeräte nur den Wechselanteil, also die Brummspannung.</p></div>
+      <div><h4>Typischer Fehler: eine Diode der Brücke defekt</h4><p>Ist eine Diode unterbrochen, arbeitet die Brücke nur noch als Einweggleichrichter. Die Brummspannung steigt stark, Geräte brummen, flackern oder setzen aus. Probier es oben: Umschalten auf M1U mit Elko.</p></div>
+      <div class="warn"><h4>Elkos sind gepolt und speichern Ladung</h4><p>Falsch herum eingebaut oder überlastet können sie platzen. Große Kondensatoren halten ihre Spannung auch nach dem Abschalten: vor dem Arbeiten Spannung messen bzw. entladen.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WECHSELRICHTER ================= -->
+<section id="wechselrichter">
+  <p class="eyebrow">Teil 3</p>
+  <h2>Wechselrichter: aus = wird ~</h2>
+  <div class="prose">
+    <p>Der Wechselrichter macht das Gegenteil des Gleichrichters. Er nimmt Gleichspannung und schaltet sie so schnell um, dass an der Last eine Wechselspannung entsteht. Du findest ihn in jeder PV-Anlage, in USV-Anlagen und in jedem Frequenzumrichter.</p>
+    <p>Das Herzstück ist die <b>H-Brücke</b>: vier elektronische Schalter (Transistoren, meist IGBT oder MOSFET) und in der Mitte die Last. Sie sieht aus wie der Brückengleichrichter, nur mit Schaltern statt Dioden.</p>
+  </div>
+  <ol class="steps">
+    <li><span><b>S1 und S4 zu:</b> Der Strom fließt von links nach rechts durch die Last. An der Last liegt +U.</span></li>
+    <li><span><b>S3 und S2 zu:</b> Der Strom fließt von rechts nach links. Die Spannung ist umgepolt, −U.</span></li>
+    <li><span>Wechselt man das 50-mal pro Sekunde ab, entsteht eine <b>50-Hz-Rechteckspannung</b>. Wie oft umgeschaltet wird, bestimmt die Frequenz.</span></li>
+    <li><span>Für einen sauberen Sinus nutzt der Wechselrichter <b>Pulsweitenmodulation (PWM)</b>: Er schaltet einige tausend Mal pro Sekunde und macht die Pulse dort breit, wo der Sinus groß sein soll, und schmal, wo er klein sein soll. Die Wicklung des Motors glättet den Strom, sodass er fast sinusförmig wird.</span></li>
+  </ol>
+
+  <div class="bench">
+    <div class="fig">
+      <svg id="inSvg" class="ckt" viewBox="0 0 520 300" role="img" aria-label="H-Brücke mit vier Schaltern, Gleichspannungsquelle und Last">
+        <path data-p="b1" d="M90 50 V138"/><g data-p="bat"><path d="M72 138 H108"/><path d="M81 150 H99" style="stroke-width:5"/></g><path data-p="b2" d="M90 150 V250"/>
+        <text x="62" y="149" text-anchor="end">U=</text><text class="sm" x="112" y="132">+</text>
+        <path data-p="P0" d="M90 50 H200"/><path data-p="P1" d="M200 50 H320"/>
+        <path data-p="N0" d="M90 250 H200"/><path data-p="N1" d="M200 250 H320"/>
+        <path data-p="s1a" d="M200 50 V78"/><g data-p="S1"><path class="blade" data-x="200" data-y1="78" data-y2="118" d="M200 118 L188 82"/></g><path data-p="s1b" d="M200 118 V150"/>
+        <path data-p="s2a" d="M200 150 V182"/><g data-p="S2"><path class="blade" data-x="200" data-y1="182" data-y2="222" d="M200 222 L188 186"/></g><path data-p="s2b" d="M200 222 V250"/>
+        <path data-p="s3a" d="M320 50 V78"/><g data-p="S3"><path class="blade" data-x="320" data-y1="78" data-y2="118" d="M320 118 L308 82"/></g><path data-p="s3b" d="M320 118 V150"/>
+        <path data-p="s4a" d="M320 150 V182"/><g data-p="S4"><path class="blade" data-x="320" data-y1="182" data-y2="222" d="M320 222 L308 186"/></g><path data-p="s4b" d="M320 222 V250"/>
+        <path data-p="L1" d="M200 150 H222"/>
+        <g data-p="coil"><path d="M222 150 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0 a7.5 7.5 0 0 1 15 0"/></g>
+        <path data-p="L2" d="M282 150 H320"/>
+        <circle class="dot" cx="200" cy="50" r="3.5"/><circle class="dot" cx="200" cy="250" r="3.5"/>
+        <circle class="dot" cx="200" cy="150" r="3.5"/><circle class="dot" cx="320" cy="150" r="3.5"/>
+        <text x="182" y="104" text-anchor="end">S1</text><text x="182" y="208" text-anchor="end">S2</text>
+        <text x="338" y="104">S3</text><text x="338" y="208">S4</text>
+        <text x="252" y="182" text-anchor="middle">Last</text><text class="sm" x="252" y="198" text-anchor="middle">Motorwicklung</text>
+        <path id="inArrow" class="arrow" d=""/>
+        <text id="inUL" x="252" y="112" text-anchor="middle" style="font-weight:600"></text>
+        <rect class="hit" data-sw="S1" x="176" y="74" width="40" height="48"/>
+        <rect class="hit" data-sw="S2" x="176" y="178" width="40" height="48"/>
+        <rect class="hit" data-sw="S3" x="296" y="74" width="40" height="48"/>
+        <rect class="hit" data-sw="S4" x="296" y="178" width="40" height="48"/>
+        <text class="sm" x="420" y="140">elektronische</text><text class="sm" x="420" y="156">Schalter (IGBT)</text>
+      </svg>
+      <canvas id="inScope" class="scope" aria-label="Oszilloskop: Spannung und Strom an der Last"></canvas>
+      <div class="legend" id="inLegend">
+        <span><i style="background:var(--live)"></i>Spannung an der Last</span>
+        <span><i style="background:var(--new)"></i>Strom in der Wicklung</span>
+        <span id="inLegRef"><i style="background:var(--sig0)"></i>Soll-Sinus</span>
+      </div>
+      <p class="figcap" id="inCap">Vereinfacht: 20 Pulse pro Periode. Echte Umrichter schalten mit einigen kHz. Ein Drehstrom-Umrichter hat drei Brückenzweige (6 Schalter), das Prinzip ist dasselbe.</p>
+    </div>
+
+    <div class="ctrl">
+      <div>
+        <p class="ph">Betriebsart</p>
+        <div class="seg" role="group" aria-label="Betriebsart Wechselrichter">
+          <button type="button" id="inMman" aria-pressed="false">Selbst schalten</button>
+          <button type="button" id="inMrect" aria-pressed="false">Rechteck</button>
+          <button type="button" id="inMpwm" aria-pressed="true">Sinus (PWM)</button>
+        </div>
+      </div>
+      <div id="inManBox" hidden>
+        <p class="ph">Schalter (oder direkt im Bild antippen)</p>
+        <div class="swrow">
+          <button type="button" class="swbtn" data-sw="S1" aria-pressed="false">S1</button>
+          <button type="button" class="swbtn" data-sw="S2" aria-pressed="false">S2</button>
+          <button type="button" class="swbtn" data-sw="S3" aria-pressed="false">S3</button>
+          <button type="button" class="swbtn" data-sw="S4" aria-pressed="false">S4</button>
+        </div>
+      </div>
+      <div id="inPwmBox">
+        <div class="sl"><label for="inFin">Ausgangsfrequenz f <output id="inFo">50 Hz</output></label><input type="range" id="inFin" min="5" max="50" step="5" value="50"></div>
+      </div>
+      <div class="ro" id="inRO">
+        <div><span>Frequenz</span><b id="inRf">50 Hz</b></div>
+        <div><span>Spannung (U/f)</span><b id="inRU">400 V</b></div>
+        <div><span>Motor 4-polig</span><b id="inRn">1500 1/min</b></div>
+      </div>
+      <p class="msg" id="inMsg"></p>
+      <button type="button" class="ghost" id="inPlay">Pause</button>
+    </div>
+  </div>
+
+  <div class="prose" style="margin-top:22px">
+    <p><b>Verboten ist, beide Schalter eines Zweigs gleichzeitig zu schließen</b> (S1 mit S2 oder S3 mit S4). Probier es im Modus „Selbst schalten“: Das schließt die Gleichspannung direkt kurz. Das ist derselbe Fehler wie Q1 und Q2 gleichzeitig beim Wendeschütz. Deshalb verriegelt die Steuerung die beiden Schalter eines Zweigs gegeneinander und lässt beim Umschalten eine kurze Pause, die <b>Totzeit</b>.</p>
+    <p><b>Frequenzumrichter:</b> Er verändert Frequenz und Spannung gemeinsam (U/f-Kennlinie). Weniger Hertz heißt, der Motor dreht langsamer: Synchrondrehzahl n = 60 · f / p (p = Polpaarzahl). Ein 4-poliger Motor (p = 2) hat bei 50 Hz 1500 1/min, bei 25 Hz nur 750 1/min.</p>
+  </div>
+
+  <div class="praxis">
+    <span class="tag">Umrichter, PV und USV in der Praxis</span>
+    <div class="grid">
+      <div class="warn"><h4>Zwischenkreis bleibt geladen</h4><p>Im Frequenzumrichter stehen die Kondensatoren auch nach dem Abschalten noch unter hoher Gleichspannung, bei 400-V-Geräten rund 560 V. Wartezeit laut Warnschild am Gerät einhalten und Spannungsfreiheit messen, bevor du an Klemmen arbeitest.</p></div>
+      <div class="warn"><h4>PV: DC-Seite ist nie aus</h4><p>Sobald Licht auf die Module fällt, liegt Spannung an, oft mehrere hundert Volt. Den Wechselrichter abschalten macht die Strings nicht spannungsfrei. DC-Lichtbögen erlöschen schlecht: Steckverbinder nie unter Last trennen.</p></div>
+      <div><h4>Fehlerstromschutz</h4><p>Umrichter können Fehlerströme mit Gleichanteil erzeugen, die ein normaler RCD Typ A nicht sicher erkennt. Herstellerangaben beachten. Bei Drehstrom-Umrichtern ist meist ein RCD Typ B (allstromsensitiv) gefordert.</p></div>
+      <div><h4>Messen am Umrichterausgang</h4><p>Ein normales Multimeter zeigt wegen der PWM-Pulse oft Unsinn. Nimm ein Gerät mit Tiefpassfilter (oft „LPF“ oder „VFD“).</p></div>
+      <div><h4>EMV</h4><p>Die schnellen Pulse stören andere Geräte. Motorleitung geschirmt verlegen und den Schirm beidseitig großflächig auflegen (Schirmschelle, nicht als „Schweineschwänzchen“).</p></div>
+      <div class="warn"><h4>USV: Netz aus heißt nicht spannungsfrei</h4><p>Fällt das Netz aus, erzeugt der Wechselrichter aus dem Akku weiter 230 V. Vor Arbeiten an Stromkreisen hinter einer USV die USV selbst freischalten.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ZUSAMMEN ================= -->
+<section id="zusammen">
+  <p class="eyebrow">Teil 4</p>
+  <h2>Alle drei in einem Gerät</h2>
+  <div class="prose"><p>In der Praxis arbeiten die drei fast immer zusammen. Wenn du die Kette kennst, verstehst du jedes Netzteil, jeden Umrichter und jede PV-Anlage.</p></div>
+  <div class="chains">
+    <div class="chain-card">
+      <h3>Schaltnetzteil 24 V DC (Hutschiene im Schaltschrank)</h3>
+      <div class="chain">
+        <div class="cn"><b>230 V~</b><span>Netz, 50 Hz</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-gr">Gleichrichter</em><b>≈ 325 V=</b><span>Brücke und Elko</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-wr">Wechselrichter</em><b>z. B. 100 kHz</b><span>schnelles Takten</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-tr">Trafo</em><b>klein und leicht</b><span>trennt galvanisch</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-gr">Gleichrichter</em><b>24 V=</b><span>geglättet und geregelt</span></div>
+      </div>
+      <p>Warum so umständlich? Je höher die Frequenz, desto kleiner darf der Trafo sein. Ein klassischer 50-Hz-Trafo dieser Leistung wiegt schnell über ein Kilo, das Schaltnetzteil nur einen Bruchteil davon. Geregelt wird über die Pulsbreite, deshalb bleiben die 24 V auch bei wechselnder Last stabil.</p>
+    </div>
+    <div class="chain-card">
+      <h3>Frequenzumrichter für einen Drehstrommotor</h3>
+      <div class="chain">
+        <div class="cn"><b>3 × 400 V~</b><span>Netz, 50 Hz</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-gr">Gleichrichter</em><b>B6U</b><span>6 Dioden</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-sp">Zwischenkreis</em><b>≈ 560 V=</b><span>Kondensatoren</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-wr">Wechselrichter</em><b>PWM</b><span>3 Brückenzweige</span></div><div class="ar">→</div>
+        <div class="cn"><b>Motor</b><span>z. B. 0 bis 50 Hz, Drehzahl frei einstellbar</span></div>
+      </div>
+      <p>So könnte man auch den Korbmotor aus deiner Kleinsteuerungsaufgabe sanft anfahren und abbremsen, statt ihn hart über Wendeschütze zu schalten.</p>
+    </div>
+    <div class="chain-card">
+      <h3>PV-Anlage und USV</h3>
+      <div class="chain">
+        <div class="cn"><b>PV-Module</b><span>Gleichspannung, mehrere hundert Volt</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-wr">Wechselrichter</em><b>netzsynchron</b><span>speist ein</span></div><div class="ar">→</div>
+        <div class="cn"><b>230/400 V~</b><span>Hausnetz, 50 Hz</span></div>
+      </div>
+      <div class="chain" style="margin-top:12px">
+        <div class="cn"><b>Netz</b><span>230 V~</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-gr">Gleichrichter</em><b>Ladegerät</b><span>lädt den Akku</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-sp">Akku</em><b>Speicher</b><span>überbrückt Ausfälle</span></div><div class="ar">→</div>
+        <div class="cn"><em class="k-wr">Wechselrichter</em><b>230 V~</b><span>für die Verbraucher</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FORMELN + TEST ================= -->
+<section id="test">
+  <p class="eyebrow">Zum Lernen</p>
+  <h2>Formeln und Selbsttest</h2>
+  <div class="fig" style="margin-top:16px">
+    <div class="tscroll">
+      <table class="tt" style="min-width:560px">
+        <thead><tr><th>Was</th><th>Formel</th><th>Beispiel</th></tr></thead>
+        <tbody>
+          <tr><td>Übersetzung Trafo</td><td class="mono">ü = U1/U2 = N1/N2 = I2/I1</td><td>230 V / 24 V → ü ≈ 9,6</td></tr>
+          <tr><td>Scheinleistung</td><td class="mono">S = U · I</td><td>24 V · 4,2 A ≈ 100 VA</td></tr>
+          <tr><td>Scheitelwert</td><td class="mono">Û = √2 · U ≈ 1,41 · U</td><td>230 V → 325 V</td></tr>
+          <tr><td>Gleichrichter M1U</td><td class="mono">U_d ≈ 0,45 · U</td><td>24 V~ → 10,8 V</td></tr>
+          <tr><td>Gleichrichter B2U</td><td class="mono">U_d ≈ 0,9 · U</td><td>24 V~ → 21,6 V</td></tr>
+          <tr><td>Gleichrichter B6U</td><td class="mono">U_d ≈ 1,35 · U<sub>L</sub></td><td>400 V → 540 V</td></tr>
+          <tr><td>Brummspannung (Faustformel)</td><td class="mono">ΔU ≈ I / (f_B · C)</td><td>1 A, 100 Hz, 4700 µF → 2,1 V</td></tr>
+          <tr><td>Drehzahl am Umrichter</td><td class="mono">n = 60 · f / p</td><td>25 Hz, p = 2 → 750 1/min</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="figcap">Die Gleichrichter-Werte sind ideal ohne Glättung und ohne Diodenspannung. f_B ist die Brummfrequenz (100 Hz bei B2U).</p>
+  </div>
+
+  <div class="quiz">
+    <details><summary>Warum funktioniert ein Trafo nicht mit Gleichspannung?</summary><p>Ein konstantes Magnetfeld induziert keine Spannung. Sekundär kommt nichts an, primär begrenzt nur der Drahtwiderstand den Strom. Der wird sehr groß: Sicherung löst aus oder die Wicklung brennt durch.</p></details>
+    <details><summary>Steuertrafo 230 V / 24 V, 160 VA: Wie groß sind I1 und I2 bei Nennlast?</summary><p>I2 = 160 VA / 24 V ≈ 6,7 A. I1 = 160 VA / 230 V ≈ 0,7 A.</p></details>
+    <details><summary>Am 24-V-Trafo misst du ohne Last 26,5 V. Ist er defekt?</summary><p>Nein. Die Leerlaufspannung liegt über der Nennspannung. Die 24 V gelten bei Nennlast.</p></details>
+    <details><summary>Welche Spannung liegt hinter B2U und Elko an, wenn der Trafo 24 V liefert und kaum Last dran ist?</summary><p>Fast der Scheitelwert: 24 V · 1,41 − 2 · 0,7 V ≈ 32,5 V.</p></details>
+    <details><summary>Warum brummt ein Brückengleichrichter mit 100 Hz und nicht mit 50 Hz?</summary><p>Er nutzt beide Halbwellen. Pro Periode gibt es also zwei Spannungsbuckel, das sind 2 · 50 = 100 pro Sekunde.</p></details>
+    <details><summary>Was passiert, wenn im Wechselrichter S1 und S2 gleichzeitig schließen?</summary><p>Die Gleichspannung wird über den Brückenzweig kurzgeschlossen. Deshalb sind die beiden Schalter eines Zweigs verriegelt und es gibt eine Totzeit beim Umschalten, wie die Verriegelung beim Wendeschütz.</p></details>
+    <details><summary>Der Frequenzumrichter ist vom Netz getrennt. Darfst du sofort an die Motorklemmen?</summary><p>Nein. Die Zwischenkreiskondensatoren sind noch geladen (rund 560 V). Wartezeit laut Gerät abwarten und Spannungsfreiheit feststellen, wie bei den fünf Sicherheitsregeln.</p></details>
+    <details><summary>Wie ändert ein Frequenzumrichter die Drehzahl eines Motors?</summary><p>Er ändert die Frequenz (und passend dazu die Spannung) der Ausgangsspannung. n = 60 · f / p. Halbe Frequenz heißt ungefähr halbe Drehzahl.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">Die Versuche rechnen mit idealisierten Bauteilen (ohne Verluste, Diodenspannung 0,7 V, Last mit konstantem Strom) und laufen in Zeitlupe. Für Prüfungsaufgaben gelten die Formeln und Werte aus deinem Tabellenbuch.</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s){ return document.querySelector(s); };
+  var fmt = function(v, d){ return Number(v).toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d }); };
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var TAU = Math.PI * 2;
+  var col = {};
+  function readColors(){
+    var cs = getComputedStyle(document.documentElement);
+    ['live','live-soft','sig0','ink','ink-2','rule','new','stop','paper'].forEach(function(k){ col[k] = cs.getPropertyValue('--' + k).trim(); });
+  }
+  function setPlay(btn, on){ btn.textContent = on ? 'Pause' : 'Abspielen'; }
+
+  /* ---------- Oszilloskop ---------- */
+  function Scope(cv){ this.cv = cv; this.ctx = cv.getContext('2d'); }
+  Scope.prototype.draw = function(o){
+    var cv = this.cv, r = cv.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var dpr = window.devicePixelRatio || 1, W = Math.round(r.width * dpr), H = Math.round(r.height * dpr);
+    if (cv.width !== W || cv.height !== H){ cv.width = W; cv.height = H; }
+    var c = this.ctx; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, r.width, r.height);
+    var L = 56, Rm = 8, Tm = 10, B = 22, pw = r.width - L - Rm, ph = r.height - Tm - B;
+    var X = function(f){ return L + f * pw; };
+    var Y = function(v){ return Tm + ph / 2 - (v / o.ymax) * (ph / 2); };
+    c.font = '11px "IBM Plex Mono", ui-monospace, monospace';
+    if (o.shade){
+      c.fillStyle = col['live-soft']; var n = o.shade.length, s = -1;
+      for (var k = 0; k <= n; k++){ var on = k < n && o.shade[k]; if (on && s < 0) s = k; if (!on && s >= 0){ c.fillRect(X(s / n), Tm, X(k / n) - X(s / n), ph); s = -1; } }
+    }
+    c.lineWidth = 1; c.strokeStyle = col.rule;
+    for (var i = 0; i <= o.xdiv; i++){ var x = Math.round(X(i / o.xdiv)) + 0.5; c.beginPath(); c.moveTo(x, Tm); c.lineTo(x, Tm + ph); c.stroke(); }
+    c.textBaseline = 'middle'; c.textAlign = 'right';
+    (o.ylab || []).forEach(function(yl){
+      var y = Math.round(Y(yl[0])) + 0.5;
+      c.strokeStyle = yl[0] === 0 ? col['ink-2'] : col.rule; c.beginPath(); c.moveTo(L, y); c.lineTo(L + pw, y); c.stroke();
+      c.fillStyle = yl[2] || col['ink-2']; c.fillText(yl[1], L - 6, y);
+    });
+    o.series.forEach(function(sr){
+      var d = sr.data, m = d.length; if (!m) return;
+      c.strokeStyle = sr.color; c.lineWidth = sr.w || 2; c.setLineDash(sr.dash || []); c.lineJoin = 'round';
+      c.beginPath();
+      for (var k = 0; k < m; k++){ var px = X(k / (m - 1)), py = Y(d[k]); if (k) c.lineTo(px, py); else c.moveTo(px, py); }
+      c.stroke(); c.setLineDash([]);
+    });
+    if (o.cursor != null){ var cx = Math.round(X(o.cursor)) + 0.5; c.strokeStyle = col.ink; c.lineWidth = 1.2; c.beginPath(); c.moveTo(cx, Tm); c.lineTo(cx, Tm + ph); c.stroke(); }
+    c.fillStyle = col['ink-2']; c.textBaseline = 'alphabetic'; c.textAlign = 'left'; c.fillText(o.xl || '', L, r.height - 5);
+    c.textAlign = 'right'; c.fillText(o.xr || '', L + pw, r.height - 5);
+  };
+
+  /* Sichtbarkeit: nur sichtbare Versuche zeichnen */
+  var visible = { tr: true, re: true, inv: true };
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ visible[e.target.getAttribute('data-w')] = e.isIntersecting; }); }, { rootMargin: '100px' });
+    [['tr', '#trafo'], ['re', '#gleichrichter'], ['inv', '#wechselrichter']].forEach(function(p){ var el = $(p[1]); el.setAttribute('data-w', p[0]); io.observe(el); });
+  }
+
+  /* ================= TRANSFORMATOR ================= */
+  var tr = { N1: 1150, N2: 120, R: 5.76, dc: false, play: !reduce, ph: 0, flux: 0 };
+  var trPresets = [ { N1: 1150, N2: 120, R: 5.76 }, { N1: 1150, N2: 60, R: 18 }, { N1: 1150, N2: 1150, R: 529 } ];
+  var trScope = new Scope($('#trScope'));
+  var rToSlider = function(R){ return Math.round(Math.log10(R) / 3 * 100); };
+  var sliderToR = function(v){ return Math.pow(10, v / 100 * 3); };
+  function trTurns(xl, xr, N){
+    var n = Math.max(2, Math.min(20, Math.round(N / 100))), y0 = 95, y1 = 199, d = '', ys = [];
+    for (var i = 0; i < n; i++){ var y = y0 + i * (y1 - y0) / (n - 1); ys.push(y); d += 'M' + xl + ' ' + y + ' L' + xr + ' ' + (y + 6) + ' '; }
+    return { d: d, y0: ys[0], yl: ys[n - 1] };
+  }
+  function trUpdate(){
+    var p = trTurns(162, 218, tr.N1), s = trTurns(342, 398, tr.N2);
+    var pl = 'M80 126 V' + p.y0 + ' H162 M80 174 V' + p.yl + ' H162';
+    var sl = 'M398 ' + (s.y0 + 6) + ' H490 V132 M398 ' + (s.yl + 6) + ' H490 V168';
+    $('#trPT').setAttribute('d', p.d); $('#trST').setAttribute('d', s.d);
+    $('#trPL').setAttribute('d', pl); $('#trPLc').setAttribute('d', pl);
+    $('#trSL').setAttribute('d', sl); $('#trSLc').setAttribute('d', sl);
+    var U1 = 230, U2 = tr.dc ? 0 : U1 * tr.N2 / tr.N1, I2 = U2 / tr.R, I1 = I2 * tr.N2 / tr.N1, S = U2 * I2;
+    tr.U2 = U2; tr.S = S;
+    $('#trN1o').textContent = tr.N1; $('#trN2o').textContent = tr.N2;
+    $('#trRo').textContent = fmt(tr.R, tr.R < 10 ? 1 : 0) + ' Ω';
+    $('#trN1').textContent = 'N1 = ' + tr.N1; $('#trN2').textContent = 'N2 = ' + tr.N2;
+    $('#trU1').textContent = tr.dc ? '230 V=' : '230 V'; $('#trU2').textContent = fmt(U2, U2 < 100 ? 1 : 0) + ' V';
+    $('#trSrcT').textContent = tr.dc ? '=' : '~';
+    $('#trRu').textContent = fmt(tr.N1 / tr.N2, 2);
+    $('#trRU2').textContent = fmt(U2, 1) + ' V';
+    $('#trRI2').textContent = fmt(I2, 2) + ' A';
+    $('#trRI1').textContent = tr.dc ? 'sehr hoch' : fmt(I1, 2) + ' A';
+    $('#trRS').textContent = fmt(S, S < 10 ? 1 : 0) + ' VA';
+    var m = $('#trMsg');
+    if (tr.dc){ m.className = 'msg bad'; m.textContent = 'Gleichspannung: Das Magnetfeld ändert sich nicht, sekundär kommt 0 V an. Primär fließt ein sehr hoher Strom, nur begrenzt durch den Drahtwiderstand. Die Sicherung löst aus oder die Wicklung brennt durch.'; }
+    else if (tr.N2 < tr.N1){ m.className = 'msg'; m.textContent = 'Weniger Windungen sekundär: Die Spannung sinkt im Verhältnis ' + fmt(tr.N1 / tr.N2, 1) + ' : 1, der Strom steigt im gleichen Verhältnis. Die Leistung bleibt (fast) gleich.'; }
+    else if (tr.N2 > tr.N1){ m.className = 'msg'; m.textContent = 'Mehr Windungen sekundär: Die Spannung steigt, der Sekundärstrom ist kleiner als der Primärstrom.'; }
+    else { m.className = 'msg'; m.textContent = 'Gleich viele Windungen: Die Spannung bleibt gleich. So ein Trenntrafo dient nur der galvanischen Trennung vom Netz.'; }
+    var lamp = $('#trLamp'); lamp.style.fillOpacity = String(Math.min(1, S / 60));
+    document.querySelectorAll('[id^="trP"][aria-pressed]').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); });
+    trPresets.forEach(function(pr, i){ if (pr.N1 === tr.N1 && pr.N2 === tr.N2) $('#trP' + i).setAttribute('aria-pressed', 'true'); });
+  }
+  function trFrame(dt){
+    if (tr.play) tr.ph = (tr.ph + dt / 2000) % 2;
+    var sv = Math.sin(TAU * tr.ph);
+    var flux = $('#trFlux'), pc = $('#trPLc'), sc = $('#trSLc');
+    if (tr.dc){
+      flux.style.opacity = '1'; pc.style.opacity = '1'; pc.style.stroke = col.stop; sc.style.opacity = '0';
+    } else {
+      if (tr.play) tr.flux -= sv * dt * 0.06;
+      flux.style.strokeDashoffset = String(tr.flux);
+      flux.style.opacity = String(0.25 + 0.75 * Math.abs(sv));
+      pc.style.stroke = ''; pc.style.opacity = String(Math.abs(sv)); sc.style.opacity = String(Math.abs(sv) * Math.min(1, tr.S / 5 + 0.2));
+    }
+    if (!visible.tr) return;
+    var n = 400, u1 = new Float32Array(n), u2 = new Float32Array(n);
+    var up1 = Math.SQRT2 * 230, up2 = Math.SQRT2 * tr.U2;
+    for (var k = 0; k < n; k++){ var s = Math.sin(TAU * 2 * k / (n - 1)); u1[k] = tr.dc ? 230 : up1 * s; u2[k] = tr.dc ? 0 : up2 * s; }
+    var ymax = tr.dc ? 260 : 1.15 * Math.max(up1, up2);
+    var yl = tr.dc ? [[230, '230 V'], [0, '0']] : [[up1, '+' + fmt(up1, 0) + ' V'], [0, '0'], [-up1, '−' + fmt(up1, 0) + ' V']];
+    if (!tr.dc && Math.abs(up1 - up2) / ymax > 0.14 && up2 / ymax > 0.14) yl.push([up2, '+' + fmt(up2, 0) + ' V', col.live]);
+    trScope.draw({ ymax: ymax, xdiv: 4, ylab: yl, xl: '0 ms', xr: '40 ms',
+      series: [{ data: u1, color: col.sig0, w: 1.6 }, { data: u2, color: col.live, w: 2.4 }],
+      cursor: tr.dc ? null : tr.ph / 2 });
+  }
+  trPresets.forEach(function(pr, i){
+    $('#trP' + i).addEventListener('click', function(){
+      tr.N1 = pr.N1; tr.N2 = pr.N2; tr.R = pr.R;
+      $('#trN1in').value = pr.N1; $('#trN2in').value = pr.N2; $('#trRin').value = rToSlider(pr.R);
+      trUpdate();
+    });
+  });
+  $('#trN1in').addEventListener('input', function(e){ tr.N1 = +e.target.value; trUpdate(); });
+  $('#trN2in').addEventListener('input', function(e){ tr.N2 = +e.target.value; trUpdate(); });
+  $('#trRin').addEventListener('input', function(e){ tr.R = sliderToR(+e.target.value); trUpdate(); });
+  $('#trDC').addEventListener('change', function(e){ tr.dc = e.target.checked; trUpdate(); });
+  $('#trPlay').addEventListener('click', function(){ tr.play = !tr.play; setPlay($('#trPlay'), tr.play); });
+  /* Formularwerte nach Reload übernehmen */
+  tr.N1 = +$('#trN1in').value; tr.N2 = +$('#trN2in').value; tr.R = sliderToR(+$('#trRin').value); tr.dc = $('#trDC').checked;
+  if (+$('#trRin').value === 25 && tr.N1 === 1150 && tr.N2 === 120) tr.R = 5.76;
+  setPlay($('#trPlay'), tr.play); trUpdate();
+
+  /* ================= GLEICHRICHTER ================= */
+  var Csteps = [220, 470, 1000, 2200, 4700, 10000];
+  var re = { mode: 'b2', U: 24, cap: false, C: 4700, I: 1.0, play: !reduce, ph: 0, data: null };
+  var reScope = new Scope($('#reScope'));
+  var reParts = {}; document.querySelectorAll('#reSvg [data-p]').forEach(function(el){ reParts[el.getAttribute('data-p')] = el; });
+  var POS = ['src','sM1','d1b','D1','d1a','P1','P2','P3','lA','R','lB','N3','N2','d4b','D4','d4a','sM2'];
+  var NEG = ['src','sM2','d2b','D2','d2a','P2','P3','lA','R','lB','N3','N2','N1','d3b','D3','d3a','sM1'];
+  var POS1 = ['src','sM1','d1b','D1','d1a','P1','P2','P3','lA','R','lB','N3','N2','m1w','sM2'];
+  var CHG = ['cA','C','cB'];
+  var DIS = ['cA','C','cB','P3','lA','R','lB','N3'];
+  function reCompute(){
+    var N = 600, T = 0.02, per = 3, dt = per * T / N, Up = Math.SQRT2 * re.U, drop = re.mode === 'b2' ? 1.4 : 0.7;
+    var vin = new Float32Array(N), vout = new Float32Array(N), on = new Uint8Array(N), sg = new Int8Array(N);
+    function rect(t){ var v = Up * Math.sin(TAU * 50 * t); if (re.mode === 'b2'){ var r = Math.abs(v) - drop; return [r > 0 ? r : 0, v >= 0 ? 1 : -1]; } var r1 = v - drop; return [r1 > 0 ? r1 : 0, 1]; }
+    var k, t, rr;
+    if (!re.cap){
+      for (k = 0; k < N; k++){ t = k * dt; rr = rect(t); vin[k] = Up * Math.sin(TAU * 50 * t); vout[k] = rr[0]; on[k] = rr[0] > 0 ? 1 : 0; sg[k] = rr[1]; }
+    } else {
+      var Cf = re.C * 1e-6, sub = 5, h = dt / sub, vc = Up - drop, warm = Math.round(6 * T / h);
+      var stepC = function(tt){ var q = rect(tt), vn = vc - re.I / Cf * h; if (q[0] >= vn && q[0] > 0){ vc = q[0]; return [1, q[1]]; } vc = Math.max(0, vn); return [0, q[1]]; };
+      t = 0; for (var w = 0; w < warm; w++){ stepC(t); t += h; }
+      for (k = 0; k < N; k++){
+        var any = 0, s = 1;
+        vin[k] = Up * Math.sin(TAU * 50 * t);
+        for (var j = 0; j < sub; j++){ var res = stepC(t); if (res[0]){ any = 1; s = res[1]; } t += h; }
+        vout[k] = vc; on[k] = any; sg[k] = s;
+      }
+    }
+    var mx = 0, mn = 1e9, sum = 0; for (k = 0; k < N; k++){ mx = Math.max(mx, vout[k]); mn = Math.min(mn, vout[k]); sum += vout[k]; }
+    re.data = { vin: vin, vout: vout, on: on, sg: sg, Up: Up, mx: mx, mn: mn, mean: sum / N };
+  }
+  function reUpdate(){
+    reCompute();
+    var d = re.data, fB = re.mode === 'b2' ? 100 : 50;
+    var m1 = re.mode === 'm1';
+    ['D2','d2a','d2b','D3','d3a','d3b','D4','d4a','d4b','N1'].forEach(function(p){ reParts[p].classList.toggle('hide', m1); });
+    reParts.m1w.classList.toggle('hide', !m1);
+    document.querySelectorAll('#reSvg .b2, #reSvg .b2t').forEach(function(e){ e.classList.toggle('hide', m1); });
+    ['cA','C','cB'].forEach(function(p){ reParts[p].classList.toggle('hide', !re.cap); });
+    document.querySelectorAll('#reSvg .cd, #reSvg .ct').forEach(function(e){ e.classList.toggle('hide', !re.cap); });
+    $('#reSrcL').textContent = re.U + ' V~';
+    $('#reCo').textContent = re.C + ' µF'; $('#reIo').textContent = fmt(re.I, 1) + ' A';
+    $('#reCin').disabled = !re.cap; $('#reIin').disabled = !re.cap;
+    $('#reRUp').textContent = fmt(d.Up, 1) + ' V';
+    $('#reRPk').textContent = fmt(d.mx, 1) + ' V';
+    $('#reRMean').textContent = fmt(d.mean, 1) + ' V';
+    $('#reRRip').textContent = fmt(d.mx - d.mn, 1) + ' V';
+    $('#reRF').textContent = fB + ' Hz';
+    $('#reRFF').textContent = re.cap ? fmt(re.I / (fB * re.C * 1e-6), 1) + ' V' : '–';
+    $('#reM1').setAttribute('aria-pressed', String(m1)); $('#reB2').setAttribute('aria-pressed', String(!m1));
+    [12, 24, 230].forEach(function(u){ $('#reU' + u).setAttribute('aria-pressed', String(re.U === u)); });
+    var msg = $('#reMsg');
+    if (!re.cap && m1) msg.textContent = 'Nur die positive Halbwelle kommt durch. In der negativen Halbwelle sperrt die Diode, die Last bekommt nichts.';
+    else if (!re.cap) msg.textContent = 'Die Brücke klappt die negative Halbwelle nach oben. Positive Halbwelle: D1 und D4 leiten. Negative Halbwelle: D2 und D3 leiten.';
+    else if (m1) msg.textContent = 'Einweg mit Elko: Der Kondensator muss eine ganze Periode (20 ms) überbrücken. Deshalb ist die Brummspannung doppelt so groß wie bei der Brücke.';
+    else msg.textContent = 'Der Elko hält die Spannung fast auf dem Scheitelwert. Größeres C oder weniger Laststrom heißt weniger Brummen.';
+  }
+  function reHighlight(k){
+    var d = re.data; Object.keys(reParts).forEach(function(p){ reParts[p].classList.remove('live', 'cap'); });
+    var set = null;
+    if (d.on[k]) set = re.mode === 'm1' ? POS1 : (d.sg[k] > 0 ? POS : NEG);
+    if (set){ set.forEach(function(p){ reParts[p].classList.add('live'); }); if (re.cap) CHG.forEach(function(p){ reParts[p].classList.add('live'); }); }
+    else if (re.cap && d.vout[k] > 0.05) DIS.forEach(function(p){ reParts[p].classList.add('cap'); });
+  }
+  function reFrame(dt){
+    if (re.play) re.ph = (re.ph + dt / 6000) % 1;
+    var d = re.data, N = d.vout.length, k = Math.min(N - 1, Math.floor(re.ph * N));
+    reHighlight(k);
+    if (!visible.re) return;
+    var ymax = d.Up * 1.15;
+    reScope.draw({ ymax: ymax, xdiv: 6, shade: d.on, xl: '0 ms', xr: '60 ms',
+      ylab: [[d.Up, '+' + fmt(d.Up, 0) + ' V'], [0, '0'], [-d.Up, '−' + fmt(d.Up, 0) + ' V']],
+      series: [{ data: d.vin, color: col.sig0, w: 1.4 }, { data: d.vout, color: col.live, w: 2.6 }],
+      cursor: re.ph });
+  }
+  $('#reM1').addEventListener('click', function(){ re.mode = 'm1'; reUpdate(); });
+  $('#reB2').addEventListener('click', function(){ re.mode = 'b2'; reUpdate(); });
+  [12, 24, 230].forEach(function(u){ $('#reU' + u).addEventListener('click', function(){ re.U = u; if (u === 230 && re.C > 470){ re.C = 470; $('#reCin').value = 1; } reUpdate(); }); });
+  $('#reCap').addEventListener('change', function(e){ re.cap = e.target.checked; reUpdate(); });
+  $('#reCin').addEventListener('input', function(e){ re.C = Csteps[+e.target.value]; reUpdate(); });
+  $('#reIin').addEventListener('input', function(e){ re.I = +e.target.value / 10; reUpdate(); });
+  $('#rePlay').addEventListener('click', function(){ re.play = !re.play; setPlay($('#rePlay'), re.play); });
+  re.cap = $('#reCap').checked; re.C = Csteps[+$('#reCin').value]; re.I = +$('#reIin').value / 10;
+  setPlay($('#rePlay'), re.play); reUpdate();
+
+  /* ================= WECHSELRICHTER ================= */
+  var inv = { mode: 'pwm', f: 50, play: !reduce, ph: 0, man: { S1: false, S2: false, S3: false, S4: false }, data: null };
+  var inScope = new Scope($('#inScope'));
+  var inParts = {}; document.querySelectorAll('#inSvg [data-p]').forEach(function(el){ inParts[el.getAttribute('data-p')] = el; });
+  var PATH = {
+    plus:  ['b1','bat','b2','P0','s1a','S1','s1b','L1','coil','L2','s4a','S4','s4b','N1','N0'],
+    minus: ['b1','bat','b2','P0','P1','s3a','S3','s3b','L2','coil','L1','s2a','S2','s2b','N0'],
+    fwT:   ['s1a','S1','s1b','P1','s3a','S3','s3b','L1','coil','L2'],
+    fwB:   ['s2a','S2','s2b','N1','s4a','S4','s4b','L1','coil','L2'],
+    scL:   ['b1','bat','b2','P0','s1a','S1','s1b','s2a','S2','s2b','N0'],
+    scR:   ['b1','bat','b2','P0','P1','s3a','S3','s3b','s4a','S4','s4b','N1','N0']
+  };
+  var STATES = [ { sw: [] }, { sw: ['S1','S4'] }, { sw: ['S3','S2'] }, { sw: ['S1','S3'] }, { sw: ['S2','S4'] } ];
+  var PULSES = 20;
+  function stateAt(th){
+    th = th % 1;
+    if (inv.mode === 'rect'){ var dd = 0.02; if (th < dd || (th >= 0.5 && th < 0.5 + dd)) return 0; return th < 0.5 ? 1 : 2; }
+    var m = inv.f / 50, ref = m * Math.sin(TAU * th), fr = (th * PULSES) % 1, c = 1 - Math.abs(2 * fr - 1);
+    if (ref >= 0) return ref > c ? 1 : 3;
+    return -ref > c ? 2 : 4;
+  }
+  function uOf(st){ return st === 1 ? 1 : (st === 2 ? -1 : 0); }
+  function invCompute(){
+    var N = 2000, per = 2, h = 1 / 4000, tau = 0.08, i = 0, th = 0;
+    for (var w = 0; w < 3 * 4000; w++){ i += (uOf(stateAt(th)) - i) / tau * h; th += h; }
+    var u = new Float32Array(N), cur = new Float32Array(N), ref = new Float32Array(N), st = new Uint8Array(N);
+    var sub = Math.round(per / N / h), m = inv.f / 50;
+    th = 0;
+    for (var k = 0; k < N; k++){
+      var s = stateAt(th); st[k] = s; u[k] = uOf(s); ref[k] = inv.mode === 'pwm' ? m * Math.sin(TAU * th) : 0;
+      for (var j = 0; j < sub; j++){ i += (uOf(stateAt(th)) - i) / tau * h; th += h; }
+      cur[k] = i;
+    }
+    inv.data = { u: u, i: cur, ref: ref, st: st };
+  }
+  function setBlades(closed){
+    ['S1','S2','S3','S4'].forEach(function(s){
+      var b = inParts[s].querySelector('.blade'), x = +b.getAttribute('data-x'), y1 = +b.getAttribute('data-y1'), y2 = +b.getAttribute('data-y2');
+      b.setAttribute('d', closed[s] ? ('M' + x + ' ' + y2 + ' L' + (x - 1) + ' ' + (y1 + 1)) : ('M' + x + ' ' + y2 + ' L' + (x - 12) + ' ' + (y1 + 4)));
+    });
+  }
+  function paint(list, cls){ list.forEach(function(p){ inParts[p].classList.add(cls); }); }
+  function arrow(dir, fw){
+    var a = $('#inArrow');
+    a.setAttribute('d', dir > 0 ? 'M234 124 H272 M264 118 L272 124 L264 130' : (dir < 0 ? 'M272 124 H234 M242 118 L234 124 L242 130' : ''));
+    a.classList.toggle('fw', !!fw);
+  }
+  function invShow(st, iNow){
+    Object.keys(inParts).forEach(function(p){ inParts[p].classList.remove('live', 'cap', 'sc'); });
+    var closed = { S1: false, S2: false, S3: false, S4: false };
+    STATES[st].sw.forEach(function(s){ closed[s] = true; });
+    setBlades(closed);
+    var ul = $('#inUL');
+    if (st === 1){ paint(PATH.plus, 'live'); arrow(1); ul.textContent = '+U'; }
+    else if (st === 2){ paint(PATH.minus, 'live'); arrow(-1); ul.textContent = '−U'; }
+    else if (st === 3 || st === 4){ paint(st === 3 ? PATH.fwT : PATH.fwB, 'cap'); arrow(iNow > 0.02 ? 1 : (iNow < -0.02 ? -1 : 0), true); ul.textContent = '0 V'; }
+    else { arrow(0); ul.textContent = 'Totzeit'; }
+  }
+  var stateText = ['Totzeit: Kurz sind alle Schalter offen, damit nie zwei Schalter eines Zweigs gleichzeitig zu sind.',
+    'S1 und S4 zu: +U an der Last, Strom von links nach rechts.',
+    'S3 und S2 zu: −U an der Last, Strom von rechts nach links.',
+    'S1 und S3 zu: Last kurzgeschlossen, 0 V. Der Strom läuft in der Wicklung weiter (Freilauf).',
+    'S2 und S4 zu: Last kurzgeschlossen, 0 V. Der Strom läuft in der Wicklung weiter (Freilauf).'];
+  function invManual(){
+    Object.keys(inParts).forEach(function(p){ inParts[p].classList.remove('live', 'cap', 'sc'); });
+    var s = inv.man; setBlades(s);
+    var shL = s.S1 && s.S2, shR = s.S3 && s.S4, msg = $('#inMsg'), ul = $('#inUL');
+    msg.className = 'msg';
+    if (shL || shR){
+      if (shL) paint(PATH.scL, 'sc'); if (shR) paint(PATH.scR, 'sc');
+      arrow(0); ul.textContent = 'KURZSCHLUSS';
+      msg.className = 'msg bad';
+      msg.textContent = 'Brückenkurzschluss! ' + (shL ? 'S1 und S2' : 'S3 und S4') + ' schließen die Gleichspannung direkt kurz. Das ist derselbe Fehler wie Q1 und Q2 gleichzeitig beim Wendeschütz. Deshalb verriegelt die Steuerung die Schalter eines Zweigs gegeneinander.';
+    } else if (s.S1 && s.S4){ paint(PATH.plus, 'live'); arrow(1); ul.textContent = '+U'; msg.className = 'msg good'; msg.textContent = stateText[1]; }
+    else if (s.S3 && s.S2){ paint(PATH.minus, 'live'); arrow(-1); ul.textContent = '−U'; msg.className = 'msg good'; msg.textContent = stateText[2]; }
+    else if (s.S1 && s.S3){ arrow(0); ul.textContent = '0 V'; msg.textContent = 'S1 und S3 zu: Beide Seiten der Last liegen auf Plus, also 0 V. Diesen Zustand nutzt der Wechselrichter als Freilauf.'; }
+    else if (s.S2 && s.S4){ arrow(0); ul.textContent = '0 V'; msg.textContent = 'S2 und S4 zu: Beide Seiten der Last liegen auf Minus, also 0 V. Diesen Zustand nutzt der Wechselrichter als Freilauf.'; }
+    else { arrow(0); ul.textContent = '0 V'; msg.textContent = 'Kein geschlossener Stromkreis durch die Last, 0 V. Schließ S1 und S4, dann S3 und S2. Und probier, was bei S1 und S2 passiert.'; }
+    document.querySelectorAll('.swbtn').forEach(function(b){ b.setAttribute('aria-pressed', String(!!s[b.getAttribute('data-sw')])); });
+  }
+  function invUpdate(){
+    var man = inv.mode === 'man';
+    $('#inManBox').hidden = !man; $('#inPwmBox').hidden = inv.mode !== 'pwm';
+    $('#inScope').hidden = man; $('#inLegend').hidden = man; $('#inCap').hidden = man; $('#inRO').hidden = man; $('#inPlay').hidden = man;
+    $('#inLegRef').hidden = inv.mode !== 'pwm';
+    ['man','rect','pwm'].forEach(function(m){ $('#inM' + m).setAttribute('aria-pressed', String(inv.mode === m)); });
+    var f = inv.mode === 'pwm' ? inv.f : 50;
+    $('#inFo').textContent = inv.f + ' Hz';
+    $('#inRf').textContent = f + ' Hz';
+    $('#inRU').textContent = inv.mode === 'pwm' ? '≈ ' + fmt(400 * f / 50, 0) + ' V' : 'Rechteck ±U';
+    $('#inRn').textContent = fmt(30 * f, 0) + ' 1/min';
+    if (man){ invManual(); return; }
+    invCompute();
+    var msg = $('#inMsg'); msg.className = 'msg';
+    msg.textContent = inv.mode === 'rect'
+      ? 'Rechteck: Erst S1 und S4, dann S3 und S2. Dazwischen eine kurze Totzeit. Der Strom folgt wegen der Induktivität der Wicklung verzögert.'
+      : 'PWM: Breite Pulse dort, wo der Sinus groß ist. Der Strom in der Wicklung wird fast sinusförmig. Weniger Hertz heißt schmalere Pulse (weniger Spannung) und langsamere Drehzahl.';
+  }
+  function invFrame(dt){
+    if (inv.mode === 'man') return;
+    var Tanim = inv.mode === 'rect' ? 3000 : 5000;
+    if (inv.play) inv.ph = (inv.ph + dt / Tanim) % 2;
+    var d = inv.data, N = d.u.length, k = Math.min(N - 1, Math.floor(inv.ph / 2 * N));
+    invShow(d.st[k], d.i[k]);
+    if (!visible.inv) return;
+    var series = [{ data: d.u, color: col.live, w: 1.6 }, { data: d.i, color: col.new, w: 2.6 }];
+    if (inv.mode === 'pwm') series.splice(1, 0, { data: d.ref, color: col.sig0, w: 1.4, dash: [5, 4] });
+    var per = 1000 / (inv.mode === 'pwm' ? inv.f : 50);
+    inScope.draw({ ymax: 1.25, xdiv: 4, xl: '0 ms', xr: fmt(2 * per, 0) + ' ms',
+      ylab: [[1, '+U'], [0, '0'], [-1, '−U']], series: series, cursor: inv.ph / 2 });
+  }
+  ['man','rect','pwm'].forEach(function(m){ $('#inM' + m).addEventListener('click', function(){ inv.mode = m; invUpdate(); }); });
+  $('#inFin').addEventListener('input', function(e){ inv.f = +e.target.value; invUpdate(); });
+  $('#inPlay').addEventListener('click', function(){ inv.play = !inv.play; setPlay($('#inPlay'), inv.play); });
+  function toggleSw(s){ if (inv.mode !== 'man'){ inv.mode = 'man'; inv.man = { S1: false, S2: false, S3: false, S4: false }; } inv.man[s] = !inv.man[s]; invUpdate(); }
+  document.querySelectorAll('.swbtn').forEach(function(b){ b.addEventListener('click', function(){ toggleSw(b.getAttribute('data-sw')); }); });
+  document.querySelectorAll('#inSvg .hit').forEach(function(r){ r.addEventListener('click', function(){ toggleSw(r.getAttribute('data-sw')); }); });
+  inv.f = +$('#inFin').value;
+  setPlay($('#inPlay'), inv.play); invUpdate();
+
+  /* ================= Schleife ================= */
+  readColors();
+  var last = performance.now(), colorTick = 0;
+  function frame(t){
+    var dt = Math.min(64, Math.max(0, t - last)); last = t;
+    colorTick += dt; if (colorTick > 500){ readColors(); colorTick = 0; }
+    trFrame(dt); reFrame(dt); invFrame(dt);
+    requestAnimationFrame(frame);
+  }
+  trFrame(0); reFrame(0); invFrame(0);
+  requestAnimationFrame(frame);
+})();
+</script>
