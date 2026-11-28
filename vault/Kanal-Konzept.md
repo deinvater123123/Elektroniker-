@@ -1,12 +1,18 @@
 # Kanal-Konzept
 
 ## Idee
-Ein **internationaler Erklär-Kanal** (Sprache: **Englisch**) mit Cartoon-Videos zu vielen Themen.
-**Die Nische ist das Format, nicht das Thema.** Die Zuschauer folgen dem Maskottchen und dem Stil.
+Ein Erklär-Kanal mit Cartoon-Videos zu vielen Themen, **in zwei Sprachen: Deutsch und Englisch** (Entscheidung vom 2026-11-28).
+**Die Nische ist das Format, nicht das Thema.** Die Zuschauer folgen der Hauptfigur und dem Stil.
 Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
 
-Plattformen: TikTok, YouTube Shorts und Instagram Reels (gleiches Video überall).
-Später möglich: dieselben Videos auf Deutsch oder Spanisch als zusätzliche Kanäle.
+## Sprachen und Plattformen
+- Jedes Video entsteht aus **einem Skript in zwei Versionen** (Deutsch + Englisch). Es ändern sich nur Untertitel und Stimme.
+- **TikTok Deutsch = Hauptkanal:** Ein deutsches Konto bekommt beim Start vor allem deutsches Publikum, und es gibt wenig Konkurrenz.
+- **Englisch:** YouTube Shorts (dort zählt der Standort weniger) und optional ein zweites TikTok-Konto.
+- Jedes Video zusätzlich auf Instagram Reels (Reichweite, kein Mehraufwand).
+- Nach 4 Wochen vergleichen und auf die stärkere Version konzentrieren.
+- Kein VPN und keine falsche Länderangabe (Regelverstoß, Auszahlungen können gesperrt werden).
+- Rechnung und Szenarien: [[Finanzplan]]
 
 ## Hauptfigur: Gusto (seit 2026-11-28, Wunsch des Nutzers)
 - Figur mit dem **„Me Gusta“-Meme-Gesicht** (als Vektorgrafik nachgezeichnet): Glubschaugen mit schweren Lidern, große Nase, gespitzte Lippen.

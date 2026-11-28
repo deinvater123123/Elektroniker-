@@ -11,9 +11,12 @@
 - 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
 - 2026-11-28: Start mit den Säulen 1 (Body & Mind), 2 (Science & Space) und 5 (Crime & Court)
 - 2026-11-28: Hauptfigur ist jetzt **Gusto** (Me-Gusta-Gesicht) im **Flat-Cartoon-Stil** (angelehnt an „Willkommen bei den Louds“). Volti bleibt als Alternative.
+- 2026-11-28: **Beide Sprachen:** jedes Video auf Deutsch (TikTok-Hauptkanal) und Englisch (YouTube Shorts, optional zweites TikTok-Konto).
+- 2026-11-28: Ziel-Takt **14 neue Videos pro Woche** (2 pro Tag), jeweils in beiden Sprachen. Rechnung: `vault/Finanzplan.md`.
 
 ## Nächste Schritte
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)
+1. [ ] Generator auf zwei Sprachen umbauen (ein Skript → Video DE + Video EN)
 2. [ ] Kanalname festlegen und Accounts sichern
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs-Stimme einbinden (API-Schlüssel über das sichere Formular)

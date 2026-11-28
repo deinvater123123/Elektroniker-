@@ -7,7 +7,8 @@ Dieses Repository enthält zwei Dinge:
 2. Ein **TikTok-Kanal-Projekt**: Claude erstellt Cartoon-Erklärvideos, mit denen der Nutzer Geld verdienen will (Ziel: 1.000 € netto im Monat)
 
 ## Bevor du am Kanal arbeitest, lies den Vault
-- `vault/Kanal-Konzept.md`: Idee, Maskottchen Volti, Format, Stil-Leitfaden, Regeln
+- `vault/Kanal-Konzept.md`: Idee, Sprachen (Deutsch + Englisch), Hauptfigur Gusto, Format, Stil-Leitfaden, Regeln
+- `vault/Finanzplan.md`: Annahmen, Szenarien (schlecht bis überragend), Skalierung, Steuern; echte Zahlen dort nachtragen
 - `vault/Themensaeulen.md`: die 5 Themensäulen (Body & Mind, Science & Space, Tech & Build, Money, Crime & Court) mit Themenideen und Pflichtregeln für Säule 5
 - `vault/Fortschritt.md`: fertige Videos, Entscheidungen und nächste Schritte. **Nach jedem neuen Video aktualisieren.**
 
