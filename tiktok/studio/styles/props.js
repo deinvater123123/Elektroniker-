@@ -197,6 +197,21 @@ function vhsOverlay(t, k, label) {
   return s;
 }
 
+// ---------- Schlagzeile am Videoanfang: "<THEMA> EXPLAINED" ----------
+function headline(lt, l1, l2, color, out = 2.7) {
+  if (lt > out + 0.4) return '';
+  MC.font = '700 100px Fredoka';
+  const w100 = MC.measureText(l1).width + l1.length * 2, size = Math.min(124, 100 * 940 / w100);
+  const kIn = ease.out(prog(lt, 0, 0.28));
+  const sc1 = lt < 0.28 ? lerp(2.2, 1, kIn) : 1 + 0.05 * Math.exp(-(lt - 0.28) * 6) * Math.sin((lt - 0.28) * 30);
+  const kOut = ease.in(prog(lt, out, 0.35)), y1 = 430, y2 = 548;
+  const g1 = txt(540, y1 + 9, l1, { size, fill: LN, stroke: LN, sw: 18, ls: 2 }) + txt(540, y1, l1, { size, fill: YELLOW, stroke: LN, sw: 16, ls: 2 });
+  MC.font = '700 60px Fredoka';
+  const w2 = MC.measureText(l2).width + l2.length * 6 + 80;
+  const tag = card(540 - w2 / 2, y2 - 46, w2, 92, color, { rx: 46, shadow: 8, sw: 7 }) + txt(540, y2 + 2, l2, { size: 60, fill: '#fff', stroke: LN, sw: 9, ls: 6 });
+  return `<g opacity="${clamp(lt / 0.1) * (1 - kOut)}" transform="translate(0 ${-280 * kOut})">${scaleAt(540, y1, sc1, g1, -3)}${scaleAt(540, y2, popIn(lt, 0.28, 0.4), tag, 3)}</g>`;
+}
+
 // ---------- Comic-Panels & Stempel ----------
 function labelTag(x, y, text, bg = LN, fg = '#FFE16B') {
   MC.font = '700 34px Fredoka';

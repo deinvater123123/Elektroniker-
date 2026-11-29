@@ -15,6 +15,7 @@
 - 2026-11-28: Hauptfigur ist jetzt **Gusto** (Me-Gusta-Gesicht) im **Flat-Cartoon-Stil** (angelehnt an „Willkommen bei den Louds“). Volti bleibt als Alternative.
 - 2026-11-28: **Beide Sprachen:** jedes Video auf Deutsch (TikTok-Hauptkanal) und Englisch (YouTube Shorts, optional zweites TikTok-Konto).
 - 2026-11-28: Ziel-Takt **14 neue Videos pro Woche** (2 pro Tag), jeweils in beiden Sprachen. Rechnung: `vault/Finanzplan.md`.
+- 2026-11-29: Jedes Video beginnt mit der **Schlagzeile „<THEMA> EXPLAINED“** (DE: „… ERKLÄRT“).
 - 2026-11-28: **Story-Format:** 65 s, erstes Wort „You“/„Du“, Du-Perspektive (Zuschauer = Figur), filmischer Stil, Figur macht wortlose Geräusche, ganz kurzer Abo-Aufruf am Ende. Details in `vault/Kanal-Konzept.md`.
 
 ## Nächste Schritte

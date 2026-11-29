@@ -171,7 +171,9 @@ VIDEO({
       dur: 6.0, capT: [0.15, 1.9, 4.3],
       cap: tr(["You crawl into bed...", "...after the longest day of your life.", "It's *11:47 PM.*"],
               ["Du kriechst ins Bett...", "...nach dem längsten Tag deines Lebens.", "Es ist *23:47 Uhr.*"]),
-      sfx: [['vox', 1.0, 'sigh', 0.55], ['thud', 1.62, 0.3], ['whoosh', 1.8, 0.18, 0.5], ['ticktock', 2.9, 3.1, 0.07, 1.0], ['blip', 4.4, 0.05]],
+      sfx: [['boom', 0, 0.3], ['whoosh', 0, 0.25, 0.3], ['pop', 0.28, 0.3], ['vox', 1.0, 'sigh', 0.55], ['thud', 1.62, 0.3], ['whoosh', 1.8, 0.18, 0.5],
+        ['whoosh', 2.7, 0.2, 0.35], ['ticktock', 2.9, 3.1, 0.07, 1.0], ['blip', 4.4, 0.05]],
+      fx(lt) { return headline(lt, tr('HYPNIC JERK', 'EINSCHLAFZUCKUNG'), tr('EXPLAINED', 'ERKLÄRT'), P.color); },
       camera(lt) {
         if (lt < 2.4) { const k = ease.inOut(prog(lt, 0.9, 1.3)); return { x: lerp(680, 520, k), y: lerp(860, 880, k), z: lerp(1.55, 1.35, k) }; }
         const k = ease.inOut(prog(lt, 2.5, 1.3));

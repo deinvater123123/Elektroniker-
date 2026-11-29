@@ -30,7 +30,8 @@ Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
 
 ## Format jedes Videos: Story-Format (seit 2026-11-28)
 - **Länge: 1:05 Minuten (65 s).** Damit ist das Video länger als 1 Minute und zählt fürs Creator Rewards Program.
-- **Das erste Wort ist „You“**, in der deutschen Version „Du“.
+- **Schlagzeile am Anfang:** „<THEMA> EXPLAINED“, deutsch „<THEMA> ERKLÄRT“ (z. B. „HYPNIC JERK – EXPLAINED“). Sie knallt in den ersten 0,3 s rein, bleibt ca. 3 s stehen und fliegt dann raus; die Geschichte läuft dabei schon. Funktion: `headline()` in `tiktok/studio/styles/props.js`.
+- **Das erste gesprochene Wort ist „You“**, in der deutschen Version „Du“.
 - **Du-Perspektive:** Der Zuschauer schlüpft in die Haut der Figur. Ein personal-auktorialer Erzähler spricht ihn direkt als die Figur an und erzählt das Thema anhand ihres Lebens.
   Beispiel: „You crawl into bed after the longest day of your life…“
 - **Ablauf:**
