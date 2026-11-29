@@ -318,7 +318,11 @@ function reverb(inp, wet = 0.2) {
   return out;
 }
 
-function renderAudio(events, total) {
+// Lautstärke-Balance: Soundeffekte, Figurengeräusche, Musik und Gesamtpegel (pro Video über SPEC.mix änderbar)
+const MIX_DEFAULT = { sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85 };
+
+function renderAudio(events, total, mixOpt = null) {
+  const MX = { ...MIX_DEFAULT, ...(mixOpt || {}) };
   const N = Math.ceil(total * SR), sfx = new Float32Array(N), vox = new Float32Array(N), mus = new Float32Array(N);
   for (const ev of events) {
     if (ev.type === 'vox') voxEvent(vox, ev.t, ...ev.args);
@@ -334,7 +338,8 @@ function renderAudio(events, total) {
   smp.sort((a, b) => a - b);
   const p997 = smp[Math.floor(smp.length * 0.997)] || peak;
   const g = Math.min(0.8 / Math.max(p997, 1e-6), 3 / Math.max(peak, 1e-6)), sc = Math.tanh(1.2);
-  for (let i = 0; i < N; i++) mix[i] = 0.95 * Math.tanh(1.2 * mix[i] * g) / sc;
+  // Referenzpegel aus der ungewichteten Mischung, dann Busse einzeln absenken
+  for (let i = 0; i < N; i++) mix[i] = 0.95 * Math.tanh(1.2 * (sfx[i] * MX.sfx + v[i] * MX.vox + m[i] * MX.music) * g * MX.master) / sc;
   return mix;
 }
 

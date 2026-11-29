@@ -43,7 +43,7 @@ Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
   6. **Ganz kurzer Abo-Aufruf** am Ende: „Follow for more.“ bzw. „Folgen für mehr.“
 - **Spannend und filmisch:** Kamerafahrten, Zooms, Licht-Stimmungen, Kinobalken, Comic-Effekte („BAM!“), Rückblenden, Comic-Panels
 - **Die Figur macht Geräusche wie ein Schauspieler, aber keine echten Wörter:** Seufzen, Gähnen, Schnarchen, Schreien, Keuchen, „Huh?!“, „Hm?“, „Mmm“, „Puh“, „Ooh“
-- **Tonspur:** Erzählerstimme (ElevenLabs), Figurengeräusche, Soundeffekte und leise Filmmusik
+- **Tonspur:** Erzählerstimme (ElevenLabs), Figurengeräusche, Soundeffekte und leise Filmmusik. Soundeffekte und Figurengeräusche bewusst **etwas leiser** (Standard in `tiktok/studio/sfx.js` → `MIX_DEFAULT`, pro Video über `mix: { sfx, vox, music, master }` anpassbar)
 - Der Erzählertext steht als Untertitel im Video und als Skript mit Zeitmarken in `tiktok/scripts/` (zum Einsprechen)
 
 Titel fürs Posting:

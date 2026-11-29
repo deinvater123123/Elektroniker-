@@ -38,7 +38,7 @@ async function openPage(browser, lang) {
 async function renderLang(browser, lang) {
   const suffix = lang ? `_${lang}` : '';
   const page = await openPage(browser, lang);
-  const info = await page.evaluate(() => ({ total: SPEC.total, sfx: SPEC.sfxEvents, script: narrationScript() }));
+  const info = await page.evaluate(() => ({ total: SPEC.total, sfx: SPEC.sfxEvents, mix: SPEC.mix || null, script: narrationScript() }));
   fs.mkdirSync(OUT_DIR, { recursive: true });
 
   if (frameTimes) {
@@ -58,7 +58,7 @@ async function renderLang(browser, lang) {
     fs.writeFileSync(path.join(SCRIPT_DIR, `${name}${suffix}.txt`), info.script + '\n');
   }
   const wav = path.join(OUT_DIR, `${name}${suffix}.wav`);
-  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total)));
+  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total, info.mix)));
   const outFile = path.join(VIDEO_DIR, `${name}${suffix}.mp4`);
   if (process.argv.includes('--audio-only')) {   // nur Tonspur neu erzeugen, Bild bleibt
     const tmp = outFile.replace(/\.mp4$/, '.tmp.mp4');
