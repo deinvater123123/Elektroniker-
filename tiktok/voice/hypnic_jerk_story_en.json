@@ -1,0 +1,472 @@
+{
+ "source": "hypnic_jerk_story_en.mp3",
+ "total": 65.0,
+ "sceneDur": [
+  7.315,
+  6.693,
+  2.665,
+  3.548,
+  3.698,
+  4.441,
+  6.305,
+  4.005,
+  4.568,
+  4.625,
+  8.321,
+  6.515,
+  2.3
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": -0.02,
+   "end": 6.74,
+   "dst": 0.28
+  },
+  {
+   "scene": 1,
+   "src": 6.85,
+   "end": 13.13,
+   "dst": 7.415
+  },
+  {
+   "scene": 2,
+   "src": 13.54,
+   "end": 15.83,
+   "dst": 14.108
+  },
+  {
+   "scene": 3,
+   "src": 15.84,
+   "end": 18.68,
+   "dst": 16.842
+  },
+  {
+   "scene": 4,
+   "src": 19.47,
+   "end": 22.78,
+   "dst": 20.071
+  },
+  {
+   "scene": 5,
+   "src": 22.79,
+   "end": 26.41,
+   "dst": 24.089
+  },
+  {
+   "scene": 6,
+   "src": 26.381,
+   "end": 32.06,
+   "dst": 28.561
+  },
+  {
+   "scene": 7,
+   "src": 32.031,
+   "end": 35.39,
+   "dst": 34.866
+  },
+  {
+   "scene": 8,
+   "src": 35.359,
+   "end": 39.16,
+   "dst": 38.89
+  },
+  {
+   "scene": 9,
+   "src": 39.125,
+   "end": 43.11,
+   "dst": 43.453
+  },
+  {
+   "scene": 10,
+   "src": 43.131,
+   "end": 50.79,
+   "dst": 48.025
+  },
+  {
+   "scene": 11,
+   "src": 50.772,
+   "end": 56.67,
+   "dst": 56.377
+  },
+  {
+   "scene": 12,
+   "src": 56.658,
+   "end": 57.887,
+   "dst": 62.887
+  }
+ ],
+ "captions": [
+  {
+   "text": "You crawl into bed...",
+   "start": 0.3,
+   "words": [
+    0.3,
+    0.48,
+    0.89,
+    1.07
+   ],
+   "end": 1.47
+  },
+  {
+   "text": "...after the longest day of your life.",
+   "start": 1.49,
+   "words": [
+    1.49,
+    2.81,
+    2.91,
+    3.64,
+    3.84,
+    3.95,
+    4.08
+   ],
+   "end": 5.13
+  },
+  {
+   "text": "It's *11:47 PM.*",
+   "start": 5.15,
+   "words": [
+    5.15,
+    5.29,
+    6.4
+   ],
+   "end": 7.59
+  },
+  {
+   "text": "Tomorrow is your *big exam.*",
+   "start": 7.615,
+   "words": [
+    7.615,
+    8.155,
+    8.255,
+    8.355,
+    8.625
+   ],
+   "end": 9.525
+  },
+  {
+   "text": "You need this sleep...",
+   "start": 9.545,
+   "words": [
+    9.545,
+    9.665,
+    10.135,
+    10.305
+   ],
+   "end": 11.735
+  },
+  {
+   "text": "Your eyes finally close...",
+   "start": 11.755,
+   "words": [
+    11.755,
+    11.995,
+    12.415,
+    12.955
+   ],
+   "end": 14.245
+  },
+  {
+   "text": "...and then the *floor disappears.*",
+   "start": 14.308,
+   "words": [
+    14.308,
+    14.468,
+    15.008,
+    15.108,
+    15.568
+   ],
+   "end": 16.948
+  },
+  {
+   "text": "You're *falling.*",
+   "start": 16.973,
+   "words": [
+    16.973,
+    17.133
+   ],
+   "end": 17.953
+  },
+  {
+   "text": "Faster.",
+   "start": 17.973,
+   "words": [
+    17.973
+   ],
+   "end": 18.633
+  },
+  {
+   "text": "And *FASTER!*",
+   "start": 18.653,
+   "words": [
+    18.653,
+    18.813
+   ],
+   "end": 20.233
+  },
+  {
+   "text": "*BAM!*",
+   "start": 20.271,
+   "words": [
+    20.271
+   ],
+   "end": 21.021
+  },
+  {
+   "text": "You jolt awake.",
+   "start": 21.041,
+   "words": [
+    21.041,
+    21.171,
+    21.511
+   ],
+   "end": 22.141
+  },
+  {
+   "text": "Your heart is *racing.*",
+   "start": 22.161,
+   "words": [
+    22.161,
+    22.271,
+    22.581,
+    22.711
+   ],
+   "end": 23.931
+  },
+  {
+   "text": "What *was* that?!",
+   "start": 24.219,
+   "words": [
+    24.219,
+    24.369,
+    24.539
+   ],
+   "end": 25.309
+  },
+  {
+   "text": "It has a name: the *hypnic jerk.*",
+   "start": 25.329,
+   "words": [
+    25.329,
+    25.459,
+    25.689,
+    25.739,
+    26.419,
+    26.529,
+    27.019
+   ],
+   "end": 28.259
+  },
+  {
+   "text": "Here's what happened *inside your head.*",
+   "start": 28.66,
+   "words": [
+    28.66,
+    28.94,
+    29.07,
+    29.45,
+    29.96,
+    30.09
+   ],
+   "end": 30.68
+  },
+  {
+   "text": "As you drift off, your *muscles relax*...",
+   "start": 30.7,
+   "words": [
+    30.7,
+    30.86,
+    30.96,
+    31.31,
+    31.71,
+    31.84,
+    32.31
+   ],
+   "end": 33.16
+  },
+  {
+   "text": "...really fast.",
+   "start": 33.18,
+   "words": [
+    33.18,
+    33.55
+   ],
+   "end": 34.79
+  },
+  {
+   "text": "One theory: your brain *misreads* that...",
+   "start": 34.965,
+   "words": [
+    34.965,
+    35.215,
+    35.785,
+    35.935,
+    36.315,
+    36.975
+   ],
+   "end": 37.245
+  },
+  {
+   "text": "...as *FALLING!*",
+   "start": 37.265,
+   "words": [
+    37.265,
+    37.645
+   ],
+   "end": 38.795
+  },
+  {
+   "text": "So it slams the *emergency button*...",
+   "start": 38.971,
+   "words": [
+    38.971,
+    39.151,
+    39.231,
+    39.741,
+    39.831,
+    40.341
+   ],
+   "end": 40.661
+  },
+  {
+   "text": "...and jolts every muscle *awake!*",
+   "start": 40.681,
+   "words": [
+    40.681,
+    40.971,
+    41.381,
+    41.761,
+    42.141
+   ],
+   "end": 43.251
+  },
+  {
+   "text": "And you're *not alone:*",
+   "start": 43.539,
+   "words": [
+    43.539,
+    43.749,
+    43.889,
+    44.079
+   ],
+   "end": 44.739
+  },
+  {
+   "text": "up to *70%* of people get these jolts.",
+   "start": 44.759,
+   "words": [
+    44.759,
+    44.879,
+    44.989,
+    45.969,
+    46.049,
+    46.399,
+    46.649,
+    46.879
+   ],
+   "end": 47.989
+  },
+  {
+   "text": "Now think about *your day:*",
+   "start": 48.164,
+   "words": [
+    48.164,
+    48.344,
+    48.564,
+    48.794,
+    48.934
+   ],
+   "end": 49.544
+  },
+  {
+   "text": "*Three coffees.*",
+   "start": 49.564,
+   "words": [
+    49.564,
+    49.894
+   ],
+   "end": 50.644
+  },
+  {
+   "text": "*Exam stress.*",
+   "start": 50.664,
+   "words": [
+    50.664,
+    51.174
+   ],
+   "end": 51.664
+  },
+  {
+   "text": "*Four hours* of sleep last night.",
+   "start": 51.684,
+   "words": [
+    51.684,
+    52.164,
+    52.464,
+    52.544,
+    52.884,
+    53.174
+   ],
+   "end": 53.684
+  },
+  {
+   "text": "All of that makes them *more likely.*",
+   "start": 53.704,
+   "words": [
+    53.704,
+    53.944,
+    54.044,
+    54.344,
+    54.624,
+    54.774,
+    55.034
+   ],
+   "end": 56.234
+  },
+  {
+   "text": "Good news: it's *harmless.*",
+   "start": 56.485,
+   "words": [
+    56.485,
+    56.665,
+    57.215,
+    57.435
+   ],
+   "end": 58.685
+  },
+  {
+   "text": "You take a deep breath...",
+   "start": 58.875,
+   "words": [
+    58.875,
+    59.025,
+    59.235,
+    59.295,
+    59.595
+   ],
+   "end": 60.435
+  },
+  {
+   "text": "...and this time, you *sleep.*",
+   "start": 60.455,
+   "words": [
+    60.455,
+    60.625,
+    60.825,
+    61.505,
+    61.615
+   ],
+   "end": 62.825
+  },
+  {
+   "text": "*Follow* for more.",
+   "start": 63.0,
+   "words": [
+    63.0,
+    63.4,
+    63.55
+   ],
+   "end": 64.98
+  }
+ ]
+}

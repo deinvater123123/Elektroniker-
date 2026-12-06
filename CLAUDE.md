@@ -18,4 +18,5 @@ Dieses Repository enthält zwei Dinge:
 - Zwei Sprachen: `node tiktok/studio/render.js <name> --lang en,de` (Sprechertexte landen in `tiktok/scripts/`)
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4` (Chromium via Playwright, ffmpeg)
 - Testbilder: `node tiktok/studio/render.js <name> --frames 1.5,6,12` → PNGs in `tiktok/studio/out/`
-- Keine Text-zu-Sprache in dieser Umgebung; die Stimme kommt später von ElevenLabs (API-Schlüssel nur über das sichere Formular, nie im Chat)
+- **Erzählerstimme:** Der Nutzer erzeugt sie auf der ElevenLabs-Website (Voice-ID `zfc8CJQpe8Kqyl0vvCzo`) und lädt die MP3 hoch. Einbauen mit `bash tiktok/studio/add_voice.sh <video> <lang> <mp3> 65` (Wortzeiten offline per PocketSphinx, nur Englisch; vorher `pip install pocketsphinx`)
+- Kein ElevenLabs-API-Schlüssel hinterlegt (das Formular wurde abgelehnt; nicht erneut anfragen). Schlüssel nie im Chat

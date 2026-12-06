@@ -83,6 +83,8 @@ Titel fürs Posting:
 - **Vorlage für neue Videos (Story-Format):** `tiktok/studio/videos/hypnic_jerk_story.js`
 - Rendern in beiden Sprachen: `node tiktok/studio/render.js <name> --lang en,de` → `tiktok/videos/<name>_en.mp4` + `_de.mp4` und Sprechertexte in `tiktok/scripts/`
 - Nur Ton neu erzeugen: zusätzlich `--audio-only`
+- **Erzählerstimme einbauen:** `bash tiktok/studio/add_voice.sh <video> en <stimme.mp3> 65`. Ein Programm ermittelt die Wortzeiten (offline, PocketSphinx, Englisch) und passt Szenenlängen und Untertitel an die Stimme an; die Musik duckt sich unter die Stimme. Die Dateien liegen in `tiktok/voice/`.
+- ElevenLabs-Stimme: „Lucan Rook – Energetic Male“, Voice-ID `zfc8CJQpe8Kqyl0vvCzo`
 - Kulissen und Effekte: `tiktok/studio/styles/props.js`; Figurengeräusche und Musik: `tiktok/studio/sfx.js`
 - Neues Video = neue Datei in `tiktok/studio/videos/` mit Szenen, Untertiteln und Sounds
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4`

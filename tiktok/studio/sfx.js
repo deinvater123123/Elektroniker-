@@ -321,7 +321,7 @@ function reverb(inp, wet = 0.2) {
 // Lautstärke-Balance: Soundeffekte, Figurengeräusche, Musik und Gesamtpegel (pro Video über SPEC.mix änderbar)
 const MIX_DEFAULT = { sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85 };
 
-function renderAudio(events, total, mixOpt = null) {
+function renderAudio(events, total, mixOpt = null, narr = null) {
   const MX = { ...MIX_DEFAULT, ...(mixOpt || {}) };
   const N = Math.ceil(total * SR), sfx = new Float32Array(N), vox = new Float32Array(N), mus = new Float32Array(N);
   for (const ev of events) {
@@ -339,7 +339,25 @@ function renderAudio(events, total, mixOpt = null) {
   const p997 = smp[Math.floor(smp.length * 0.997)] || peak;
   const g = Math.min(0.8 / Math.max(p997, 1e-6), 3 / Math.max(peak, 1e-6)), sc = Math.tanh(1.2);
   // Referenzpegel aus der ungewichteten Mischung, dann Busse einzeln absenken
-  for (let i = 0; i < N; i++) mix[i] = 0.95 * Math.tanh(1.2 * (sfx[i] * MX.sfx + v[i] * MX.vox + m[i] * MX.music) * g * MX.master) / sc;
+  if (!narr) {
+    for (let i = 0; i < N; i++) mix[i] = 0.95 * Math.tanh(1.2 * (sfx[i] * MX.sfx + v[i] * MX.vox + m[i] * MX.music) * g * MX.master) / sc;
+    return mix;
+  }
+  // Mit Erzählerstimme: Hüllkurve der Stimme -> Musik, Effekte und Figurengeräusche ducken sich
+  const env = new Float32Array(N), att = 1 - Math.exp(-1 / (0.012 * SR)), rel = 1 - Math.exp(-1 / (0.4 * SR));
+  let e = 0;
+  for (let i = 0; i < N; i++) { const a = Math.abs(narr[i] || 0); e += (a > e ? att : rel) * (a - e); env[i] = e; }
+  const es = []; for (let i = 0; i < N; i += 32) if (env[i] > 1e-4) es.push(env[i]);
+  es.sort((x, y) => x - y);
+  const eref = es[Math.floor(es.length * 0.5)] || 1;
+  const ns = []; for (let i = 0; i < N; i += 16) { const a = Math.abs(narr[i] || 0); if (a > 1e-4) ns.push(a); }
+  ns.sort((x, y) => x - y);
+  const gn = 0.62 / (ns[Math.floor(ns.length * 0.997)] || 1);   // Stimme: lautestes Element
+  for (let i = 0; i < N; i++) {
+    const dk = Math.min(1, env[i] / eref);                         // 0 = keine Sprache, 1 = Sprache
+    const bg = (sfx[i] * MX.sfx * (1 - 0.45 * dk) + v[i] * MX.vox * (1 - 0.5 * dk) + m[i] * MX.music * (1 - 0.6 * dk)) * g * MX.master * 0.8;
+    mix[i] = 0.95 * Math.tanh(1.2 * (bg + (narr[i] || 0) * gn)) / sc;
+  }
   return mix;
 }
 

@@ -3,7 +3,7 @@
 //   node tiktok/studio/render.js <video> --lang en,de         -> tiktok/videos/<video>_en.mp4 + _de.mp4 (+ Sprechertexte)
 //   node tiktok/studio/render.js <video> --frames 1,5.5 [--lang de]  -> Testbilder in tiktok/studio/out/
 const { chromium } = require('playwright');
-const { spawn } = require('child_process');
+const { spawn, execFileSync } = require('child_process');
 const fs = require('fs');
 const path = require('path');
 const { renderAudio, wavBuffer } = require('./sfx');
@@ -18,12 +18,30 @@ const ROOT = __dirname;
 const OUT_DIR = path.join(ROOT, 'out');
 const VIDEO_DIR = path.join(ROOT, '..', 'videos');
 const SCRIPT_DIR = path.join(ROOT, '..', 'scripts');
+const VOICE_DIR = path.join(ROOT, '..', 'voice');
+// Erzählerstimme: tiktok/voice/<name>_<lang>.json (Wortzeiten + Segmente) und die Audiodatei aus "source"
+function loadNarration(lang) {
+  const f = path.join(VOICE_DIR, `${name}${lang ? '_' + lang : ''}.json`);
+  return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null;
+}
+function narrationTrack(N, total, SR = 44100) {
+  const pcm = execFileSync('ffmpeg', ['-loglevel', 'error', '-i', path.join(VOICE_DIR, N.source), '-af', 'dynaudnorm=f=200:g=11:p=0.92:m=8', '-ac', '1', '-ar', String(SR), '-f', 'f32le', '-'], { maxBuffer: 1 << 30 });
+  const src = new Float32Array(pcm.buffer, pcm.byteOffset, pcm.length / 4), out = new Float32Array(Math.ceil(total * SR)), fade = Math.round(0.006 * SR);
+  for (const sg of N.segments) {
+    const a = Math.round(sg.src * SR), b = Math.min(src.length, Math.round(sg.end * SR)), d = Math.round(sg.dst * SR);
+    for (let i = a; i < b; i++) {
+      const k = d + i - a; if (k < 0 || k >= out.length) continue;
+      out[k] += src[i] * Math.min(1, (i - a) / fade, (b - i) / fade);
+    }
+  }
+  return out;
+}
 
 async function openPage(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('Page error:', e.message); process.exitCode = 1; });
   await page.goto('file://' + path.join(ROOT, 'page.html'));
-  await page.evaluate(l => { window.LANG = l || 'en'; }, lang);
+  await page.evaluate(([l, n]) => { window.LANG = l || 'en'; window.NARRATION = n; }, [lang, loadNarration(lang)]);
   const font = w => fs.readFileSync(path.join(ROOT, 'fonts', `fredoka-latin-${w}-normal.woff2`)).toString('base64');
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
@@ -58,7 +76,9 @@ async function renderLang(browser, lang) {
     fs.writeFileSync(path.join(SCRIPT_DIR, `${name}${suffix}.txt`), info.script + '\n');
   }
   const wav = path.join(OUT_DIR, `${name}${suffix}.wav`);
-  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total, info.mix)));
+  const N = loadNarration(lang);
+  if (N) console.log('Erzählerstimme:', N.source, `${N.captions.length} Untertitel`);
+  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total, info.mix, N ? narrationTrack(N, info.total) : null)));
   const outFile = path.join(VIDEO_DIR, `${name}${suffix}.mp4`);
   if (process.argv.includes('--audio-only')) {   // nur Tonspur neu erzeugen, Bild bleibt
     const tmp = outFile.replace(/\.mp4$/, '.tmp.mp4');

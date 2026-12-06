@@ -499,17 +499,56 @@ function irisLayer(t, P) {
 
 // ---------- Video-Steuerung ----------
 let SPEC = null;
+// Soundeffekte, deren erstes Argument eine Dauer ist (werden bei angepassten Szenenlängen mitskaliert)
+const DUR_ARG0 = ['wind', 'alarm', 'whistle', 'down', 'riser', 'crumble', 'rewind', 'ticks', 'ticktock', 'crickets', 'pad', 'drone'];
 function VIDEO(spec) {
   SPEC = spec;
+  const N = window.NARRATION;
+  let remap = t => t, localK = () => 1;
+  if (N && N.sceneDur && N.sceneDur.length === spec.scenes.length) {
+    // Szenenlängen nach der Erzählerstimme: Animationen jeder Szene werden zeitlich gestreckt/gestaucht
+    let a = 0, b = 0;
+    const orig = spec.scenes.map(s => { const o = { start: a, dur: s.dur }; a += s.dur; return o; });
+    spec.scenes.forEach((s, i) => { s.k = s.dur / N.sceneDur[i]; s.dur = N.sceneDur[i]; });
+    const neu = spec.scenes.map(s => { const o = { start: b, dur: s.dur }; b += s.dur; return o; });
+    const idx = t => { for (let j = 0; j < orig.length; j++) if (t < orig[j].start + orig[j].dur) return j; return orig.length - 1; };
+    remap = t => { const i = idx(t); return neu[i].start + (t - orig[i].start) * neu[i].dur / orig[i].dur; };
+    localK = t => spec.scenes[idx(t)].k;
+    for (const s of spec.scenes) {
+      const k = s.k;
+      for (const fn of ['draw', 'camera', 'fx']) if (s[fn]) { const f = s[fn]; s[fn] = (lt, t, sc) => f.call(s, lt * k, t, sc); }
+      if (s.shake) s.shake = s.shake.map(([x, d, amp]) => [x / k, d / k, amp]);
+      if (s.capT) s.capT = s.capT.map(x => x / k);
+    }
+  }
+  const scaleArgs = (type, args, k) => {
+    const a = args.slice();
+    if (k !== 1 && DUR_ARG0.includes(type) && typeof a[0] === 'number') a[0] /= k;
+    if (k !== 1 && type === 'bass' && a[1] > 1) a[1] /= k;
+    return a;
+  };
   let acc = 0;
   spec.sfxEvents = [];
   for (const sc of spec.scenes) {
     sc.start = acc; acc += sc.dur;
+    const k = sc.k || 1;
     if (sc.trans === 'iris' && sc.start > 0) spec.sfxEvents.push({ type: 'whoosh', t: sc.start - 0.24, args: [] });
-    for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + at, args });
+    for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + at / k, args: scaleArgs(type, args, k) });
   }
-  for (const [type, at, ...args] of (spec.globalSfx || [])) spec.sfxEvents.push({ type, t: at, args });
+  for (const [type, at, ...args] of (spec.globalSfx || [])) spec.sfxEvents.push({ type, t: remap(at), args: scaleArgs(type, args, localK(at)) });
   spec.total = Math.round(acc * 1000) / 1000;
+}
+
+// Untertitel nach echten Wortzeiten der Erzählerstimme (window.NARRATION.captions)
+function captionLayerNarr(t, P) {
+  const C = window.NARRATION.captions;
+  let i = -1;
+  for (let j = 0; j < C.length; j++) if (t >= C[j].start - 0.06) i = j;
+  if (i < 0 || t > C[i].end) return '';
+  const c = C[i];
+  let active = 0;
+  c.words.forEach((w, k) => { if (t >= w - 0.04) active = k; });
+  return captionSVG(c.text, prog(t - (c.start - 0.06), 0, 0.22), active, P);
 }
 
 // Sprechertext mit Zeitmarken (für ElevenLabs)
@@ -542,7 +581,7 @@ window.renderFrame = function (t) {
   let svg = DEFS;
   svg += `<g transform="translate(${540 + shx} ${960 + shy}) rotate(${r}) scale(${z}) translate(${-cx} ${-cy})">${sc.draw(lt, t, sc)}</g>`;
   if (sc.fx) svg += sc.fx(lt, t, sc);
-  svg += captionLayer(sc, lt, P);
+  svg += window.NARRATION && window.NARRATION.captions ? captionLayerNarr(t, P) : captionLayer(sc, lt, P);
   svg += irisLayer(t, P);
   svg += pillHeader(P);
   document.getElementById('stage').innerHTML = svg;

@@ -1,33 +1,33 @@
-[0:00.1] You crawl into bed...
-[0:01.9] ...after the longest day of your life.
-[0:04.3] It's 11:47 PM.
-[0:06.1] Tomorrow is your big exam.
-[0:07.5] You need this sleep...
-[0:09.0] Your eyes finally close...
-[0:10.6] ...and then the floor disappears.
-[0:12.8] You're falling.
-[0:14.4] Faster.
-[0:15.5] And FASTER!
-[0:17.0] BAM!
-[0:17.9] You jolt awake.
-[0:19.2] Your heart is racing.
-[0:21.1] What was that?!
-[0:22.6] It has a name: the hypnic jerk.
-[0:25.6] Here's what happened inside your head.
-[0:27.4] As you drift off, your muscles relax...
-[0:29.7] ...really fast.
-[0:31.1] One theory: your brain misreads that...
-[0:33.7] ...as FALLING!
-[0:36.1] So it slams the emergency button...
-[0:38.4] ...and jolts every muscle awake!
-[0:41.6] And you're not alone:
-[0:43.1] up to 70% of people get these jolts.
-[0:46.6] Now think about your day:
-[0:48.0] Three coffees.
-[0:49.5] Exam stress.
-[0:51.0] Four hours of sleep last night.
-[0:53.0] All of that makes them more likely.
-[0:55.6] Good news: it's harmless.
-[0:57.3] You take a deep breath...
-[0:59.3] ...and this time, you sleep.
-[1:01.7] Follow for more.
+[0:00.2] You crawl into bed...
+[0:02.3] ...after the longest day of your life.
+[0:05.2] It's 11:47 PM.
+[0:07.5] Tomorrow is your big exam.
+[0:09.6] You need this sleep...
+[0:11.8] Your eyes finally close...
+[0:14.1] ...and then the floor disappears.
+[0:16.8] You're falling.
+[0:18.1] Faster.
+[0:19.0] And FASTER!
+[0:20.2] BAM!
+[0:21.1] You jolt awake.
+[0:22.3] Your heart is racing.
+[0:24.1] What was that?!
+[0:25.5] It has a name: the hypnic jerk.
+[0:28.5] Here's what happened inside your head.
+[0:30.5] As you drift off, your muscles relax...
+[0:33.2] ...really fast.
+[0:34.7] One theory: your brain misreads that...
+[0:36.8] ...as FALLING!
+[0:38.8] So it slams the emergency button...
+[0:40.7] ...and jolts every muscle awake!
+[0:43.3] And you're not alone:
+[0:44.7] up to 70% of people get these jolts.
+[0:48.0] Now think about your day:
+[0:49.2] Three coffees.
+[0:50.6] Exam stress.
+[0:52.0] Four hours of sleep last night.
+[0:53.9] All of that makes them more likely.
+[0:56.3] Good news: it's harmless.
+[0:58.1] You take a deep breath...
+[1:00.3] ...and this time, you sleep.
+[1:02.8] Follow for more.

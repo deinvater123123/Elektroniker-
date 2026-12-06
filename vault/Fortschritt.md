@@ -6,7 +6,7 @@
 | 2026-11-27 | Wie funktioniert ein FI-Schalter? (`tiktok/videos/fi_schalter.mp4`) | 3 Tech & Bau | DE | Probe, alter Stil | Fachwissen |
 | 2026-11-28 | Why do you jolt awake when falling asleep? (`tiktok/videos/hypnic_jerk.mp4`) | 1 Body & Mind | EN | Probe für den Grafikstil (34,8 s, nur Soundeffekte, noch ohne Stimme) | Sleep Foundation: sleepfoundation.org/sleep-disorders/hypnic-jerks (bis zu 70 %; Auslöser Koffein, Stress, Schlafmangel; Ursache nicht sicher geklärt) |
 | 2026-11-28 | Gleiches Thema, neuer Look (`tiktok/videos/hypnic_jerk_gusto.mp4`) | 1 Body & Mind | EN | **Aktueller Stil:** Gusto + Flat-Cartoon (34,8 s, noch ohne Stimme) | wie oben |
-| 2026-11-28 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | **Aktuelles Format:** 65 s, Figurengeräusche, Filmmusik; Erzählerstimme fehlt noch (Skript: `tiktok/scripts/hypnic_jerk_story_en.txt`) | wie oben |
+| 2026-12-06 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Stimme „Lucan Rook – Energetic Male“, Voice-ID `zfc8CJQpe8Kqyl0vvCzo`), Untertitel wortgenau, Szenen an die Stimme angepasst, 65 s | wie oben |
 | 2026-11-28 | **Story-Format:** „Du kriechst ins Bett…“ (`tiktok/videos/hypnic_jerk_story_de.mp4`) | 1 Körper & Psyche | DE | wie EN (Skript: `tiktok/scripts/hypnic_jerk_story_de.txt`) | wie oben |
 
 ## Entscheidungen
@@ -22,7 +22,8 @@
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)
 1. [x] Generator auf zwei Sprachen umbauen (`--lang en,de`)
 1. [x] Hypnic Jerk im Story-Format (65 s, DE + EN, Figurengeräusche, Filmmusik)
-1. [ ] Erzählerstimme mit ElevenLabs einsprechen und Untertitel-Timing daran anpassen
+1. [x] Erzählerstimme EN eingebaut (ElevenLabs-MP3, wortgenaue Untertitel)
+1. [ ] Erzählerstimme DE: ElevenLabs-MP3 mit dem deutschen Text erzeugen und hochladen
 2. [ ] Kanalname festlegen und Accounts sichern
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs-Stimme einbinden (API-Schlüssel über das sichere Formular)
