@@ -12,11 +12,13 @@ Dieses Repository enthält zwei Dinge:
 - `vault/Kanal-Konzept.md`: Idee, Sprachen (Deutsch + Englisch), Hauptfigur Gusto, Format, Stil-Leitfaden, Regeln
 - `vault/Finanzplan.md`: Annahmen, Szenarien (schlecht bis überragend), Skalierung, Steuern; echte Zahlen dort nachtragen
 - `vault/Themensaeulen.md`: die 5 Themensäulen (Body & Mind, Science & Space, Tech & Build, Money, Crime & Court) mit Themenideen und Pflichtregeln für Säule 5
+- `vault/Opp-Vorlage.md`: Vorlage für die Reihe „Your opp is a …“ (Config statt neu bauen, Beat-Plan, Ablauf)
 - `vault/Fortschritt.md`: fertige Videos, Entscheidungen und nächste Schritte. **Nach jedem neuen Video aktualisieren.**
 
 ## Video-Generator
 - `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
 - **Aktueller Stil:** Hauptfigur Gusto (Me-Gusta-Gesicht) im Flat-Cartoon-Stil (`tiktok/studio/styles/flat.js`, `props.js`); **Vorlage Story-Format:** `tiktok/studio/videos/hypnic_jerk_story.js`
+- **Opp-Vorlage:** `tiktok/studio/styles/opp.js` (`oppVideo(cfg)`), Beispiel `videos/trex_opp.js`; neue Folge = Config + ggf. neue Gegner-Zeichnung (Anleitung `vault/Opp-Vorlage.md`)
 - Zwei Sprachen: `node tiktok/studio/render.js <name> --lang en,de` (Sprechertexte landen in `tiktok/scripts/`)
 - Rendern: `node tiktok/studio/render.js <name>` → `tiktok/videos/<name>.mp4` (Chromium via Playwright, ffmpeg)
 - Testbilder: `node tiktok/studio/render.js <name> --frames 1.5,6,12` → PNGs in `tiktok/studio/out/`
