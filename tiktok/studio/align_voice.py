@@ -15,8 +15,19 @@ caps = json.load(open(caps_path, encoding='utf-8'))
 scenes = caps['scenes']
 TOTAL = float(sys.argv[5]) if len(sys.argv) > 5 else caps['total']
 
-NUM = {'11:47': ['eleven', 'forty', 'seven'], '70%': ['seventy', 'percent']}
-EXTRA = {'hypnic': 'HH IH P N IH K', 'misreads': 'M IH S R IY D Z', 'coffees': 'K AO F IY Z', 'bam': 'B AE M', 'jolts': 'JH OW L T S'}
+NUM = {'11:47': ['eleven', 'forty', 'seven']}
+EXTRA = {'hypnic': 'HH IH P N IH K', 'misreads': 'M IH S R IY D Z', 'coffees': 'K AO F IY Z', 'bam': 'B AE M', 'jolts': 'JH OW L T S',
+         'opp': 'AA P', 'homies': 'HH OW M IY Z', "y'all": 'Y AO L', 'bro': 'B R OW', 'zigzags': 'Z IH G Z AE G Z', 'loadout': 'L OW D AW T',
+         'rex': 'R EH K S', 'aura': 'AO R AH', 'lowkey': 'L OW K IY', 'highkey': 'HH AY K IY', 'rizz': 'R IH Z', 'mid': 'M IH D'}
+ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
+TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
+def num_words(n):
+    if n < 20: return [ONES[n]]
+    if n < 100: return [TENS[n // 10]] + ([ONES[n % 10]] if n % 10 else [])
+    if n < 1000: return [ONES[n // 100], 'hundred'] + (num_words(n % 100) if n % 100 else [])
+    if 2000 <= n < 2010: return ['two', 'thousand'] + ([ONES[n % 10]] if n % 10 else [])
+    if 1900 <= n < 2100: return num_words(n // 100) + (num_words(n % 100) if n % 100 else ['hundred'])
+    return num_words(n // 1000) + ['thousand'] + (num_words(n % 1000) if n % 1000 else [])
 
 def spoken(word):
     core = re.sub(r"^[^\w']+", '', word.replace('*', ''))
@@ -24,6 +35,9 @@ def spoken(word):
     lw = core.lower()
     if lw in NUM: return NUM[lw]
     if lw == 'pm': return ['p', 'm']
+    m = re.fullmatch(r'(\d[\d,]*)(%?)', lw)
+    if m: return num_words(int(m.group(1).replace(',', ''))) + (['percent'] if m.group(2) else [])
+    if '-' in lw: return [x for part in lw.split('-') for x in spoken(part)]
     return [lw] if lw else []
 
 tokens, owner = [], []

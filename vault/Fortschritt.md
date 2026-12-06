@@ -8,6 +8,7 @@
 | 2026-11-28 | Gleiches Thema, neuer Look (`tiktok/videos/hypnic_jerk_gusto.mp4`) | 1 Body & Mind | EN | **Aktueller Stil:** Gusto + Flat-Cartoon (34,8 s, noch ohne Stimme) | wie oben |
 | 2026-12-06 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Stimme „Lucan Rook – Energetic Male“, Voice-ID `zfc8CJQpe8Kqyl0vvCzo`), Untertitel wortgenau, Szenen an die Stimme angepasst, 65 s | wie oben |
 | 2026-11-28 | **Story-Format:** „Du kriechst ins Bett…“ (`tiktok/videos/hypnic_jerk_story_de.mp4`) | 1 Körper & Psyche | DE | wie EN (Skript: `tiktok/scripts/hypnic_jerk_story_de.txt`) | wie oben |
+| 2026-12-06 | **„Your opp is a T-Rex“** (`tiktok/videos/trex_opp_en.mp4`) | 2 Science & Space | EN | 65 s, Retro-Game-Look, Sommer-2007-Camcorder, Gen-Z-Slang, 8-Bit-Musik; noch ohne Erzählerstimme (Skript: `tiktok/scripts/trex_opp_en.txt`); Post geplant **07.12.2026, 08:30** | Bates & Falkingham 2012 (Biss 35.000–57.000 N); Sellers et al. 2017 (~5 m/s ≈ 18 km/h); Hutchinson et al. 2007 (Drehung, umstritten: Snively et al. 2019) |
 
 ## Entscheidungen
 - 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
@@ -20,6 +21,8 @@
 
 - 2026-12-06: Kanalname **Explanation by me** (@explanationbyme) auf TikTok; Posting über **Buffer** (Connector verbunden, kostenloser Plan: 3 Kanäle, 10 geplante Posts)
 - 2026-12-06: Erster Post: Hypnic Jerk (EN, mit Stimme) auf TikTok @explanationbyme, geplant für **06.12.2026, 18:30 Uhr** (KI-Label gesetzt)
+
+- 2026-12-06: Kein „YN“-Begriff und keine echten/illegalen Waffen (Switch, Draco) in Videos: Rassismus und TikTok-Waffenregeln. Stattdessen „homies/the gang“ und Spielzeug-/Nostalgie-Ausrüstung.
 
 ## Nächste Schritte
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)

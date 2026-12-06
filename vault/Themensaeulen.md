@@ -32,6 +32,7 @@ Alltagsphänomene des Körpers und des Kopfes, die jeder kennt.
 - Warum ist der Himmel blau, aber der Sonnenuntergang rot?
 - Wie heiß ist ein Blitz wirklich?
 - Warum gibt es im All keinen Schall?
+- **Versus-Format:** „Your opp is a T-Rex“ ✅ *(06.12.2026)* – Du + 4 Homies gegen ein Tier/Phänomen, Sieg mit echten Fakten (weitere Ideen: vs. Gorilla, vs. Hai, vs. Tornado, vs. Schwarzes Loch)
 
 ## 3 · Technik & Bau (TECH & BUILD)
 Wie Dinge gebaut werden und funktionieren. Hier hilft das Elektriker-Wissen.

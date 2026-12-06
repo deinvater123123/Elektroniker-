@@ -228,7 +228,7 @@ function camcorder(t, stamp, k = 1) {
   s += `<path d="M 70 330 V 290 H 110 M 970 290 H 1010 V 330 M 1010 1560 V 1600 H 970 M 110 1600 H 70 V 1560" fill="none" stroke="#fff" stroke-width="8"/>`;
   if (on) s += `<circle cx="132" cy="372" r="15" fill="#FF2E4D"/>`;
   s += pixelText(160, 374, 'REC', { size: 30, anchor: 'start', sw: 6 }) + pixelText(940, 374, 'SP', { size: 30, anchor: 'end', sw: 6 });
-  s += pixelText(120, 1530, stamp, { size: 28, anchor: 'start', sw: 6 });
+  s += pixelText(1010, 428, stamp, { size: 24, anchor: 'end', sw: 6 });
   return s + `<rect width="1080" height="1920" fill="url(#scan)" opacity="0.12"/><rect width="1080" height="1920" fill="url(#vignette)" opacity="0.6"/></g>`;
 }
 
