@@ -8,7 +8,7 @@
 | 2026-11-28 | Gleiches Thema, neuer Look (`tiktok/videos/hypnic_jerk_gusto.mp4`) | 1 Body & Mind | EN | **Aktueller Stil:** Gusto + Flat-Cartoon (34,8 s, noch ohne Stimme) | wie oben |
 | 2026-12-06 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Stimme „Lucan Rook – Energetic Male“, Voice-ID `zfc8CJQpe8Kqyl0vvCzo`), Untertitel wortgenau, Szenen an die Stimme angepasst, 65 s | wie oben |
 | 2026-11-28 | **Story-Format:** „Du kriechst ins Bett…“ (`tiktok/videos/hypnic_jerk_story_de.mp4`) | 1 Körper & Psyche | DE | wie EN (Skript: `tiktok/scripts/hypnic_jerk_story_de.txt`) | wie oben |
-| 2026-12-06 | **„Your opp is a T-Rex“** (`tiktok/videos/trex_opp_en.mp4`) | 2 Science & Space | EN | 65 s, Retro-Game-Look, Sommer-2007-Camcorder, Gen-Z-Slang, 8-Bit-Musik; noch ohne Erzählerstimme (Skript: `tiktok/scripts/trex_opp_en.txt`); Post geplant **07.12.2026, 08:30** | Bates & Falkingham 2012 (Biss 35.000–57.000 N); Sellers et al. 2017 (~5 m/s ≈ 18 km/h); Hutchinson et al. 2007 (Drehung, umstritten: Snively et al. 2019) |
+| 2026-12-06 | **„Your opp is a T-Rex“** (`tiktok/videos/trex_opp_en.mp4`) | 2 Science & Space | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Lucan Rook), Untertitel wortgenau, 66,9 s; Retro-Game-Look, Sommer-2007-Camcorder, Gen-Z-Slang, 8-Bit-Musik (Skript: `tiktok/scripts/trex_opp_en.txt`); Buffer-Post `6b159f2453f3e69d92d63d67` geplant **07.12.2026, 08:30**, Video getauscht (Commit d5eb423) | Bates & Falkingham 2012 (Biss 35.000–57.000 N); Sellers et al. 2017 (~5 m/s ≈ 18 km/h); Hutchinson et al. 2007 (Drehung, umstritten: Snively et al. 2019) |
 
 ## Entscheidungen
 - 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
@@ -35,5 +35,5 @@
 2. [x] Kanalname festlegen: Explanation by me (@explanationbyme)
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs direkt per API: Schlüssel als Network secret in den Umgebungseinstellungen eintragen (Host `api.elevenlabs.io`, Header `xi-api-key`). Skript `tiktok/studio/eleven_tts.sh` ist fertig
-4. [ ] **T-Rex-Stimme vor 07.12., 08:30:** `bash tiktok/studio/eleven_tts.sh trex_opp en` (oder Website-MP3 mit `add_voice.sh`), committen, pushen, im Buffer-Post `6b159f2453f3e69d92d63d67` den Raw-Link mit neuem Commit-SHA eintragen
+4. [x] **T-Rex-Stimme vor 07.12., 08:30:** `bash tiktok/studio/eleven_tts.sh trex_opp en` (oder Website-MP3 mit `add_voice.sh`), committen, pushen, im Buffer-Post `6b159f2453f3e69d92d63d67` den Raw-Link mit neuem Commit-SHA eintragen
 5. [ ] Posten, nach 3 bis 4 Wochen Statistik auswerten, Säulen anpassen
