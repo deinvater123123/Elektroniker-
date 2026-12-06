@@ -9,6 +9,7 @@
 | 2026-12-06 | **Story-Format:** „You crawl into bed…“ (`tiktok/videos/hypnic_jerk_story_en.mp4`) | 1 Body & Mind | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Stimme „Lucan Rook – Energetic Male“, Voice-ID `zfc8CJQpe8Kqyl0vvCzo`), Untertitel wortgenau, Szenen an die Stimme angepasst, 65 s | wie oben |
 | 2026-11-28 | **Story-Format:** „Du kriechst ins Bett…“ (`tiktok/videos/hypnic_jerk_story_de.mp4`) | 1 Körper & Psyche | DE | wie EN (Skript: `tiktok/scripts/hypnic_jerk_story_de.txt`) | wie oben |
 | 2026-12-06 | **„Your opp is a T-Rex“** (`tiktok/videos/trex_opp_en.mp4`) | 2 Science & Space | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Lucan Rook), Untertitel wortgenau, 66,9 s; Retro-Game-Look, Sommer-2007-Camcorder, Gen-Z-Slang, 8-Bit-Musik (Skript: `tiktok/scripts/trex_opp_en.txt`); Buffer-Post `6b159f2453f3e69d92d63d67` geplant **07.12.2026, 08:30**, Video getauscht (Commit d5eb423) | Bates & Falkingham 2012 (Biss 35.000–57.000 N); Sellers et al. 2017 (~5 m/s ≈ 18 km/h); Hutchinson et al. 2007 (Drehung, umstritten: Snively et al. 2019) |
+| 2026-12-06 | **„Chicken vs Burj Khalifa“** (`tiktok/videos/burj_chicken_en.mp4`, `_de.mp4`) | 2 Science & Space | EN + DE | 🎬 **Gerendert, noch ohne Erzählerstimme** (66 s): Ego-Perspektive als Huhn, das vom Burj Khalifa geworfen wird; Gen-Z-Slang, Spiel-HUD (Höhe, Tempo, Ausdauer), Darbuka-/Oud-Musik, Gackern und Flügelschläge, Abspann „No real chickens were harmed“. Wartet auf EN-Stimme von der ElevenLabs-Website (Text: `tiktok/scripts/burj_chicken_en.txt`) | burjkhalifa.ae + Guinness World Records (828 m, Aussichtsdeck Ebene 148 auf 555 m = 1.821 ft); National Park Service (Freiheitsstatue 93 m / 305 ft → ×6); Osorio, Vorobyev & Jones 1999 (Hühner sehen UV, Sichtfeld ~300°); Kopfstabilisierung bei Hühnern; USPA (Bauchlage ~120 mph ≈ 200 km/h); Exploratorium/McGill OSS (helles Fleisch = schnell zuckende Fasern, ermüden schnell); WET Design/Visit Dubai (Dubai Fountain im Burj Lake); Natural History Museum (Vögel sind Dinosaurier) |
 
 ## Entscheidungen
 - 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
@@ -22,6 +23,7 @@
 - 2026-12-06: Kanalname **Explanation by me** (@explanationbyme) auf TikTok; Posting über **Buffer** (Connector verbunden, kostenloser Plan: 3 Kanäle, 10 geplante Posts)
 - 2026-12-06: Erster Post: Hypnic Jerk (EN, mit Stimme) auf TikTok @explanationbyme, geplant für **06.12.2026, 18:30 Uhr** (KI-Label gesetzt)
 
+- 2026-12-06: Tiere in Gefahr nur als Cartoon und mit Hinweis im Abspann („Cartoon. No real chickens were harmed.“), wegen Tierschutz und TikTok-Richtlinien.
 - 2026-12-06: Kein „YN“-Begriff und keine echten/illegalen Waffen (Switch, Draco) in Videos: Rassismus und TikTok-Waffenregeln. Stattdessen „homies/the gang“ und Spielzeug-/Nostalgie-Ausrüstung.
 
 - 2026-12-06: **Idee neuer Account „AI Fight Club“** (wechselnde Figuren gegeneinander). Cartoon-Entwurf: `tiktok/fightclub/ep1_wrestler_vs_titan.png` (Plakat-Generator `tiktok/studio/poster.js`, Figuren in `styles/fight.js`). Offen: realistisch (externe Bild-/Video-KI) oder Cartoon. Serienmörder nur als Erklär-Reihe („wie wurden sie gefasst“), nie als Kämpfer.
@@ -36,4 +38,5 @@
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs direkt per API: Schlüssel als Network secret in den Umgebungseinstellungen eintragen (Host `api.elevenlabs.io`, Header `xi-api-key`). Skript `tiktok/studio/eleven_tts.sh` ist fertig
 4. [x] **T-Rex-Stimme vor 07.12., 08:30:** `bash tiktok/studio/eleven_tts.sh trex_opp en` (oder Website-MP3 mit `add_voice.sh`), committen, pushen, im Buffer-Post `6b159f2453f3e69d92d63d67` den Raw-Link mit neuem Commit-SHA eintragen
+4. [ ] **Huhn-Stimme (EN):** Text aus `tiktok/scripts/burj_chicken_en.txt` auf der ElevenLabs-Website einsprechen lassen, MP3 hochladen, dann `bash tiktok/studio/add_voice.sh burj_chicken en <mp3> 66`, committen, pushen, posten
 5. [ ] Posten, nach 3 bis 4 Wochen Statistik auswerten, Säulen anpassen

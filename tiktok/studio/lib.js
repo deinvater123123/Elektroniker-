@@ -500,7 +500,7 @@ function irisLayer(t, P) {
 // ---------- Video-Steuerung ----------
 let SPEC = null;
 // Soundeffekte, deren erstes Argument eine Dauer ist (werden bei angepassten Szenenlängen mitskaliert)
-const DUR_ARG0 = ['wind', 'alarm', 'whistle', 'down', 'riser', 'crumble', 'rewind', 'ticks', 'ticktock', 'crickets', 'pad', 'drone'];
+const DUR_ARG0 = ['wind', 'alarm', 'whistle', 'down', 'riser', 'crumble', 'rewind', 'ticks', 'ticktock', 'crickets', 'pad', 'drone', 'flaps', 'bubbles', 'fountain', 'gust'];
 function VIDEO(spec) {
   SPEC = spec;
   const N = window.NARRATION;

@@ -388,6 +388,61 @@ Object.assign(VOX, {
   ayy: [0.6, k => ({ f0: 200 + 120 * k, F: vmix(VOW.ae, VOW.i, k), amp: envAR(k, 0.08, 0.3), breath: 0.25 })],
 });
 
+// ---------- Huhn, Flügel, Wasser, Darbuka ----------
+Object.assign(VOX, {
+  bawk: [0.72, k => k < 0.3
+    ? { f0: 520 + 160 * (k / 0.3), F: vmix(VOW.uh, VOW.a, k / 0.3), amp: envAR(k / 0.3, 0.12, 0.35) * 0.75, breath: 0.2, nasal: 0.3, rough: 0.12 }
+    : k < 0.38 ? { f0: 600, F: VOW.a, amp: 0, breath: 0 }
+      : { f0: 1050 - 420 * ((k - 0.38) / 0.62), F: vmix(VOW.ae, VOW.a, (k - 0.38) / 0.62), amp: envAR((k - 0.38) / 0.62, 0.05, 0.4), breath: 0.25, rough: 0.28, jitter: 2.5, nasal: 0.2 }],
+  cluck: [0.2, k => ({ f0: 360 - 110 * k, F: vmix(VOW.uh, VOW.o, k), amp: envAR(k, 0.08, 0.55), breath: 0.15, nasal: 0.4, rough: 0.1 })],
+  squawk: [1.1, (k, tt) => ({ f0: 880 + 240 * Math.sin(tt * 17) - 260 * k, F: vmix(VOW.ae, VOW.a, 0.5), amp: envAR(k, 0.03, 0.18) * (0.72 + 0.28 * Math.sin(tt * 31)),
+    breath: 0.3, rough: 0.35, jitter: 3, vib: 0.05, vibRate: 12, nasal: 0.15 })],
+  bok: [0.34, k => ({ f0: 300 + 140 * Math.sin(Math.PI * k), F: vmix(VOW.o, VOW.uh, k), amp: envAR(k, 0.1, 0.4), breath: 0.1, nasal: 0.35 })],
+  pant: [0.9, k => ({ f0: 420, F: VOW.uh, amp: Math.max(0, Math.sin(Math.PI * ((k * 3) % 1))) * 0.7, breath: 1, voiced: 0.15 })],
+});
+Object.assign(SFX, {
+  flap(buf, t, vol = 0.3) {   // ein Flügelschlag ("fwump")
+    const s0 = Math.round(t * SR), n = Math.round(0.16 * SR), nz = noiseGen(Math.round(t * 911) + 5); let lp = 0, lp2 = 0;
+    for (let i = 0; i < n; i++) { const k = i / n, x = nz(); lp += (x - lp) * 0.12; lp2 += (lp - lp2) * 0.3; add(buf, s0, i, vol * Math.min(1, k * 25) * Math.exp(-k * 5) * lp2 * 4); }
+  },
+  flaps(buf, t, dur = 1.5, vol = 0.25, rate = 6) { for (let x = 0; x < dur; x += 1 / rate) SFX.flap(buf, t + x, vol * (0.8 + 0.2 * Math.sin(x * 9))); },
+  splash(buf, t, vol = 0.6) {
+    const s0 = Math.round(t * SR), n = Math.round(1.3 * SR), nz = noiseGen(2024); let a1 = 0, a2 = 0;
+    for (let i = 0; i < n; i++) { const tt = i / SR, x = nz(); a1 += (x - a1) * 0.35; a2 += (a1 - a2) * 0.08; add(buf, s0, i, vol * Math.exp(-tt * 3.2) * Math.min(1, i / 60) * (a1 - a2 * 0.7) * 1.6); }
+    SFX.thud(buf, t, vol * 0.7); SFX.bubbles(buf, t + 0.25, 1.4, vol * 0.35);
+  },
+  bubbles(buf, t, dur = 1.5, vol = 0.15) {
+    const nz = noiseGen(Math.round(t * 333) + 1);
+    for (let j = 0; j < dur * 14; j++) {
+      const s0 = Math.round((t + Math.abs(nz()) * dur) * SR), n = Math.round(0.07 * SR), f0 = 500 + Math.abs(nz()) * 900; let ph = 0;
+      for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * f0 * (1 + 1.2 * k) / SR; add(buf, s0, i, vol * Math.sin(Math.PI * k) * Math.sin(ph) * 0.6); }
+    }
+  },
+  fountain(buf, t, dur = 3, vol = 0.2) {   // rauschende Wassersäulen
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(7070); let hp = 0, lp = 0;
+    for (let i = 0; i < n; i++) {
+      const k = i / n, tt = i / SR, x = nz(); hp += (x - hp) * 0.5; lp += ((x - hp) - lp) * 0.6;
+      add(buf, s0, i, vol * Math.min(1, k * 6, (1 - k) * 4) * (0.65 + 0.35 * Math.sin(TAU * 1.3 * tt)) * lp * 1.3);
+    }
+  },
+  jet(buf, t, vol = 0.3) {   // eine Fontäne schießt hoch
+    const s0 = Math.round(t * SR), n = Math.round(0.9 * SR), nz = noiseGen(Math.round(t * 77) + 3); let a = 0;
+    for (let i = 0; i < n; i++) { const k = i / n, x = nz(), c = 0.05 + 0.5 * k; a += c * (x - a); add(buf, s0, i, vol * Math.sin(Math.PI * Math.min(1, k * 1.2)) * (x - a) * 1.4); }
+  },
+  gust(buf, t, dur = 2.5, vol = 0.32) { SFX.wind(buf, t, dur, vol); SFX.whoosh(buf, t, vol * 0.8, Math.min(1.2, dur)); },
+});
+Object.assign(MUSIC, {
+  doum(buf, t, vol = 0.12) {   // Darbuka tief
+    const s0 = Math.round(t * SR), n = Math.round(0.45 * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { const tt = i / SR, f = 62 + 70 * Math.exp(-tt * 18); ph += TAU * f / SR; add(buf, s0, i, vol * Math.exp(-tt * 7) * Math.min(1, i / 40) * Math.sin(ph)); }
+  },
+  tek(buf, t, vol = 0.05) {   // Darbuka hell
+    const s0 = Math.round(t * SR), n = Math.round(0.06 * SR), nz = noiseGen(Math.round(t * 2711) + 9); let lp = 0;
+    for (let i = 0; i < n; i++) { const k = i / n, x = nz(); lp += (x - lp) * 0.5; add(buf, s0, i, vol * Math.exp(-k * 6) * ((x - lp) * 1.4 + 0.5 * Math.sin(TAU * 1250 * i / SR))); }
+  },
+  oud(buf, t, f, vol = 0.07) { MUSIC.pluck(buf, t, f, vol); MUSIC.pluck(buf, t + 0.004, f * 2.001, vol * 0.25); },
+});
+
 // ---------- Hall (Schroeder) ----------
 function reverb(inp, wet = 0.2) {
   const out = new Float32Array(inp.length), combs = [1557, 1617, 1491, 1422].map(d => ({ b: new Float32Array(d), i: 0, lp: 0 }));

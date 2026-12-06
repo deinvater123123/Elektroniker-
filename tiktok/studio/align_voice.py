@@ -18,7 +18,9 @@ TOTAL = float(sys.argv[5]) if len(sys.argv) > 5 else caps['total']
 NUM = {'11:47': ['eleven', 'forty', 'seven']}
 EXTRA = {'hypnic': 'HH IH P N IH K', 'misreads': 'M IH S R IY D Z', 'coffees': 'K AO F IY Z', 'bam': 'B AE M', 'jolts': 'JH OW L T S',
          'opp': 'AA P', 'homies': 'HH OW M IY Z', "y'all": 'Y AO L', 'bro': 'B R OW', 'zigzags': 'Z IH G Z AE G Z', 'loadout': 'L OW D AW T',
-         'rex': 'R EH K S', 'aura': 'AO R AH', 'lowkey': 'L OW K IY', 'highkey': 'HH AY K IY', 'rizz': 'R IH Z', 'mid': 'M IH D'}
+         'rex': 'R EH K S', 'aura': 'AO R AH', 'lowkey': 'L OW K IY', 'highkey': 'HH AY K IY', 'rizz': 'R IH Z', 'mid': 'M IH D',
+         'yeeted': 'Y IY T IH D', 'burj': 'B ER JH', 'gimbal': ['G IH M B AH L', 'JH IH M B AH L'], 'skydivers': 'S K AY D AY V ER Z',
+         'speedrunning': 'S P IY D R AH N IH NG'}   # Liste = mehrere Aussprachen
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
 def num_words(n):
@@ -50,7 +52,9 @@ for si, sc in enumerate(scenes):
 d = Decoder(samprate=16000, bestpath=False, beam=1e-80, wbeam=1e-60, pbeam=1e-80)   # breite Suche: robuster bei schnellen/ausdrucksstarken Stimmen
 for t in sorted(set(tokens)):
     if d.lookup_word(t) is None:
-        if t in EXTRA: d.add_word(t, EXTRA[t], True)
+        if t in EXTRA:
+            prons = EXTRA[t] if isinstance(EXTRA[t], list) else [EXTRA[t]]
+            for k, pr in enumerate(prons): d.add_word(t if k == 0 else f'{t}({k + 1})', pr, k == len(prons) - 1)
         else: sys.exit(f'Wort fehlt im Wörterbuch: {t} (in EXTRA ergänzen)')
 d.set_align_text(' '.join(tokens))
 d.start_utt(); d.process_raw(audio, full_utt=True); d.end_utt()
