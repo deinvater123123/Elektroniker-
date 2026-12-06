@@ -24,6 +24,8 @@
 
 - 2026-12-06: Kein „YN“-Begriff und keine echten/illegalen Waffen (Switch, Draco) in Videos: Rassismus und TikTok-Waffenregeln. Stattdessen „homies/the gang“ und Spielzeug-/Nostalgie-Ausrüstung.
 
+- 2026-12-06: **Idee neuer Account „AI Fight Club“** (wechselnde Figuren gegeneinander). Cartoon-Entwurf: `tiktok/fightclub/ep1_wrestler_vs_titan.png` (Plakat-Generator `tiktok/studio/poster.js`, Figuren in `styles/fight.js`). Offen: realistisch (externe Bild-/Video-KI) oder Cartoon. Serienmörder nur als Erklär-Reihe („wie wurden sie gefasst“), nie als Kämpfer.
+
 ## Nächste Schritte
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)
 1. [x] Generator auf zwei Sprachen umbauen (`--lang en,de`)
