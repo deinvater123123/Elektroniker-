@@ -1,0 +1,471 @@
+{
+ "source": "burj_chicken_en.mp3",
+ "total": 70.4,
+ "sceneDur": [
+  6.09,
+  7.27,
+  4.69,
+  7.97,
+  5.82,
+  8.27,
+  6.23,
+  5.67,
+  5.35,
+  6.14,
+  6.9
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": -0.02,
+   "end": 5.59,
+   "dst": 0.28
+  },
+  {
+   "scene": 1,
+   "src": 5.616,
+   "end": 12.53,
+   "dst": 6.246
+  },
+  {
+   "scene": 2,
+   "src": 12.562,
+   "end": 16.9,
+   "dst": 13.512
+  },
+  {
+   "scene": 3,
+   "src": 16.931,
+   "end": 24.55,
+   "dst": 18.202
+  },
+  {
+   "scene": 4,
+   "src": 24.581,
+   "end": 30.05,
+   "dst": 26.172
+  },
+  {
+   "scene": 5,
+   "src": 30.109,
+   "end": 38.05,
+   "dst": 31.969
+  },
+  {
+   "scene": 6,
+   "src": 38.043,
+   "end": 43.89,
+   "dst": 40.293
+  },
+  {
+   "scene": 7,
+   "src": 43.894,
+   "end": 49.19,
+   "dst": 46.514
+  },
+  {
+   "scene": 8,
+   "src": 49.205,
+   "end": 54.18,
+   "dst": 52.175
+  },
+  {
+   "scene": 9,
+   "src": 54.145,
+   "end": 59.87,
+   "dst": 57.575
+  },
+  {
+   "scene": 10,
+   "src": 59.841,
+   "end": 65.68,
+   "dst": 63.701
+  }
+ ],
+ "captions": [
+  {
+   "text": "You're a *chicken.*",
+   "start": 0.3,
+   "words": [
+    0.3,
+    0.59,
+    0.64
+   ],
+   "end": 1.59
+  },
+  {
+   "text": "And somebody just *yeeted* you...",
+   "start": 1.61,
+   "words": [
+    1.61,
+    1.75,
+    2.2,
+    2.45,
+    2.96
+   ],
+   "end": 3.59
+  },
+  {
+   "text": "...off the *tallest building* on Earth.",
+   "start": 3.61,
+   "words": [
+    3.61,
+    3.78,
+    3.9,
+    4.47,
+    4.89,
+    5.34
+   ],
+   "end": 6.37
+  },
+  {
+   "text": "The drop? *1,800 feet.*",
+   "start": 6.39,
+   "words": [
+    6.39,
+    6.46,
+    7.16,
+    8.58
+   ],
+   "end": 9.28
+  },
+  {
+   "text": "That's *six Statues of Liberty,* stacked.",
+   "start": 9.3,
+   "words": [
+    9.3,
+    9.6,
+    9.98,
+    10.46,
+    10.56,
+    11.13
+   ],
+   "end": 12.24
+  },
+  {
+   "text": "You're *cooked.*",
+   "start": 12.26,
+   "words": [
+    12.26,
+    12.43
+   ],
+   "end": 13.64
+  },
+  {
+   "text": "Your *stomach floats:* free fall.",
+   "start": 13.66,
+   "words": [
+    13.66,
+    13.77,
+    14.23,
+    15.14,
+    15.36
+   ],
+   "end": 15.96
+  },
+  {
+   "text": "And your heart? *Speedrunning.*",
+   "start": 15.98,
+   "words": [
+    15.98,
+    16.12,
+    16.23,
+    16.86
+   ],
+   "end": 18.33
+  },
+  {
+   "text": "Lowkey, the *view* is insane.",
+   "start": 18.35,
+   "words": [
+    18.35,
+    18.86,
+    19.11,
+    19.48,
+    19.71
+   ],
+   "end": 20.91
+  },
+  {
+   "text": "Eyes on the sides of your head: almost *300 degrees.*",
+   "start": 20.93,
+   "words": [
+    20.93,
+    21.23,
+    21.31,
+    21.39,
+    21.75,
+    21.83,
+    21.96,
+    22.59,
+    23.02,
+    23.79
+   ],
+   "end": 24.61
+  },
+  {
+   "text": "Plus *ultraviolet.*",
+   "start": 24.63,
+   "words": [
+    24.63,
+    24.92
+   ],
+   "end": 26.3
+  },
+  {
+   "text": "Your body is *spinning*...",
+   "start": 26.32,
+   "words": [
+    26.32,
+    26.4,
+    26.88,
+    26.96
+   ],
+   "end": 27.85
+  },
+  {
+   "text": "...but your head stays *locked in place.*",
+   "start": 27.87,
+   "words": [
+    27.87,
+    27.95,
+    28.06,
+    28.43,
+    28.73,
+    29.05,
+    29.16
+   ],
+   "end": 29.86
+  },
+  {
+   "text": "Built-in *gimbal.* No cap.",
+   "start": 29.88,
+   "words": [
+    29.88,
+    30.26,
+    30.9,
+    31.1
+   ],
+   "end": 32.12
+  },
+  {
+   "text": "Now physics: the faster you fall...",
+   "start": 32.14,
+   "words": [
+    32.14,
+    32.43,
+    33.38,
+    33.48,
+    33.94,
+    34.08
+   ],
+   "end": 34.73
+  },
+  {
+   "text": "...the harder the *air pushes back.*",
+   "start": 34.75,
+   "words": [
+    34.75,
+    34.79,
+    35.22,
+    35.4,
+    35.63,
+    36.1
+   ],
+   "end": 36.65
+  },
+  {
+   "text": "Skydivers top out around *120 miles an hour.*",
+   "start": 36.67,
+   "words": [
+    36.67,
+    37.36,
+    37.62,
+    37.8,
+    38.11,
+    38.97,
+    39.31,
+    39.37
+   ],
+   "end": 40.39
+  },
+  {
+   "text": "But you're *light,* you're *fluffy*...",
+   "start": 40.41,
+   "words": [
+    40.41,
+    40.49,
+    40.64,
+    41.24,
+    41.36
+   ],
+   "end": 42.18
+  },
+  {
+   "text": "...and your wings are a *parachute.*",
+   "start": 42.2,
+   "words": [
+    42.2,
+    42.31,
+    42.4,
+    42.98,
+    43.11,
+    43.14
+   ],
+   "end": 44.03
+  },
+  {
+   "text": "Way slower. *Built different.*",
+   "start": 44.05,
+   "words": [
+    44.05,
+    44.42,
+    45.22,
+    45.5
+   ],
+   "end": 46.62
+  },
+  {
+   "text": "So you *flap*... and it actually *works.*",
+   "start": 46.64,
+   "words": [
+    46.64,
+    47.02,
+    47.18,
+    47.88,
+    48.05,
+    48.12,
+    48.49
+   ],
+   "end": 49.23
+  },
+  {
+   "text": "Chickens *can* fly.",
+   "start": 49.25,
+   "words": [
+    49.25,
+    49.73,
+    49.88
+   ],
+   "end": 50.64
+  },
+  {
+   "text": "Just *not for long.*",
+   "start": 50.66,
+   "words": [
+    50.66,
+    50.97,
+    51.16,
+    51.29
+   ],
+   "end": 52.29
+  },
+  {
+   "text": "Your flight muscles are *white meat:*",
+   "start": 52.31,
+   "words": [
+    52.31,
+    52.41,
+    52.72,
+    53.17,
+    53.35,
+    53.63
+   ],
+   "end": 54.15
+  },
+  {
+   "text": "made for *short bursts.*",
+   "start": 54.17,
+   "words": [
+    54.17,
+    54.39,
+    54.55,
+    54.94
+   ],
+   "end": 55.69
+  },
+  {
+   "text": "They *tap out* in seconds.",
+   "start": 55.71,
+   "words": [
+    55.71,
+    55.79,
+    56.1,
+    56.32,
+    56.4
+   ],
+   "end": 57.64
+  },
+  {
+   "text": "So you *glide*...",
+   "start": 57.66,
+   "words": [
+    57.66,
+    58.06,
+    58.22
+   ],
+   "end": 58.99
+  },
+  {
+   "text": "...and splash down right into the *Dubai Fountain.*",
+   "start": 59.01,
+   "words": [
+    59.01,
+    59.16,
+    59.66,
+    59.96,
+    60.29,
+    60.52,
+    60.62,
+    61.09
+   ],
+   "end": 61.8
+  },
+  {
+   "text": "*Main character* landing.",
+   "start": 61.82,
+   "words": [
+    61.82,
+    62.19,
+    62.64
+   ],
+   "end": 63.78
+  },
+  {
+   "text": "Survived the *Burj Khalifa.*",
+   "start": 63.8,
+   "words": [
+    63.8,
+    64.38,
+    64.45,
+    64.83
+   ],
+   "end": 65.69
+  },
+  {
+   "text": "Not bad for a *dinosaur.*",
+   "start": 65.71,
+   "words": [
+    65.71,
+    65.88,
+    66.18,
+    66.33,
+    66.37
+   ],
+   "end": 67.36
+  },
+  {
+   "text": "*W or L?* Follow for more.",
+   "start": 67.38,
+   "words": [
+    67.38,
+    67.81,
+    68.01,
+    68.7,
+    68.93,
+    69.05
+   ],
+   "end": 70.38
+  }
+ ]
+}

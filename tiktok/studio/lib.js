@@ -506,19 +506,37 @@ function VIDEO(spec) {
   const N = window.NARRATION;
   let remap = t => t, localK = () => 1;
   if (N && N.sceneDur && N.sceneDur.length === spec.scenes.length) {
-    // Szenenlängen nach der Erzählerstimme: Animationen jeder Szene werden zeitlich gestreckt/gestaucht
+    // Szenenlängen nach der Erzählerstimme. Zeitachse jeder Szene stückweise linear: jeder Satzanfang (capT)
+    // landet genau auf dem gesprochenen Satzanfang, dazwischen wird gleichmäßig gestreckt/gestaucht.
     let a = 0, b = 0;
     const orig = spec.scenes.map(s => { const o = { start: a, dur: s.dur }; a += s.dur; return o; });
-    spec.scenes.forEach((s, i) => { s.k = s.dur / N.sceneDur[i]; s.dur = N.sceneDur[i]; });
-    const neu = spec.scenes.map(s => { const o = { start: b, dur: s.dur }; b += s.dur; return o; });
+    const neu = N.sceneDur.map(d => { const o = { start: b, dur: d }; b += d; return o; });
+    const C = N.captions || [], nChunks = spec.scenes.reduce((n, s) => n + (s.cap || []).length, 0);
+    const pwl = (P, x) => {   // stückweise linear, außerhalb mit der Randsteigung weiter
+      let j = 1; while (j < P.length - 1 && x > P[j][0]) j++;
+      const [x0, y0] = P[j - 1], [x1, y1] = P[j];
+      return y0 + (x - x0) * (y1 - y0) / (x1 - x0);
+    };
+    let ci = 0;
+    spec.scenes.forEach((s, i) => {
+      const D = orig[i].dur, D2 = neu[i].dur, P = [[0, 0]];
+      if (C.length === nChunks && s.capT && s.cap) s.cap.forEach((_, j) => {
+        const x = s.capT[j], y = C[ci + j].start - neu[i].start, [px, py] = P[P.length - 1];
+        if (x > px + 0.05 && y > py + 0.05 && x < D - 0.1 && y < D2 - 0.1) P.push([x, y]);
+      });
+      ci += (s.cap || []).length;
+      P.push([D, D2]);
+      const Q = P.map(([x, y]) => [y, x]);
+      s.k = D / D2; s.dur = D2;
+      s.fwd = x => pwl(P, x); s.inv = y => pwl(Q, y);
+    });
     const idx = t => { for (let j = 0; j < orig.length; j++) if (t < orig[j].start + orig[j].dur) return j; return orig.length - 1; };
-    remap = t => { const i = idx(t); return neu[i].start + (t - orig[i].start) * neu[i].dur / orig[i].dur; };
+    remap = t => { const i = idx(t); return neu[i].start + spec.scenes[i].fwd(t - orig[i].start); };
     localK = t => spec.scenes[idx(t)].k;
     for (const s of spec.scenes) {
-      const k = s.k;
-      for (const fn of ['draw', 'camera', 'fx']) if (s[fn]) { const f = s[fn]; s[fn] = (lt, t, sc) => f.call(s, lt * k, t, sc); }
-      if (s.shake) s.shake = s.shake.map(([x, d, amp]) => [x / k, d / k, amp]);
-      if (s.capT) s.capT = s.capT.map(x => x / k);
+      for (const fn of ['draw', 'camera', 'fx']) if (s[fn]) { const f = s[fn]; s[fn] = (lt, t, sc) => f.call(s, s.inv(lt), t, sc); }
+      if (s.shake) s.shake = s.shake.map(([x, d, amp]) => [s.fwd(x), s.fwd(x + d) - s.fwd(x), amp]);
+      if (s.capT) s.capT = s.capT.map(x => s.fwd(x));
     }
   }
   const scaleArgs = (type, args, k) => {
@@ -533,11 +551,11 @@ function VIDEO(spec) {
     sc.start = acc; acc += sc.dur;
     const k = sc.k || 1;
     if (sc.trans === 'iris' && sc.start > 0) spec.sfxEvents.push({ type: 'whoosh', t: sc.start - 0.24, args: [] });
-    for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + at / k, args: scaleArgs(type, args, k) });
+    for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + (sc.fwd ? sc.fwd(at) : at), args: scaleArgs(type, args, k) });
   }
   for (const [type, at, ...args] of (spec.globalSfx || [])) spec.sfxEvents.push({ type, t: remap(at), args: scaleArgs(type, args, localK(at)) });
   // Musik nach den fertigen Szenengrenzen: spec.music(sceneAt), sceneAt(szene, sekunde) = Zeitpunkt im Video (Tempo bleibt gleich)
-  const sceneAt = (i, lt = 0) => i >= spec.scenes.length ? acc : spec.scenes[i].start + lt / (spec.scenes[i].k || 1);
+  const sceneAt = (i, lt = 0) => i >= spec.scenes.length ? acc : spec.scenes[i].start + (spec.scenes[i].fwd ? spec.scenes[i].fwd(lt) : lt);
   for (const [type, t0, ...args] of (spec.music ? spec.music(sceneAt) : [])) spec.sfxEvents.push({ type, t: t0, args });
   spec.total = Math.round(acc * 1000) / 1000;
 }
