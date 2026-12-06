@@ -304,6 +304,90 @@ const MUSIC = {
   },
 };
 
+// =====================================================================
+//  Retro- & Action-Sounds: 8-Bit-Instrumente, Dino, Feuerwerk, Grill ...
+// =====================================================================
+Object.assign(MUSIC, {
+  chip(buf, t, f, dur = 0.2, vol = 0.05, duty = 0.5) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { ph += f / SR; ph -= Math.floor(ph); add(buf, s0, i, vol * Math.min(1, i / 60, (n - i) / 400) * (ph < duty ? 1 : -1)); }
+  },
+  tri(buf, t, f, dur = 0.2, vol = 0.08) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { ph += f / SR; ph -= Math.floor(ph); add(buf, s0, i, vol * Math.min(1, i / 60, (n - i) / 400) * (4 * Math.abs(ph - 0.5) - 1)); }
+  },
+  nhat(buf, t, vol = 0.03) {
+    const s0 = Math.round(t * SR), n = Math.round(0.035 * SR), nz = noiseGen(Math.round(t * 977)); let lp = 0;
+    for (let i = 0; i < n; i++) { const x = nz(); lp += (x - lp) * 0.3; add(buf, s0, i, vol * (1 - i / n) * (x - lp)); }
+  },
+  nkick(buf, t, vol = 0.14) {
+    const s0 = Math.round(t * SR), n = Math.round(0.16 * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * (150 * Math.pow(0.3, k)) / SR; add(buf, s0, i, vol * (1 - k) * Math.sin(ph)); }
+  },
+  nsnare(buf, t, vol = 0.07) {
+    const s0 = Math.round(t * SR), n = Math.round(0.13 * SR), nz = noiseGen(Math.round(t * 499)); let ph = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * 190 / SR; add(buf, s0, i, vol * Math.pow(1 - k, 2) * (nz() * 0.8 + 0.4 * Math.sin(ph))); }
+  },
+});
+Object.assign(SFX, {
+  roar(buf, t, dur = 1.6, vol = 0.8) {
+    const v = synthVoice(dur, (k, tt) => ({ f0: 95 - 40 * k + 10 * Math.sin(tt * 18), F: vmix(VOW.a, VOW.uh, k), amp: envAR(k, 0.08, 0.35), breath: 0.9, voiced: 0.9, rough: 0.9, jitter: 5, bw: [160, 200, 260] }), Math.round(t * 131) + 9);
+    const s0 = Math.round(t * SR), nz = noiseGen(Math.round(t * 71) + 5); let lp = 0, ph = 0;
+    for (let i = 0; i < v.length; i++) {
+      const k = i / v.length; lp += (nz() - lp) * 0.05; ph += TAU * (55 - 15 * k) / SR;
+      add(buf, s0, i, vol * (Math.tanh(2.2 * v[i]) * 0.75 + lp * 1.4 * envAR(k, 0.05, 0.4) + 0.35 * Math.sin(ph) * envAR(k, 0.1, 0.4)));
+    }
+  },
+  stomp(buf, t, vol = 0.7) {
+    SFX.thud(buf, t, vol);
+    const s0 = Math.round(t * SR), n = Math.round(0.5 * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * 42 / SR; add(buf, s0, i, vol * 0.6 * Math.exp(-k * 5) * Math.sin(ph)); }
+  },
+  squirt(buf, t, dur = 0.7, vol = 0.3) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 313)), r = res(); setRes(r, 2600, 900);
+    for (let i = 0; i < n; i++) { const k = i / n, am = 0.6 + 0.4 * Math.sin(TAU * 22 * i / SR); add(buf, s0, i, vol * envAR(k, 0.05, 0.3) * am * runRes(r, nz()) * 3); }
+  },
+  dart(buf, t, vol = 0.35) {
+    const s0 = Math.round(t * SR), n = Math.round(0.12 * SR), nz = noiseGen(Math.round(t * 211)); let ph = 0, lp = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * (320 - 170 * k) / SR; lp += (nz() - lp) * 0.2; add(buf, s0, i, vol * (1 - k) * (0.6 * Math.sin(ph) + lp)); }
+  },
+  firework(buf, t, vol = 0.5) {
+    const s0 = Math.round(t * SR), n = Math.round(0.6 * SR); let ph = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * (700 + 1700 * k) / SR; add(buf, s0, i, vol * 0.25 * Math.min(1, k * 8) * Math.sin(ph)); }
+    SFX.boom(buf, t + 0.62, vol * 0.7);
+    const nz = noiseGen(Math.round(t * 17) + 3);
+    for (let j = 0; j < 18; j++) { const c0 = Math.round((t + 0.8 + Math.abs(nz()) * 0.9) * SR), m = Math.round(0.006 * SR), a = 0.3 + 0.7 * Math.abs(nz()); let pv = 0; for (let i = 0; i < m; i++) { const x = nz(); add(buf, c0, i, vol * 0.5 * a * (x - pv)); pv = x; } }
+  },
+  chomp(buf, t, vol = 0.6) {
+    const nz = noiseGen(Math.round(t * 41) + 2);
+    for (let j = 0; j < 3; j++) { const c0 = Math.round((t + j * 0.07) * SR), m = Math.round(0.05 * SR); let lp = 0; for (let i = 0; i < m; i++) { lp += (nz() - lp) * 0.25; add(buf, c0, i, vol * (1 - i / m) * lp * 2.2); } }
+    SFX.thud(buf, t, vol * 0.6);
+  },
+  coin8(buf, t, vol = 0.12) { MUSIC.chip(buf, t, 988, 0.07, vol, 0.5); MUSIC.chip(buf, t + 0.07, 1319, 0.25, vol, 0.5); },
+  hit8(buf, t, vol = 0.15) {
+    const s0 = Math.round(t * SR), n = Math.round(0.18 * SR), nz = noiseGen(Math.round(t * 61)); let ph = 0;
+    for (let i = 0; i < n; i++) { const k = i / n; ph += (800 * Math.pow(0.12, k)) / SR; ph -= Math.floor(ph); add(buf, s0, i, vol * (1 - k) * ((ph < 0.5 ? 1 : -1) * 0.7 + nz() * 0.3)); }
+  },
+  power8(buf, t, vol = 0.12) { [523, 659, 784, 1047, 1319].forEach((f, i) => MUSIC.chip(buf, t + i * 0.05, f, 0.06, vol, 0.25)); },
+  sizzle(buf, t, dur = 2, vol = 0.12) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 89)); let lp = 0;
+    for (let i = 0; i < n; i++) { const k = i / n, x = nz(); lp += (x - lp) * 0.6; const pop = Math.abs(nz()) > 0.9985 ? 3 : 1; add(buf, s0, i, vol * envAR(k, 0.1, 0.2) * (x - lp) * pop); }
+  },
+  beep(buf, t, vol = 0.1, f = 2000, dur = 0.12) { MUSIC.chip(buf, t, f, dur, vol, 0.5); },
+  lowbat(buf, t, vol = 0.1) { MUSIC.chip(buf, t, 1400, 0.1, vol); MUSIC.chip(buf, t + 0.14, 900, 0.16, vol); },
+  fanfare(buf, t, vol = 0.08) { [[523, 0, 0.12], [659, 0.13, 0.12], [784, 0.26, 0.12], [1047, 0.39, 0.3], [784, 0.72, 0.12], [1047, 0.86, 0.6]].forEach(([f, d, l]) => { MUSIC.chip(buf, t + d, f, l, vol, 0.25); MUSIC.tri(buf, t + d, f / 2, l, vol * 1.2); }); },
+  crash(buf, t, vol = 0.45) {
+    const s0 = Math.round(t * SR), n = Math.round(1.2 * SR), nz = noiseGen(Math.round(t * 53)); let lp = 0;
+    for (let i = 0; i < n; i++) { const k = i / n, x = nz(); lp += (x - lp) * 0.35; add(buf, s0, i, vol * Math.exp(-k * 4) * (x - lp)); }
+    SFX.thud(buf, t, vol);
+  },
+});
+Object.assign(VOX, {
+  scream2: [1.8, (k, tt) => { const p = VOX.scream[1](Math.min(1, k * 0.5), tt); return { ...p, f0: p.f0 * 1.3, amp: envAR(k, 0.05, 0.2) * 0.95 }; }],
+  woo: [0.9, k => ({ f0: 260 + 160 * Math.sin(Math.PI * Math.min(1, k * 1.2)), F: vmix(VOW.u, VOW.o, k), amp: envAR(k, 0.08, 0.3), breath: 0.25, vib: 0.03, vibRate: 6 })],
+  ayy: [0.6, k => ({ f0: 200 + 120 * k, F: vmix(VOW.ae, VOW.i, k), amp: envAR(k, 0.08, 0.3), breath: 0.25 })],
+});
+
 // ---------- Hall (Schroeder) ----------
 function reverb(inp, wet = 0.2) {
   const out = new Float32Array(inp.length), combs = [1557, 1617, 1491, 1422].map(d => ({ b: new Float32Array(d), i: 0, lp: 0 }));
@@ -370,4 +454,4 @@ function wavBuffer(samples) {
   return b;
 }
 
-module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SR };
+module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

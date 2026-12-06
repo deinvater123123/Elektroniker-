@@ -44,11 +44,13 @@ async function openPage(browser, lang) {
   await page.evaluate(([l, n]) => { window.LANG = l || 'en'; window.NARRATION = n; }, [lang, loadNarration(lang)]);
   const font = w => fs.readFileSync(path.join(ROOT, 'fonts', `fredoka-latin-${w}-normal.woff2`)).toString('base64');
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
+  const pix = path.join(ROOT, 'fonts', 'press-start-2p-latin-400-normal.woff2');
+  if (fs.existsSync(pix)) await page.addStyleTag({ content: `@font-face{font-family:Pixel;font-weight:400;src:url(data:font/woff2;base64,${fs.readFileSync(pix).toString('base64')}) format('woff2');}` });
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
   for (const f of fs.readdirSync(path.join(ROOT, 'styles')).filter(f => f.endsWith('.js')).sort()) {
     await page.addScriptTag({ path: path.join(ROOT, 'styles', f) });
   }
-  await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); await document.fonts.ready; });
+  await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); try { await document.fonts.load('400 40px Pixel'); } catch (e) {} await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(ROOT, 'videos', name + '.js') });
   return page;
 }

@@ -64,10 +64,10 @@ const DEFS = `<defs>
 
 // ---------- Grundbausteine ----------
 function txt(x, y, str, o = {}) {
-  const { size = 60, fill = '#fff', stroke = INK, sw = Math.round(size * 0.16), anchor = 'middle', weight = 700, ls = 0, op = 1, rot = 0 } = o;
+  const { size = 60, fill = '#fff', stroke = INK, sw = Math.round(size * 0.16), anchor = 'middle', weight = 700, ls = 0, op = 1, rot = 0, family = 'Fredoka' } = o;
   const st = sw ? `stroke="${stroke}" stroke-width="${sw}" stroke-linejoin="round" paint-order="stroke"` : '';
   const tr = rot ? `transform="rotate(${rot} ${x} ${y})"` : '';
-  return `<text x="${x}" y="${y}" font-family="Fredoka" font-weight="${weight}" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central" letter-spacing="${ls}" fill="${fill}" ${st} opacity="${op}" ${tr}>${esc(str)}</text>`;
+  return `<text x="${x}" y="${y}" font-family="${family}" font-weight="${family === 'Pixel' ? 400 : weight}" font-size="${size}" text-anchor="${anchor}" dominant-baseline="central" letter-spacing="${ls}" fill="${fill}" ${st} opacity="${op}" ${tr}>${esc(str)}</text>`;
 }
 
 function card(x, y, w, h, fill, o = {}) {
