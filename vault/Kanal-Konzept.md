@@ -28,9 +28,10 @@ Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
 - Drei Varianten in `tiktok/branding/` (1080 × 1080, für runden Zuschnitt): `profilbild_sonne.png` (Empfehlung: gelb mit Strahlen, passt zum Abspann), `profilbild_pink.png`, `profilbild_nacht.png`
 - Neu erzeugen oder anpassen: `node tiktok/studio/profile_pic.js`
 
-## Kanalname (noch offen)
-Platzhalter im Video: **Gusto Explains** (`@gusto.explains`). Alternativen: „Me Gusta Facts“, „Why Though?“.
-Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
+## Kanalname: Explanation by me
+- Name: **Explanation by me**, Handle **@explanationbyme** (TikTok, verbunden mit Buffer)
+- Steht im Abspann jedes Videos (`handle` in der Video-Datei)
+- Profilbild: `tiktok/branding/profilbild_sonne.png`
 
 ## Format jedes Videos: Story-Format (seit 2026-11-28)
 - **Länge: 1:05 Minuten (65 s).** Damit ist das Video länger als 1 Minute und zählt fürs Creator Rewards Program.

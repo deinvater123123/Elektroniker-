@@ -139,7 +139,7 @@ function batteryIcon(cx, cy, t) {
 
 VIDEO({
   pillar: 'mind',
-  handle: '@volti.explains',
+  handle: '@explanationbyme',
   scenes: [
     { // 1 – Hook: Volti schläft und träumt vom Fallen
       dur: 3.6, cap: ["Ever felt like you're *falling*...", "...right as you drift off to sleep?"],

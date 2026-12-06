@@ -131,7 +131,7 @@ function batteryIcon(cx, cy, t) {
 
 VIDEO({
   pillar: 'mind',
-  handle: '@gusto.explains',
+  handle: '@explanationbyme',
   scenes: [
     { // 1 – Hook: Gusto schläft und träumt vom Fallen
       dur: 3.6, cap: ["Ever felt like you're *falling*...", "...right as you drift off to sleep?"],

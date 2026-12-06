@@ -18,13 +18,16 @@
 - 2026-11-29: Jedes Video beginnt mit der **Schlagzeile „<THEMA> EXPLAINED“** (DE: „… ERKLÄRT“).
 - 2026-11-28: **Story-Format:** 65 s, erstes Wort „You“/„Du“, Du-Perspektive (Zuschauer = Figur), filmischer Stil, Figur macht wortlose Geräusche, ganz kurzer Abo-Aufruf am Ende. Details in `vault/Kanal-Konzept.md`.
 
+- 2026-12-06: Kanalname **Explanation by me** (@explanationbyme) auf TikTok; Posting über **Buffer** (Connector verbunden, kostenloser Plan: 3 Kanäle, 10 geplante Posts)
+- 2026-12-06: Erster Post: Hypnic Jerk (EN, mit Stimme) auf TikTok @explanationbyme, geplant für **06.12.2026, 18:30 Uhr** (KI-Label gesetzt)
+
 ## Nächste Schritte
 1. [ ] Feedback zum Grafikstil (Probevideo Hypnic Jerk)
 1. [x] Generator auf zwei Sprachen umbauen (`--lang en,de`)
 1. [x] Hypnic Jerk im Story-Format (65 s, DE + EN, Figurengeräusche, Filmmusik)
 1. [x] Erzählerstimme EN eingebaut (ElevenLabs-MP3, wortgenaue Untertitel)
 1. [ ] Erzählerstimme DE: ElevenLabs-MP3 mit dem deutschen Text erzeugen und hochladen
-2. [ ] Kanalname festlegen und Accounts sichern
+2. [x] Kanalname festlegen: Explanation by me (@explanationbyme)
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs-Stimme einbinden (API-Schlüssel über das sichere Formular)
 5. [ ] Posten, nach 3 bis 4 Wochen Statistik auswerten, Säulen anpassen

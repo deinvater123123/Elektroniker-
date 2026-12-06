@@ -6,6 +6,8 @@ Dieses Repository enthält zwei Dinge:
 1. Lernmaterial für die Elektroniker-Ausbildung (z. B. `basketballkoerbe-logo.html`)
 2. Ein **TikTok-Kanal-Projekt**: Claude erstellt Cartoon-Erklärvideos, mit denen der Nutzer Geld verdienen will (Ziel: 1.000 € netto im Monat)
 
+**Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok. Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
+
 ## Bevor du am Kanal arbeitest, lies den Vault
 - `vault/Kanal-Konzept.md`: Idee, Sprachen (Deutsch + Englisch), Hauptfigur Gusto, Format, Stil-Leitfaden, Regeln
 - `vault/Finanzplan.md`: Annahmen, Szenarien (schlecht bis überragend), Skalierung, Steuern; echte Zahlen dort nachtragen
