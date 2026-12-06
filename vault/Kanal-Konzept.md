@@ -24,6 +24,10 @@ Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
   Plan B, falls der Kanal groß wird: eine eigene Figur mit ähnlichem Ausdruck.
 - Altes Maskottchen **Volti** (Glühbirne) bleibt im Generator als Alternative (`volti()` in `lib.js`).
 
+## Profilbild
+- Drei Varianten in `tiktok/branding/` (1080 × 1080, für runden Zuschnitt): `profilbild_sonne.png` (Empfehlung: gelb mit Strahlen, passt zum Abspann), `profilbild_pink.png`, `profilbild_nacht.png`
+- Neu erzeugen oder anpassen: `node tiktok/studio/profile_pic.js`
+
 ## Kanalname (noch offen)
 Platzhalter im Video: **Gusto Explains** (`@gusto.explains`). Alternativen: „Me Gusta Facts“, „Why Though?“.
 Verfügbarkeit auf TikTok, YouTube und Instagram vorher prüfen.
