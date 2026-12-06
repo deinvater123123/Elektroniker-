@@ -65,23 +65,26 @@ if len(words) != len(tokens) or any(w[0] != t for w, t in zip(words, tokens)):
 # Liegt vor dem erkannten Anfang eine Pause (>= 0,15 s still) und danach durchgehend Stimme, beginnt das Wort am Ende der Pause.
 pcm = array.array('h'); pcm.frombytes(audio)
 env = [math.sqrt(sum(v * v for v in pcm[i:i + 160]) / 160) for i in range(0, len(pcm) - 160, 160)]   # Pegel je 10 ms
-thr = 0.08 * sorted(env)[int(len(env) * 0.95)]
-voiced = [e > thr for e in env]
+p95 = sorted(env)[int(len(env) * 0.95)]
+voiced = [e > 0.08 * p95 for e in env]           # deutlich hörbare Stimme
+quiet = [e < 0.03 * p95 for e in env]            # echte Stille (leise Laute wie f, s, h liegen darüber)
 def snap_start(k):
     t, a, b = words[k]
     f, fe = min(int(a * 100), len(voiced) - 1), min(int(b * 100), len(voiced) - 1)
     lo = int((words[k - 1][1] + 0.05) * 100) if k else 0
-    if not voiced[f]:                                   # Anfang liegt in der Stille -> zum Einsatz der Stimme
+    if quiet[f]:                                        # Anfang liegt in echter Stille -> zum Einsatz der Stimme
         g = f
-        while g < min(fe, f + 50) and not voiced[g]: g += 1
-        return (g / 100, None) if voiced[g] and g < fe else (a, None)
+        while g < min(fe, f + 50) and quiet[g]: g += 1
+        return (g / 100, None) if not quiet[g] and g < fe else (a, None)
     w0 = max(lo, f - 80)
     g = f
     while g > w0 and voiced[g - 1]: g -= 1              # zurück bis zur Stille
     if g <= w0 or voiced[g - 1]: return a, None
     s_ = g
     while s_ > lo and not voiced[s_ - 1]: s_ -= 1        # Länge der Pause
-    return (g / 100, s_ / 100) if g - s_ >= 15 else (a, None)
+    if g - s_ < 15: return a, None
+    while g > s_ and not quiet[g - 1]: g -= 1           # leiser Anlaut (f, s, h) gehört schon zum Wort
+    return g / 100, s_ / 100
 for k in range(len(words)):
     a2, sil = snap_start(k)
     if abs(a2 - words[k][1]) > 0.04:
