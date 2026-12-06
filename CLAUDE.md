@@ -22,3 +22,5 @@ Dieses Repository enthält zwei Dinge:
 - Testbilder: `node tiktok/studio/render.js <name> --frames 1.5,6,12` → PNGs in `tiktok/studio/out/`
 - **Erzählerstimme:** Der Nutzer erzeugt sie auf der ElevenLabs-Website (Voice-ID `zfc8CJQpe8Kqyl0vvCzo`) und lädt die MP3 hoch. Einbauen mit `bash tiktok/studio/add_voice.sh <video> <lang> <mp3> 65` (Wortzeiten offline per PocketSphinx, nur Englisch; vorher `pip install pocketsphinx`)
 - Kein ElevenLabs-API-Schlüssel hinterlegt (das Formular wurde abgelehnt; nicht erneut anfragen). Schlüssel nie im Chat
+- **Direkt per API**, sobald der Nutzer den Schlüssel selbst als Network secret eingetragen hat (Host `api.elevenlabs.io`, Header `xi-api-key`): `bash tiktok/studio/eleven_tts.sh <video> en` schickt den Sprechertext an ElevenLabs und baut die Stimme ein. Pausen pro Video: `voice: { pause, firstWord }` in der Video-Datei. Stimmen aus der Voice Library gehen per API nur im Bezahl-Tarif
+- Alle TikTok-Dateien liegen auf dem Branch `claude/funny-mendel-6k8gim` (der Standard-Branch hat nur das Lernmaterial)

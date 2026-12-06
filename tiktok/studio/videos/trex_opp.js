@@ -67,18 +67,21 @@ function victory(M, t0, t1, vol = 1) {
     if (b % 2 === 1) M.push(['nhat', x, 0.014 * vol]);
   }
 }
-const MUSIC_EVENTS = (() => {
-  const M = [['tri', 0.0, 41.2, 2.6, 0.09], ['tri', 0.0, 55, 2.6, 0.05], ['riser', 4.4, 1.6, 0.16]];
-  boss(M, 2.4, 6.0, 0.75); chill(M, 6.0, 12.5); tension(M, 12.5, 18.5); boss(M, 18.5, 30.5); boss(M, 30.5, 37.5, 0.6); boss(M, 37.5, 50.5);
-  victory(M, 52.0, 59.0); victory(M, 59.0, 65.0, 0.7);
+// at(szene, sekunde) = Zeitpunkt im fertigen Video (Szenenlängen passen sich der Erzählerstimme an, das Tempo bleibt)
+function musicEvents(at) {
+  const M = [['tri', 0.0, 41.2, 2.6, 0.09], ['tri', 0.0, 55, 2.6, 0.05], ['riser', at(1) - 1.6, 1.6, 0.16]];
+  boss(M, at(0, 2.4), at(1), 0.75); chill(M, at(1), at(2)); tension(M, at(2), at(3)); boss(M, at(3), at(5)); boss(M, at(5), at(6), 0.6); boss(M, at(6), at(8));
+  victory(M, at(8, 1.5), at(9)); victory(M, at(9), at(10), 0.7);
   return M;
-})();
+}
 
 VIDEO({
   pillar: 'science',
   handle: '@explanationbyme',
   mix: { sfx: 0.7, vox: 0.75, music: 1.25, master: 0.95 },
-  globalSfx: MUSIC_EVENTS,
+  music: musicEvents,
+  // Erzählerstimme (align_voice.py): Zusatzpause nach jeder Szene (Gewicht) und Abstand Szenenstart -> erstes Wort
+  voice: { pause: [0.2, 0.4, 0.5, 0.8, 1.0, 0.5, 0.7, 0.9, 1.4, 0.6], firstWord: { 0: 0.3 } },
   scenes: [
     { // 1 – HOOK: dein neuer Opp ist ein T-Rex
       dur: 6.0, capT: [0.15, 2.5, 3.6],

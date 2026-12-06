@@ -165,6 +165,7 @@ const MUSIC_EVENTS = (() => {
 VIDEO({
   pillar: 'mind',
   handle: '@explanationbyme',
+  voice: { pause: [0.2, 0.3, 0.2, 0.9, 0.9, 1.2, 0.6, 0.6, 0.9, 0.6, 0.8, 0.6, 1.0], firstWord: { 0: 0.30, 4: 0.05 } },   // Szene 5 = BAM!
   globalSfx: MUSIC_EVENTS,
   scenes: [
     { // 1 – You crawl into bed ... 11:47 PM

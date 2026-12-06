@@ -34,5 +34,6 @@
 1. [ ] Erzählerstimme DE: ElevenLabs-MP3 mit dem deutschen Text erzeugen und hochladen
 2. [x] Kanalname festlegen: Explanation by me (@explanationbyme)
 3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
-4. [ ] ElevenLabs-Stimme einbinden (API-Schlüssel über das sichere Formular)
+4. [ ] ElevenLabs direkt per API: Schlüssel als Network secret in den Umgebungseinstellungen eintragen (Host `api.elevenlabs.io`, Header `xi-api-key`). Skript `tiktok/studio/eleven_tts.sh` ist fertig
+4. [ ] **T-Rex-Stimme vor 07.12., 08:30:** `bash tiktok/studio/eleven_tts.sh trex_opp en` (oder Website-MP3 mit `add_voice.sh`), committen, pushen, im Buffer-Post `6b159f2453f3e69d92d63d67` den Raw-Link mit neuem Commit-SHA eintragen
 5. [ ] Posten, nach 3 bis 4 Wochen Statistik auswerten, Säulen anpassen

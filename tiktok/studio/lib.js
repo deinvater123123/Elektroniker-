@@ -536,6 +536,9 @@ function VIDEO(spec) {
     for (const [type, at, ...args] of (sc.sfx || [])) spec.sfxEvents.push({ type, t: sc.start + at / k, args: scaleArgs(type, args, k) });
   }
   for (const [type, at, ...args] of (spec.globalSfx || [])) spec.sfxEvents.push({ type, t: remap(at), args: scaleArgs(type, args, localK(at)) });
+  // Musik nach den fertigen Szenengrenzen: spec.music(sceneAt), sceneAt(szene, sekunde) = Zeitpunkt im Video (Tempo bleibt gleich)
+  const sceneAt = (i, lt = 0) => i >= spec.scenes.length ? acc : spec.scenes[i].start + lt / (spec.scenes[i].k || 1);
+  for (const [type, t0, ...args] of (spec.music ? spec.music(sceneAt) : [])) spec.sfxEvents.push({ type, t: t0, args });
   spec.total = Math.round(acc * 1000) / 1000;
 }
 

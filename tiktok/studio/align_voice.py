@@ -5,7 +5,7 @@
 # 1. Forced Alignment: findet für jedes Wort des bekannten Textes die Zeit in der Aufnahme
 # 2. Neue Zeitachse: jede Szene dauert so lange wie ihr Sprechtext + Pause (Gesamtlänge bleibt gleich)
 # 3. Ausgabe: Szenenlängen, Stimm-Segmente (Quelle -> Video) und Untertitel mit Wortzeiten
-import sys, json, re
+import sys, json, re, math
 from pocketsphinx import Decoder
 
 raw16, caps_path, out_path, src_name = sys.argv[1:5]
@@ -75,8 +75,10 @@ for k, si in enumerate(order):
     cut[si] = first[si] - min(0.2, max(0.02, gap * 0.45))
     end[si] = min(dur_src, last[si] + 0.15, first[order[k + 1]] - 0.05 if k + 1 < len(order) else dur_src)
 
-W_FIRST = {0: 0.30, 4: 0.05}                         # Abstand Szenenstart -> erstes Wort (Szene 5 = BAM!)
-EXTRA_PAUSE = [0.2, 0.3, 0.2, 0.9, 0.9, 1.2, 0.6, 0.6, 0.9, 0.6, 0.8, 0.6, 1.0]
+# Einstellungen aus dem Video (VIDEO({ voice: { pause: [...], firstWord: {szene: s} } }))
+V = caps.get('voice') or {}
+W_FIRST = {int(k): float(v) for k, v in (V.get('firstWord') or {}).items()}   # Abstand Szenenstart -> erstes Wort (Standard 0,30 s)
+EXTRA_PAUSE = V.get('pause') or [0.6]                                          # Gewicht der Zusatzpause nach jeder Szene
 BASE_PAUSE, TAIL = 0.35, 1.0
 
 def build(x):
@@ -90,6 +92,10 @@ def build(x):
         S.append(speech_end + (TAIL + pause * 0 if k + 1 == len(order) else pause))
     return S, dst
 
+need = build(0.0)[0][-1]
+if need > TOTAL:
+    print(f'Hinweis: Die Stimme braucht {need:.1f} s, das Video wird von {TOTAL:.1f} s verlängert.')
+    TOTAL = math.ceil(need * 10) / 10
 lo, hi = 0.0, 20.0
 for _ in range(60):
     mid = (lo + hi) / 2
