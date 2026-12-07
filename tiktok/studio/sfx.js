@@ -509,4 +509,24 @@ function wavBuffer(samples) {
   return b;
 }
 
+
+// ---------- Capybaras: Quieken, Bellen, Pfoten ----------
+Object.assign(VOX, {
+  squeak: [0.26, k => ({ f0: 1500 + 800 * Math.sin(Math.PI * Math.min(1, k * 1.4)) - 150 * k, F: vmix(VOW.i, VOW.e, k), amp: envAR(k, 0.08, 0.5), breath: 0.1, vib: 0.04, vibRate: 14, nasal: 0.1 })],
+  bark: [0.3, k => ({ f0: 240 - 80 * k, F: vmix(VOW.a, VOW.o, k), amp: envAR(k, 0.04, 0.45), breath: 0.35, rough: 0.35, jitter: 2 })],
+});
+Object.assign(SFX, {
+  squeaks(buf, t, dur = 1.6, vol = 0.8) {   // die Herde quiekt im Chor
+    const nz = noiseGen(Math.round(t * 97) + 5), n = Math.max(3, Math.round(dur * 7));
+    for (let i = 0; i < n; i++) voxEvent(buf, t + (i / n) * dur * 0.85 + Math.abs(nz()) * 0.08, i % 4 === 3 ? 'bark' : 'squeak', vol * (0.35 + 0.25 * Math.abs(nz())));
+  },
+  patter(buf, t, vol = 0.5) {   // viele kleine Pfoten
+    const nz = noiseGen(Math.round(t * 131) + 7);
+    for (let j = 0; j < 7; j++) {
+      const s0 = Math.round((t + j * 0.045 + Math.abs(nz()) * 0.02) * SR), n = Math.round(0.07 * SR), f = 70 + 50 * Math.abs(nz()); let ph = 0, lp = 0;
+      for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * f / SR; lp += (nz() - lp) * 0.2; add(buf, s0, i, vol * 0.5 * Math.exp(-k * 6) * (Math.sin(ph) + 0.5 * lp)); }
+    }
+  },
+});
+
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

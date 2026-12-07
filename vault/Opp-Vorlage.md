@@ -4,7 +4,8 @@
 
 ## Dateien
 - `tiktok/studio/styles/opp.js`: `oppVideo(cfg)` baut die 10 Szenen, Musik, Effekte und Spielgrafik. Der Kopfkommentar listet **alle Config-Felder** (Pflicht und optional).
-- `tiktok/studio/videos/trex_opp.js`: vollständiges Beispiel (nur noch Config). Das Bild ist byteidentisch zum früheren Video (27 Testbilder verglichen).
+- `tiktok/studio/videos/trex_opp.js`: vollständiges Beispiel (nur noch Config). Das Bild ist byteidentisch zum früheren Video (27 Testbilder verglichen, auch nach den neuen Hooks).
+- `tiktok/studio/videos/capybara_opp.js` + `styles/capybara.js`: zweites Beispiel mit einer **Herde** (17 Tiere) statt Einzelgegner, eigener Zwischenszene (Teich) und eigenen Requisiten.
 - Fehlt ein Pflichtfeld oder passen `cap` und `capT` nicht zusammen, bricht das Rendern mit einer lesbaren Meldung ab.
 
 ## Ablauf für eine neue Folge (z. B. „Your opp is a Gorilla“)
@@ -32,9 +33,29 @@
 Die Sätze müssen zu diesen Takten passen (erster Satz = Aufbau, zweiter = Reaktion, dritter = Pointe). Anzahl der Teile pro Szene gleich lassen.
 
 ## Was in der Vorlage fest ist und was sich ändern lässt
-- **Fest (Standard-Gags):** Schaumstoff-Blaster wird verschluckt (Szene 6), Flucht durch die Straße (7), Zickzack (8), Grill und Burger (9), Musik (Chiptune), Stimmenpausen.
+- **Fest (Standard-Gags):** Schaumstoff-Blaster wird verschluckt (Szene 6), Flucht durch die Straße (7), Zickzack (8), Grill und Burger (9), Musik (Chiptune), Stimmenpausen. Jeder Gag lässt sich über die Hooks unten austauschen.
 - **Per Config änderbar:** Gegner, alle Texte und Zahlen, Ausrüstung (Kacheln), Handy und Jahr (`stamp` oder eigenes `overlay`), Waffen und Schusseffekte (`round1.shot`, `round2.shot`), Vergleichsbilder, Töne des Gegners (`roar`, `step`, `bite`).
-- **Ganze Szene ersetzen:** `scenes: { 6: (szene, hilfen) => neueSzene }`, wenn der Gag zum Gegner nicht passt.
+- **Ganze Szene ersetzen:** `scenes: { 6: (szene, hilfen) => neueSzene }`, wenn der Gag zum Gegner nicht passt. `hilfen` enthält `P, opp, squad, ORDER, XS, YARD, K, NAME, LAB, A, run, dmg, source, youTag, HP, DMG`; Beispiel: Szene 8 im Capybara-Video (Herde rennt in den Teich).
+
+## Zusätzliche Hooks (alle optional, Standard = T-Rex-Verhalten)
+| Hook | Wirkung |
+|---|---|
+| `hp: [0.99, 0.97, 0.9]`, `dmg: ['-1', '-2', '-7']` | HP-Stand nach Runde 1, Runde 2, Fakt 3 und die Schadenszahlen dazu (Capybaras: `[1, 0.99, 0.99]`, `['-0', '-1', '-0']`) |
+| `round1.eye: lt => 'blank'\|'happy'\|'angry'\|'dizzy'` | Augen des Gegners in Szene 4 (z. B. glücklich nach dem Wasserstrahl) |
+| `round2.sfx: [...]` | eigene Sounds statt Feuerwerk (Szene 5); dazu `round2.shot` für die Bilder |
+| `fact1.camera: lt => ({x, y, z})` | Kamerafahrt in Szene 6, wenn der Mund nicht oben im Bild sitzt |
+| `fact2.chase: lt => x`, `fact2.pace`, `fact2.steps: [Zeiten]` | Verfolger-Position, Lauftempo und Schrittgeräusche in Szene 7 (schneller Gegner holt auf) |
+| `win.prop: (t, smoke) => svg`, `win.food: (x, y, t) => svg`, `win.sfx: [...]`, `win.label` | statt Grill und Burger (Szene 9 und 10), eigener Sieg-Text im HP-Balken |
+| `outro.food: t => svg`, `outro.note: 'Text'` | Essen am Maul in Szene 10 und Hinweis oben im Abspann (z. B. „Cartoon. No real capybaras were harmed.“) |
+| `opp.shift: { 3: [0, -110] }` | verschiebt den Gegner in den Szenen mit fester Position (2, 3, 7, 10) |
+
+## Herde oder Gruppe als Gegner (Lehren aus der Capybara-Folge)
+- Eine Gruppe ist nur eine Zeichenfunktion mit derselben Schnittstelle (`capyHerd(o)`). Der Ursprung liegt wie beim T-Rex auf Hüfthöhe (Füße bei y +150 bis +262), dann passen die festen Positionen in den Szenen.
+- Die Herde besteht aus 3 Reihen (6 + 6 + 5), von links nach rechts gezeichnet, damit jeder Kopf sichtbar bleibt. `row` zeichnet nur eine Reihe, dadurch lassen sich Wasserlinien dazwischen legen (Teich-Szene).
+- `rot` kippt jedes Tier etwas verschieden (Domino-Effekt), `jaw` und `eye` gelten für alle, `walk` bekommt pro Tier einen Phasenversatz.
+- **Anker neu rechnen:** `opp.anchor.mouth` = Maul des vordersten Tiers (für den Blaster-Gag), `star9` = über dessen Kopf. Quick-Check mit Testbild 31 s.
+- Ablauf der Capybara-Folge: Hook, Ausrüstung (Melone statt Feuerwerk), Scouting (Meerschweinchen-Vergleich), Wasserpistolen wirken nicht („moisturized“), Wasserballons und Schaumpfeile machen sie wütend, Fakt Gewicht, Fakt Tempo (Herde holt auf), **Twist: sie rennen gar nicht zu euch, sondern in den Teich** (Fakt Wasser), Wassermelone, „Opp befriended“.
+- Für Tiere gilt: nur harmloses Spielzeug (Wasser, Schaum, Melone), nie Feuerwerk oder Lärm gegen Tiere; im Abspann der Hinweis „Cartoon. No real <Tier> were harmed.“
 
 ## Regeln für diese Reihe
 - Waffen nur als Spielzeug oder Nostalgie (Wasserpistole, Schaumstoff-Blaster, Feuerwerk) oder als Cartoon-Gadget. Keine echten oder illegalen Waffen, kein „YN“-Begriff.
