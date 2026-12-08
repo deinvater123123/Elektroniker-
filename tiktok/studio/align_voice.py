@@ -20,7 +20,9 @@ EXTRA = {'hypnic': 'HH IH P N IH K', 'misreads': 'M IH S R IY D Z', 'coffees': '
          'opp': 'AA P', 'homies': 'HH OW M IY Z', "y'all": 'Y AO L', 'bro': 'B R OW', 'zigzags': 'Z IH G Z AE G Z', 'loadout': 'L OW D AW T',
          'rex': 'R EH K S', 'aura': 'AO R AH', 'lowkey': 'L OW K IY', 'highkey': 'HH AY K IY', 'rizz': 'R IH Z', 'mid': 'M IH D',
          'yeeted': 'Y IY T IH D', 'burj': 'B ER JH', 'gimbal': ['G IH M B AH L', 'JH IH M B AH L'], 'skydivers': 'S K AY D AY V ER Z',
-         'speedrunning': 'S P IY D R AH N IH NG'}   # Liste = mehrere Aussprachen
+         'speedrunning': 'S P IY D R AH N IH NG',
+         'capybara': ['K AE P IH B EH R AH', 'K AE P IH B AA R AH'], 'capybaras': ['K AE P IH B EH R AH Z', 'K AE P IH B AA R AH Z'],
+         'moisturized': ['M OY S CH ER AY Z D', 'M OY S CH AH R AY Z D']}   # Liste = mehrere Aussprachen
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
 def num_words(n):
