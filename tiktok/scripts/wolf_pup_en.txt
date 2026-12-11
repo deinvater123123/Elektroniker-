@@ -1,28 +1,28 @@
-[0:00.1] Two a.m. Wet grass. His heart is racing.
-[0:02.6] Ahead of him: a road, wide as a river.
-[0:05.6] A light. Then a roar.
-[0:07.3] Something huge tears past him. The wind presses him into the grass.
-[0:10.6] His mother stands completely still. She is waiting.
-[0:13.1] For what, he doesn't understand. Not yet.
-[0:15.6] Then she runs. He runs after her.
-[0:18.0] Asphalt under his paws, cold and hard. They make it. This time.
-[0:21.1] His territory is vast, often hundreds of square kilometres.
-[0:24.0] And roads cut through all of it.
-[0:26.6] In the forest he smells a deer.
-[0:28.8] It hears him first, and it's gone. His stomach is a stone.
-[0:32.4] His mother lifts her nose into the wind.
-[0:34.9] He smells it too: smoke. Wool. Meat that can't run far.
-[0:38.2] Between the trees: lights. Humans.
-[0:40.4] Her look tells him: stay away.
-[0:42.7] But hunger is louder.
-[0:44.5] The fence hums softly. Behind it: wool, warmth, food.
-[0:46.8] For him there is no mine and yours.
-[0:49.2] A shout. A dog. A beam of light.
-[0:51.6] He runs, and the forest spins.
-[0:53.7] By morning he lies trembling in the thicket.
-[0:56.0] Voices echo from the village. He doesn't understand them. Only their anger.
-[0:59.7] In many regions, traffic is among
-[1:01.5] the leading causes of death for wolves.
-[1:04.2] He is two years old now. The pack has no room left for him.
-[1:07.1] Ahead of him: another road. Another light.
-[1:10.7] Follow for more wild stories.
+[0:00.2] Two a.m. Wet grass. His heart is racing.
+[0:04.6] Ahead of him: a road, wide as a river.
+[0:08.1] A light. Then a roar.
+[0:10.4] Something huge tears past him. The wind presses him into the grass.
+[0:15.2] His mother stands completely still. She is waiting.
+[0:18.5] For what, he doesn't understand. Not yet.
+[0:21.7] Then she runs. He runs after her.
+[0:24.3] Asphalt under his paws, cold and hard. They make it. This time.
+[0:29.3] His territory is vast, often hundreds of square kilometres.
+[0:33.2] And roads cut through all of it.
+[0:35.5] In the forest he smells a deer.
+[0:37.6] It hears him first, and it's gone. His stomach is a stone.
+[0:42.2] His mother lifts her nose into the wind.
+[0:44.5] He smells it too: smoke. Wool. Meat that can't run far.
+[0:49.5] Between the trees: lights. Humans.
+[0:52.4] Her look tells him: stay away.
+[0:55.0] But hunger is louder.
+[0:56.7] The fence hums softly. Behind it: wool, warmth, food.
+[1:01.8] For him there is no mine and yours.
+[1:04.7] A shout. A dog. A beam of light.
+[1:07.4] He runs, and the forest spins.
+[1:10.2] By morning he lies trembling in the thicket.
+[1:12.7] Voices echo from the village. He doesn't understand them. Only their anger.
+[1:17.7] In many regions, traffic is among
+[1:19.6] the leading causes of death for wolves.
+[1:22.4] He is two years old now. The pack has no room left for him.
+[1:26.1] Ahead of him: another road. Another light.
+[1:30.5] Follow for more wild stories.

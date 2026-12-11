@@ -1,0 +1,531 @@
+{
+ "source": "wolf_pup_en.mp3",
+ "total": 93.4,
+ "sceneDur": [
+  7.84,
+  7.05,
+  6.52,
+  7.57,
+  6.2,
+  6.73,
+  7.27,
+  5.54,
+  9.72,
+  5.42,
+  7.53,
+  4.67,
+  8.18,
+  3.16
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": -0.02,
+   "end": 7.44,
+   "dst": 0.18
+  },
+  {
+   "scene": 1,
+   "src": 7.466,
+   "end": 14.16,
+   "dst": 7.996
+  },
+  {
+   "scene": 2,
+   "src": 14.159,
+   "end": 20.3,
+   "dst": 15.069
+  },
+  {
+   "scene": 3,
+   "src": 20.326,
+   "end": 27.54,
+   "dst": 21.566
+  },
+  {
+   "scene": 4,
+   "src": 27.605,
+   "end": 33.48,
+   "dst": 29.105
+  },
+  {
+   "scene": 5,
+   "src": 33.478,
+   "end": 39.83,
+   "dst": 35.358
+  },
+  {
+   "scene": 6,
+   "src": 39.851,
+   "end": 46.76,
+   "dst": 42.07
+  },
+  {
+   "scene": 7,
+   "src": 46.77,
+   "end": 51.94,
+   "dst": 49.349
+  },
+  {
+   "scene": 8,
+   "src": 51.928,
+   "end": 61.26,
+   "dst": 54.907
+  },
+  {
+   "scene": 9,
+   "src": 61.258,
+   "end": 66.3,
+   "dst": 64.618
+  },
+  {
+   "scene": 10,
+   "src": 66.299,
+   "end": 73.45,
+   "dst": 70.038
+  },
+  {
+   "scene": 11,
+   "src": 73.471,
+   "end": 77.78,
+   "dst": 77.55
+  },
+  {
+   "scene": 12,
+   "src": 77.828,
+   "end": 84.54,
+   "dst": 82.198
+  },
+  {
+   "scene": 13,
+   "src": 84.599,
+   "end": 86.78,
+   "dst": 90.369
+  }
+ ],
+ "captions": [
+  {
+   "text": "*Two a.m.* Wet grass. His heart is *racing.*",
+   "start": 0.2,
+   "words": [
+    0.2,
+    0.48,
+    1.49,
+    1.79,
+    2.92,
+    3.1,
+    3.48,
+    3.64
+   ],
+   "end": 4.58
+  },
+  {
+   "text": "Ahead of him: a road, *wide as a river.*",
+   "start": 4.6,
+   "words": [
+    4.6,
+    4.85,
+    4.98,
+    5.51,
+    5.56,
+    6.29,
+    6.74,
+    6.9,
+    6.93
+   ],
+   "end": 8.12
+  },
+  {
+   "text": "A light. Then *a roar.*",
+   "start": 8.14,
+   "words": [
+    8.14,
+    8.18,
+    8.96,
+    9.53,
+    9.57
+   ],
+   "end": 10.42
+  },
+  {
+   "text": "Something *huge* tears past him. The wind presses him into the grass.",
+   "start": 10.44,
+   "words": [
+    10.44,
+    10.8,
+    11.4,
+    11.83,
+    12.16,
+    12.62,
+    12.69,
+    13.06,
+    13.6,
+    13.72,
+    13.89,
+    13.98
+   ],
+   "end": 15.17
+  },
+  {
+   "text": "His mother stands completely still. She is *waiting.*",
+   "start": 15.19,
+   "words": [
+    15.19,
+    15.35,
+    15.69,
+    16.06,
+    16.65,
+    17.4,
+    17.58,
+    17.7
+   ],
+   "end": 18.47
+  },
+  {
+   "text": "For what, he doesn't understand. *Not yet.*",
+   "start": 18.49,
+   "words": [
+    18.49,
+    18.59,
+    19.13,
+    19.24,
+    19.5,
+    20.48,
+    20.67
+   ],
+   "end": 21.69
+  },
+  {
+   "text": "Then she *runs.* He runs after her.",
+   "start": 21.71,
+   "words": [
+    21.71,
+    22.02,
+    22.23,
+    23.05,
+    23.18,
+    23.46,
+    23.76
+   ],
+   "end": 24.26
+  },
+  {
+   "text": "Asphalt under his paws, *cold and hard.* They make it. *This time.*",
+   "start": 24.28,
+   "words": [
+    24.28,
+    24.79,
+    25.0,
+    25.21,
+    25.75,
+    26.18,
+    26.29,
+    27.05,
+    27.18,
+    27.45,
+    27.93,
+    28.23
+   ],
+   "end": 29.26
+  },
+  {
+   "text": "His territory is vast, often *hundreds of square kilometres.*",
+   "start": 29.28,
+   "words": [
+    29.28,
+    29.46,
+    30.1,
+    30.28,
+    31.02,
+    31.32,
+    31.86,
+    31.92,
+    32.24
+   ],
+   "end": 33.14
+  },
+  {
+   "text": "And *roads* cut through all of it.",
+   "start": 33.16,
+   "words": [
+    33.16,
+    33.31,
+    33.81,
+    34.0,
+    34.21,
+    34.51,
+    34.62
+   ],
+   "end": 35.46
+  },
+  {
+   "text": "In the forest he smells a deer.",
+   "start": 35.48,
+   "words": [
+    35.48,
+    35.59,
+    35.67,
+    36.38,
+    36.48,
+    36.81,
+    36.86
+   ],
+   "end": 37.6
+  },
+  {
+   "text": "It hears him *first,* and it's gone. His stomach is *a stone.*",
+   "start": 37.62,
+   "words": [
+    37.62,
+    37.75,
+    38.07,
+    38.32,
+    39.03,
+    39.16,
+    39.35,
+    40.01,
+    40.14,
+    40.68,
+    40.87,
+    40.92
+   ],
+   "end": 42.19
+  },
+  {
+   "text": "His mother lifts her nose into the wind.",
+   "start": 42.21,
+   "words": [
+    42.21,
+    42.37,
+    42.68,
+    43.04,
+    43.15,
+    43.51,
+    43.68,
+    43.76
+   ],
+   "end": 44.47
+  },
+  {
+   "text": "He smells it too: *smoke. Wool.* Meat that *can't run far.*",
+   "start": 44.49,
+   "words": [
+    44.49,
+    44.63,
+    44.97,
+    45.08,
+    45.68,
+    46.54,
+    47.23,
+    47.61,
+    47.8,
+    48.1,
+    48.34
+   ],
+   "end": 49.46
+  },
+  {
+   "text": "Between the trees: *lights.* Humans.",
+   "start": 49.48,
+   "words": [
+    49.48,
+    49.81,
+    49.88,
+    50.62,
+    51.4
+   ],
+   "end": 52.33
+  },
+  {
+   "text": "Her look tells him: *stay away.*",
+   "start": 52.35,
+   "words": [
+    52.35,
+    52.44,
+    52.78,
+    53.12,
+    53.51,
+    53.88
+   ],
+   "end": 55.0
+  },
+  {
+   "text": "But *hunger* is louder.",
+   "start": 55.02,
+   "words": [
+    55.02,
+    55.14,
+    55.69,
+    55.84
+   ],
+   "end": 56.7
+  },
+  {
+   "text": "The fence hums softly. Behind it: *wool, warmth, food.*",
+   "start": 56.72,
+   "words": [
+    56.72,
+    56.8,
+    57.26,
+    57.66,
+    58.58,
+    58.94,
+    59.37,
+    60.1,
+    60.86
+   ],
+   "end": 61.75
+  },
+  {
+   "text": "For him there is no *mine* and *yours.*",
+   "start": 61.77,
+   "words": [
+    61.77,
+    61.88,
+    62.22,
+    62.4,
+    62.68,
+    62.91,
+    63.39,
+    63.53
+   ],
+   "end": 64.72
+  },
+  {
+   "text": "A shout. A dog. *A beam of light.*",
+   "start": 64.74,
+   "words": [
+    64.74,
+    64.79,
+    65.5,
+    65.57,
+    66.27,
+    66.35,
+    66.65,
+    66.79
+   ],
+   "end": 67.41
+  },
+  {
+   "text": "He *runs,* and the forest *spins.*",
+   "start": 67.43,
+   "words": [
+    67.43,
+    67.56,
+    68.13,
+    68.24,
+    68.3,
+    68.81
+   ],
+   "end": 70.14
+  },
+  {
+   "text": "By morning he lies *trembling* in the thicket.",
+   "start": 70.16,
+   "words": [
+    70.16,
+    70.27,
+    70.74,
+    70.98,
+    71.31,
+    71.83,
+    71.92,
+    71.99
+   ],
+   "end": 72.7
+  },
+  {
+   "text": "Voices echo from the village. He doesn't understand them. Only their *anger.*",
+   "start": 72.72,
+   "words": [
+    72.72,
+    73.26,
+    73.59,
+    73.79,
+    73.85,
+    74.63,
+    74.67,
+    74.93,
+    75.49,
+    75.93,
+    76.26,
+    76.53
+   ],
+   "end": 77.67
+  },
+  {
+   "text": "In many regions, *traffic* is among",
+   "start": 77.69,
+   "words": [
+    77.69,
+    77.82,
+    78.08,
+    78.72,
+    79.18,
+    79.34
+   ],
+   "end": 79.59
+  },
+  {
+   "text": "the *leading causes of death* for wolves.",
+   "start": 79.61,
+   "words": [
+    79.61,
+    79.67,
+    80.11,
+    80.54,
+    80.65,
+    80.98,
+    81.13
+   ],
+   "end": 82.34
+  },
+  {
+   "text": "He is *two years old* now. The pack has *no room* left for him.",
+   "start": 82.36,
+   "words": [
+    82.36,
+    82.46,
+    82.68,
+    82.89,
+    83.17,
+    83.38,
+    83.94,
+    84.03,
+    84.42,
+    84.64,
+    84.89,
+    85.19,
+    85.39,
+    85.56
+   ],
+   "end": 86.09
+  },
+  {
+   "text": "Ahead of him: another *road.* Another *light.*",
+   "start": 86.11,
+   "words": [
+    86.11,
+    86.32,
+    86.43,
+    86.93,
+    87.3,
+    88.01,
+    88.34
+   ],
+   "end": 89.46
+  },
+  {
+   "text": "Follow for more *wild stories.*",
+   "start": 90.54,
+   "words": [
+    90.54,
+    90.88,
+    91.02,
+    91.31,
+    91.72
+   ],
+   "end": 93.38
+  }
+ ]
+}

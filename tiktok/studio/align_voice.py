@@ -23,7 +23,8 @@ EXTRA = {'hypnic': 'HH IH P N IH K', 'misreads': 'M IH S R IY D Z', 'coffees': '
          'speedrunning': 'S P IY D R AH N IH NG',
          'capybara': ['K AE P IH B EH R AH', 'K AE P IH B AA R AH'], 'capybaras': ['K AE P IH B EH R AH Z', 'K AE P IH B AA R AH Z'],
          'moisturized': ['M OY S CH ER AY Z D', 'M OY S CH AH R AY Z D'],
-         'thermopylae': ['TH ER M AA P AH L IY', 'TH ER M AA P IH L IY'], 'leonidas': 'L IY AA N AH D AH S'}   # Liste = mehrere Aussprachen
+         'thermopylae': ['TH ER M AA P AH L IY', 'TH ER M AA P IH L IY'], 'leonidas': 'L IY AA N AH D AH S',
+         'kilometres': ['K IH L AA M AH T ER Z', 'K AH L AA M AH T ER Z']}   # Liste = mehrere Aussprachen
 ONES = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split()
 TENS = 'zero ten twenty thirty forty fifty sixty seventy eighty ninety'.split()
 def num_words(n):
@@ -40,6 +41,7 @@ def spoken(word):
     lw = core.lower()
     if lw in NUM: return NUM[lw]
     if lw == 'pm': return ['p', 'm']
+    if lw == 'a.m': return ['a', 'm']
     m = re.fullmatch(r'(\d[\d,]*)(%?)', lw)
     if m: return num_words(int(m.group(1).replace(',', ''))) + (['percent'] if m.group(2) else [])
     if '-' in lw: return [x for part in lw.split('-') for x in spoken(part)]
