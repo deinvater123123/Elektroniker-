@@ -9,11 +9,7 @@ Dieses Repository enthält zwei Dinge:
 **Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok. Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
 
 ## Bevor du am Kanal arbeitest, lies den Vault
-- `vault/Kanal-Konzept.md`: Idee, Sprachen (Deutsch + Englisch), Hauptfigur Gusto, Format, Stil-Leitfaden, Regeln
-- `vault/Finanzplan.md`: Annahmen, Szenarien (schlecht bis überragend), Skalierung, Steuern; echte Zahlen dort nachtragen
-- `vault/Kanal-Maskulinitaet.md`: neuer zweiter Kanal (Geschichte, Maskulinität an historischen Beispielen), Regeln, Folgenideen, offene Punkte
-- `vault/Opp-Vorlage.md`: Vorlage für die Reihe „Your opp is a …“ (Config statt neu bauen, Beat-Plan, Ablauf)
-- `vault/Fortschritt.md`: fertige Videos, Entscheidungen und nächste Schritte. **Nach jedem neuen Video aktualisieren.**
+- `vault/Grafikstil.md`: der einzige behaltene Look (Anime-Ego-Stil, Prompt, Technik). Alle anderen Vault-Dateien wurden am 2026-12-11 auf Wunsch des Nutzers gelöscht; Themen und Nische sind neu zu klären.
 
 ## Video-Generator
 - `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
