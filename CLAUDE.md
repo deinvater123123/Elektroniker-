@@ -6,7 +6,7 @@ Dieses Repository enthält zwei Dinge:
 1. Lernmaterial für die Elektroniker-Ausbildung (z. B. `basketballkoerbe-logo.html`)
 2. Ein **TikTok-Kanal-Projekt**: Claude erstellt Cartoon-Erklärvideos, mit denen der Nutzer Geld verdienen will (Ziel: 1.000 € netto im Monat)
 
-**Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok; neue Kanalnamen (Stand 2026-12-11, Wunsch des Nutzers): **englischer Kanal „Eye of the Animal“**, **deutscher Kanal „Auge des Tieres“** (Buffer-Verbindung des deutschen Kanals ist noch offen; Buffer-Tarif erlaubt 3 Kanäle). Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
+**Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok (Buffer-Kanal-ID 6b15864e5ead0a865d33d2c0); **bis zur Umbenennung (der Nutzer benennt ihn in ein paar Tagen in „Eye of the Animal“ um, Stand 2026-12-11) werden nur die englischen Videos dort gepostet, deutsche warten auf den Kanal „Auge des Tieres“**; neue Kanalnamen (Stand 2026-12-11, Wunsch des Nutzers): **englischer Kanal „Eye of the Animal“**, **deutscher Kanal „Auge des Tieres“** (Buffer-Verbindung des deutschen Kanals ist noch offen; Buffer-Tarif erlaubt 3 Kanäle). Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
 
 ## Bevor du am Kanal arbeitest, lies den Vault
 - `vault/Grafikstil.md`: die behaltenen Looks (Anime-Ego-Stil und Traum-Stil, Prompts, Technik). Alle anderen Vault-Dateien wurden am 2026-12-11 auf Wunsch des Nutzers gelöscht (Git-Verlauf hat sie noch).
