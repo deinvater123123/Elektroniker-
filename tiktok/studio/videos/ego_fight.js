@@ -1,7 +1,7 @@
 // „Ego-Kampf“: Spartaner (3. Person), Käfigkämpfer und Mann um drei Uhr nachts (Ich-Form, Ego-Perspektive)
 // Look wie die Referenz „Simulation Universe“: dunkles Blaugrün, 3D-Optik, Herzfrequenz-Anzeige, Serifen-Untertitel mit roten Schlüsselwörtern
 // Englisch + Deutsch (tr(en, de)). Quelle der Fakten: Herodot, Historien, Buch 7 (300 Spartaner, Verbündete, drei Tage)
-const EG = 'ego_v1/';
+const EG = 'ego_v3/';
 const SRC = lt => `<g opacity="${clamp(lt * 2) * 0.85}">${txt(540, 1500, tr('Source: Herodotus, Histories, Book 7', 'Quelle: Herodot, Historien, Buch 7'), { size: 24, family: 'Montserrat', weight: 500, fill: '#fff', stroke: 'rgba(0,0,0,0.6)', sw: 6, ls: 2 })}</g>`;
 const FOLLOW = lt => {
   const k = clamp((lt - 1.2) * 3);
