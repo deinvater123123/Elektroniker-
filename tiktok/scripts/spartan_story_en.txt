@@ -1,28 +1,25 @@
 [0:00.1] A Spartan.
-[0:01.4] A cage fighter.
-[0:02.9] A man alone at three in the morning.
-[0:05.0] They all fight the same enemy.
-[0:07.1] Thermopylae. A narrow pass.
-[0:08.9] Leonidas holds it against a vast Persian army.
-[0:11.7] He sends most of his allies home.
-[0:13.8] And he stays.
-[0:15.1] Three hundred Spartans stay, with a few hundred allies.
-[0:18.3] The battle lasts three days.
-[0:21.6] He could have left.
-[0:23.5] He chose to stand.
-[0:26.1] Now the cage.
-[0:27.7] The crowd is loud.
-[0:29.9] His heart is louder.
-[0:32.6] But this fight was won long before tonight, in a thousand quiet mornings.
-[0:36.2] Discipline is doing it when you don't want to.
-[0:39.1] Three in the morning. No crowd. Nobody watching.
-[0:42.4] Just his own thoughts, telling him he is weak.
-[0:46.1] So he goes inward.
-[0:47.7] He sits with the fear.
-[0:49.3] And remembers who he really is.
-[0:52.6] Built from every hard day he already survived.
-[0:54.8] He was never weak.
-[0:56.1] He is made of strength.
-[0:58.1] Three men. Three different fears.
-[1:00.3] Courage isn't having no fear. It's staying anyway.
-[1:04.7] If you want to learn about the greatest men in history, follow.
+[0:01.1] A cage fighter.
+[0:02.2] A man alone at three in the morning.
+[0:03.9] They all fight the same enemy.
+[0:05.7] Thermopylae. A narrow pass.
+[0:07.1] Leonidas holds it against a vast Persian army.
+[0:09.7] He sends most of his allies home.
+[0:11.5] And he stays.
+[0:12.7] Three hundred Spartans and their allies hold for three days.
+[0:16.9] Now the cage. Same fear.
+[0:18.7] The crowd is loud.
+[0:20.4] His heart is louder.
+[0:22.9] But this fight was won long before tonight, in a thousand quiet mornings.
+[0:26.5] Discipline is doing it when you don't want to.
+[0:29.4] Three in the morning. No crowd. Nobody watching.
+[0:32.7] Just his own thoughts, telling him he is weak.
+[0:36.4] So he goes inward.
+[0:38.0] He sits with the fear.
+[0:39.6] And remembers who he really is.
+[0:42.9] Built from every hard day he already survived.
+[0:45.1] He was never weak.
+[0:46.4] He is made of strength.
+[0:48.4] Three men. Three different fears.
+[0:50.6] Courage isn't having no fear. It's staying anyway.
+[0:55.0] If you want to learn about the greatest men in history, follow.
