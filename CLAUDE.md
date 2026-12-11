@@ -6,11 +6,11 @@ Dieses Repository enthält zwei Dinge:
 1. Lernmaterial für die Elektroniker-Ausbildung (z. B. `basketballkoerbe-logo.html`)
 2. Ein **TikTok-Kanal-Projekt**: Claude erstellt Cartoon-Erklärvideos, mit denen der Nutzer Geld verdienen will (Ziel: 1.000 € netto im Monat)
 
-**Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok. Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
+**Kanal:** „Explanation by me“ (@explanationbyme) auf TikTok; der Nutzer benennt ihn um in **„Eye of the Animal“** (Stand 2026-12-11). Posten über den Buffer-Connector (Videos als öffentlicher GitHub-Raw-Link mit Commit-SHA, KI-Label setzen).
 
 ## Bevor du am Kanal arbeitest, lies den Vault
 - `vault/Grafikstil.md`: die behaltenen Looks (Anime-Ego-Stil und Traum-Stil, Prompts, Technik). Alle anderen Vault-Dateien wurden am 2026-12-11 auf Wunsch des Nutzers gelöscht (Git-Verlauf hat sie noch).
-- **Nische (Stand 2026-12-11, Wunsch des Nutzers): nur noch Tiervideos**, wahre oder belegte Tiergeschichten mit Quelle, Fakten hedgen, nichts erfinden. Fertige Folgen: Capybara (Opp-Format), Huhn, T-Rex, **Wolf** (`videos/wolf_pup.js`, Traum-Stil, Ego-Blick eines Wolfsjungen, EN mit ElevenLabs-Stimme (90,8 s, mystisch-emotionale Fassung mit lauterer Musik und leichtem Hall), DE mit Stimme (90,8 s, gleiche Mischung, Wortzeiten über `creative_transcribe_audio` und `WORDS_JSON=<datei> python3 align_voice.py …`, Tags vorher herausfiltern), nicht gepostet).
+- **Nische (Stand 2026-12-11, Wunsch des Nutzers): nur noch Tiervideos**, wahre oder belegte Tiergeschichten mit Quelle, Fakten hedgen, nichts erfinden. Fertige Folgen: Capybara (Opp-Format), Huhn, T-Rex, **Wolf** (`videos/wolf_pup.js`, Traum-Stil, Ego-Blick eines Wolfsjungen, EN mit ElevenLabs-Stimme (90,8 s, mystisch-emotionale Fassung mit lauterer Musik und leichtem Hall), DE mit Stimme (90,8 s, gleiche Mischung, Wortzeiten über `creative_transcribe_audio` und `WORDS_JSON=<datei> python3 align_voice.py …`, Tags vorher herausfiltern), **EN in Buffer geplant für 12.12.2026 08:30 (Post-ID 6b1c514b8f298016c65bb911, Commit 36452ab, KI-Label an), DE wartet auf Wunsch des Nutzers**).
 
 ## Video-Generator
 - `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
