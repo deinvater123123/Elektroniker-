@@ -141,6 +141,72 @@ const SFX = {
       add(buf, s0, i, vol * envAR(k, 0.05, 0.4) * (lp * 1.8 * g + 0.4 * Math.sin(ph)));
     }
   },
+  // ---- Wolf-Folge: Regen, Verkehr, Pfoten, Atem, Heulen ----
+  rain(buf, t, dur = 5, vol = 0.1) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(909); let a = 0, b = 0;
+    for (let i = 0; i < n; i++) {
+      const x = nz(); a += (x - a) * 0.35; b += (a - b) * 0.02;
+      add(buf, s0, i, vol * Math.min(1, i / (0.6 * SR), (n - i) / (0.6 * SR)) * (a - b) * (0.85 + 0.15 * Math.sin(TAU * 0.33 * i / SR)) * 2);
+    }
+  },
+  // Lkw-Vorbeifahrt: Motor mit Doppler, Straßen- und Reifenrauschen; cut = harter Abbruch nach so vielen Sekunden
+  truck(buf, t, vol = 0.6, dur = 3, cut = 99) {
+    const s0 = Math.round(t * SR), n = Math.round(Math.min(dur, cut) * SR), nz = noiseGen(2024); let ph = 0, lp = 0, hp = 0, sub = 0;
+    for (let i = 0; i < n; i++) {
+      const k = i / (dur * SR), tt = i / SR, env = Math.exp(-Math.pow((k - 0.45) / 0.22, 2));
+      const dop = 1.1 - 0.22 * clamp01((k - 0.35) / 0.25), f = 46 * dop; ph += TAU * f / SR; sub += TAU * 29 * dop / SR;
+      let eng = 0; for (let h = 1; h <= 6; h++) eng += Math.sin(h * ph + 0.3 * h) / h;
+      const x = nz(); lp += (x - lp) * 0.1; hp += (x - hp) * 0.5;
+      add(buf, s0, i, vol * Math.min(1, tt * 8) * (env * (0.55 * eng + 0.5 * Math.sin(sub) + 1.3 * lp) + env * env * 0.55 * (x - hp)));
+    }
+  },
+  horn(buf, t, vol = 0.3, dur = 0.9) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR); let p1 = 0, p2 = 0;
+    for (let i = 0; i < n; i++) {
+      const k = i / n, d = 1 - 0.1 * k; p1 += TAU * 349 * d / SR; p2 += TAU * 440 * d / SR;
+      const v = Math.sin(p1) + Math.sin(p2) + 0.5 * Math.sign(Math.sin(p1)) + 0.4 * Math.sign(Math.sin(p2));
+      add(buf, s0, i, vol * 0.4 * Math.min(1, i / 300, (n - i) / 400) * Math.tanh(1.4 * v));
+    }
+  },
+  skid(buf, t, vol = 0.25, dur = 0.8) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(77), r = res();
+    for (let i = 0; i < n; i++) {
+      const k = i / n; setRes(r, 2300 - 900 * k + 120 * Math.sin(TAU * 28 * i / SR), 380);
+      add(buf, s0, i, vol * Math.min(1, i / 600, (1 - k) * 4) * runRes(r, nz()) * (0.7 + 0.3 * Math.sin(TAU * 17 * i / SR)) * 0.9);
+    }
+  },
+  step(buf, t, vol = 0.25) {
+    const s0 = Math.round(t * SR), n = Math.round(0.1 * SR), nz = noiseGen(Math.round(t * 1000) + 5); let ph = 0, lp = 0;
+    for (let i = 0; i < n; i++) {
+      const k = i / n; ph += TAU * (85 - 40 * k) / SR; lp += (nz() - lp) * 0.22;
+      add(buf, s0, i, vol * (Math.exp(-k * 7) * Math.sin(ph) * 0.9 + Math.exp(-k * 12) * lp * 1.6));
+    }
+  },
+  steps(buf, t, dur = 2, vol = 0.22, rate = 0.22) {
+    const nz = noiseGen(31337);
+    for (let x = 0; x < dur; x += rate) SFX.step(buf, t + x + 0.02 * nz(), vol * (0.7 + 0.3 * Math.abs(nz())));
+  },
+  pant(buf, t, dur = 2, vol = 0.12, rate = 2.4) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(66), r = res(); setRes(r, 2400, 2200);
+    for (let i = 0; i < n; i++) {
+      const ph = (i / SR * rate) % 1, e = Math.pow(Math.sin(Math.PI * Math.min(1, ph / 0.8)), 2) * (ph < 0.8 ? 1 : 0);
+      add(buf, s0, i, vol * Math.min(1, i / 2000, (n - i) / 2000) * e * runRes(r, nz()) * 3);
+    }
+  },
+  howl(buf, t, dur = 3, vol = 0.2) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(404); let p1 = 0, p2 = 0, lp = 0, br = 0;
+    for (let i = 0; i < n; i++) {
+      const k = i / n, tt = i / SR;
+      const base = k < 0.35 ? 380 + 250 * Math.pow(k / 0.35, 0.8) : k < 0.7 ? 630 - 80 * ((k - 0.35) / 0.35) : 550 - 170 * Math.pow((k - 0.7) / 0.3, 1.3);
+      const f = base * (1 + 0.014 * Math.sin(TAU * 5.4 * tt) * clamp01((k - 0.3) * 4));
+      p1 += TAU * f / SR; p2 += TAU * f * 1.012 / SR;
+      const v = Math.sin(p1) + 0.5 * Math.sin(2 * p1) + 0.22 * Math.sin(3 * p1) + 0.6 * (Math.sin(p2) + 0.4 * Math.sin(2 * p2));
+      br += (nz() - br) * 0.3;
+      const y = vol * envAR(k, 0.14, 0.3) * (v * 0.5 + 0.05 * br);
+      lp += (y - lp) * 0.3;  // dumpf = weit entfernt
+      add(buf, s0, i, lp);
+    }
+  },
   wind(buf, t, dur = 4, vol = 0.22) {
     const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(515); let y1 = 0, y2 = 0;
     for (let i = 0; i < n; i++) {
