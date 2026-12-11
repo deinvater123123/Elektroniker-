@@ -207,6 +207,17 @@ const SFX = {
       add(buf, s0, i, lp);
     }
   },
+  // Leuchtstoffröhre: 100-Hz-Brummen mit Oberwellen und unregelmäßigem Flackern (Tierheim, Katzen-Folge)
+  buzz(buf, t, dur = 4, vol = 0.1) {
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(909); let fl = 1, tgt = 1, hold = 0;
+    for (let i = 0; i < n; i++) {
+      const tt = i / SR;
+      if (--hold <= 0) { tgt = nz() > 0.55 ? 0.15 : 1; hold = Math.round((tgt < 1 ? 0.03 + 0.05 * Math.abs(nz()) : 0.25 + 0.9 * Math.abs(nz())) * SR); }
+      fl += (tgt - fl) * 0.02;
+      const x = Math.sin(TAU * 100 * tt) + 0.6 * Math.sin(TAU * 200 * tt + 0.7) + 0.35 * Math.sin(TAU * 300 * tt + 1.9) + 0.12 * nz();
+      add(buf, s0, i, vol * Math.min(1, tt / 0.15, (dur - tt) / 0.3) * (0.35 + 0.65 * fl) * x * 0.5);
+    }
+  },
   wind(buf, t, dur = 4, vol = 0.22) {
     const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(515); let y1 = 0, y2 = 0;
     for (let i = 0; i < n; i++) {

@@ -79,7 +79,7 @@ function histVideo(cfg) {
     pillar: cfg.pillar || 'hist',
     noPill: !!cfg.noPill,
     captionStyle: cfg.captionStyle,
-    handle: cfg.handle || '@explanationbyme',
+    handle: cfg.handle || tr('Eye of the Animal', 'Auge des Tieres'),
     mix: cfg.mix || { sfx: 0.8, vox: 0.75, music: 1.3, master: 0.95 },
     music: cfg.music || (() => []),
     voice: cfg.voice || { pause: [0.5], firstWord: { 0: 0.2 } },

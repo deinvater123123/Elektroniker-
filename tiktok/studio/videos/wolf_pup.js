@@ -5,7 +5,7 @@ const WV = 'wolf_pup/';
 const SRCL = (en, de) => lt => `<g opacity="${clamp(lt * 2) * 0.85}">${txt(540, 1500, tr(en, de), { size: 24, family: 'Montserrat', weight: 500, fill: '#fff', stroke: 'rgba(0,0,0,.7)', sw: 5 })}</g>`;
 const FOLLOW = lt => {
   const k = clamp((lt - 1.2) * 3);
-  return `<g opacity="${k}" transform="translate(0 ${(1 - k) * 30})">${card(290, 1440, 500, 100, '#fff', { rx: 50, shadow: 7, sw: 7 })}${txt(540, 1493, '@explanationbyme', { size: 42, fill: INK, sw: 0 })}` +
+  return `<g opacity="${k}" transform="translate(0 ${(1 - k) * 30})">${card(290, 1440, 500, 100, '#fff', { rx: 50, shadow: 7, sw: 7 })}${txt(540, 1493, tr('Eye of the Animal', 'Auge des Tieres'), { size: 42, fill: INK, sw: 0 })}` +
     `${card(380, 1560, 320, 96, '#C23B2E', { rx: 48, shadow: 7, sw: 7 })}${txt(540, 1610, tr('+ FOLLOW', '+ FOLGEN'), { size: 46, fill: '#fff', stroke: INK, sw: 6 })}</g>`;
 };
 const HR = (a, b, en, de) => ({ bpm: [a, b], label: tr(en, de) });
@@ -148,7 +148,7 @@ const SCENES = [
 
 histVideo({
   rain: false, embers: true, embersColor: '#CFE3FF', hudAlpha: 0.62, noPill: true, captionStyle: 'serif', grade: 0.34, handheld: 1.2,
-  mix: { sfx: 0.85, vox: 0.75, music: 2.2, master: 0.7, duckMusic: 0.4, narrReverb: 0.45 },   // Musik +7 LU lauter und weniger abgesenkt, leichter Hall auf der Stimme (mystischer)
+  mix: { sfx: 1.15, vox: 0.95, music: 2.7, master: 0.95, duckMusic: 0.4, narrReverb: 0.45 },   // Musik +7 LU lauter und weniger abgesenkt, leichter Hall auf der Stimme (mystischer)
   voice: { pause: [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.25, 1, 0], firstWord: { 0: 0.2 } },   // Zusatzpause nach jeder Szene (Luft für die Stimmung), nach der Fakten-Zeile etwas mehr, nach Szene 13 die Stille nach dem Aufprall
   music(at) {
     const T = at(SCENES.length), CUT = at(12, tr(7.0, 7.44)), M = [];
