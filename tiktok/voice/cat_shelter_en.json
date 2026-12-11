@@ -1,0 +1,363 @@
+{
+ "source": "cat_shelter_en.mp3",
+ "total": 66.0,
+ "sceneDur": [
+  5.434,
+  5.214,
+  4.446,
+  6.454,
+  4.998,
+  3.997,
+  5.734,
+  5.574,
+  4.134,
+  4.486,
+  5.254,
+  6.818,
+  3.46
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.132,
+   "end": 4.67,
+   "dst": 0.092
+  },
+  {
+   "scene": 1,
+   "src": 4.92,
+   "end": 9.23,
+   "dst": 5.534
+  },
+  {
+   "scene": 2,
+   "src": 9.26,
+   "end": 12.75,
+   "dst": 10.8
+  },
+  {
+   "scene": 3,
+   "src": 12.88,
+   "end": 18.43,
+   "dst": 15.193
+  },
+  {
+   "scene": 4,
+   "src": 18.616,
+   "end": 22.71,
+   "dst": 21.647
+  },
+  {
+   "scene": 5,
+   "src": 22.817,
+   "end": 25.91,
+   "dst": 26.645
+  },
+  {
+   "scene": 6,
+   "src": 25.892,
+   "end": 30.63,
+   "dst": 30.734
+  },
+  {
+   "scene": 7,
+   "src": 30.612,
+   "end": 35.19,
+   "dst": 36.467
+  },
+  {
+   "scene": 8,
+   "src": 35.172,
+   "end": 38.31,
+   "dst": 42.041
+  },
+  {
+   "scene": 9,
+   "src": 38.362,
+   "end": 41.91,
+   "dst": 46.117
+  },
+  {
+   "scene": 10,
+   "src": 41.892,
+   "end": 46.03,
+   "dst": 50.661
+  },
+  {
+   "scene": 11,
+   "src": 46.044,
+   "end": 51.07,
+   "dst": 55.986
+  },
+  {
+   "scene": 12,
+   "src": 51.084,
+   "end": 53.2,
+   "dst": 62.804
+  }
+ ],
+ "captions": [
+  {
+   "text": "*Night* in the shelter. The lights *buzz.*",
+   "start": 0.2,
+   "words": [
+    0.2,
+    0.6,
+    0.72,
+    0.84,
+    2.04,
+    2.28,
+    2.52
+   ],
+   "end": 3.433
+  },
+  {
+   "text": "Her heart is *racing.*",
+   "start": 3.453,
+   "words": [
+    3.453,
+    3.56,
+    3.8,
+    3.96
+   ],
+   "end": 5.18
+  },
+  {
+   "text": "Cage after cage. Every day, people *walk past.*",
+   "start": 5.734,
+   "words": [
+    5.734,
+    6.294,
+    6.614,
+    7.574,
+    7.894,
+    8.534,
+    8.814,
+    9.014
+   ],
+   "end": 10.394
+  },
+  {
+   "text": "They look. They smile. They point at the *kittens.*",
+   "start": 10.948,
+   "words": [
+    10.948,
+    11.06,
+    11.78,
+    11.94,
+    12.82,
+    13.1,
+    13.26,
+    13.38,
+    13.46
+   ],
+   "end": 14.84
+  },
+  {
+   "text": "She doesn't understand.",
+   "start": 15.393,
+   "words": [
+    15.393,
+    15.553,
+    15.873
+   ],
+   "end": 16.853
+  },
+  {
+   "text": "She only knows: *be small.* *Be quiet.* *Be safe.*",
+   "start": 16.873,
+   "words": [
+    16.873,
+    17.113,
+    17.553,
+    18.073,
+    18.433,
+    18.953,
+    19.113,
+    19.793,
+    19.993
+   ],
+   "end": 21.293
+  },
+  {
+   "text": "Once there was a *window.* A warm lap. A hand that *let go.*",
+   "start": 21.847,
+   "words": [
+    21.847,
+    22.071,
+    22.231,
+    22.391,
+    22.471,
+    23.231,
+    23.431,
+    23.751,
+    24.471,
+    24.631,
+    24.951,
+    25.111,
+    25.391
+   ],
+   "end": 26.291
+  },
+  {
+   "text": "Then a *slammed door.* A car. A cage.",
+   "start": 26.845,
+   "words": [
+    26.845,
+    26.908,
+    27.028,
+    27.428,
+    27.988,
+    28.148,
+    28.788,
+    28.948
+   ],
+   "end": 30.288
+  },
+  {
+   "text": "So she hides.",
+   "start": 30.842,
+   "words": [
+    30.842,
+    31.002,
+    31.242
+   ],
+   "end": 32.022
+  },
+  {
+   "text": "Not because she is shy. Because *hiding kept her alive.*",
+   "start": 32.042,
+   "words": [
+    32.042,
+    32.322,
+    32.522,
+    32.682,
+    32.922,
+    33.482,
+    33.802,
+    34.362,
+    34.522,
+    34.682
+   ],
+   "end": 36.022
+  },
+  {
+   "text": "Studies in shelters suggest:",
+   "start": 36.575,
+   "words": [
+    36.575,
+    36.975,
+    37.135,
+    37.815
+   ],
+   "end": 38.475
+  },
+  {
+   "text": "cats with *a place to hide* cope with stress *better.*",
+   "start": 38.495,
+   "words": [
+    38.495,
+    38.695,
+    38.815,
+    38.895,
+    39.215,
+    39.455,
+    39.695,
+    39.935,
+    40.095,
+    40.495
+   ],
+   "end": 41.595
+  },
+  {
+   "text": "Today, someone *stops.* Longer than the others.",
+   "start": 42.149,
+   "words": [
+    42.149,
+    42.869,
+    43.109,
+    43.909,
+    44.229,
+    44.429,
+    44.549
+   ],
+   "end": 45.729
+  },
+  {
+   "text": "She wants to go. And she is *terrified.* Both at once.",
+   "start": 46.283,
+   "words": [
+    46.283,
+    46.395,
+    46.595,
+    46.715,
+    47.195,
+    47.355,
+    47.515,
+    47.795,
+    48.675,
+    48.875,
+    49.035
+   ],
+   "end": 50.215
+  },
+  {
+   "text": "One paw. One finger. The *first touch* in a long time.",
+   "start": 50.769,
+   "words": [
+    50.769,
+    51.009,
+    51.729,
+    51.969,
+    52.689,
+    52.929,
+    53.169,
+    53.529,
+    53.649,
+    53.809,
+    54.129
+   ],
+   "end": 55.469
+  },
+  {
+   "text": "Behind the door: *light.*",
+   "start": 56.022,
+   "words": [
+    56.022,
+    56.342,
+    56.582,
+    57.142
+   ],
+   "end": 57.968
+  },
+  {
+   "text": "She doesn't know what comes next. But she *steps forward.*",
+   "start": 57.988,
+   "words": [
+    57.988,
+    58.102,
+    58.422,
+    58.582,
+    58.742,
+    59.062,
+    59.662,
+    59.782,
+    60.102,
+    60.342
+   ],
+   "end": 61.682
+  },
+  {
+   "text": "Follow for more *wild stories.*",
+   "start": 62.84,
+   "words": [
+    62.84,
+    63.24,
+    63.48,
+    63.8,
+    64.2
+   ],
+   "end": 65.98
+  }
+ ]
+}

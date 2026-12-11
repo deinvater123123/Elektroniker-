@@ -1,0 +1,361 @@
+{
+ "source": "cat_shelter_de.mp3",
+ "total": 66.0,
+ "sceneDur": [
+  5.409,
+  4.469,
+  4.629,
+  6.412,
+  5.829,
+  4.378,
+  6.349,
+  6.189,
+  3.892,
+  4.189,
+  4.869,
+  6.076,
+  3.313
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.088,
+   "end": 4.71,
+   "dst": 0.128
+  },
+  {
+   "scene": 1,
+   "src": 4.736,
+   "end": 8.39,
+   "dst": 5.565
+  },
+  {
+   "scene": 2,
+   "src": 8.416,
+   "end": 12.23,
+   "dst": 10.033
+  },
+  {
+   "scene": 3,
+   "src": 12.199,
+   "end": 17.75,
+   "dst": 14.708
+  },
+  {
+   "scene": 4,
+   "src": 17.732,
+   "end": 22.71,
+   "dst": 21.11
+  },
+  {
+   "scene": 5,
+   "src": 22.786,
+   "end": 26.39,
+   "dst": 26.862
+  },
+  {
+   "scene": 6,
+   "src": 26.372,
+   "end": 31.87,
+   "dst": 31.316
+  },
+  {
+   "scene": 7,
+   "src": 31.874,
+   "end": 37.23,
+   "dst": 37.647
+  },
+  {
+   "scene": 8,
+   "src": 37.265,
+   "end": 40.35,
+   "dst": 43.81
+  },
+  {
+   "scene": 9,
+   "src": 40.354,
+   "end": 43.71,
+   "dst": 47.727
+  },
+  {
+   "scene": 10,
+   "src": 43.78,
+   "end": 47.87,
+   "dst": 51.862
+  },
+  {
+   "scene": 11,
+   "src": 47.836,
+   "end": 52.497,
+   "dst": 56.816
+  },
+  {
+   "scene": 12,
+   "src": 52.499,
+   "end": 54.48,
+   "dst": 62.939
+  }
+ ],
+ "captions": [
+  {
+   "text": "*Nacht* im Tierheim. Das Licht *summt.*",
+   "start": 0.2,
+   "words": [
+    0.2,
+    0.6,
+    0.76,
+    1.88,
+    2.12,
+    2.56
+   ],
+   "end": 3.367
+  },
+  {
+   "text": "Ihr Herz *rast.*",
+   "start": 3.387,
+   "words": [
+    3.387,
+    3.56,
+    3.92
+   ],
+   "end": 5.3
+  },
+  {
+   "text": "Käfig an Käfig. Jeden Tag gehen Menschen *vorbei.*",
+   "start": 5.709,
+   "words": [
+    5.709,
+    6.189,
+    6.349,
+    7.309,
+    7.629,
+    7.909,
+    8.149,
+    8.509
+   ],
+   "end": 9.769
+  },
+  {
+   "text": "Sie schauen. Sie lächeln. Sie zeigen auf die *Kätzchen.*",
+   "start": 10.177,
+   "words": [
+    10.177,
+    10.417,
+    11.217,
+    11.377,
+    12.177,
+    12.337,
+    12.657,
+    12.777,
+    12.897
+   ],
+   "end": 14.397
+  },
+  {
+   "text": "Sie versteht es nicht.",
+   "start": 14.806,
+   "words": [
+    14.806,
+    14.909,
+    15.309,
+    15.469
+   ],
+   "end": 16.156
+  },
+  {
+   "text": "Sie weiß nur: *klein sein.* *Still sein.* *Sicher sein.*",
+   "start": 16.176,
+   "words": [
+    16.176,
+    16.269,
+    16.549,
+    17.229,
+    17.629,
+    18.269,
+    18.589,
+    19.309,
+    19.789
+   ],
+   "end": 20.809
+  },
+  {
+   "text": "Einst gab es ein *Fenster.* Einen warmen Schoß. Eine Hand, die *losließ.*",
+   "start": 21.218,
+   "words": [
+    21.218,
+    21.618,
+    21.818,
+    21.938,
+    22.098,
+    22.898,
+    23.138,
+    23.538,
+    24.338,
+    24.578,
+    25.058,
+    25.218
+   ],
+   "end": 26.638
+  },
+  {
+   "text": "Dann eine *zuschlagende Tür.* Ein Auto. Ein Käfig.",
+   "start": 27.046,
+   "words": [
+    27.046,
+    27.195,
+    27.435,
+    28.155,
+    28.715,
+    28.875,
+    29.515,
+    29.675
+   ],
+   "end": 31.015
+  },
+  {
+   "text": "Also versteckt sie sich.",
+   "start": 31.424,
+   "words": [
+    31.424,
+    31.744,
+    32.224,
+    32.384
+   ],
+   "end": 33.004
+  },
+  {
+   "text": "Nicht, weil sie scheu ist. Sondern weil Verstecken sie *am Leben hielt.*",
+   "start": 33.024,
+   "words": [
+    33.024,
+    33.264,
+    33.424,
+    33.584,
+    33.904,
+    34.464,
+    34.864,
+    35.104,
+    35.584,
+    35.744,
+    35.904,
+    36.184
+   ],
+   "end": 37.364
+  },
+  {
+   "text": "Studien in Tierheimen deuten darauf hin:",
+   "start": 37.773,
+   "words": [
+    37.773,
+    38.253,
+    38.453,
+    38.973,
+    39.266,
+    39.653
+   ],
+   "end": 40.073
+  },
+  {
+   "text": "Katzen mit *Versteck* kommen mit Stress *besser* zurecht.",
+   "start": 40.093,
+   "words": [
+    40.093,
+    40.453,
+    40.573,
+    41.133,
+    41.453,
+    41.573,
+    41.973,
+    42.253
+   ],
+   "end": 43.553
+  },
+  {
+   "text": "Heute bleibt jemand *stehen.* Länger als die anderen.",
+   "start": 43.962,
+   "words": [
+    43.962,
+    44.225,
+    44.572,
+    44.865,
+    45.585,
+    45.905,
+    46.065,
+    46.225
+   ],
+   "end": 47.445
+  },
+  {
+   "text": "Sie will hin. Und sie hat *Angst.* Beides zugleich.",
+   "start": 47.853,
+   "words": [
+    47.853,
+    48.013,
+    48.453,
+    48.813,
+    48.973,
+    49.133,
+    49.293,
+    49.933,
+    50.333
+   ],
+   "end": 51.633
+  },
+  {
+   "text": "Eine Pfote. Ein Finger. Die *erste Berührung* seit langem.",
+   "start": 52.042,
+   "words": [
+    52.042,
+    52.162,
+    53.042,
+    53.162,
+    53.869,
+    54.002,
+    54.322,
+    54.882,
+    55.122
+   ],
+   "end": 56.502
+  },
+  {
+   "text": "Hinter der Tür: *Licht.*",
+   "start": 56.911,
+   "words": [
+    56.911,
+    57.06,
+    57.22,
+    57.78
+   ],
+   "end": 58.613
+  },
+  {
+   "text": "Sie weiß nicht, was kommt. Aber sie *geht los.*",
+   "start": 58.633,
+   "words": [
+    58.633,
+    58.7,
+    58.98,
+    59.14,
+    59.38,
+    60.1,
+    60.42,
+    60.58,
+    61.06
+   ],
+   "end": 62.12
+  },
+  {
+   "text": "Folge mir für mehr *wilde Geschichten.*",
+   "start": 62.987,
+   "words": [
+    62.987,
+    63.36,
+    63.56,
+    63.76,
+    64.0,
+    64.28
+   ],
+   "end": 65.98
+  }
+ ]
+}

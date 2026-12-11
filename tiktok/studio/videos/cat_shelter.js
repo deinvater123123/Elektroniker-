@@ -129,7 +129,7 @@ const SCENES = [
 
 histVideo({
   rain: false, embers: true, embersColor: '#BFEFD8', hudAlpha: 0.62, noPill: true, captionStyle: 'serif', grade: 0.38, handheld: 1.5,
-  mix: { sfx: 1.15, vox: 0.95, music: 3.3, master: 0.95, duckMusic: 0.4, narrReverb: 0.45 },   // Musik sehr intensiv; Stimme folgt
+  mix: { sfx: 0.95, vox: 0.8, music: 1.6, master: 0.95, duckMusic: 0.5, narrReverb: 0.45 },   // Musik+Effekte etwa 3 LU unter der Stimme (ohne Stimme war Musik 3,3, zu laut gegen die Stimme)
   voice: { pause: [0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.15, 0.3, 0], firstWord: { 0: 0.2 } },
   music(at) {
     const T = at(SCENES.length), M = [], A = at(10);   // ab Szene 10: Wärme, Hoffnung
