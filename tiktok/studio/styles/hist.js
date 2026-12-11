@@ -55,8 +55,8 @@ function histVideo(cfg) {
     y: hh * (2.2 * Math.sin(t * 1.5) + 1.2 * Math.sin(t * 4.3 + 1.1)),
     r: hh * (0.10 * Math.sin(t * 1.2 + 2) + 0.05 * Math.sin(t * 3.9)),
   });
-  // Dauer-Vibration (schnell, spürbar): macht das Bild lebendiger. cfg.vibrate = Stärke (0 = aus, Standard 0,65 = Spitze ≈ 4,4 px; 1 = ≈ 7 px)
-  const vb = cfg.vibrate === undefined ? 0.65 : cfg.vibrate;
+  // Dauer-Vibration (schnell, spürbar): macht das Bild lebendiger. cfg.vibrate = Stärke (0 = aus, Standard 0,325 = Spitze ≈ 2,2 px; 1 = ≈ 7 px)
+  const vb = cfg.vibrate === undefined ? 0.325 : cfg.vibrate;
   const vib = t => ({
     x: vb * (3.4 * Math.sin(t * 49.7 + 0.3) + 2.2 * Math.sin(t * 66.1 + 1.9) + 1.2 * Math.sin(t * 78.3)),
     y: vb * (3.4 * Math.sin(t * 53.3 + 2.2) + 2.2 * Math.sin(t * 71.9 + 0.6) + 1.2 * Math.sin(t * 81.7 + 1.4)),
