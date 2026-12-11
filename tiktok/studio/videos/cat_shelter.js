@@ -17,7 +17,7 @@ const SCENES = [
       ['*Nacht* im Tierheim. Das Licht *summt.*', 'Ihr Herz *rast.*']),
     capT: [0.1, 2.8],
     hud: HR(110, 150, 'CAT · FEAR', 'KATZE · ANGST'),
-    shots: [{ at: 0, img: CV + '01_cage.jpg', z: [1.0, 1.22], pan: [0, 0, 0, -20] }],
+    shots: [{ at: 0, img: CV + '14_hook.jpg', z: [1.3, 1.4], pan: [0, 230, 0, 230] }, { at: 2.1, img: CV + '01_cage.jpg', z: [1.05, 1.22], pan: [0, 0, 0, -20] }],
     sfx: [['buzz', 0, 5.5, 0.16], ['clunk', 1.4, 0.2], ['tick', 2.6, 0.12], ['tick', 3.9, 0.1], ['vox', 4.2, 'whimper', 0.14]],
   },
   { // 1 – Käfig an Käfig

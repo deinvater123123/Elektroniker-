@@ -55,6 +55,13 @@ function histVideo(cfg) {
     y: hh * (2.2 * Math.sin(t * 1.5) + 1.2 * Math.sin(t * 4.3 + 1.1)),
     r: hh * (0.10 * Math.sin(t * 1.2 + 2) + 0.05 * Math.sin(t * 3.9)),
   });
+  // Dauer-Vibration (schnell, sehr klein): macht das Bild lebendiger. cfg.vibrate = Stärke (0 = aus, Standard 1)
+  const vb = cfg.vibrate === undefined ? 1 : cfg.vibrate;
+  const vib = t => ({
+    x: vb * (1.5 * Math.sin(t * 37.1 + 0.3) + 0.9 * Math.sin(t * 61.7 + 1.9)),
+    y: vb * (1.5 * Math.sin(t * 43.3 + 2.2) + 0.9 * Math.sin(t * 71.9 + 0.6)),
+    r: vb * 0.05 * Math.sin(t * 53.3 + 1.1),
+  });
   const shotAt = (s, lt) => { let k = 0; s.shots.forEach((sh, i) => { if (lt >= sh.at) k = i; }); return k; };
   const scenes = cfg.scenes.map(s => {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
@@ -62,8 +69,8 @@ function histVideo(cfg) {
       dur: s.dur, cap: s.cap, capT: s.capT, sfx: s.sfx, shake: s.shake, trans: s.trans || 'flash', transColor: '#000', zoom: 0,
       draw(lt) { return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(s.shots[shotAt(s, lt)]); },
       camera(lt, t) {
-        const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t);
-        return { x: 540 + lerp(pan[0], pan[2], p) + j.x, y: 960 + lerp(pan[1], pan[3], p) + j.y, z: lerp(z[0], z[1], p), r: j.r };
+        const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t), v = vib(t);
+        return { x: 540 + lerp(pan[0], pan[2], p) + j.x + v.x, y: 960 + lerp(pan[1], pan[3], p) + j.y + v.y, z: lerp(z[0], z[1], p), r: j.r + v.r };
       },
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
