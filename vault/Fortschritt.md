@@ -13,8 +13,7 @@
 | 2026-12-07 | **„Your opp: 17 capybaras“** (`tiktok/videos/capybara_opp_en.mp4`) | 2 Science & Space | EN | ✅ **Fertig mit Erzählerstimme** (ElevenLabs, Lucan Rook), Untertitel wortgenau, 74,7 s (Lautheit −14,9 LUFS, True Peak −0,4 dBFS). Opp-Vorlage mit neuen Hooks, Herde aus 17 Tieren (`styles/capybara.js`), Twist „sie rennen gar nicht zu euch, sondern in den Teich“, Wassermelone-Ende („Opp befriended“), Abspann „Cartoon. No real capybaras were harmed.“, nur harmloses Spielzeug (kein Feuerwerk). Skript: `tiktok/scripts/capybara_opp_en.txt`. Video-Commit `61771a3`. Buffer-Post `6b17e8fb2ad9763be7393b38` geplant **08.12.2026, 13:30** (Nutzer: erst 9:30, dann 14:00, zuletzt 13:30; KI-Label gesetzt) | Animal Diversity Web, Univ. of Michigan (35–66 kg, bis ~145 lb); Zoo-Angaben Edinburgh Zoo/Sydney Zoo (~22 mph ≈ 35 km/h, nur kurze Sprints, nicht begutachtet gemessen); Rainforest Alliance (Flucht ins Wasser, bis ~5 min tauchen); Meerschweinchen-Verwandtschaft (Caviidae). **Kein Beißkraft-Wert**, weil es für Capybaras keine Messung gibt (die „1.400 N“ gehören zu einem ausgestorbenen Riesen-Nager) |
 
 ## Entscheidungen
-- 2026-11-28: Allgemeiner Erklär-Kanal mit 5 Themensäulen, Cartoon-Stil, Maskottchen Volti, Englisch
-- 2026-11-28: Start mit den Säulen 1 (Body & Mind), 2 (Science & Space) und 5 (Crime & Court)
+- 2026-12-11: Alte Themensäulen gelöscht (Datei `Themensaeulen.md`). Neuer Kanal geplant: Maskulinität an historischen Beispielen, siehe `vault/Kanal-Maskulinitaet.md`.
 - 2026-11-28: Hauptfigur ist jetzt **Gusto** (Me-Gusta-Gesicht) im **Flat-Cartoon-Stil** (angelehnt an „Willkommen bei den Louds“). Volti bleibt als Alternative.
 - 2026-11-28: **Beide Sprachen:** jedes Video auf Deutsch (TikTok-Hauptkanal) und Englisch (YouTube Shorts, optional zweites TikTok-Konto).
 - 2026-11-28: Ziel-Takt **14 neue Videos pro Woche** (2 pro Tag), jeweils in beiden Sprachen. Rechnung: `vault/Finanzplan.md`.
@@ -40,7 +39,6 @@
 1. [x] Erzählerstimme EN eingebaut (ElevenLabs-MP3, wortgenaue Untertitel)
 1. [ ] Erzählerstimme DE: ElevenLabs-MP3 mit dem deutschen Text erzeugen und hochladen
 2. [x] Kanalname festlegen: Explanation by me (@explanationbyme)
-3. [ ] 3 Probevideos, je eins für Säule 1, 2 und 5
 4. [ ] ElevenLabs direkt per API: Schlüssel als Network secret in den Umgebungseinstellungen eintragen (Host `api.elevenlabs.io`, Header `xi-api-key`). Skript `tiktok/studio/eleven_tts.sh` ist fertig
 4. [x] **T-Rex-Stimme vor 07.12., 08:30:** `bash tiktok/studio/eleven_tts.sh trex_opp en` (oder Website-MP3 mit `add_voice.sh`), committen, pushen, im Buffer-Post `6b159f2453f3e69d92d63d67` den Raw-Link mit neuem Commit-SHA eintragen
 4. [x] **Huhn-Stimme (EN):** Website-MP3 eingebaut (`tiktok/voice/burj_chicken_en.mp3`), Video 70,4 s
@@ -48,4 +46,3 @@
 4. [x] **Opp-Folge Capybaras** nach `vault/Opp-Vorlage.md` gebaut (Gegner und 3 Fakten mit Quelle, Video gerendert)
 4. [x] **Capybara-Stimme:** Website-MP3 eingebaut (`tiktok/voice/capybara_opp_en.mp3`, kam als .xml), Video 74,7 s, Commit `61771a3`; Buffer-Post `6b17e8fb2ad9763be7393b38` für **08.12.2026, 13:30** (KI-Label, Raw-Link mit Commit-SHA)
 4. [ ] **Nächste Opp-Folge:** Gegner und 3 Fakten mit Quelle wählen, dann nach `vault/Opp-Vorlage.md` bauen
-5. [ ] Posten, nach 3 bis 4 Wochen Statistik auswerten, Säulen anpassen

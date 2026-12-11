@@ -3,7 +3,6 @@
 ## Idee
 Ein Erklär-Kanal mit Cartoon-Videos zu vielen Themen, **in zwei Sprachen: Deutsch und Englisch** (Entscheidung vom 2026-11-28).
 **Die Nische ist das Format, nicht das Thema.** Die Zuschauer folgen der Hauptfigur und dem Stil.
-Die Themen sind in 5 Säulen geordnet → siehe [[Themensaeulen]].
 
 ## Sprachen und Plattformen
 - Jedes Video entsteht aus **einem Skript in zwei Versionen** (Deutsch + Englisch). Es ändern sich nur Untertitel und Stimme.
