@@ -1,7 +1,7 @@
 // =====================================================================
 //  Geschichts-Kanal: KI-Standbilder mit Kamerafahrt, Untertitel, Musik – histVideo(cfg)
 //  Bilder: tiktok/studio/assets/<ordner>/, erzeugt mit tiktok/studio/fal_gen.sh (Bild 9:16, 720x1280)
-//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), scenes: [scene] }
+//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), scenes: [scene] }
 //  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?,
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
 //  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
@@ -30,15 +30,22 @@ function histVideo(cfg) {
     }
     return o;
   };
+  // Handkamera: minimales Wackeln (Pixel bzw. Grad), cfg.handheld = Stärke (0 = aus, 1 = Standard)
+  const hh = cfg.handheld === undefined ? 1 : cfg.handheld;
+  const jit = t => ({
+    x: hh * (2.4 * Math.sin(t * 1.9 + 0.7) + 1.3 * Math.sin(t * 5.1)),
+    y: hh * (2.2 * Math.sin(t * 1.5) + 1.2 * Math.sin(t * 4.3 + 1.1)),
+    r: hh * (0.10 * Math.sin(t * 1.2 + 2) + 0.05 * Math.sin(t * 3.9)),
+  });
   const shotAt = (s, lt) => { let k = 0; s.shots.forEach((sh, i) => { if (lt >= sh.at) k = i; }); return k; };
   const scenes = cfg.scenes.map(s => {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
     return {
       dur: s.dur, cap: s.cap, capT: s.capT, sfx: s.sfx, shake: s.shake, trans: s.trans || 'flash', transColor: '#000', zoom: 0,
       draw(lt) { return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(s.shots[shotAt(s, lt)]); },
-      camera(lt) {
-        const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0];
-        return { x: 540 + lerp(pan[0], pan[2], p), y: 960 + lerp(pan[1], pan[3], p), z: lerp(z[0], z[1], p) };
+      camera(lt, t) {
+        const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t);
+        return { x: 540 + lerp(pan[0], pan[2], p) + j.x, y: 960 + lerp(pan[1], pan[3], p) + j.y, z: lerp(z[0], z[1], p), r: j.r };
       },
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
