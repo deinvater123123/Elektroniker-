@@ -10,7 +10,7 @@ Dieses Repository enthält zwei Dinge:
 
 ## Bevor du am Kanal arbeitest, lies den Vault
 - `vault/Grafikstil.md`: die behaltenen Looks (Anime-Ego-Stil und Traum-Stil, Prompts, Technik). Alle anderen Vault-Dateien wurden am 2026-12-11 auf Wunsch des Nutzers gelöscht (Git-Verlauf hat sie noch).
-- **Nische (Stand 2026-12-11, Wunsch des Nutzers): nur noch Tiervideos**, wahre oder belegte Tiergeschichten mit Quelle, Fakten hedgen, nichts erfinden. Fertige Folgen: Capybara (Opp-Format), Huhn, T-Rex, **Wolf** (`videos/wolf_pup.js`, Traum-Stil, Ego-Blick eines Wolfsjungen, EN mit ElevenLabs-Stimme (90,8 s, mystisch-emotionale Fassung mit lauterer Musik und leichtem Hall), DE noch ohne Stimme, nicht gepostet).
+- **Nische (Stand 2026-12-11, Wunsch des Nutzers): nur noch Tiervideos**, wahre oder belegte Tiergeschichten mit Quelle, Fakten hedgen, nichts erfinden. Fertige Folgen: Capybara (Opp-Format), Huhn, T-Rex, **Wolf** (`videos/wolf_pup.js`, Traum-Stil, Ego-Blick eines Wolfsjungen, EN mit ElevenLabs-Stimme (90,8 s, mystisch-emotionale Fassung mit lauterer Musik und leichtem Hall), DE mit Stimme (90,8 s, gleiche Mischung, Wortzeiten über `creative_transcribe_audio` und `WORDS_JSON=<datei> python3 align_voice.py …`, Tags vorher herausfiltern), nicht gepostet).
 
 ## Video-Generator
 - `tiktok/studio/`: SVG-Cartoon-Engine (`lib.js`), Videos als Szenen-Dateien in `tiktok/studio/videos/`
