@@ -85,7 +85,9 @@ async function renderLang(browser, lang) {
   const wav = path.join(OUT_DIR, `${name}${suffix}.wav`);
   const N = loadNarration(lang);
   if (N) console.log('Erzählerstimme:', N.source, `${N.captions.length} Untertitel`);
-  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total, info.mix, N ? narrationTrack(N, info.total) : null)));
+  const mixUsed = process.env.MIX_JSON ? { ...(info.mix || {}), ...JSON.parse(process.env.MIX_JSON) } : info.mix;   // Test: Mischung von außen überschreiben
+  fs.writeFileSync(wav, wavBuffer(renderAudio(info.sfx, info.total, mixUsed, N ? narrationTrack(N, info.total) : null)));
+  if (process.argv.includes('--wav-only')) { await page.close(); console.log('WAV:', wav); return; }   // nur Tonspur als WAV (zum Abmischen)
   const outFile = path.join(VIDEO_DIR, `${name}${suffix}.mp4`);
   if (process.argv.includes('--audio-only')) {   // nur Tonspur neu erzeugen, Bild bleibt
     const tmp = outFile.replace(/\.mp4$/, '.tmp.mp4');

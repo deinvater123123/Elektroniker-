@@ -524,7 +524,8 @@ function reverb(inp, wet = 0.2) {
 }
 
 // Lautstärke-Balance: Soundeffekte, Figurengeräusche, Musik und Gesamtpegel (pro Video über SPEC.mix änderbar)
-const MIX_DEFAULT = { sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85 };
+// duckMusic: wie stark die Musik unter der Erzählerstimme absinkt (0 bis 1), voice: Pegel der Stimme, narrReverb: Hall auf der Stimme (0 = aus)
+const MIX_DEFAULT = { sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice: 1, narrReverb: 0 };
 
 function renderAudio(events, total, mixOpt = null, narr = null) {
   const MX = { ...MIX_DEFAULT, ...(mixOpt || {}) };
@@ -557,11 +558,12 @@ function renderAudio(events, total, mixOpt = null, narr = null) {
   const eref = es[Math.floor(es.length * 0.5)] || 1;
   const ns = []; for (let i = 0; i < N; i += 16) { const a = Math.abs(narr[i] || 0); if (a > 1e-4) ns.push(a); }
   ns.sort((x, y) => x - y);
-  const gn = 0.62 / (ns[Math.floor(ns.length * 0.997)] || 1);   // Stimme: lautestes Element
+  const gn = 0.62 / (ns[Math.floor(ns.length * 0.997)] || 1) * MX.voice;   // Stimme: lautestes Element
+  const nv = MX.narrReverb ? reverb(narr, MX.narrReverb) : narr;           // optional: Hall auf der Stimme (mystischer)
   for (let i = 0; i < N; i++) {
     const dk = Math.min(1, env[i] / eref);                         // 0 = keine Sprache, 1 = Sprache
-    const bg = (sfx[i] * MX.sfx * (1 - 0.45 * dk) + v[i] * MX.vox * (1 - 0.5 * dk) + m[i] * MX.music * (1 - 0.6 * dk)) * g * MX.master * 0.8;
-    mix[i] = 0.95 * Math.tanh(1.2 * (bg + (narr[i] || 0) * gn)) / sc;
+    const bg = (sfx[i] * MX.sfx * (1 - 0.45 * dk) + v[i] * MX.vox * (1 - 0.5 * dk) + m[i] * MX.music * (1 - MX.duckMusic * dk)) * g * MX.master * 0.8;
+    mix[i] = 0.95 * Math.tanh(1.2 * (bg + (nv[i] || 0) * gn)) / sc;
   }
   return mix;
 }
