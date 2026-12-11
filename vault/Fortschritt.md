@@ -46,3 +46,6 @@
 4. [x] **Opp-Folge Capybaras** nach `vault/Opp-Vorlage.md` gebaut (Gegner und 3 Fakten mit Quelle, Video gerendert)
 4. [x] **Capybara-Stimme:** Website-MP3 eingebaut (`tiktok/voice/capybara_opp_en.mp3`, kam als .xml), Video 74,7 s, Commit `61771a3`; Buffer-Post `6b17e8fb2ad9763be7393b38` für **08.12.2026, 13:30** (KI-Label, Raw-Link mit Commit-SHA)
 4. [ ] **Nächste Opp-Folge:** Gegner und 3 Fakten mit Quelle wählen, dann nach `vault/Opp-Vorlage.md` bauen
+5. [ ] **Geschichts-Kanal (Männer, Maskulinität):** Stand 2026-12-11, Details in `vault/Kanal-Maskulinitaet.md`. Offen: Entscheidung Kanal (alter @explanationbyme oder neu) und Sprache; Erzählerstimme für `ego_fight` (EN: Text in `tiktok/scripts/ego_fight_en.txt`, danach `add_voice.sh ego_fight en <mp3> 68`; DE ohne automatische Wortzeiten)
+5. [ ] **Trend-Daten:** Konnektor **vidIQ** (TikTok-Recherche, Trend-Videos) ist bei claude.ai hinzugefügt, aber die Anmeldung ist noch nicht abgeschlossen (Status „connect_incomplete“); nach dem Abschluss eine neue Sitzung starten. Bis dahin: Nutzer schickt Listen aus TikTok Creative Center und Google Trends
+5. [ ] **Nächste Geschichts-Folge:** Amundsen gegen Scott (Südpol, 14.12.1911, Jahrestag), danach Shackleton; Fakten vorher mit Quellen prüfen
