@@ -1,0 +1,519 @@
+{
+ "source": "wolf_pup_de.mp3",
+ "total": 90.8,
+ "sceneDur": [
+  7.802,
+  6.849,
+  5.793,
+  8.033,
+  6.715,
+  5.942,
+  6.833,
+  5.462,
+  8.678,
+  5.329,
+  6.602,
+  5.359,
+  7.926,
+  3.473
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.088,
+   "end": 7.51,
+   "dst": 0.128
+  },
+  {
+   "scene": 1,
+   "src": 7.565,
+   "end": 13.939,
+   "dst": 7.934
+  },
+  {
+   "scene": 2,
+   "src": 13.94,
+   "end": 19.19,
+   "dst": 14.903
+  },
+  {
+   "scene": 3,
+   "src": 19.168,
+   "end": 26.59,
+   "dst": 20.673
+  },
+  {
+   "scene": 4,
+   "src": 26.609,
+   "end": 32.67,
+   "dst": 28.747
+  },
+  {
+   "scene": 5,
+   "src": 32.69,
+   "end": 38.019,
+   "dst": 35.464
+  },
+  {
+   "scene": 6,
+   "src": 38.02,
+   "end": 44.19,
+   "dst": 41.387
+  },
+  {
+   "scene": 7,
+   "src": 44.22,
+   "end": 49.054,
+   "dst": 48.249
+  },
+  {
+   "scene": 8,
+   "src": 49.057,
+   "end": 57.203,
+   "dst": 53.685
+  },
+  {
+   "scene": 9,
+   "src": 57.175,
+   "end": 62.01,
+   "dst": 62.332
+  },
+  {
+   "scene": 10,
+   "src": 61.979,
+   "end": 68.083,
+   "dst": 67.658
+  },
+  {
+   "scene": 11,
+   "src": 68.055,
+   "end": 72.75,
+   "dst": 74.264
+  },
+  {
+   "scene": 12,
+   "src": 72.77,
+   "end": 79.697,
+   "dst": 79.671
+  },
+  {
+   "scene": 13,
+   "src": 79.699,
+   "end": 81.84,
+   "dst": 87.579
+  }
+ ],
+ "captions": [
+  {
+   "text": "*Zwei Uhr nachts.* Nasses Gras. Sein Herz *rast.*",
+   "start": 0.2,
+   "words": [
+    0.2,
+    0.52,
+    0.76,
+    1.72,
+    2.12,
+    3.16,
+    3.4,
+    3.72
+   ],
+   "end": 4.58
+  },
+  {
+   "text": "Vor ihm: eine Straße, *breit wie ein Fluss.*",
+   "start": 4.6,
+   "words": [
+    4.6,
+    4.84,
+    5.32,
+    5.56,
+    6.2,
+    6.56,
+    6.68,
+    6.88
+   ],
+   "end": 8.082
+  },
+  {
+   "text": "Ein Licht. Dann ein *Donnern.*",
+   "start": 8.102,
+   "words": [
+    8.102,
+    8.209,
+    9.009,
+    9.289,
+    9.489
+   ],
+   "end": 10.162
+  },
+  {
+   "text": "Etwas *Riesiges* rast an ihm vorbei. Der Wind drückt ihn ins Gras.",
+   "start": 10.182,
+   "words": [
+    10.182,
+    10.529,
+    11.089,
+    11.369,
+    11.489,
+    11.649,
+    12.449,
+    12.609,
+    12.929,
+    13.169,
+    13.329,
+    13.489
+   ],
+   "end": 14.932
+  },
+  {
+   "text": "Seine Mutter steht ganz still. Sie *wartet.*",
+   "start": 14.952,
+   "words": [
+    14.952,
+    15.203,
+    15.443,
+    15.723,
+    16.003,
+    16.723,
+    16.883
+   ],
+   "end": 17.663
+  },
+  {
+   "text": "Worauf, versteht er nicht. *Noch nicht.*",
+   "start": 17.683,
+   "words": [
+    17.683,
+    18.19,
+    18.483,
+    18.603,
+    19.203,
+    19.443
+   ],
+   "end": 20.725
+  },
+  {
+   "text": "Dann *rennt* sie. Er rennt hinterher.",
+   "start": 20.745,
+   "words": [
+    20.745,
+    20.865,
+    21.105,
+    21.665,
+    21.825,
+    22.092
+   ],
+   "end": 22.845
+  },
+  {
+   "text": "Asphalt unter den Pfoten, *kalt und hart.* Sie schaffen es. *Diesmal.*",
+   "start": 22.865,
+   "words": [
+    22.865,
+    23.345,
+    23.505,
+    23.665,
+    24.225,
+    24.545,
+    25.025,
+    25.425,
+    25.585,
+    25.905,
+    27.265
+   ],
+   "end": 28.758
+  },
+  {
+   "text": "Sein Revier ist riesig, oft *Hunderte Quadratkilometer.*",
+   "start": 28.778,
+   "words": [
+    28.778,
+    29.058,
+    29.338,
+    29.578,
+    30.298,
+    30.538,
+    30.978
+   ],
+   "end": 32.358
+  },
+  {
+   "text": "Und überall schneiden *Straßen* hindurch.",
+   "start": 32.378,
+   "words": [
+    32.378,
+    32.618,
+    33.098,
+    33.498,
+    34.018
+   ],
+   "end": 35.474
+  },
+  {
+   "text": "Im Wald riecht er ein Reh.",
+   "start": 35.494,
+   "words": [
+    35.494,
+    35.654,
+    36.014,
+    36.214,
+    36.374,
+    36.534
+   ],
+   "end": 37.074
+  },
+  {
+   "text": "Es hört ihn *zuerst* und ist weg. Sein Magen ist *ein Stein.*",
+   "start": 37.094,
+   "words": [
+    37.094,
+    37.294,
+    37.494,
+    37.654,
+    38.134,
+    38.294,
+    38.454,
+    39.014,
+    39.294,
+    39.654,
+    39.814,
+    39.974
+   ],
+   "end": 41.416
+  },
+  {
+   "text": "Seine Mutter hebt die Nase in den Wind.",
+   "start": 41.436,
+   "words": [
+    41.436,
+    41.647,
+    41.927,
+    42.127,
+    42.247,
+    42.567,
+    42.727,
+    43.047
+   ],
+   "end": 43.347
+  },
+  {
+   "text": "Er riecht es auch: *Rauch. Wolle.* Fleisch, das *nicht weit läuft.*",
+   "start": 43.367,
+   "words": [
+    43.367,
+    43.527,
+    43.794,
+    43.927,
+    44.487,
+    45.207,
+    45.927,
+    46.327,
+    46.527,
+    46.727,
+    47.207
+   ],
+   "end": 48.249
+  },
+  {
+   "text": "Zwischen den Bäumen: *Lichter.* Menschen.",
+   "start": 48.269,
+   "words": [
+    48.269,
+    48.589,
+    48.749,
+    49.389,
+    50.082
+   ],
+   "end": 50.862
+  },
+  {
+   "text": "Ihr Blick sagt ihm: *Halt dich fern.*",
+   "start": 50.882,
+   "words": [
+    50.882,
+    51.069,
+    51.269,
+    51.549,
+    52.029,
+    52.149,
+    52.669
+   ],
+   "end": 53.712
+  },
+  {
+   "text": "Aber der *Hunger* ist lauter.",
+   "start": 53.732,
+   "words": [
+    53.732,
+    53.908,
+    54.028,
+    54.388,
+    54.548
+   ],
+   "end": 55.461
+  },
+  {
+   "text": "Der Zaun summt leise. Dahinter: *Wolle, Wärme, Futter.*",
+   "start": 55.481,
+   "words": [
+    55.481,
+    55.588,
+    55.988,
+    56.228,
+    56.921,
+    57.748,
+    58.388,
+    58.948
+   ],
+   "end": 59.568
+  },
+  {
+   "text": "Für ihn gibt es kein *Mein* und *Dein.*",
+   "start": 59.588,
+   "words": [
+    59.588,
+    59.748,
+    59.948,
+    60.148,
+    60.308,
+    60.628,
+    60.948,
+    61.108
+   ],
+   "end": 62.39
+  },
+  {
+   "text": "Ein Ruf. Ein Hund. *Ein Lichtstrahl.*",
+   "start": 62.41,
+   "words": [
+    62.41,
+    62.517,
+    63.077,
+    63.237,
+    63.904,
+    63.997
+   ],
+   "end": 64.977
+  },
+  {
+   "text": "Er *rennt,* und der Wald *dreht sich.*",
+   "start": 64.997,
+   "words": [
+    64.997,
+    65.157,
+    65.61,
+    65.717,
+    65.877,
+    66.117,
+    66.437
+   ],
+   "end": 67.719
+  },
+  {
+   "text": "Am Morgen liegt er *zitternd* im Dickicht.",
+   "start": 67.739,
+   "words": [
+    67.739,
+    67.799,
+    68.119,
+    68.319,
+    68.519,
+    68.879,
+    69.079
+   ],
+   "end": 69.867
+  },
+  {
+   "text": "Aus dem Dorf hallen Stimmen. Er versteht sie nicht, nur ihre *Wut.*",
+   "start": 69.887,
+   "words": [
+    69.887,
+    69.999,
+    70.119,
+    70.479,
+    70.719,
+    71.412,
+    71.519,
+    71.919,
+    72.079,
+    72.559,
+    72.799,
+    73.039
+   ],
+   "end": 74.322
+  },
+  {
+   "text": "In vielen Regionen gehört der *Straßenverkehr*",
+   "start": 74.342,
+   "words": [
+    74.342,
+    74.449,
+    74.889,
+    75.249,
+    75.489,
+    75.649
+   ],
+   "end": 76.429
+  },
+  {
+   "text": "zu den *häufigsten Todesursachen* von Wölfen.",
+   "start": 76.449,
+   "words": [
+    76.449,
+    76.609,
+    76.769,
+    77.369,
+    78.129,
+    78.249
+   ],
+   "end": 79.642
+  },
+  {
+   "text": "Er ist jetzt *zwei.* Das Rudel hat *keinen Platz* mehr für ihn.",
+   "start": 79.701,
+   "words": [
+    79.701,
+    79.861,
+    80.021,
+    80.341,
+    81.088,
+    81.221,
+    81.541,
+    81.701,
+    81.981,
+    82.221,
+    82.421,
+    82.741
+   ],
+   "end": 83.188
+  },
+  {
+   "text": "Vor ihm: wieder eine *Straße.* Wieder *dieses Licht.*",
+   "start": 83.208,
+   "words": [
+    83.208,
+    83.381,
+    83.941,
+    84.261,
+    84.581,
+    85.221,
+    85.594,
+    85.941
+   ],
+   "end": 87.241
+  },
+  {
+   "text": "Folge mir für mehr *wilde Geschichten.*",
+   "start": 87.627,
+   "words": [
+    87.627,
+    88.04,
+    88.28,
+    88.44,
+    88.72,
+    89.08
+   ],
+   "end": 90.78
+  }
+ ]
+}

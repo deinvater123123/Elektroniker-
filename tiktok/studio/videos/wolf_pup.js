@@ -127,14 +127,14 @@ const SCENES = [
     fx: SRCL('Source: Leibniz-IZW, 2024; Sunde et al., 2021', 'Quelle: Leibniz-IZW, 2024; Sunde et al., 2021'),
   },
   { // 12 – Ende: Scheinwerfer, dann Stille
-    dur: 8.085, cutAt: 7.0,   // Zeiten nach der englischen Stimme (Aufprall kurz nach dem letzten Wort „light“, danach Stille)
+    dur: tr(8.085, 7.926), cutAt: tr(7.0, 7.44),   // Zeiten nach der jeweiligen Stimme (Aufprall kurz nach dem letzten Wort „light“/„Licht“, danach Stille)
     cap: tr(['He is *two years old* now. The pack has *no room* left for him.', 'Ahead of him: another *road.* Another *light.*'],
       ['Er ist jetzt *zwei.* Das Rudel hat *keinen Platz* mehr für ihn.', 'Vor ihm: wieder eine *Straße.* Wieder *dieses Licht.*']),
-    capT: [0.3, 3.86],
+    capT: tr([0.3, 3.86], [0.3, 3.81]),
     hud: HR(95, 175, 'WOLF · ALONE', 'WOLF · ALLEIN'),
     shots: [{ at: 0, img: WV + '13_alone.jpg', z: [1.0, 1.3], pan: [0, 0, 0, 0] }],
-    sfx: [['step', 0.5, 0.2], ['step', 1.4, 0.2], ['step', 2.3, 0.2], ['step', 3.2, 0.2], ['truck', 4.0, 0.5, 5.4, 2.9], ['riser', 3.8, 3.1, 0.2], ['horn', 6.0, 0.7, 1.0], ['skid', 6.1, 0.35, 0.9]],
-    shake: [[5.8, 1.2, 14]],
+    sfx: [['step', 0.5, 0.2], ['step', 1.4, 0.2], ['step', 2.3, 0.2], ['step', 3.2, 0.2], ['truck', tr(4.0, 4.4), 0.5, 5.4, 2.9], ['riser', tr(3.8, 4.2), 3.1, 0.2], ['horn', tr(6.0, 6.44), 0.7, 1.0], ['skid', tr(6.1, 6.54), 0.35, 0.9]],
+    shake: [[tr(5.8, 6.24), 1.2, 14]],
   },
   { // 13 – Abspann
     dur: 3.5,
@@ -151,7 +151,7 @@ histVideo({
   mix: { sfx: 0.85, vox: 0.75, music: 2.2, master: 0.7, duckMusic: 0.4, narrReverb: 0.45 },   // Musik +7 LU lauter und weniger abgesenkt, leichter Hall auf der Stimme (mystischer)
   voice: { pause: [0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.12, 0.25, 1, 0], firstWord: { 0: 0.2 } },   // Zusatzpause nach jeder Szene (Luft für die Stimmung), nach der Fakten-Zeile etwas mehr, nach Szene 13 die Stille nach dem Aufprall
   music(at) {
-    const T = at(SCENES.length), CUT = at(12, 7.0), M = [];
+    const T = at(SCENES.length), CUT = at(12, tr(7.0, 7.44)), M = [];
     // Bett: Regen, Drohnen, Wind laufen bis zum Aufprall, dann Stille
     M.push(['rain', 0, CUT, 0.05], ['drone', 0, CUT, 55, 0.09], ['drone', 0, CUT, 82.4, 0.04], ['pad', 0, CUT, [110, 130.8, 164.8], 0.03], ['wind', 0, 4, 0.05]);
     for (let x = 4; x < CUT - 3; x += 4) M.push(['wind', x, 4, 0.05]);

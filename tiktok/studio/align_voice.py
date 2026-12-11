@@ -5,7 +5,7 @@
 # 1. Forced Alignment: findet für jedes Wort des bekannten Textes die Zeit in der Aufnahme
 # 2. Neue Zeitachse: jede Szene dauert so lange wie ihr Sprechtext + Pause (Gesamtlänge bleibt gleich)
 # 3. Ausgabe: Szenenlängen, Stimm-Segmente (Quelle -> Video) und Untertitel mit Wortzeiten
-import sys, json, re, math, array
+import sys, os, json, re, math, array
 from pocketsphinx import Decoder
 
 raw16, caps_path, out_path, src_name = sys.argv[1:5]
@@ -54,53 +54,59 @@ for si, sc in enumerate(scenes):
             for t in spoken(w):
                 tokens.append(t); owner.append((si, ci, wi))
 
-d = Decoder(samprate=16000, bestpath=False, beam=1e-80, wbeam=1e-60, pbeam=1e-80)   # breite Suche: robuster bei schnellen/ausdrucksstarken Stimmen
-for t in sorted(set(tokens)):
-    if d.lookup_word(t) is None:
-        if t in EXTRA:
-            prons = EXTRA[t] if isinstance(EXTRA[t], list) else [EXTRA[t]]
-            for k, pr in enumerate(prons): d.add_word(t if k == 0 else f'{t}({k + 1})', pr, k == len(prons) - 1)
-        else: sys.exit(f'Wort fehlt im Wörterbuch: {t} (in EXTRA ergänzen)')
-d.set_align_text(' '.join(tokens))
-d.start_utt(); d.process_raw(audio, full_utt=True); d.end_utt()
-if d.hyp() is None:
-    sys.exit('Alignment fehlgeschlagen: Die Aufnahme passt nicht zum Text. Wurde genau der Sprechertext eingesprochen (tts_text.py)?')
-words = [(re.sub(r'\(\d+\)$', '', s.word), s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg()]
-words = [w for w in words if w[0] not in ('<sil>', '<s>', '</s>', '[NOISE]')]
-if len(words) != len(tokens) or any(w[0] != t for w, t in zip(words, tokens)):
-    sys.exit(f'Alignment passt nicht zum Text ({len(words)} von {len(tokens)} Wörtern) – stimmt der eingesprochene Text?')
+WJ = os.environ.get('WORDS_JSON')   # optional: fertige Wortzeiten [[text, start, end], ...] (z. B. von ElevenLabs) statt PocketSphinx, geht auch für Deutsch
+if WJ:
+    wj = json.load(open(WJ, encoding='utf-8'))
+    if len(wj) != len(tokens): sys.exit(f'Wortzeiten passen nicht zum Text ({len(wj)} von {len(tokens)} Wörtern)')
+    words = [(t, float(w[1]), float(w[2])) for t, w in zip(tokens, wj)]
+else:
+    d = Decoder(samprate=16000, bestpath=False, beam=1e-80, wbeam=1e-60, pbeam=1e-80)   # breite Suche: robuster bei schnellen/ausdrucksstarken Stimmen
+    for t in sorted(set(tokens)):
+        if d.lookup_word(t) is None:
+            if t in EXTRA:
+                prons = EXTRA[t] if isinstance(EXTRA[t], list) else [EXTRA[t]]
+                for k, pr in enumerate(prons): d.add_word(t if k == 0 else f'{t}({k + 1})', pr, k == len(prons) - 1)
+            else: sys.exit(f'Wort fehlt im Wörterbuch: {t} (in EXTRA ergänzen)')
+    d.set_align_text(' '.join(tokens))
+    d.start_utt(); d.process_raw(audio, full_utt=True); d.end_utt()
+    if d.hyp() is None:
+        sys.exit('Alignment fehlgeschlagen: Die Aufnahme passt nicht zum Text. Wurde genau der Sprechertext eingesprochen (tts_text.py)?')
+    words = [(re.sub(r'\(\d+\)$', '', s.word), s.start_frame / 100, (s.end_frame + 1) / 100) for s in d.seg()]
+    words = [w for w in words if w[0] not in ('<sil>', '<s>', '</s>', '[NOISE]')]
+    if len(words) != len(tokens) or any(w[0] != t for w, t in zip(words, tokens)):
+        sys.exit(f'Alignment passt nicht zum Text ({len(words)} von {len(tokens)} Wörtern) – stimmt der eingesprochene Text?')
 
-# Wortanfänge an Pausen schärfen: PocketSphinx setzt den Anfang nach einer Pause manchmal zu spät oder mitten in die Stille.
-# Liegt vor dem erkannten Anfang eine Pause (>= 0,15 s still) und danach durchgehend Stimme, beginnt das Wort am Ende der Pause.
-pcm = array.array('h'); pcm.frombytes(audio)
-env = [math.sqrt(sum(v * v for v in pcm[i:i + 160]) / 160) for i in range(0, len(pcm) - 160, 160)]   # Pegel je 10 ms
-p95 = sorted(env)[int(len(env) * 0.95)]
-voiced = [e > 0.08 * p95 for e in env]           # deutlich hörbare Stimme
-quiet = [e < 0.03 * p95 for e in env]            # echte Stille (leise Laute wie f, s, h liegen darüber)
-def snap_start(k):
-    t, a, b = words[k]
-    f, fe = min(int(a * 100), len(voiced) - 1), min(int(b * 100), len(voiced) - 1)
-    lo = int((words[k - 1][1] + 0.05) * 100) if k else 0
-    if quiet[f]:                                        # Anfang liegt in echter Stille -> zum Einsatz der Stimme
+    # Wortanfänge an Pausen schärfen: PocketSphinx setzt den Anfang nach einer Pause manchmal zu spät oder mitten in die Stille.
+    # Liegt vor dem erkannten Anfang eine Pause (>= 0,15 s still) und danach durchgehend Stimme, beginnt das Wort am Ende der Pause.
+    pcm = array.array('h'); pcm.frombytes(audio)
+    env = [math.sqrt(sum(v * v for v in pcm[i:i + 160]) / 160) for i in range(0, len(pcm) - 160, 160)]   # Pegel je 10 ms
+    p95 = sorted(env)[int(len(env) * 0.95)]
+    voiced = [e > 0.08 * p95 for e in env]           # deutlich hörbare Stimme
+    quiet = [e < 0.03 * p95 for e in env]            # echte Stille (leise Laute wie f, s, h liegen darüber)
+    def snap_start(k):
+        t, a, b = words[k]
+        f, fe = min(int(a * 100), len(voiced) - 1), min(int(b * 100), len(voiced) - 1)
+        lo = int((words[k - 1][1] + 0.05) * 100) if k else 0
+        if quiet[f]:                                        # Anfang liegt in echter Stille -> zum Einsatz der Stimme
+            g = f
+            while g < min(fe, f + 50) and quiet[g]: g += 1
+            return (g / 100, None) if not quiet[g] and g < fe else (a, None)
+        w0 = max(lo, f - 80)
         g = f
-        while g < min(fe, f + 50) and quiet[g]: g += 1
-        return (g / 100, None) if not quiet[g] and g < fe else (a, None)
-    w0 = max(lo, f - 80)
-    g = f
-    while g > w0 and voiced[g - 1]: g -= 1              # zurück bis zur Stille
-    if g <= w0 or voiced[g - 1]: return a, None
-    s_ = g
-    while s_ > lo and not voiced[s_ - 1]: s_ -= 1        # Länge der Pause
-    if g - s_ < 15: return a, None
-    while g > s_ and not quiet[g - 1]: g -= 1           # leiser Anlaut (f, s, h) gehört schon zum Wort
-    return g / 100, s_ / 100
-for k in range(len(words)):
-    a2, sil = snap_start(k)
-    if abs(a2 - words[k][1]) > 0.04:
-        print(f'Wortanfang korrigiert: {words[k][0]!r} {words[k][1]:.2f} -> {a2:.2f} s')
-        words[k] = (words[k][0], a2, max(words[k][2], a2 + 0.05))
-        if k and sil is not None and words[k - 1][2] > sil:
-            words[k - 1] = (words[k - 1][0], words[k - 1][1], max(words[k - 1][1] + 0.05, sil))
+        while g > w0 and voiced[g - 1]: g -= 1              # zurück bis zur Stille
+        if g <= w0 or voiced[g - 1]: return a, None
+        s_ = g
+        while s_ > lo and not voiced[s_ - 1]: s_ -= 1        # Länge der Pause
+        if g - s_ < 15: return a, None
+        while g > s_ and not quiet[g - 1]: g -= 1           # leiser Anlaut (f, s, h) gehört schon zum Wort
+        return g / 100, s_ / 100
+    for k in range(len(words)):
+        a2, sil = snap_start(k)
+        if abs(a2 - words[k][1]) > 0.04:
+            print(f'Wortanfang korrigiert: {words[k][0]!r} {words[k][1]:.2f} -> {a2:.2f} s')
+            words[k] = (words[k][0], a2, max(words[k][2], a2 + 0.05))
+            if k and sil is not None and words[k - 1][2] > sil:
+                words[k - 1] = (words[k - 1][0], words[k - 1][1], max(words[k - 1][1] + 0.05, sil))
 
 wt = {}
 for (t, a, b), own in zip(words, owner):
