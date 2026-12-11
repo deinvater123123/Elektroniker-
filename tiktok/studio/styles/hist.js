@@ -1,7 +1,7 @@
 // =====================================================================
 //  Geschichts-Kanal: KI-Standbilder mit Kamerafahrt, Untertitel, Musik – histVideo(cfg)
 //  Bilder: tiktok/studio/assets/<ordner>/, erzeugt mit tiktok/studio/fal_gen.sh (Bild 9:16, 720x1280)
-//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, scenes: [scene] }
+//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), scenes: [scene] }
 //  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?,
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
 //  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
@@ -15,13 +15,21 @@ function histVideo(cfg) {
     return `<image href="${A}${src}" x="${(1080 - w) / 2 + dx}" y="${dy}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin slice"/>`;
   };
   const strip = (t, i) => `<clipPath id="hs${i}"><rect x="${i * 360}" y="0" width="360" height="1920"/></clipPath>` +
-    `<g clip-path="url(#hs${i})"><image href="${A}${t.img}" x="${i * 360 + 180 - t.cx}" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMin slice"/></g>`;
+    `<g clip-path="url(#hs${i})"><image href="${A}${t.img}" x="${i * 360 + 180 - t.cx}" y="${t.dy || 0}" width="1080" height="1920" preserveAspectRatio="xMidYMin slice"/></g>`;
   const drawShot = sh => sh.tri
     ? sh.tri.map(strip).join('') + [360, 720].map(x => `<rect x="${x - 5}" y="0" width="10" height="1920" fill="${INK}"/><rect x="${x - 2}" y="0" width="4" height="1920" fill="${GOLD}"/>`).join('')
     : img(sh.img, sh.dx || 0, sh.dy || 0);
   const grade = `<defs><linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/></linearGradient>` +
     `<radialGradient id="hgv" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>` +
     `<rect x="0" y="980" width="1080" height="940" fill="url(#hgb)"/><rect width="1080" height="1920" fill="url(#hgv)"/>`;
+  const embers = t => {   // schwebende Glut für den mystischen Look (cfg.embers: true)
+    let o = '';
+    for (let i = 0; i < 28; i++) {
+      const sp = 40 + ((i * 37) % 50), x = (i * 131) % 1080 + Math.sin(t * 0.8 + i) * 30, y = 1920 - ((t * sp + (i * 97) % 1900) % 2000);
+      o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i * 13) % 4}" fill="#FFB347" opacity="${Math.max(0.1, 0.35 + 0.4 * Math.sin(t * 3 + i)).toFixed(2)}"/>`;
+    }
+    return o;
+  };
   const shotAt = (s, lt) => { let k = 0; s.shots.forEach((sh, i) => { if (lt >= sh.at) k = i; }); return k; };
   const scenes = cfg.scenes.map(s => {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
@@ -32,10 +40,10 @@ function histVideo(cfg) {
         const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0];
         return { x: 540 + lerp(pan[0], pan[2], p), y: 960 + lerp(pan[1], pan[3], p), z: lerp(z[0], z[1], p) };
       },
-      fx(lt) {
+      fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
         const labels = sh.tri && sh.label ? sh.label.map((l, i) => txt(i * 360 + 180, 345, l, { size: 38, fill: '#fff', stroke: INK, sw: 8, op: clamp((lt - sh.at) * 4) })).join('') : '';
-        return grade + labels + (s.fx ? s.fx(lt) : '');
+        return grade + (cfg.embers ? embers(t) : '') + labels + (s.fx ? s.fx(lt) : '');
       },
     };
   });
