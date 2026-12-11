@@ -14,3 +14,9 @@ Der einzige Stil, den der Nutzer behalten will (Stand 2026-12-11): so wie das Vi
 - Erzähler in der Ich-Form oder Du-Form, Ego-Perspektive (Hände im Bild), dunkler, mystischer Look, minimales Handkamera-Wackeln, schwebende Glut oder Regen.
 - Kein Gesicht echter Personen per KI: Anime-Figuren oder Silhouetten. Quellen für Fakten, Legende als Legende kennzeichnen. KI-Label setzen.
 - Bilder per `bash tiktok/studio/fal_gen.sh <out.jpg> "<prompt>" 720 1280 fal-ai/flux/dev`. Stimme: Nutzer erzeugt MP3 bei ElevenLabs, Einbau mit `add_voice.sh` (Wortzeiten nur Englisch).
+
+## Traum-Stil (Wunsch des Nutzers 2026-12-11, löst den Regen-Anime-Look für neue Folgen ab)
+- Anime, leicht gemalt, dunkel, minimal abstrakt, wie ein Traum / leichte Kunst. Gewählte Vorlage: Stil „D“ (flache dunkelblaue Farbfelder, Silhouetten, ein heller Mond, wenige Lichtpunkte) mit sichtbarem Pinselstrich nur in den Lichtern (wie „C“).
+- Prompt-Zusatz (fal-ai/flux/dev): minimalist abstract anime background painting in a dreamlike fine-art style, large flat fields of deep indigo and black with soft gouache gradients, almost no detail, grainy paper texture, visible thick palette-knife brush strokes only in the glowing lights and reflections, shapes reduced to simple silhouettes, quiet weightless mood, no text, no letters, no watermark
+- Technik: `videos/wolf_dream.js` (erste 4 Szenen von „Wolf“, 20 s, EN + DE) als Vorlage. hist.js-Optionen: `rain:false, embers:true, embersColor:'#CFE3FF'` (weiche helle Schwebeteilchen), `hudAlpha:0.62` (dezentere Herzfrequenz-Anzeige), `grade:0.34`.
+- Tonspur wie bei „Wolf“: Regen-Bett, Lkw, Hupe, Pfoten, Hecheln, Heulen (neue Effekte in `sfx.js`).

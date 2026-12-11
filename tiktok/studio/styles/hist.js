@@ -27,7 +27,7 @@ function histVideo(cfg) {
     let o = '';
     for (let i = 0; i < 28; i++) {
       const sp = 40 + ((i * 37) % 50), x = (i * 131) % 1080 + Math.sin(t * 0.8 + i) * 30, y = 1920 - ((t * sp + (i * 97) % 1900) % 2000);
-      o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i * 13) % 4}" fill="#FFB347" opacity="${Math.max(0.1, 0.35 + 0.4 * Math.sin(t * 3 + i)).toFixed(2)}"/>`;
+      o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i * 13) % 4}" fill="${cfg.embersColor || '#FFB347'}" opacity="${Math.max(0.1, 0.35 + 0.4 * Math.sin(t * 3 + i)).toFixed(2)}"/>`;
     }
     return o;
   };
@@ -68,7 +68,7 @@ function histVideo(cfg) {
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
         const labels = sh.tri && sh.label ? sh.label.map((l, i) => txt(i * 360 + 180, 345, l, { size: 38, fill: '#fff', stroke: INK, sw: 8, op: clamp((lt - sh.at) * 4) })).join('') : '';
-        return grade + (cfg.embers ? embers(t) : '') + (cfg.rain ? rain(t) : '') + labels + hud(s, lt, t) + (s.fx ? s.fx(lt) : '');
+        return grade + (cfg.embers ? embers(t) : '') + (cfg.rain ? rain(t) : '') + labels + (cfg.hudAlpha === undefined ? hud(s, lt, t) : `<g opacity="${cfg.hudAlpha}">${hud(s, lt, t)}</g>`) + (s.fx ? s.fx(lt) : '');
       },
     };
   });
