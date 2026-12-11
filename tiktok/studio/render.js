@@ -52,6 +52,7 @@ async function openPage(browser, lang) {
   }
   await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); try { await document.fonts.load('400 40px Pixel'); } catch (e) {} await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(ROOT, 'videos', name + '.js') });
+  await page.evaluate(() => (window.PRELOAD ? window.PRELOAD() : null));   // Standbilder vorladen (histVideo)
   return page;
 }
 

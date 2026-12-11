@@ -1,0 +1,53 @@
+// =====================================================================
+//  Geschichts-Kanal: KI-Standbilder mit Kamerafahrt, Untertitel, Musik – histVideo(cfg)
+//  Bilder: tiktok/studio/assets/<ordner>/, erzeugt mit tiktok/studio/fal_gen.sh (Bild 9:16, 720x1280)
+//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, scenes: [scene] }
+//  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?,
+//           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
+//  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
+// =====================================================================
+PILLARS.hist = { label: 'MEN OF HISTORY', de: 'MÄNNER DER GESCHICHTE', color: '#B8742A', icon: 'shield' };
+
+function histVideo(cfg) {
+  const A = 'assets/', GOLD = '#E0B25A';
+  const img = (src, dx = 0, dy = 0) => {   // 8 % Rand: Platz für die Kamerafahrt, oben ausgerichtet (unten bleibt Reserve)
+    const w = 1080 * 1.08, h = 1920 * 1.08;
+    return `<image href="${A}${src}" x="${(1080 - w) / 2 + dx}" y="${dy}" width="${w}" height="${h}" preserveAspectRatio="xMidYMin slice"/>`;
+  };
+  const strip = (t, i) => `<clipPath id="hs${i}"><rect x="${i * 360}" y="0" width="360" height="1920"/></clipPath>` +
+    `<g clip-path="url(#hs${i})"><image href="${A}${t.img}" x="${i * 360 + 180 - t.cx}" y="0" width="1080" height="1920" preserveAspectRatio="xMidYMin slice"/></g>`;
+  const drawShot = sh => sh.tri
+    ? sh.tri.map(strip).join('') + [360, 720].map(x => `<rect x="${x - 5}" y="0" width="10" height="1920" fill="${INK}"/><rect x="${x - 2}" y="0" width="4" height="1920" fill="${GOLD}"/>`).join('')
+    : img(sh.img, sh.dx || 0, sh.dy || 0);
+  const grade = `<defs><linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/></linearGradient>` +
+    `<radialGradient id="hgv" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>` +
+    `<rect x="0" y="980" width="1080" height="940" fill="url(#hgb)"/><rect width="1080" height="1920" fill="url(#hgv)"/>`;
+  const shotAt = (s, lt) => { let k = 0; s.shots.forEach((sh, i) => { if (lt >= sh.at) k = i; }); return k; };
+  const scenes = cfg.scenes.map(s => {
+    s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
+    return {
+      dur: s.dur, cap: s.cap, capT: s.capT, sfx: s.sfx, shake: s.shake, trans: s.trans || 'flash', transColor: '#000', zoom: 0,
+      draw(lt) { return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(s.shots[shotAt(s, lt)]); },
+      camera(lt) {
+        const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0];
+        return { x: 540 + lerp(pan[0], pan[2], p), y: 960 + lerp(pan[1], pan[3], p), z: lerp(z[0], z[1], p) };
+      },
+      fx(lt) {
+        const sh = s.shots[shotAt(s, lt)];
+        const labels = sh.tri && sh.label ? sh.label.map((l, i) => txt(i * 360 + 180, 345, l, { size: 38, fill: '#fff', stroke: INK, sw: 8, op: clamp((lt - sh.at) * 4) })).join('') : '';
+        return grade + labels + (s.fx ? s.fx(lt) : '');
+      },
+    };
+  });
+  const urls = [];
+  cfg.scenes.forEach(s => s.shots.forEach(sh => (sh.tri ? sh.tri.map(t => t.img) : [sh.img]).forEach(u => urls.push(A + u))));
+  window.PRELOAD = () => Promise.all([...new Set(urls)].map(u => new Promise(r => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(r, r) : r()); i.onerror = r; i.src = u; })));
+  VIDEO({
+    pillar: cfg.pillar || 'hist',
+    handle: cfg.handle || '@explanationbyme',
+    mix: cfg.mix || { sfx: 0.8, vox: 0.75, music: 1.3, master: 0.95 },
+    music: cfg.music || (() => []),
+    voice: cfg.voice || { pause: [0.5], firstWord: { 0: 0.2 } },
+    scenes,
+  });
+}

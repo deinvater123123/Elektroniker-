@@ -412,6 +412,7 @@ function pillarIcon(kind, cx, cy) {
     case 'planet': return `<circle cx="${cx}" cy="${cy}" r="14" fill="#B9A8FF" stroke="${INK}" stroke-width="4"/><ellipse cx="${cx}" cy="${cy}" rx="24" ry="7" fill="none" stroke="${INK}" stroke-width="4" transform="rotate(-20 ${cx} ${cy})"/>`;
     case 'gear': return `<circle cx="${cx}" cy="${cy}" r="15" fill="none" stroke="${INK}" stroke-width="9" stroke-dasharray="6 5"/><circle cx="${cx}" cy="${cy}" r="11" fill="#FFC069" stroke="${INK}" stroke-width="4"/>`;
     case 'coin': return `<circle cx="${cx}" cy="${cy}" r="17" fill="#FFD23F" stroke="${INK}" stroke-width="4"/>` + txt(cx, cy + 1, '$', { size: 24, fill: INK, sw: 0 });
+    case 'shield': return `<path d="M ${cx - 14} ${cy - 15} H ${cx + 14} V ${cy + 2} Q ${cx + 14} ${cy + 14} ${cx} ${cy + 19} Q ${cx - 14} ${cy + 14} ${cx - 14} ${cy + 2} Z" fill="#E0B25A" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M ${cx} ${cy - 10} V ${cy + 12}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
     case 'scale': return `<path d="M ${cx} ${cy - 16} V ${cy + 14} M ${cx - 18} ${cy - 10} H ${cx + 18} M ${cx - 10} ${cy + 16} H ${cx + 10}" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M ${cx - 24} ${cy + 2} Q ${cx - 18} ${cy + 10} ${cx - 12} ${cy + 2} Z M ${cx + 12} ${cy + 2} Q ${cx + 18} ${cy + 10} ${cx + 24} ${cy + 2} Z" fill="${INK}"/>`;
   }
   return '';
