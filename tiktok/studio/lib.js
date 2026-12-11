@@ -436,7 +436,31 @@ function parseWords(str) {
   }
   return out;
 }
+// Serif-Untertitel im Stil der Referenz (weiße Serifenschrift, Schlüsselwort rot), SPEC.captionStyle === 'serif'
+function captionSerifSVG(str, k) {
+  const size = 62, lh = 84, maxW = 800, CY = 1300;
+  MC.font = `400 ${size}px LibreBaskerville`;
+  const words = parseWords(str), space = MC.measureText(' ').width;
+  const lines = [[]]; let lw = 0;
+  for (const wd of words) {
+    wd.width = MC.measureText(wd.w).width;
+    const cur = lines[lines.length - 1], add = (cur.length ? space : 0) + wd.width;
+    if (lw + add > maxW && cur.length) { lines.push([wd]); lw = wd.width; } else { cur.push(wd); lw += add; }
+  }
+  const cy0 = CY - (lines.length - 1) * lh / 2;
+  let s = '';
+  lines.forEach((ln, li) => {
+    const total = ln.reduce((a, w) => a + w.width, 0) + space * (ln.length - 1);
+    let x = 500 - total / 2; const y = cy0 + li * lh;
+    for (const wd of ln) {
+      s += txt(x + wd.width / 2, y, wd.w, { size, family: 'LibreBaskerville', weight: 400, fill: wd.e ? '#FF4A3D' : '#fff', stroke: 'rgba(0,0,0,0.72)', sw: 11 });
+      x += wd.width + space;
+    }
+  });
+  return `<g opacity="${clamp(k * 3)}" transform="translate(0 ${(1 - ease.out(k)) * 14})">${s}</g>`;
+}
 function captionSVG(str, k, active, P) {
+  if (SPEC.captionStyle === 'serif') return captionSerifSVG(str, k);
   const size = 74, lh = 94, maxW = 920, CY = 1390;
   MC.font = `700 ${size}px Fredoka`;
   const words = parseWords(str), space = MC.measureText(' ').width;
@@ -605,6 +629,6 @@ window.renderFrame = function (t) {
   if (sc.fx) svg += sc.fx(lt, t, sc);
   svg += window.NARRATION && window.NARRATION.captions ? captionLayerNarr(t, P) : captionLayer(sc, lt, P);
   svg += irisLayer(t, P);
-  svg += pillHeader(P);
+  if (!SPEC.noPill) svg += pillHeader(P);
   document.getElementById('stage').innerHTML = svg;
 };

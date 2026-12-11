@@ -46,11 +46,15 @@ async function openPage(browser, lang) {
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
   const pix = path.join(ROOT, 'fonts', 'press-start-2p-latin-400-normal.woff2');
   if (fs.existsSync(pix)) await page.addStyleTag({ content: `@font-face{font-family:Pixel;font-weight:400;src:url(data:font/woff2;base64,${fs.readFileSync(pix).toString('base64')}) format('woff2');}` });
+  for (const [fam, w, file] of [['LibreBaskerville', 400, 'libre-baskerville-latin-400-normal.woff2'], ['LibreBaskerville', 700, 'libre-baskerville-latin-700-normal.woff2'], ['Montserrat', 500, 'montserrat-latin-500-normal.woff2'], ['Montserrat', 600, 'montserrat-latin-600-normal.woff2']]) {
+    const fp = path.join(ROOT, 'fonts', file);
+    if (fs.existsSync(fp)) await page.addStyleTag({ content: `@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(fp).toString('base64')}) format('woff2');}` });
+  }
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
   for (const f of fs.readdirSync(path.join(ROOT, 'styles')).filter(f => f.endsWith('.js')).sort()) {
     await page.addScriptTag({ path: path.join(ROOT, 'styles', f) });
   }
-  await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); try { await document.fonts.load('400 40px Pixel'); } catch (e) {} await document.fonts.ready; });
+  await page.evaluate(async () => { await document.fonts.load('700 80px Fredoka'); await document.fonts.load('600 80px Fredoka'); try { await document.fonts.load('400 40px Pixel'); await document.fonts.load('400 40px LibreBaskerville'); await document.fonts.load('700 40px LibreBaskerville'); await document.fonts.load('500 40px Montserrat'); await document.fonts.load('600 40px Montserrat'); } catch (e) {} await document.fonts.ready; });
   await page.addScriptTag({ path: path.join(ROOT, 'videos', name + '.js') });
   await page.evaluate(() => (window.PRELOAD ? window.PRELOAD() : null));   // Standbilder vorladen (histVideo)
   return page;

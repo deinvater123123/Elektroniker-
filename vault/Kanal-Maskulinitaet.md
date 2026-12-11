@@ -36,3 +36,12 @@ Geschichtsvideos über Disziplin, Mut, Führung und Durchhaltevermögen an echte
 
 ## Status
 Test-Video (ganz, 59,8 s, Englisch, noch ohne Stimme): `tiktok/videos/spartan_story_en.mp4`, Sprechertext in `tiktok/scripts/spartan_story_en.txt`. Ablauf: Hook (Spartaner, Käfigkämpfer, Mann um drei Uhr nachts, „same enemy“), Thermopylen nach Herodot (Historien, Buch 7: 300 Spartaner plus Verbündete, drei Tage; bewusst kurz, nach etwa 17 s ist der Kämpfer im Bild, auf Wunsch des Nutzers), Kämpfer (Disziplin), Mann um drei Uhr nachts geht nach innen und erkennt, dass er aus Stärke besteht, Lektion „Courage isn't having no fear. It's staying anyway.“, Schluss ohne Frage als Aufforderung: „If you want to learn about the greatest men in history, follow.“ Bilder: `assets/hist_spartan_v3/` (13 Stück, Kosten über fal.ai im Cent-Bereich). Nächster Schritt: Stimme (ElevenLabs-MP3 → `add_voice.sh spartan_story en <mp3> 60`), danach Posten erst nach Entscheidung zu Kanal und Sprache. Folge danach: Shackleton.
+
+## Ego-Stil (neu, Wunsch des Nutzers nach Referenzvideo „Simulation Universe“)
+- Video: `tiktok/studio/videos/ego_fight.js` → `tiktok/videos/ego_fight_en.mp4` und `_de.mp4` (68,2 s, noch ohne Stimme). Sprechertexte: `tiktok/scripts/ego_fight_en.txt` / `_de.txt`.
+- Look wie die Referenz: dunkles Blaugrün, 3D-Optik (KI-Standbilder, Stil-Zusatz: stylized 3D render, clean low-poly flat-shaded geometry with smooth gradients, dark teal and navy night palette, cinematic volumetric lighting, falling rain streaks, moody and dark, vertical composition, no text, no letters, no watermark, no signature), Regen, **Herzfrequenz-Anzeige** links (HEART RATE / BPM / Stichwort, Herzschlag-Ton im Tempo der Anzeige), **Serifen-Untertitel** (Libre Baskerville) mit **roten** Schlüsselwörtern, kein Label oben.
+- Perspektive: Spartaner in der 3. Person; Kämpfer und Mann um drei Uhr nachts in der **Ich-Form und Ego-Perspektive** (Hände/Handschuhe im Bild). Der Kämpfer kämpft gegen einen Gegner (Auftritt, Angriff, Treffer, Runde drei am Boden, aufstehen).
+- Technik: `hist.js` kann jetzt `rain`, `grade`, `noPill`, `captionStyle: 'serif'` und pro Szene `hud: { bpm: [von, bis], label }`. Schriften (Libre Baskerville, Montserrat) liegen in `tiktok/studio/fonts/` (OFL).
+- Bilder: `tiktok/studio/assets/ego_v1/` (15 Stück). Hinweis: fal.ai lehnt Anfragen mit „bare chest“ ab (Fehler `images`), Kleidung im Prompt nennen.
+- Älterer Entwurf im Illustrations-Stil bleibt als `videos/spartan_story.js` (EN + DE, Ich-Form) erhalten.
+

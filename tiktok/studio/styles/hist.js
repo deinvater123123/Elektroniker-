@@ -1,8 +1,8 @@
 // =====================================================================
 //  Geschichts-Kanal: KI-Standbilder mit Kamerafahrt, Untertitel, Musik – histVideo(cfg)
 //  Bilder: tiktok/studio/assets/<ordner>/, erzeugt mit tiktok/studio/fal_gen.sh (Bild 9:16, 720x1280)
-//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), scenes: [scene] }
-//  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?,
+//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), rain? (Regen), grade? (Stärke des dunklen Verlaufs, Standard 0.78), noPill? (kein Label oben), captionStyle? ('serif' = Stil der Referenz), scenes: [scene] }
+//  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?, hud?: { bpm:[von,bis], label },
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
 //  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
 // =====================================================================
@@ -19,8 +19,9 @@ function histVideo(cfg) {
   const drawShot = sh => sh.tri
     ? sh.tri.map(strip).join('') + [360, 720].map(x => `<rect x="${x - 5}" y="0" width="10" height="1920" fill="${INK}"/><rect x="${x - 2}" y="0" width="4" height="1920" fill="${GOLD}"/>`).join('')
     : img(sh.img, sh.dx || 0, sh.dy || 0);
-  const grade = `<defs><linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.78"/></linearGradient>` +
-    `<radialGradient id="hgv" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.55"/></radialGradient></defs>` +
+  const gb = cfg.grade === undefined ? 0.78 : cfg.grade, gv = cfg.grade === undefined ? 0.55 : cfg.grade * 0.75;
+  const grade = `<defs><linearGradient id="hgb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${gb}"/></linearGradient>` +
+    `<radialGradient id="hgv" cx="0.5" cy="0.45" r="0.75"><stop offset="0.55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="${gv}"/></radialGradient></defs>` +
     `<rect x="0" y="980" width="1080" height="940" fill="url(#hgb)"/><rect width="1080" height="1920" fill="url(#hgv)"/>`;
   const embers = t => {   // schwebende Glut für den mystischen Look (cfg.embers: true)
     let o = '';
@@ -29,6 +30,23 @@ function histVideo(cfg) {
       o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${2 + (i * 13) % 4}" fill="#FFB347" opacity="${Math.max(0.1, 0.35 + 0.4 * Math.sin(t * 3 + i)).toFixed(2)}"/>`;
     }
     return o;
+  };
+  // Regen (cfg.rain): schräge Streifen, die schnell nach unten fallen
+  const rain = t => {
+    let o = '';
+    for (let i = 0; i < 46; i++) {
+      const sp = 1500 + ((i * 53) % 1100), len = 70 + ((i * 29) % 140), x = ((i * 97) % 1160) - 40 - t * 70, y = ((t * sp + i * 211) % 2300) - 200;
+      o += `<line x1="${(((x % 1160) + 1160) % 1160 - 40).toFixed(1)}" y1="${y.toFixed(1)}" x2="${(((x % 1160) + 1160) % 1160 - 40 - len * 0.09).toFixed(1)}" y2="${(y + len).toFixed(1)}" stroke="#DCEEFF" stroke-width="${2 + (i % 3)}" stroke-linecap="round" opacity="${(0.10 + ((i * 7) % 10) / 55).toFixed(2)}"/>`;
+    }
+    return o;
+  };
+  // Herzfrequenz-Anzeige (scene.hud = { bpm: [von, bis], label }), Stil der Referenz
+  const hud = (s, lt, t) => {
+    if (!s.hud) return '';
+    const bpm = Math.round(lerp(s.hud.bpm[0], s.hud.bpm[1], clamp(lt / s.dur))), ph = (t * bpm / 60) % 1, pulse = 1 + 0.045 * Math.exp(-ph * 9);
+    return txt(70, 700, tr('HEART RATE', 'HERZFREQUENZ'), { size: 26, family: 'Montserrat', weight: 600, anchor: 'start', fill: 'rgba(255,255,255,0.88)', sw: 0, ls: 7 }) +
+      `<g transform="translate(70 770) scale(${pulse.toFixed(3)}) translate(-70 -770)">${txt(70, 770, bpm + ' BPM', { size: 86, family: 'LibreBaskerville', weight: 400, anchor: 'start', fill: '#fff', stroke: 'rgba(0,0,0,0.5)', sw: 8 })}</g>` +
+      txt(70, 836, s.hud.label, { size: 26, family: 'Montserrat', weight: 500, anchor: 'start', fill: 'rgba(255,255,255,0.78)', sw: 0, ls: 6 });
   };
   // Handkamera: minimales Wackeln (Pixel bzw. Grad), cfg.handheld = Stärke (0 = aus, 1 = Standard)
   const hh = cfg.handheld === undefined ? 1 : cfg.handheld;
@@ -50,7 +68,7 @@ function histVideo(cfg) {
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
         const labels = sh.tri && sh.label ? sh.label.map((l, i) => txt(i * 360 + 180, 345, l, { size: 38, fill: '#fff', stroke: INK, sw: 8, op: clamp((lt - sh.at) * 4) })).join('') : '';
-        return grade + (cfg.embers ? embers(t) : '') + labels + (s.fx ? s.fx(lt) : '');
+        return grade + (cfg.embers ? embers(t) : '') + (cfg.rain ? rain(t) : '') + labels + hud(s, lt, t) + (s.fx ? s.fx(lt) : '');
       },
     };
   });
@@ -59,6 +77,8 @@ function histVideo(cfg) {
   window.PRELOAD = () => Promise.all([...new Set(urls)].map(u => new Promise(r => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(r, r) : r()); i.onerror = r; i.src = u; })));
   VIDEO({
     pillar: cfg.pillar || 'hist',
+    noPill: !!cfg.noPill,
+    captionStyle: cfg.captionStyle,
     handle: cfg.handle || '@explanationbyme',
     mix: cfg.mix || { sfx: 0.8, vox: 0.75, music: 1.3, master: 0.95 },
     music: cfg.music || (() => []),
