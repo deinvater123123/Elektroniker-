@@ -666,6 +666,43 @@ Object.assign(SFX, {
   },
 });
 
+// ---------- Yusuf und der Nachtkrapp: Rabenschrei, Krähenschwarm, Kirchenglocke, Turmuhr ----------
+Object.assign(SFX, {
+  caw(buf, t, vol = 0.5, size = 1) {   // heiseres „Kraah“; size 1 = Rabe, kleiner = Krähe (höher), größer = riesiger Nachtkrapp (tiefer, länger)
+    const dur = 0.42 + 0.3 * size, s = 1 / size, seed = Math.round(t * 131) + 17;
+    const v = synthVoice(dur, (k, tt) => ({ f0: (470 - 180 * k + 30 * Math.sin(tt * 38)) * s, F: vmix(VOW.ae, VOW.a, k).map(x => x * (0.92 + 0.16 * s)), amp: envAR(k, 0.05, 0.4), breath: 0.7, voiced: 1, rough: 0.9, jitter: 6, bw: [220, 300, 420] }), seed);
+    const s0 = Math.round(t * SR), nz = noiseGen(seed + 5); let lp = 0;
+    for (let i = 0; i < v.length; i++) { const k = i / v.length; lp += (nz() - lp) * 0.3; add(buf, s0, i, vol * (Math.tanh(2.6 * v[i]) * 0.8 + 0.22 * (nz() - lp) * envAR(k, 0.05, 0.5))); }
+  },
+  caws(buf, t, n = 3, vol = 0.5, size = 1) { for (let j = 0; j < n; j++) SFX.caw(buf, t + j * (0.3 + 0.12 * size), vol * (1 - 0.12 * j), size * (1 - 0.04 * j)); },
+  crows(buf, t, dur = 1.4, vol = 0.4) {   // Krähenschwarm fliegt auf: viele kleine Schreie und Flügelschläge
+    const nz = noiseGen(Math.round(t * 53) + 4);
+    for (let j = 0; j < 9; j++) SFX.caw(buf, t + Math.abs(nz()) * dur * 0.7, vol * (0.25 + 0.3 * Math.abs(nz())), 0.5 + 0.35 * Math.abs(nz()));
+    SFX.flaps(buf, t, dur, vol * 0.5, 9);
+  },
+  churchbell(buf, t, vol = 0.5, f = 98, dur = 5.5) {   // tiefe Kirchenglocke: unharmonische Teiltöne (Prim, kleine Terz, Quinte, Oktave …), Schwebung, Klöppel-Anschlag
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 17) + 5);
+    const P = [[0.5, 1.0, 5.5], [1, 0.9, 4.6], [1.19, 0.75, 3.8], [1.5, 0.6, 3.0], [2.0, 0.55, 2.6], [2.51, 0.35, 1.8], [3.0, 0.3, 1.4], [4.07, 0.22, 1.0], [5.43, 0.14, 0.7]], ps = [];
+    P.forEach(([m, a, tau], j) => { [[0, 1], [0.45 + 0.3 * j, 0.6]].forEach(([df, g]) => ps.push({ d: TAU * (f * m + df) / SR, a: a * g, k: Math.exp(-1 / (tau * SR)), g: 1, ph: j * 0.7 + df })); });
+    const tmp = new Float32Array(n); let lp = 0, pk = 0;
+    for (let i = 0; i < n; i++) {
+      const tt = i / SR; let x = 0;
+      for (const p of ps) { p.ph += p.d; p.g *= p.k; x += p.a * p.g * Math.sin(p.ph); }
+      lp += (nz() - lp) * 0.35;
+      x = (x + 1.4 * (nz() - lp) * Math.exp(-tt / 0.012)) * Math.min(1, i / 25) * Math.min(1, (n - i) / 8000);
+      tmp[i] = x; pk = Math.max(pk, Math.abs(x));
+    }
+    for (let i = 0; i < n; i++) add(buf, s0, i, vol * tmp[i] / (pk || 1));
+  },
+  clocktick(buf, t, vol = 0.3) {   // Turmuhr springt eine Minute weiter: metallisches „Klack“
+    const s0 = Math.round(t * SR), n = Math.round(0.35 * SR), nz = noiseGen(Math.round(t * 91) + 2); let ph = 0, ph2 = 0, hp = 0;
+    for (let i = 0; i < n; i++) {
+      const tt = i / SR; ph += TAU * 1450 / SR; ph2 += TAU * 610 / SR; const x = nz(); hp += (x - hp) * 0.4;
+      add(buf, s0, i, vol * (Math.exp(-tt / 0.004) * (x - hp) * 1.6 + 0.5 * Math.exp(-tt / 0.03) * Math.sin(ph) + 0.4 * Math.exp(-tt / 0.12) * Math.sin(ph2)));
+    }
+  },
+});
+
 // Große Filmmusik (Orgel, Streicher-Ostinato, Blech, Taiko, Klavier, Shepard-Ton, Hall): Ereignis ['epic', t, dauer, optionen], siehe score.js
 require('./score')(MUSIC, { SR, TAU, noiseGen, add, SFX });
 

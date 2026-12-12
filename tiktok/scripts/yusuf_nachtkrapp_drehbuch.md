@@ -1,4 +1,4 @@
-# Yusuf und der Nachtkrapp: Drehbuch (Entwurf vom 2026-12-12, noch nicht freigegeben)
+# Yusuf und der Nachtkrapp: Drehbuch (freigegeben am 2026-12-12; Preview der ersten 10 s gebaut, Vollbau wartet auf die Freigabe der Preview)
 
 Nach dem Skill `story-loop` (Modus A). Deutsch, etwa 68 Sekunden. Grafik nur als SVG-Zeichnung im Studio (`styles/toon.js`), kein fal.ai. Bildvibration wie bei Katze und Wolf (0,325). Ablauf: Drehbuch → Preview (erste 10 s, ohne Stimme) → komplettes Video mit ElevenLabs-Stimmen, jeweils nach Freigabe.
 

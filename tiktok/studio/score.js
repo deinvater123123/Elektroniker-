@@ -382,6 +382,86 @@ module.exports = function installScore(MUSIC, { SR, TAU, noiseGen, add, SFX }) {
     for (let i = 0; i < N; i++) add(buf, s0, i, out[i] * g);
   };
 
+  // ---------- Finstere Jagdmusik (Horror) ----------
+  // a-Moll mit Halbton und Tritonus statt Heldenakkorden: rastlose Spiccato-Sechzehntel (3+3+2), dissonante Streicher-Cluster,
+  // tiefes Blech mit Tritonus, schwere Schläge, Shepard-Ton vor dem Höhepunkt. Ereignis ['dread', t, dauer, optionen]:
+  //   bpm (96), arc [[s, Stufe 0..1], …] steuert, welche Schichten spielen, hits [[s, Stärke, Grundton-MIDI?], …] große Schläge,
+  //   sync [s, …] Takt und Akkordfolge beginnen neu (Schläge liegen so auf dem Taktanfang), shepard [von, bis],
+  //   gaps [[von, bis], …] harte Stille (Musik schaltet kurz auf null), mix { ostinato: 1.2, … }, rt, hall, vol, gain
+  MUSIC.dread = function (buf, t0, dur, o = {}) {
+    const N = Math.round(dur * SR), bpm = o.bpm || 96, beat = 60 / bpm, bar = 4 * beat;
+    const arc = (o.arc || [[0, 0.5], [dur, 1]]).slice().sort((a, b) => a[0] - b[0]);
+    const lev = tt => {
+      if (tt <= arc[0][0]) return arc[0][1];
+      for (let i = 1; i < arc.length; i++) if (tt <= arc[i][0]) { const k = (tt - arc[i - 1][0]) / Math.max(1e-6, arc[i][0] - arc[i - 1][0]); return arc[i - 1][1] + (arc[i][1] - arc[i - 1][1]) * k; }
+      return arc[arc.length - 1][1];
+    };
+    const W = new Float32Array(N), D = new Float32Array(N);
+    const G = { drone: 1, cluster: 4, air: 3, brass: 1.6, ostinato: 7, taiko: 0.55, hits: 0.7, shepard: 5 };
+    const gn = k => (G[k] || 1) * (o.mix && o.mix[k] !== undefined ? o.mix[k] : 1);
+    const ROOTS = [0, 0, 1, 6];                              // Grundton je Takt: A, A, B, Es (Halbton, dann Tritonus)
+    const PAT = [0, 0, 1, 0, 0, 1, 0, 6, 0, 0, 1, 0, 0, 1, 6, 1], ACC = [0, 3, 6, 8, 11, 14];
+    const cuts = [0, ...(o.sync || []).filter(x => x > 0.5 && x < dur - 0.5).sort((a, b) => a - b), dur], segs = [];
+    for (let i = 0; i + 1 < cuts.length; i++) segs.push([cuts[i], cuts[i + 1]]);
+
+    segs.forEach(([sa, sb], si) => {
+      for (let b = 0, tb = sa; tb < sb - 0.15; b++, tb += bar) {
+        const len = Math.min(bar, sb - tb), Lc = lev(tb + len / 2), R = ROOTS[(si + b) % 4], d = len + 0.5;
+        // Bass-Grundton, tiefes Blech mit Tritonus
+        I.sub(D, tb, len + 0.15, mtof(33 + R), 0.2 * gn('drone') * (0.5 + 0.5 * Lc));
+        if (Lc >= 0.5) { const g = 0.15 * gn('brass') * sm(0.5, 0.8, Lc); I.brass(W, tb, d, mtof(45 + R), g, 0.3 + 0.6 * Lc, 1.0); I.brass(W, tb, d, mtof(51 + R), g * 0.8, 0.3 + 0.6 * Lc, 1.0); }
+        // dissonanter Cluster (Halbtöne und Tritonus), schwillt in jedem Takt an
+        if (Lc >= 0.06) I.strings(W, tb, d, [57, 58, 64, 65].map(m => mtof(m + R)), 0.11 * gn('cluster') * sm(0.05, 0.3, Lc) * (0.3 + 0.7 * Lc), 0.2 + 0.6 * Lc, Math.min(1.1, len * 0.45));
+        if (Lc >= 0.5) I.strings(W, tb, d, [81, 82].map(m => mtof(m + R)), 0.06 * gn('air') * sm(0.5, 0.85, Lc), 1.0, 0.9);
+        // Ostinato: 16 Sechzehntel je Takt
+        const sd = bar / 16;
+        for (let j = 0; j < 16; j++) {
+          const ts = tb + j * sd; if (ts >= sb - 0.05) break;
+          const Ls = lev(ts), og = sm(0.15, 0.4, Ls); if (og < 0.02) continue;
+          const m = 57 + R + PAT[j], v = 0.17 * gn('ostinato') * og * (0.5 + 0.5 * Ls) * (ACC.includes(j) ? 1 : 0.62);
+          I.spic(D, ts, mtof(m), sd * 0.9, v, 0.3 + 0.6 * Ls); I.spic(W, ts, mtof(m), sd * 0.9, v * 0.35, 0.3 + 0.6 * Ls);
+          if (Ls >= 0.8) I.spic(D, ts, mtof(m + 12), sd * 0.9, v * 0.45, 0.5 + 0.4 * Ls);
+        }
+        // Taiko auf den Schlägen
+        const th0 = (bt, v, sz = 1) => { const th = tb + bt * beat, Lh = lev(th); if (th >= sb - 0.05 || Lh < 0.33) return; const g = (0.32 + 0.5 * sm(0.33, 0.7, Lh)) * gn('taiko'); I.taiko(W, th, v * g, sz); I.taiko(D, th, v * g * 0.5, sz); };
+        th0(0, 1, 1.1);
+        if (lev(tb) >= 0.55) { th0(2, 0.7); th0(3.5, 0.5, 0.9); }
+        if (lev(tb) >= 0.82) { th0(1, 0.45, 0.85); th0(3, 0.45, 0.85); th0(3.25, 0.4, 0.8); th0(3.75, 0.5, 0.8); }
+      }
+    });
+
+    // Shepard-Ton: scheinbar endlos steigend
+    const shs = !o.shepard ? [] : Array.isArray(o.shepard[0]) ? o.shepard : [o.shepard];
+    shs.forEach(sh => { if (sh.length === 2 && sh[1] - sh[0] > 1) I.shepard(W, sh[0], sh[1] - sh[0], 0.1 * gn('shepard'), o.shepardRate || 0.09, 40, 3); });
+    // Große Schläge: Anschwellen davor, Blechschlag auf Grundton und Tritonus, Taiko, Tiefbass, Becken
+    (o.hits || []).forEach(([th, s0h, rm]) => {
+      if (th < 0 || th >= dur) return;
+      const s = s0h * gn('hits'), r = rm || 45, pre = Math.min(1.4, th);
+      if (pre > 0.1) I.swell(W, th - pre, pre, 0.32 * s);
+      I.braam(W, th, mtof(r), 0.42 * s); I.braam(W, th, mtof(r + 6), 0.22 * s); I.braam(W, th, mtof(r + 12), 0.14 * s);
+      I.taiko(W, th, 0.95 * s, 1.25); I.taiko(D, th, 0.5 * s, 1.25); I.sub(D, th, 1.9, mtof(r - 12), 0.5 * s); I.cymbal(W, th, 0.3 * s);
+    });
+
+    // Hall, Klangregelung, Stille-Stellen, Normieren
+    const hw = o.hall === undefined ? 0.55 : o.hall, wet = hw > 0 ? hall(W, o.rt || 3.2, 91) : null;
+    const out = new Float32Array(N), fo = Math.round(0.3 * SR), gaps = (o.gaps || []).map(([a, b]) => [Math.round(a * SR), Math.round(b * SR)]), fd = Math.round(0.012 * SR);
+    const a35 = lpa(35), a60 = lpa(60), a3k = lpa(3500), eqLo = o.eqLo === undefined ? 0.35 : o.eqLo, eqHi = o.eqHi === undefined ? 0.7 : o.eqHi;
+    let l35 = 0, l60 = 0, l3k = 0;
+    for (let i = 0; i < N; i++) {
+      let x = D[i] + W[i] + (wet ? wet[i] * hw : 0);
+      l35 += a35 * (x - l35); x -= l35;
+      l60 += a60 * (x - l60); x -= eqLo * l60;
+      l3k += a3k * (x - l3k); x += eqHi * (x - l3k);
+      let gg = i > N - fo ? (N - i) / fo : 1;
+      for (const [ga, gb] of gaps) if (i >= ga - fd && i < gb + fd) gg *= i < ga ? (ga - i) / fd : i >= gb ? (i - gb) / fd : 0;
+      out[i] = x * gg;
+    }
+    const smp = []; for (let i = 0; i < N; i += 8) smp.push(Math.abs(out[i]));
+    smp.sort((a, b) => a - b);
+    const g = o.gain !== undefined ? o.gain : 0.3 * (o.vol === undefined ? 1 : o.vol) / Math.max(1e-6, smp[Math.floor(smp.length * 0.997)] || 1), s0 = Math.round(t0 * SR);
+    for (let i = 0; i < N; i++) add(buf, s0, i, out[i] * g);
+  };
+
   Object.assign(MUSIC, I);
   MUSIC._hall = hall;
 };

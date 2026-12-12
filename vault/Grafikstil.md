@@ -68,3 +68,8 @@ Der einzige Stil, den der Nutzer behalten will (Stand 2026-12-11): so wie das Vi
 - **Monster:** schmale Schultern wirken wie ein Mantel, ein eiförmiger Körper wie eine Kegelfigur. Gerade Schulterlinie, Saum mit Zacken (bewegt sich), lange dünne Arme mit drei Krallen, Geweih aus fünf Bändern pro Seite, Skelettkopf, schmaler Hals.
 - **Bewegung gratis:** Zittern (hohe Frequenz, wenige Pixel), Wippen beim Rennen (14 Hz), Armschwung, Atmen, Schweißtropfen, Blinzeln, flackernde Augen beim Auftauchen, Mantel schwingt, Laterne flackert.
 
+## Yusuf-Stil „Nachtkrapp“ (dunkler Comic-Anime, nur SVG, Stand 2026-12-12)
+- **Wunsch des Nutzers:** duster, Comic-Anime ein bisschen wie Death Note, Farben von Straßenlaternen (warmes Orange `#ffb24a`) und Mondlicht (Blauweiß, Randlicht `#86a2ee`), Monster sehr gruselig mit roten Augen. Keine KI-Bilder (kein fal.ai), alles per Code gezeichnet: `tiktok/studio/styles/toon_nk.js`, Vorlage `tiktok/studio/videos/yusuf_nachtkrapp.js`.
+- **Mittel:** dicke Tuschelinien (`#05040b`), Schraffur per `<pattern>` (`nkH1`, `nkH2`), Halbton-Punkte im Mond, gestufte (Cel-)Lichthöfe, Strahlen-Mond, Tusche-Vignette in den Bildecken (`NK.vignette`), echte Perspektive (`P(x,y,z)`) für die Fachwerk-Gasse, Rot nur für Augen, Handschuhe und Schlüsselwörter.
+- **Was gut ankam beim Bauen:** Rabe mit Klingenfedern vor dem Mond mit Sack in den Krallen über dem kleinen Läufer (Hook); Nahaufnahme mit Zähnen, Negativ-Blitz und Strahlen (Schreckmoment); Halbfigur mit weit aufgerissenen Augen und Schweiß.
+- **Grenzen:** Figuren sind Standbilder mit Kamerabewegung, Vibration, Atmen, Blinzeln und Wippen, keine echten Animationen von Posen; der Läufer ist klein und etwas klobig; Sack und Hände sind einfach gezeichnet.
