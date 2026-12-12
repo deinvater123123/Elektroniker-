@@ -459,8 +459,35 @@ function captionSerifSVG(str, k) {
   });
   return `<g opacity="${clamp(k * 3)}" transform="translate(0 ${(1 - ease.out(k)) * 14})">${s}</g>`;
 }
+// Toon-Untertitel im Stil der Referenz (dicke weiße Schrift mit schwarzem Rand, Schlüsselwort rot), SPEC.captionStyle === 'toon'
+function captionToonSVG(str, k) {
+  const size = 84, lh = 104, maxW = 940, CY = 1355;
+  MC.font = `900 ${size}px Montserrat`;
+  const words = parseWords(str), space = MC.measureText(' ').width;
+  const lines = [[]]; let lw = 0;
+  for (const wd of words) {
+    wd.width = MC.measureText(wd.w).width;
+    const cur = lines[lines.length - 1], add = (cur.length ? space : 0) + wd.width;
+    if (lw + add > maxW && cur.length) { lines.push([wd]); lw = wd.width; } else { cur.push(wd); lw += add; }
+  }
+  const cy0 = CY - (lines.length - 1) * lh / 2;
+  let s = '';
+  lines.forEach((ln, li) => {
+    const total = ln.reduce((a, w) => a + w.width, 0) + space * (ln.length - 1);
+    let x = 540 - total / 2; const y = cy0 + li * lh;
+    for (const wd of ln) {
+      const cx = x + wd.width / 2;
+      s += txt(cx, y + 6, wd.w, { size, family: 'Montserrat', weight: 900, fill: '#000', stroke: '#000', sw: 22, op: 0.35 });
+      s += txt(cx, y, wd.w, { size, family: 'Montserrat', weight: 900, fill: wd.e ? '#FF2E2E' : '#fff', stroke: '#000', sw: 17 });
+      x += wd.width + space;
+    }
+  });
+  const sc = 0.82 + 0.18 * ease.back(k);
+  return `<g opacity="${clamp(k * 4)}" transform="translate(540 ${CY}) scale(${sc}) translate(-540 ${-CY})">${s}</g>`;
+}
 function captionSVG(str, k, active, P) {
   if (SPEC.captionStyle === 'serif') return captionSerifSVG(str, k);
+  if (SPEC.captionStyle === 'toon') return captionToonSVG(str, k);
   const size = 74, lh = 94, maxW = 920, CY = 1390;
   MC.font = `700 ${size}px Fredoka`;
   const words = parseWords(str), space = MC.measureText(' ').width;

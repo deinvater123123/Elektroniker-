@@ -125,6 +125,30 @@ const SFX = {
       for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * (f0 + (f1 - f0) * k) / SR; add(buf, s0, i, vol * g * Math.sin(Math.PI * Math.min(1, k * 4)) * Math.exp(-k * 3) * Math.sin(ph)); }
     }
   },
+  crickets(buf, t, dur = 4, vol = 0.05) {   // Grillen in der Nacht: drei Tiere, kurze Zirp-Gruppen aus je drei hohen Pulsen
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR);
+    const voices = [[4300, 0.0, 3.1], [4650, 0.37, 2.6], [4050, 0.71, 3.7]];   // [Frequenz, Phase, Gruppen pro Sekunde]
+    for (let i = 0; i < n; i++) {
+      const tt = i / SR; let x = 0;
+      for (const [f, ph, rate] of voices) {
+        const g = (tt * rate + ph) % 1; let e = 0;
+        if (g < 0.5) { const q = (g / 0.5 * 3) % 1; e = Math.pow(Math.sin(Math.PI * q), 2); }
+        x += e * Math.sin(TAU * f * tt + 0.4 * Math.sin(TAU * 30 * tt));
+      }
+      add(buf, s0, i, vol * Math.min(1, tt / 0.6, (dur - tt) / 0.6) * x / voices.length);
+    }
+  },
+  stinger(buf, t, dur = 1.6, vol = 0.3) {   // Schreck-Akkord: eng beieinanderliegende hohe Streicher, kurzes Gleiten nach oben, harter Einsatz
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(777);
+    const fs = [740, 784, 1109, 1175, 1568], ph = fs.map(() => 0); let lp = 0;
+    for (let i = 0; i < n; i++) {
+      const tt = i / SR, glide = 1 + 0.045 * Math.min(1, tt / 0.12), vib = 1 + 0.006 * Math.sin(TAU * 6.2 * tt);
+      let x = 0;
+      fs.forEach((f, j) => { ph[j] += f * glide * vib / SR; if (ph[j] >= 1) ph[j] -= 1; x += 2 * ph[j] - 1; });
+      lp += (x - lp) * 0.25;
+      add(buf, s0, i, vol * Math.min(1, i / 60) * Math.exp(-tt * 2.1) * (lp / fs.length * 2.2 + 0.2 * nz() * Math.exp(-tt * 18)));
+    }
+  },
   crack(buf, t, vol = 0.5) {
     const nz = noiseGen(31);
     for (let j = 0; j < 10; j++) {
