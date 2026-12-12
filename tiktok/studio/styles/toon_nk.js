@@ -81,7 +81,7 @@ TOON.nk = (() => {
     const pts = a => a.map(pt).join(' L ');
     const quad = (a, fill, extra = '') => `<path d="M ${pts(a)} Z" fill="${fill}" ${extra}/>`;
     const line = (a, b, col, w, extra = '') => `<path d="M ${pt(a)} L ${pt(b)}" stroke="${col}" stroke-width="${f(w)}" fill="none" stroke-linecap="round" ${extra}/>`;
-    const X0 = 5.0;
+    const X0 = o.X0 || 5.0, CW = o.walk === false ? X0 : 3.1, LX = o.lampX || 3.55;   // X0 = halbe Breite (Gasse: 2,4), walk:false = ohne Gehwege
     let s = NK.defs() + NK.sky(t, { mx: o.mx, my: o.my, mr: o.mr }) + (o.behind || '');
     const glows = [];            // warme Fensterlichter, später über den Häusern gemalt
 
@@ -155,19 +155,19 @@ TOON.nk = (() => {
     // Boden: Straße und Gehwege mit Perspektive, Pflasterreihen, Mondspiegelung
     const zN = 0.9, zF = 90;
     s += quad([P(-X0, 0, zF), P(X0, 0, zF), P(X0, 0, zN), P(-X0, 0, zN)], 'url(#nkRoad)');
-    [-1, 1].forEach(sd => { s += quad([P(sd * 3.1, 0, zF), P(sd * X0, 0, zF), P(sd * X0, 0, zN), P(sd * 3.1, 0, zN)], '#1a2556', 'opacity="0.55"') + line(P(sd * 3.1, 0, zF), P(sd * 3.1, 0, zN), C.ink, 4, 'opacity="0.8"'); });
+    if (o.walk !== false) [-1, 1].forEach(sd => { s += quad([P(sd * 3.1, 0, zF), P(sd * X0, 0, zF), P(sd * X0, 0, zN), P(sd * 3.1, 0, zN)], '#1a2556', 'opacity="0.55"') + line(P(sd * 3.1, 0, zF), P(sd * 3.1, 0, zN), C.ink, 4, 'opacity="0.8"'); });
     s += quad([P(-0.5, 0, 80), P(0.5, 0, 80), P(1.9, 0, zN + 2), P(-1.9, 0, zN + 2)], 'url(#nkMoonRef)');
     for (let z = 6, k = 0; z < 70; z *= 1.11, k++) {
-      const a = P(-3.1, 0, z), b = P(3.1, 0, z);
+      const a = P(-CW, 0, z), b = P(CW, 0, z);
       s += `<path d="M ${pt(a)} L ${pt(b)}" stroke="#2c3d86" stroke-width="${f(Math.max(1, cam.F * 0.07 / z))}" fill="none" stroke-dasharray="${f(cam.F * (0.5 + 0.3 * (k % 3)) / z)} ${f(cam.F * 0.35 / z)}" opacity="0.5"/>`;
     }
     s += quad([P(-X0, 0, 7), P(X0, 0, 7), P(X0, 0, zN), P(-X0, 0, zN)], 'url(#nkH1)', 'opacity="0.35"');
 
     // Laternen mit warmem Licht (Flackern)
-    const lamps = [[-1, 7.2], [1, 12.5], [-1, 19], [1, 27], [-1, 38]];
+    const lamps = o.lamps || [[-1, 7.2], [1, 12.5], [-1, 19], [1, 27], [-1, 38]];
     lamps.forEach(([sd, z], k) => {
-      const fl = 0.86 + 0.14 * Math.sin(t * 17 + k * 2.3) * Math.sin(t * 5.3 + k) + (o.flicker && Math.sin(t * 41 + k) > 0.55 ? -0.35 : 0), base = P(sd * 3.55, 0, z), top = P(sd * 3.55, 3.9, z), gl = cam.F * 3.4 / z;
-      const pool = P(sd * 2.3, 0, z);
+      const fl = 0.86 + 0.14 * Math.sin(t * 17 + k * 2.3) * Math.sin(t * 5.3 + k) + (o.flicker && Math.sin(t * 41 + k) > 0.55 ? -0.35 : 0), base = P(sd * LX, 0, z), top = P(sd * LX, 3.9, z), gl = cam.F * 3.4 / z;
+      const pool = P(sd * (LX - 1.25), 0, z);
       s += `<ellipse cx="${f(pool[0])}" cy="${f(pool[1])}" rx="${f(cam.F * 3.4 / z)}" ry="${f(cam.F * 0.8 / z)}" fill="url(#nkLamp)" opacity="${(0.55 * fl).toFixed(2)}"/>`;
       s += `<circle cx="${f(top[0])}" cy="${f(top[1])}" r="${f(gl * 1.35)}" fill="url(#nkLamp)" opacity="${(0.28 * fl).toFixed(2)}"/>`;
       [[0.8, 0.07], [0.5, 0.1], [0.27, 0.17]].forEach(([k, a]) => { s += `<circle cx="${f(top[0] - sd * cam.F * 0.2 / z)}" cy="${f(top[1] + cam.F * 0.2 / z)}" r="${f(gl * k)}" fill="#ffb24a" opacity="${(a * fl).toFixed(3)}"/>`; });   // gestufter Schein (Cel-Look)
@@ -272,7 +272,7 @@ TOON.nk = (() => {
     const ph = lt * Math.PI * 2 * 1.45, bob = run ? 12 * Math.abs(Math.sin(ph)) : 0, sway = run ? 2.4 * Math.sin(ph) : 0, br = Math.sin(lt * 15) * pant;
     const tr = 2.6 * Math.sin(lt * 61) * fear, ty = 2 * Math.sin(lt * 67 + 1) * fear, lk = o.look || [-6, -8];
     const px = lk[0] + 9 * Math.sin(lt * 5.3) * fear, py = lk[1] + 6 * Math.sin(lt * 4.1 + 1) * fear;
-    const S = n => `stroke="${ink}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"`, blink = ((lt * 0.7 + 0.2) % 1) > 0.97 ? 0.1 : 1;
+    const S = n => `stroke="${ink}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"`, blink = o.shut !== undefined ? 1 - 0.92 * o.shut : (((lt * 0.7 + 0.2) % 1) > 0.97 ? 0.1 : 1);
     let g = `<g transform="translate(${f1((o.x || 540) + tr)} ${f1((o.y || 760) + ty + bob)}) rotate(${f1((o.rot || 0) + sway)}) scale(${k})">`;
     let bagSvg = '';
     // Tasche an der rechten Hüfte mit roten Boxhandschuhen (gepflanztes Detail), vor dem Körper, Handschuhe hängen unter die Untertitel
@@ -320,7 +320,8 @@ TOON.nk = (() => {
       `<ellipse cx="-17" cy="78" rx="7" ry="4.5" fill="${ink}"/><ellipse cx="17" cy="78" rx="7" ry="4.5" fill="${ink}"/>`;
     // Mund: offen, schwer atmend (Mundhöhe folgt dem Atem)
     const mh = 16 + 20 * pant * (0.55 + 0.45 * (0.5 + 0.5 * br)) + 8 * fear;
-    g += `<path d="M -54 128 C -30 106 30 106 54 128 C 46 ${f1(128 + mh * 2.1)} -46 ${f1(128 + mh * 2.1)} -54 128 Z" fill="#2a0a12" ${S(6)}/>` +
+    if (o.smile) g += `<path d="M -66 112 C -36 196 36 196 66 112 C 30 134 -30 134 -66 112 Z" fill="#2a0a12" ${S(6)}/><path d="M -54 120 C -28 140 28 140 54 120 L 49 144 C 26 156 -26 156 -49 144 Z" fill="#e9e4d8" ${S(3)}/><path d="M -36 168 C -14 150 14 150 36 168 C 20 186 -20 186 -36 168 Z" fill="#a33a4a"/><path d="M -84 100 C -96 112 -98 128 -90 140 M 84 100 C 96 112 98 128 90 140" stroke="${C.skinSh}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    else g += `<path d="M -54 128 C -30 106 30 106 54 128 C 46 ${f1(128 + mh * 2.1)} -46 ${f1(128 + mh * 2.1)} -54 128 Z" fill="#2a0a12" ${S(6)}/>` +
       `<path d="M -44 126 C -20 112 20 112 44 126 L 40 ${f1(126 + 14)} C 20 ${f1(126 + 6)} -20 ${f1(126 + 6)} -40 ${f1(126 + 14)} Z" fill="#e9e4d8" ${S(3)}/>` +
       `<ellipse cx="0" cy="${f1(128 + mh * 1.5)}" rx="26" ry="${f1(6 + mh * 0.2)}" fill="#8a2c3a"/>`;
     // Schweiß

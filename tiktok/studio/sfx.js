@@ -706,4 +706,7 @@ Object.assign(SFX, {
 // Große Filmmusik (Orgel, Streicher-Ostinato, Blech, Taiko, Klavier, Shepard-Ton, Hall): Ereignis ['epic', t, dauer, optionen], siehe score.js
 require('./score')(MUSIC, { SR, TAU, noiseGen, add, SFX });
 
+// Effekte und Musik für den komischen Bruch (Plattenkratzer, Boxglocke, Schläge, Funk-Groove), siehe sfx_comic.js
+require('./sfx_comic')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };
