@@ -93,9 +93,9 @@ Vorlage: `tiktok/studio/videos/yusuf_toon.js`, Zeichenhelfer in `tiktok/studio/s
 
 Nur zur Orientierung. Es ist ein Erklärvideo, kein Geschichtenrhythmus. Gemessen mit ffmpeg (Szenenwechsel, Schwelle 0,22, ohne TikTok-Oberfläche) und Texterkennung der Untertitel (5 Bilder pro Sekunde), Genauigkeit etwa ±0,2 s.
 - **Länge und Aufbau (118 s):** Hook 0–6 s (Versprechen und Name der Methode im ersten Satz), Warum 6–13, Überblick 13–19, Stakes 19–43, Big Question 43–59, Head Fake 59–82, Re-Hook 82–92, Schleifen und Fazit 92–100, Werbung für den Skill des Erstellers 100–117.
-- **Es nutzt die eigene Methode:** Bei 17 s wird versprochen, dass Schritt drei am stärksten hakt. Bei 57 s heißt es „Merk dir diese Karte“, und bei 85 s kommt sie im Re-Hook zurück.
+- **Es nutzt die eigene Methode:** Bei 17 s wird versprochen, dass Schritt drei am stärksten hakt. Bei 57 s heißt es „Merk dir diese Karte“, und bei 85 s kommt das Blackjack-Beispiel im Re-Hook zurück.
 - **Tempo:** etwa 3,9 Wörter pro Sekunde (aus den Untertiteln gezählt, Näherungswert) und damit deutlich schneller als unsere 2,6.
-- **Untertitel:** 2 bis 4 Wörter pro Block, das gesprochene Wort weiß hinterlegt, der Rest grau. Pro Schritt eine Titelkarte („STEP 4 – THE RE-HOOK“) und ein Maskottchen, das durchgehend im Bild bleibt.
-- **Bildwechsel:** 27 harte Wechsel in 118 s (im Schnitt alle 4,5 s), die auf Satz- oder Schrittanfänge fallen (zum Beispiel 19,3 s „Step one“, 42,5 s „Step two“, 59,1 s „Step three“, 81,9 s „Step four“), dazwischen ständige Bewegung.
+- **Untertitel:** 2 bis 4 Wörter pro Block, das gesprochene Wort weiß hinterlegt, der Rest grau. Pro Schritt eine Titelkarte („STEP 4 – THE RE-HOOK“) und ein Maskottchen (orange Pixelfigur), das in den meisten Szenen vorkommt.
+- **Bildwechsel:** 27 harte Wechsel in 118 s (im Schnitt alle 4,5 s). Die 16, die ich gegen die Untertitel geprüft habe, liegen alle auf einem Satz- oder Schrittanfang (zum Beispiel 19,3 s „Step one“, 42,5 s „Step two“, 59,1 s „Step three“, 81,9 s „Step four“). Dazwischen ständige Bewegung.
 
 Quelle der Studie: Fiorillo CD, Tobler PN, Schultz W (2003): Discrete coding of reward probability and uncertainty by dopamine neurons. Science 299(5614):1898–1902, https://pubmed.ncbi.nlm.nih.gov/12649484/. Dass die anhaltende Aktivität bei einer Wahrscheinlichkeit von 0,5 am höchsten ist, steht in einem Kommentar in Nature Reviews Neuroscience, das Originaldiagramm habe ich nicht geprüft.
