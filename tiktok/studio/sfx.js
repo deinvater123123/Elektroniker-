@@ -608,4 +608,38 @@ Object.assign(SFX, {
   },
 });
 
+// ---------- Ratten-Folge: Kanalisation, Müllsäcke, Krallen, Dampf ----------
+Object.assign(SFX, {
+  drip(buf, t, vol = 0.2, f = 1700) {   // Wassertropfen mit Echo (Kanalisation, Bau)
+    for (const [dt, g] of [[0, 1], [0.21, 0.35], [0.43, 0.14]]) {
+      const s0 = Math.round((t + dt) * SR), n = Math.round(0.16 * SR); let ph = 0;
+      for (let i = 0; i < n; i++) { const k = i / n; ph += TAU * (f * (1.35 - 0.5 * Math.exp(-k * 10))) / SR; add(buf, s0, i, vol * g * Math.min(1, i / 30) * Math.exp(-k * 7) * Math.sin(ph)); }
+    }
+  },
+  rustle(buf, t, dur = 0.8, vol = 0.2) {   // knisternde Müllsack-Folie
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 311) + 11); let hp = 0, am = 0, tg = 0, hold = 0;
+    for (let i = 0; i < n; i++) {
+      if (--hold <= 0) { tg = Math.abs(nz()) > 0.35 ? Math.abs(nz()) : 0.05; hold = Math.round((0.01 + 0.04 * Math.abs(nz())) * SR); }
+      am += (tg - am) * 0.01;
+      const x = nz(); hp += (x - hp) * 0.45;
+      add(buf, s0, i, vol * envAR(i / n, 0.1, 0.25) * am * (x - hp) * 1.6);
+    }
+  },
+  scratch(buf, t, vol = 0.15, count = 5) {   // Krallen auf Beton oder Metall
+    const nz = noiseGen(Math.round(t * 233) + 3); let x0 = 0;
+    for (let j = 0; j < count; j++) {
+      const s0 = Math.round((t + x0) * SR), n = Math.round(0.022 * SR); let hp = 0; x0 += 0.05 + 0.03 * Math.abs(nz());
+      for (let i = 0; i < n; i++) { const x = nz(); hp += (x - hp) * 0.3; add(buf, s0, i, vol * (0.5 + 0.5 * Math.abs(nz())) * Math.sin(Math.PI * i / n) * (x - hp)); }
+    }
+  },
+  hiss(buf, t, dur = 3, vol = 0.08) {   // Dampf zischt aus einem Rohr
+    const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 71) + 5); let lp = 0;
+    for (let i = 0; i < n; i++) { const tt = i / SR, x = nz(); lp += (x - lp) * 0.12; add(buf, s0, i, vol * Math.min(1, tt / 0.3, (dur - tt) / 0.5) * (0.75 + 0.25 * Math.sin(tt * 3.1)) * (x - lp)); }
+  },
+  chitter(buf, t, vol = 0.5, count = 4) {   // schnelles Rattenquieken (nur Quieken, kein Bellen)
+    const nz = noiseGen(Math.round(t * 57) + 9);
+    for (let j = 0; j < count; j++) voxEvent(buf, t + j * (0.1 + 0.05 * Math.abs(nz())), 'squeak', vol * (0.5 + 0.5 * Math.abs(nz())));
+  },
+});
+
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };
