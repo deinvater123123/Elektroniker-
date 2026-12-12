@@ -5,6 +5,14 @@
 # 1. Forced Alignment: findet für jedes Wort des bekannten Textes die Zeit in der Aufnahme
 # 2. Neue Zeitachse: jede Szene dauert so lange wie ihr Sprechtext + Pause (Gesamtlänge bleibt gleich)
 # 3. Ausgabe: Szenenlängen, Stimm-Segmente (Quelle -> Video) und Untertitel mit Wortzeiten
+#
+# Zusätzliche Einstellungen in VIDEO({ voice: { ... } }) (Stand 2026-12-12, Yusuf und der Nachtkrapp):
+#   pause:   [..]       Gewicht der Zusatzpause nach jeder Szene (Index = Szene % Länge)
+#   firstWord: {s: sek} Abstand Szenenstart -> erstes Wort (Standard 0,30 s)
+#   tail:    {s: sek}   FESTE Pause nach dem letzten Wort der Szene (wird nicht gedehnt)
+#   anchors: {s: sek}   Szene s beginnt genau bei dieser Videozeit; die Pausen davor werden so gedehnt, dass es passt
+# Szenen ohne Untertitel (stumm, z. B. ein schwarzes Bild) behalten ihre Länge `dur` aus der Video-Datei.
+# WORDS_JSON=<datei> (Wortzeiten [text, start, end] statt PocketSphinx, auch für Deutsch); WORDS_STRICT=1 bricht ab, wenn ein Wort vom Untertitel abweicht.
 import sys, os, json, re, math, array
 from pocketsphinx import Decoder
 
@@ -58,6 +66,11 @@ WJ = os.environ.get('WORDS_JSON')   # optional: fertige Wortzeiten [[text, start
 if WJ:
     wj = json.load(open(WJ, encoding='utf-8'))
     if len(wj) != len(tokens): sys.exit(f'Wortzeiten passen nicht zum Text ({len(wj)} von {len(tokens)} Wörtern)')
+    norm = lambda x: re.sub(r"[^\w']+", '', x.lower())
+    bad = [(i, t, w[0]) for i, (t, w) in enumerate(zip(tokens, wj)) if norm(w[0]) != norm(t)]
+    if bad:
+        print('Achtung: Wörter weichen vom Untertitel ab (Nr., Untertitel, Aufnahme):', bad[:8])
+        if os.environ.get('WORDS_STRICT'): sys.exit('Abbruch (WORDS_STRICT)')
     words = [(t, float(w[1]), float(w[2])) for t, w in zip(tokens, wj)]
 else:
     d = Decoder(samprate=16000, bestpath=False, beam=1e-80, wbeam=1e-60, pbeam=1e-80)   # breite Suche: robuster bei schnellen/ausdrucksstarken Stimmen
@@ -124,35 +137,56 @@ for k, si in enumerate(order):
     cut[si] = first[si] - min(0.2, max(0.02, gap * 0.45))
     end[si] = min(dur_src, last[si] + 0.15, first[order[k + 1]] - 0.05 if k + 1 < len(order) else dur_src)
 
-# Einstellungen aus dem Video (VIDEO({ voice: { pause: [...], firstWord: {szene: s} } }))
+# Einstellungen aus dem Video (VIDEO({ voice: { pause: [...], firstWord: {szene: s}, tail: {szene: s}, anchors: {szene: s} } }))
 V = caps.get('voice') or {}
+n = len(scenes)
 W_FIRST = {int(k): float(v) for k, v in (V.get('firstWord') or {}).items()}   # Abstand Szenenstart -> erstes Wort (Standard 0,30 s)
 EXTRA_PAUSE = V.get('pause') or [0.6]                                          # Gewicht der Zusatzpause nach jeder Szene
+ANCHORS = {int(k): float(v) for k, v in (V.get('anchors') or {}).items()}      # Szene beginnt genau bei dieser Videozeit
+TAILS = {int(k): float(v) for k, v in (V.get('tail') or {}).items()}           # feste Pause nach dem letzten Wort
+SILENT = {si: float(scenes[si]['dur']) for si in range(n) if si not in first}  # Szenen ohne Text behalten ihre Länge
 BASE_PAUSE, TAIL = 0.35, 1.0
 
-def build(x):
-    S, dst, t = [0.0], {}, 0.0
-    for k, si in enumerate(order):
-        start = S[-1]
-        dst[si] = max(start + W_FIRST.get(si, 0.30) - (first[si] - cut[si]), t)
+def sim(x, a, b, t0, tprev):
+    """Szenen a..b-1 ab der Zeit t0 mit Pausenfaktor x: (Szenenstarts, Stimm-Einsätze, Ende, letztes Stimmende)"""
+    S, dst, cur, t = {}, {}, t0, tprev
+    for si in range(a, b):
+        S[si] = cur
+        if si in SILENT: cur += SILENT[si]; continue
+        dst[si] = max(cur + W_FIRST.get(si, 0.30) - (first[si] - cut[si]), t)
         t = dst[si] + (end[si] - cut[si])
         speech_end = dst[si] + (last[si] - cut[si])
-        pause = BASE_PAUSE + EXTRA_PAUSE[si % len(EXTRA_PAUSE)] * x
-        S.append(speech_end + (TAIL + pause * 0 if k + 1 == len(order) else pause))
-    return S, dst
+        if si == n - 1: cur = speech_end + TAIL
+        else: cur = speech_end + (TAILS[si] if si in TAILS else BASE_PAUSE + EXTRA_PAUSE[si % len(EXTRA_PAUSE)] * x)
+    return S, dst, cur, t
 
-need = build(0.0)[0][-1]
-if need > TOTAL:
-    print(f'Hinweis: Die Stimme braucht {need:.1f} s, das Video wird von {TOTAL:.1f} s verlängert.')
-    TOTAL = math.ceil(need * 10) / 10
-lo, hi = 0.0, 20.0
-for _ in range(60):
-    mid = (lo + hi) / 2
-    if build(mid)[0][-1] < TOTAL: lo = mid
-    else: hi = mid
-S, dst = build(lo)
-S[-1] = TOTAL
-scene_dur = [round(S[i + 1] - S[i], 3) for i in range(len(order))]
+bounds = sorted({0, n} | {a for a in ANCHORS if 0 < a < n})
+S_all, dst, t_cur, t_prev = {}, {}, 0.0, 0.0
+for j in range(len(bounds) - 1):
+    a, b = bounds[j], bounds[j + 1]
+    last_seg = b == n
+    target = TOTAL if last_seg else ANCHORS[b]
+    free = any(si in first and si not in TAILS and si != n - 1 for si in range(a, b))
+    S, d, e, tp = sim(0.0, a, b, t_cur, t_prev)
+    if e > target + 0.02 and not (last_seg and not free):
+        print(f'Hinweis: Szenen {a + 1}–{b} brauchen {e - t_cur:.1f} s, vorgesehen sind {target - t_cur:.1f} s (Ziel {target:.1f} s).')
+        if last_seg: TOTAL = target = math.ceil(e * 10) / 10
+    elif free:
+        lo, hi = 0.0, 40.0
+        for _ in range(60):
+            mid = (lo + hi) / 2
+            if sim(mid, a, b, t_cur, t_prev)[2] < target: lo = mid
+            else: hi = mid
+        S, d, e, tp = sim(lo, a, b, t_cur, t_prev)
+        print(f'Szenen {a + 1}–{b}: Pausenfaktor {lo:.2f}')
+    elif last_seg:
+        TOTAL = math.ceil(e * 10) / 10    # alles fest: Länge ergibt sich aus den Pausen
+    elif abs(e - target) > 0.03:
+        print(f'Hinweis: Szenen {a + 1}–{b} enden bei {e:.2f} s statt {target:.2f} s (alles fest).')
+    S_all.update(S); dst.update(d); t_prev = tp
+    t_cur = e if (e > target + 0.02 or not free and not last_seg and abs(e - target) > 0.03) else target
+S_all[n] = TOTAL
+scene_dur = [round(S_all[i + 1] - S_all[i], 3) for i in range(n)]
 
 def to_video(si, t): return dst[si] + (t - cut[si])
 captions = []
@@ -169,6 +203,7 @@ out = {'source': src_name, 'total': TOTAL, 'sceneDur': scene_dur,
        'segments': [{'scene': si, 'src': round(cut[si], 3), 'end': round(end[si], 3), 'dst': round(dst[si], 3)} for si in order],
        'captions': captions}
 json.dump(out, open(out_path, 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
-print(f'Wörter: {len(tokens)} / Video: {TOTAL:.1f} s / Pausenfaktor {lo:.2f}')
-for si in order:
-    print(f'Szene {si + 1:2d}: {S[si]:6.2f}–{S[si + 1]:6.2f} s (vorher {scenes[si]["dur"]:.1f} s, jetzt {scene_dur[si]:.2f} s)  erstes Wort bei {to_video(si, first[si]):6.2f} s')
+print(f'Wörter: {len(tokens)} / Video: {TOTAL:.1f} s')
+for si in range(n):
+    if si in first: print(f'Szene {si + 1:2d}: {S_all[si]:6.2f}–{S_all[si + 1]:6.2f} s (vorher {scenes[si]["dur"]:.1f} s, jetzt {scene_dur[si]:.2f} s)  erstes Wort bei {to_video(si, first[si]):6.2f} s, letztes Wort bei {to_video(si, last[si]):6.2f} s')
+    else: print(f'Szene {si + 1:2d}: {S_all[si]:6.2f}–{S_all[si + 1]:6.2f} s (stumm, {scene_dur[si]:.2f} s)')
