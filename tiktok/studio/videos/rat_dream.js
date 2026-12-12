@@ -24,23 +24,13 @@ const SCENES = [
 
 histVideo({
   rain: false, embers: true, embersColor: '#FFD9A0', hudAlpha: 0.62, noPill: true, captionStyle: 'serif', grade: 0.34, handheld: 1.5,
-  mix: { sfx: 1.0, vox: 0.8, music: 1.9, master: 0.95, duckMusic: 0.45, narrReverb: 0.3 },
+  mix: { sfx: 1.0, vox: 0.8, music: 0.6, master: 0.95, duckMusic: 0.45, narrReverb: 0.3 },   // Musik 0,6: nach dem Schlag etwa 4 LU über den Effekten, im ruhigen Anfang etwas darunter
   voice: { pause: [0], firstWord: { 0: 0.2 } },
   music(at) {
-    const T = at(SCENES.length), M = [];
-    const riff = [55, 55, 65.41, 55];
-    M.push(['drone', 0, T, 55, 0.05]);
-    M.push(['pad', 0, T, [110, 130.8, 164.8], 0.045]);
-    // Rhythmus im Tempo der Herzfrequenz: 16tel-Raster = ein Herzschlag, Viertel = Herzfrequenz / 4
-    const s = SCENES[0];
-    for (let lt = 0.05, n = 0; lt < s.dur - 0.1; n++) {
-      const bpm = lerp(s.hud.bpm[0], s.hud.bpm[1], lt / s.dur), st = 60 / bpm, x = at(0, lt);
-      if (n % 2 === 0) M.push(['nhat', x, 0.022]);
-      if (n % 4 === 0) { M.push(['heart', x, 0.4]); M.push(['bass', x, riff[((n / 4) | 0) % 4], st * 3.2, 0.06]); }
-      lt += st;
-    }
-    M.push(['boom', at(0, 3.3), 0.25]);
-    return M;
+    // Eigene Filmmusik (score.js, Ereignis 'epic', ohne KI-Dienst): ruhiger Anfang mit Klavier und Herzschlag, beim Schnitt nach unten (3,3 s) der große Schlag,
+    // danach treibende Streicher, Blech und Taiko. 16tel-Noten bei 96 bpm = 384 Schläge pro Minute, im Bereich des Rattenpulses.
+    const T = at(SCENES.length);
+    return [['epic', 0, T, { bpm: 96, arc: [[0, 0.16], [2.9, 0.17], [3.3, 0.7], [T, 0.75]], hits: [[3.3, 0.8]], sync: [3.3], shepard: [], ending: 'none' }]];
   },
   scenes: SCENES,
 });

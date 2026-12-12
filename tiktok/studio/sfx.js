@@ -642,4 +642,7 @@ Object.assign(SFX, {
   },
 });
 
+// Große Filmmusik (Orgel, Streicher-Ostinato, Blech, Taiko, Klavier, Shepard-Ton, Hall): Ereignis ['epic', t, dauer, optionen], siehe score.js
+require('./score')(MUSIC, { SR, TAU, noiseGen, add, SFX });
+
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };
