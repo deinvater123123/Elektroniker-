@@ -5,6 +5,7 @@
 //  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?, hud?: { bpm:[von,bis], label },
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
 //  shot.over?(lokaleZeit, t) => SVG-Text, wird in Bildkoordinaten über das Standbild gelegt (z. B. blinkende Augen), bewegt sich mit der Kamera
+//  shot.svg?(lokaleZeit, t) => SVG-Text statt Standbild (reine Vektorzeichnung, keine KI-Bilder; Helfer in styles/toon.js), Zeichenfläche 1080×1920 plus Rand für die Kamera
 //  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
 // =====================================================================
 PILLARS.hist = { label: 'MEN OF HISTORY', de: 'MÄNNER DER GESCHICHTE', color: '#B8742A', icon: 'shield' };
@@ -68,7 +69,7 @@ function histVideo(cfg) {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
     return {
       dur: s.dur, cap: s.cap, capT: s.capT, sfx: s.sfx, shake: s.shake, trans: s.trans || 'flash', transColor: '#000', zoom: 0,
-      draw(lt, t) { const sh = s.shots[shotAt(s, lt)]; return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(sh) + (sh.over ? sh.over(lt - sh.at, t) : ''); },   // over: Zeichnung in Bildkoordinaten über dem Standbild (bewegt sich mit der Kamera)
+      draw(lt, t) { const sh = s.shots[shotAt(s, lt)]; return `<rect width="1080" height="1920" fill="#000"/>` + (sh.svg ? sh.svg(lt - sh.at, t) : drawShot(sh)) + (sh.over ? sh.over(lt - sh.at, t) : ''); },   // over: Zeichnung in Bildkoordinaten über dem Standbild (bewegt sich mit der Kamera)
       camera(lt, t) {
         const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t), v = vib(t);
         return { x: 540 + lerp(pan[0], pan[2], p) + j.x + v.x, y: 960 + lerp(pan[1], pan[3], p) + j.y + v.y, z: lerp(z[0], z[1], p) * (1 + 0.02 * Math.min(vb, 1.5)), r: j.r + v.r };
@@ -81,7 +82,7 @@ function histVideo(cfg) {
     };
   });
   const urls = [];
-  cfg.scenes.forEach(s => s.shots.forEach(sh => (sh.tri ? sh.tri.map(t => t.img) : [sh.img]).forEach(u => urls.push(A + u))));
+  cfg.scenes.forEach(s => s.shots.forEach(sh => (sh.tri ? sh.tri.map(t => t.img) : sh.img ? [sh.img] : []).forEach(u => urls.push(A + u))));
   window.PRELOAD = () => Promise.all([...new Set(urls)].map(u => new Promise(r => { const i = new Image(); i.onload = () => (i.decode ? i.decode().then(r, r) : r()); i.onerror = r; i.src = u; })));
   VIDEO({
     pillar: cfg.pillar || 'hist',
