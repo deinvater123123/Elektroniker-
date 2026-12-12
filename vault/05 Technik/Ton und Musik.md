@@ -1,0 +1,37 @@
+---
+tags: [technik, ton, musik]
+updated: 2026-12-12
+---
+# Ton und Musik
+
+Alles wird **im Code synthetisiert** (`tiktok/studio/sfx.js`, `score.js`), keine Samples, **keine ElevenLabs-Musik** (Wunsch des Nutzers: „das schaffst du auch so“). Claude kann den Ton **nicht hören**, nur messen (Pegel, Spektrogramm).
+
+## Ereignisse
+Effekt: `['name', t, …args]` in `scene.sfx` (Zeit relativ zur Szene). Musik: `['dread', t0, dauer, {…}]` in `music(at)` der Video-Datei (`at(i, lt)` liefert die Videozeit der Szene `i`).
+
+## Effekte (Auswahl, Signaturen `name(buf, t, …)`)
+- Atmosphäre: `wind(dur, vol)`, `crickets(dur, vol)` (Grillen), `rain`, `drone`, `pad`, `buzz`.
+- Körper: `heart(vol)`, `step(vol)`, `steps`, `pant(dur, vol, rate)`, `howl`.
+- Schreck: `boom(vol)`, `stinger(dur, vol)` (Schreck-Akkord), `thud(vol)`, `roar(dur, vol)`, `riser(dur, vol)`, `whoosh(vol, dur)`, `crack`, `stomp`.
+- Vögel: `caw(vol, size)`, `caws(n, vol, size)`, `crows(dur, vol)`, `flap`, `flaps(dur, vol, rate)`.
+- Glocke und Uhr: `churchbell(vol, f, dur)`, `clocktick(vol)`, `bell`, `tick`.
+- Sonstiges: `rustle`, `scratch(vol, count)` (Krallen), `hiss`, `drip`, `chitter`, `boing`, `sparkle`, `clunk`, `click`, `fanfare`.
+- **Neu für den Bruch** (siehe Commit-Verlauf): Plattenkratzer, Boxglocke, Schläge, Schlüssel, Tür, Jubel, Funk-Beat, Mariachi.
+
+## Musik
+- **`MUSIC.dread`** (Horror, `score.js`): a-Moll mit Halbton und Tritonus, rastlose Spiccato-Sechzehntel (3+3+2), dissonante Streicher-Cluster, tiefes Blech mit Tritonus, Taiko, Sub-Drohne, Shepard-Ton, Hall per FFT-Faltung. Optionen: `bpm` (96), `arc: [[s, stufe 0..1], …]` (welche Schichten spielen), `hits: [[s, stärke], …]` (große Schläge), `sync: [s, …]` (Takt neu starten, Schläge auf einen Taktanfang legen), `shepard: [von, bis]` (auch Liste), `gaps: [[von, bis]]` (harte Stille mit 12-ms-Fades), `mix: { drone, cluster, air, brass, ostinato, taiko, hits, shepard }`, `rt`, `hall`, `vol`, `gain`. Die Musik wird vor der Mischung auf p99,7 = 0,3 normiert und dann mit `mix.music` gewichtet.
+- **`MUSIC.epic`** (heroisch, Am–F–C–G, Auflösung A-Dur): für Rattenvorschau und Heldenstellen.
+- Weitere Generatoren im Studio: `drone`, `pad`, `bell`, `chip` u. a. (ältere Folgen).
+
+## Mischung (`mix` in `histVideo`)
+Standard `{ sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice: 1, narrReverb: 0 }`. Die Gesamtmischung wird aus der **ungewichteten Summe** normiert, danach werden die Gewichte angewendet, dann Weichbegrenzer (tanh). Mit Erzählerstimme (`narr`) duckt die Stimme Musik und Effekte per Hüllkurve. Musik bekommt Hall 0,3.
+- Nachtkrapp-Preview: `music: 2.4, sfx: 0.8, duckMusic: 0.45, master: 0.95` (Musik etwa 1 LU über den Effekten; erste Mischung hatte die Effekte 7 LU zu laut).
+- Wolf: `music: 2.2, duckMusic: 0.4, narrReverb: 0.45` (Musik 8 LU unter der Stimme).
+
+## Lautheit
+- Ziel **−16 LUFS**, Spitze ≤ −1,5 dBFS (`bash tiktok/studio/loudnorm.sh in.mp4 out.mp4 [TP]`, zweistufig und linear; bei Spitze über −1,5 dBFS mit `TP=-2.5` wiederholen; Feinstellen mit `ffmpeg -i in.mp4 -c:v copy -af volume=0.4dB …`).
+- Schnelltest ohne Video-Render: `MIX_JSON='{"music":2}' node tiktok/studio/render.js <video> --lang de --wav-only` (WAV in `tiktok/studio/out/`), messen mit `ffmpeg -i x.wav -filter_complex ebur128=peak=true -f null -`. `--audio-only` ersetzt nur die Tonspur im vorhandenen Video.
+- Pegel je Schicht: `node tiktok/studio/music_stems.js`; 70-s-Hörprobe: `node tiktok/studio/music_demo.js <out.wav>`; Spektrogramm per `ffmpeg … showspectrumpic`.
+
+## Dramaturgie des Tons ([[Story Loop]])
+Vor dem Bruch **Ton wegnehmen** (0,5 bis 0,9 s Stille), dann der Schlag. Nach dem Bruch kippt der Ton: Grillen und Drone raus, Humor rein (Plattenkratzer, Funk, Boing). Re-Hook: tiefer `stinger`, dann Abspann.

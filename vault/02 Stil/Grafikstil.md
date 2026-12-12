@@ -1,6 +1,12 @@
-# Grafikstil (Anime-Ego-Look)
+---
+tags: [stil, prompts, archiv]
+updated: 2026-12-12
+---
+# Grafikstil (alle bisherigen Looks, Prompts, Technik)
 
-Der einzige Stil, den der Nutzer behalten will (Stand 2026-12-11): so wie das Video `ego_fight`. Alles andere im Vault wurde auf Wunsch des Nutzers gelöscht (Git-Verlauf hat es noch).
+**Aktueller Look der Yusuf-Serie:** [[Yusuf-Stil Nachtkrapp]] (nur SVG, kein fal.ai). Diese Notiz sammelt die **früheren Looks** (Anime-Ego, Traum-Stil, Tiere, Toon-Horror-Proben) mit ihren Prompts, falls sie wieder gebraucht werden. Siehe auch [[Referenzvideo]], [[Tiervideos]], [[Bildmodelle fal.ai]].
+
+Der Anime-Ego-Stil war der einzige Stil, den der Nutzer am 2026-12-11 behalten wollte: so wie das Video `ego_fight`. Alle anderen Vault-Dateien wurden damals auf Wunsch des Nutzers gelöscht (Git-Verlauf hat sie noch); am 2026-12-12 hat der Nutzer einen neuen Vault für das ganze Projekt verlangt ([[Home]]).
 
 ## Ego-Stil (Referenz „Simulation Universe“)
 - Video: `tiktok/studio/videos/ego_fight.js` → `tiktok/videos/ego_fight_en.mp4` und `_de.mp4` (68,2 s, noch ohne Stimme). Sprechertexte: `tiktok/scripts/ego_fight_en.txt` / `_de.txt`.

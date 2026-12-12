@@ -1,0 +1,25 @@
+---
+tags: [videos, status]
+updated: 2026-12-12
+---
+# Videos Übersicht
+
+Dateien: Szenen `tiktok/studio/videos/<name>.js`, fertige Videos `tiktok/videos/<name>_<sprache>.mp4`, Sprechertexte `tiktok/scripts/`, Stimmen `tiktok/voice/`, Bilder `tiktok/studio/assets/<name>/`.
+
+## Aktuelle Serie: Yusuf und die Monster (SVG, Deutsch)
+| Video | Datei | Stand |
+|---|---|---|
+| [[Yusuf und der Nachtkrapp]] | `videos/yusuf_nachtkrapp.js` | 10-s-Preview freigegeben (Commit `cf8ed1f`), Vollvideo 60 s mit zwei Stimmen in Arbeit |
+| [[Yusuf und der Chupacabra]] | `videos/yusuf_chupacabra.js` (geplant) | direkt als Vollvideo, nach Video 1 |
+| Proben, abgelöst | `yusuf_test.js`, `yusuf_anime.js`, `yusuf_ref.js`, `yusuf_toon.js` | 5-s-Proben, Pixar-Look, Anime-Look, nano-banana-Look, erste SVG-Fassung ([[Referenzvideo]]) |
+
+## Tiervideos (Traum-Stil, fal.ai-Bilder), siehe [[Tiervideos]]
+| Video | Datei | Sprachen | Stand |
+|---|---|---|---|
+| Wolf (Welpe an der Straße) | `wolf_pup.js` | EN, DE mit Stimme | EN gepostet 2026-12-12 08:31, DE wartet |
+| Katze im Tierheim | `cat_shelter.js` | EN, DE mit Stimme | EN geplant 2026-12-13 10:30, DE wartet |
+| Ratte New York | `rat_nyc.js` (EN stumm), `rat_dream.js` (realistische 5-s-Vorschau) | EN | Vollbau wartet |
+
+## Ältere Formate (bleiben im Code)
+- Flat-Cartoon mit Gusto: `hypnic_jerk_story.js`, `hypnic_jerk.js`; Opp-Format: `trex_opp.js`, `capybara_opp.js`; POV Gen-Z: `burj_chicken.js` (Huhn auf dem Burj Khalifa).
+- Anime-Ego-Stil: `ego_fight.js`, `spartan_story.js` (Spartaner, Boxer, Mann, Ich-Form), `wolf_story.js`, `wolf_dream.js`.
