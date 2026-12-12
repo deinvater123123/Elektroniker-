@@ -1,6 +1,6 @@
 // „Yusuf und der Nachtkrapp“ – komplettes Video (Deutsch, ≈ 64 s), Drehbuch: tiktok/scripts/yusuf_nachtkrapp_drehbuch.md (14 Szenen).
 // Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai: dunkler Comic-Anime-Stil wie Death Note (styles/toon_nk.js, toon_nk2.js)
-// bis Sekunde 40, dann der Bruch in die grelle, komische Ego-Welt (styles/toon_nk3.js). Bildvibration: Standard (0,325).
+// bis Sekunde 40, dann der Bruch: dieselbe Gasse, nur heller und komisch (styles/toon_nk6.js, Ego-Fäuste aus toon_nk3.js, kein Boxring). Bildvibration: Standard (0,325).
 // Ton: eigene finstere Jagdmusik (MUSIC.dread) bis 39,4 s, dann 0,6 s harte Stille, Plattenkratzer und Funk-Beat (MUSIC.funk), im Re-Hook wieder dread.
 // Stimmen (ElevenLabs): Erzähler (Mike) bis 40 s und im Re-Hook, Yusuf (Timon) ab 40 s. Die Szenenlängen entsprechen der Stimme (align_voice.py),
 // die Zeiten in den Szenen sind Szenenzeiten in Sekunden. Abspann ohne Kanalname (Kanal für diese Videos noch offen).
@@ -52,6 +52,11 @@ const roofRidge = (hh = 0) => `<path d="M -300 ${1000 + hh} L 1400 ${920 + hh} L
   [0, 1, 2, 3, 4, 5, 6].map(i => `<path d="M -300 ${1090 + i * 110 + hh} L 1400 ${1010 + i * 110 + hh}" stroke="#1c2553" stroke-width="4" opacity="0.8"/>`).join('') +
   `<path d="M 60 1010 L 60 800 L 250 800 L 250 990 Z" fill="#0d1233" stroke="#05040b" stroke-width="8" stroke-linejoin="round"/><path d="M 40 800 L 270 800" stroke="#86a2ee" stroke-width="6" opacity="0.6"/>` +
   `<path d="M -300 ${1000 + hh} L 1400 ${920 + hh} L 1400 2100 L -300 2100 Z" fill="url(#nkH1)" opacity="0.35"/>`;
+
+// Schläge der Auflösung (Szenenzeit, Hand, Stärke, Lautmalerei); HD = Haltephasen (beide Fäuste packen zu)
+const H10 = [[0.3, 'R', 1, 'PAFF!'], [0.58, 'L', 1, 'PAFF!'], [0.85, 'R', 2.2, 'BAM!'], [1.1, 'L', 3, 'BOOM!']];
+const H11 = [[2.34, 'R', 2.4, 'KRACH!'], [2.62, 'L', 3, 'WUMMS!'], [3.21, 'R', 1, 'PAFF!'], [3.46, 'L', 1, 'PAFF!'], [3.7, 'R', 1.4, 'PAFF!'], [3.95, 'L', 1.2, 'PAFF!'], [4.2, 'R', 1.2, 'PAFF!'], [4.38, 'R', 4, '']];
+const HD11 = [[1.0, 2.25, 0.85]];
 
 const SCENES = [
   { // 1 (0 – 5,03 s) Stakes: Yusuf rennt, über ihm der Nachtkrapp; bei 3,32 s Nahaufnahme mit Schlag
@@ -230,86 +235,85 @@ const SCENES = [
     shots: [{ at: 0, z: [1, 1], svg: () => BLACK }],
     fx: () => '', sfx: [],
   },
-  { // 9 (40,0 – 43,77 s) Head Fake (Ego, grell): „Ey… ich mach seit zwei Jahren Boxen.“ Plattenkratzer, Funk-Beat; Fäuste stoßen zusammen
-    dur: 3.77, trans: 'cut',
-    cap: ['Ey… ich mach seit', '*zwei Jahren* Boxen.'],
-    capT: [0.45, 1.77],
+  { // 9 (40,0 – 44,81 s) Head Fake (Ego, dieselbe Gasse, heller): „Digga, der kann mir gar nichts. Ich box schon seit zwei Jahren.“ Plattenkratzer, Funk-Beat; Fäuste stoßen zusammen
+    dur: 4.81, trans: 'cut',
+    cap: ['Digga, der kann *mir gar nichts.*', 'Ich box schon seit *zwei Jahren.*'],
+    capT: [0.45, 2.557],
     shots: [
       { at: 0, z: [1.12, 1.0], pan: [0, 0, 0, 0],
         svg: (lt, t) => {
-          const bm = lt < 2.45 ? ease.out(E(lt, 1.8, 2.45)) : E(-lt, -2.9, -2.45), r = { dx: 0, dy: 6 * Math.sin(lt * 3), rot: lt > 2.45 ? 3 * Math.sin(lt * 20) : 0, sx: 1, sy: 1, wob: lt > 2.45 ? 1 : 0 };
-          const face = lt < 0.45 ? 'cocky' : lt < 2.45 ? 'confused' : 'scared';
-          return NK.ring(lt, t, { cheer: 0.3 }) +
-            MON(lt, t, r, { face, wing: lt < 0.45 ? 0.45 : undefined, beak: lt >= 2.45 ? 0.5 : 0, sweat: lt > 1.0 ? (lt > 2.45 ? 3 : 1) : 0, look: lt < 1.2 ? [0, 0] : [0, 0.5], beakRot: lt < 1.2 ? 7 : -9 }) +
+          const bm = lt < 3.2 ? ease.out(E(lt, 2.55, 3.2)) : E(-lt, -3.65, -3.2), r = { dx: 0, dy: 6 * Math.sin(lt * 3), rot: lt > 3.2 ? 3 * Math.sin(lt * 20) : 0, sx: 1, sy: 1, wob: lt > 3.2 ? 1 : 0 };
+          const face = lt < 0.85 ? 'cocky' : lt < 3.2 ? 'confused' : 'scared';
+          return NK.deadendB(lt, t, {}) +
+            MON(lt, t, r, { face, wing: lt < 0.85 ? 0.45 : undefined, beak: lt >= 3.2 ? 0.5 : 0, sweat: lt > 1.9 ? (lt > 3.2 ? 3 : 1) : 0, look: lt < 2.2 ? [0, 0] : [0, 0.5], beakRot: lt < 2.2 ? 7 : -9 }) +
             NK.gloves(lt, t, { bump: bm });
         } },
     ],
-    fx: lt => wash('#fff', 0.7 * Math.exp(-lt * 14)) + (lt >= 2.45 && lt < 2.51 ? NEG : '') + (lt >= 2.49 && lt < 2.85 ? rays(lt, 50, '#fff', 0.45 * (1 - (lt - 2.49) / 0.36), 340) : '') + NK.pow(lt, 2.45, 'KLONK!', 540, 600, { r: 240, rot: -6 }),
+    fx: lt => wash('#fff', 0.7 * Math.exp(-lt * 14)) + (lt >= 3.2 && lt < 3.26 ? NEG : '') + (lt >= 3.24 && lt < 3.6 ? rays(lt, 50, '#fff', 0.45 * (1 - (lt - 3.24) / 0.36), 340) : '') + NK.pow(lt, 3.2, 'KLONK!', 540, 600, { r: 240, rot: -6 }),
     sfx: [
-      ['vinyl', 0, 0.5], ['cheer', 0.9, 2.6, 0.1], ['gasp', 0.5, 0.2, 0.8],
-      ['bellbox', 2.45, 0.3, 1], ['punch', 2.45, 0.35, 0.8], ['gasp', 2.55, 0.28, 0.9], ['boing', 2.6, 0.25],
+      ['vinyl', 0, 0.5], ['gasp', 0.5, 0.2, 0.8],
+      ['tin', 3.2, 0.35], ['punch', 3.2, 0.35, 0.8], ['gasp', 3.3, 0.28, 0.9], ['boing', 3.35, 0.25],
     ],
-    shake: [[2.45, 0.35, 10]],
+    shake: [[3.2, 0.35, 10]],
   },
-  { // 10 (43,77 – 47,07 s) Auflösung 1: „Ich hau den fertig! Ich hau den kaputt!“ – Schläge, der Nachtkrapp fliegt im Bogen davon und fällt zurück
-    dur: 3.3, trans: 'cut',
-    cap: ['Ich hau den *fertig!*', 'Ich hau den *kaputt!*'],
-    capT: [0.15, 1.51],
+  { // 10 (44,81 – 47,25 s) Auflösung 1: „Ich hau den weg!“ – Schläge, der Nachtkrapp fliegt im Bogen davon und fällt zurück
+    dur: 2.44, trans: 'cut',
+    cap: ['Ich hau den *weg!*'],
+    capT: [0.15],
     shots: [
       { at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0],
         svg: (lt, t) => {
-          const H = [[0.27, 'R', 1, 'PAFF!'], [0.52, 'L', 1, 'PAFF!'], [0.78, 'R', 2.2, 'BAM!'], [1.62, 'L', 1.4, 'WUMMS!'], [2.18, 'R', 3, 'BOOM!']];
-          const r = react(lt, H), h = hands(lt, H), q = lt - 2.18, ly = launch(q);
+          const H = H10, r = react(lt, H), h = hands(lt, H), q = lt - 1.1, ly = launch(q);
           r.dy += ly; r.rot += spin(q);
-          const face = lt < 0.27 ? 'scared' : lt < 0.78 ? 'confused' : lt < 2.18 ? 'dizzy' : q < 0.62 ? 'ko' : 'dizzy';
-          return NK.ring(lt, t, { cheer: 0.8 }) + MON(lt, t, r, { face, beak: lt > 0.78 ? 0.6 : 0, tongue: lt > 0.78, stars: lt > 0.78 && ly === 0, sweat: lt < 0.78 ? 2 : 0, beakRot: -9 + 6 * Math.sin(lt * 6) }) + NK.gloves(lt, t, { L: h.L, R: h.R });
+          const face = lt < 0.3 ? 'scared' : lt < 0.85 ? 'confused' : lt < 1.1 ? 'dizzy' : q < 0.62 ? 'ko' : 'dizzy';
+          return NK.deadendB(lt, t, {}) + MON(lt, t, r, { face, beak: lt > 0.85 ? 0.6 : 0, tongue: lt > 0.85, stars: lt > 0.85 && ly === 0, sweat: lt < 0.85 ? 2 : 0, beakRot: -9 + 6 * Math.sin(lt * 6) }) + NK.gloves(lt, t, { L: h.L, R: h.R });
         } },
     ],
-    fx: lt => impacts(lt, [[0.27, 'R', 1, 'PAFF!'], [0.52, 'L', 1, 'PAFF!'], [0.78, 'R', 2.2, 'BAM!'], [1.62, 'L', 1.4, 'WUMMS!'], [2.18, 'R', 3, 'BOOM!']]),
+    fx: lt => impacts(lt, H10),
     sfx: [
-      ['cheer', 0.8, 1.8, 0.12], ['whoosh', 0.18, 0.3, 0.25], ['whoosh', 0.43, 0.3, 0.25], ['whoosh', 0.68, 0.3, 0.3], ['whoosh', 1.53, 0.3, 0.3], ['whoosh', 2.08, 0.3, 0.35],
-      ['punch', 0.27, 0.5, 1], ['punch', 0.52, 0.5, 1], ['punch', 0.78, 0.8, 1.6], ['smack', 0.8, 0.3], ['punch', 1.62, 0.6, 1.2], ['punch', 2.18, 0.9, 2], ['smack', 2.2, 0.35],
-      ['boing', 0.3, 0.22], ['boing', 0.85, 0.25], ['gasp', 0.85, 0.28, 0.8], ['whoosh', 2.25, 0.8, 0.4], ['down', 2.7, 0.5, 0.1], ['thud', 3.1, 0.6], ['tin', 3.12, 0.3],
+      ['whoosh', 0.21, 0.3, 0.25], ['whoosh', 0.49, 0.3, 0.25], ['whoosh', 0.76, 0.3, 0.3], ['whoosh', 1.01, 0.3, 0.35],
+      ['punch', 0.3, 0.5, 1], ['punch', 0.58, 0.5, 1], ['punch', 0.85, 0.8, 1.6], ['smack', 0.87, 0.3], ['punch', 1.1, 0.9, 2], ['smack', 1.12, 0.35],
+      ['boing', 0.33, 0.22], ['boing', 0.9, 0.25], ['gasp', 0.9, 0.28, 0.8], ['whoosh', 1.18, 0.8, 0.4], ['down', 1.6, 0.5, 0.1], ['thud', 2.03, 0.6], ['tin', 2.05, 0.3],
     ],
-    shake: [[0.27, 0.15, 5], [0.52, 0.15, 5], [0.78, 0.4, 13], [1.62, 0.25, 8], [2.18, 0.55, 16], [3.1, 0.3, 10]],
+    shake: [[0.3, 0.15, 5], [0.58, 0.15, 5], [0.85, 0.4, 13], [1.1, 0.55, 16], [2.03, 0.3, 10]],
   },
-  { // 11 (47,07 – 54,29 s) Auflösung 2: „Ich bin doch ein Anch! … Gundi … Boxen!“ – Fäuste packen zu, Hagel von Schlägen, K.O., der Nachtkrapp hängt im Sack an der Lampe
-    dur: 7.224, trans: 'cut',
-    cap: ['Ich bin doch ein *Anch!*', 'Ich hau diesen *Gundi* fertig!', 'Und ich mach seit zwei Jahren *Boxen!*'],
-    capT: [0.15, 1.54, 3.59],
+  { // 11 (47,25 – 54,47 s) Auflösung 2: „Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“ – packt zu, Schlaghagel, Haribo-Schlag (Gummibärchen platzen aus dem Sack), der Nachtkrapp hängt im Sack am Balken
+    dur: 7.22, trans: 'cut',
+    cap: ['Ich bin doch ein *Akh*', 'und das ist ein *Gundi.*', 'Hart auf *hart*', 'hol ich *Haribo,*', 'mein *Rücken.*'],
+    capT: [0.15, 1.464, 3.211, 4.024, 4.944],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0],
         svg: (lt, t) => {
-          const H = [[0.82, 'R', 1, 'PAFF!'], [1.3, 'L', 1, 'PAFF!'], [2.3, 'R', 2.4, 'KRACH!'], [2.6, 'L', 3, 'WUMMS!'], [3.7, 'R', 1, 'PAFF!'], [3.95, 'L', 1, 'PAFF!'], [4.2, 'R', 1.2, 'PAFF!'], [4.45, 'L', 1.2, 'PAFF!'], [4.82, 'R', 4, 'K.O.!']];
-          const HD = [[1.45, 2.2, 0.85]];
-          const r = react(lt, H, HD), h = hands(lt, H, HD), q = lt - 4.82, fly = E(q, 0, 0.14);
-          const face = lt < 3.5 ? 'dizzy' : lt < 4.82 ? 'scared' : 'ko';
-          return NK.ring(lt, t, { cheer: 1 }) + MON(lt, t, r, { face, beak: 0.5, tongue: face === 'ko', stars: lt < 3.5 || lt >= 4.82, sweat: face === 'scared' ? 3 : 0, k: 1.5 * (1 - 0.45 * fly), y: 930 + r.dy - 160 * fly, rot: r.rot + 40 * fly, beakRot: -9 + 6 * Math.sin(lt * 6) }) + NK.gloves(lt, t, { L: h.L * (1 - fly), R: h.R * (1 - fly) });
+          const H = H11, HD = HD11, r = react(lt, H, HD), h = hands(lt, H, HD), q = lt - 4.38, fly = E(q, 0, 0.12);
+          const face = lt < 1.0 ? 'dizzy' : lt < 2.34 ? 'scared' : lt < 4.38 ? 'dizzy' : 'ko';
+          return NK.deadendB(lt, t, {}) + (fly < 1 ? MON(lt, t, r, { face, beak: 0.5, tongue: face === 'ko', stars: lt < 1.0 || lt >= 4.38, sweat: face === 'scared' ? 3 : 0, k: 1.5 * (1 - 0.45 * fly), y: 930 + r.dy - 160 * fly, rot: r.rot + 40 * fly, beakRot: -9 + 5 * Math.sin(lt * 7) }) : '') +
+            NK.gummies(lt, 4.38, { x: 540, y: 1000, n: 30 }) + NK.gloves(lt, t, { L: h.L, R: h.R });
         } },
-      { at: 4.95, z: [1.12, 1.0], pan: [0, 0, 0, 0],
-        svg: (lt, t) => NK.ring(lt, t, { cheer: 1 }) + NK.sackHang(lt, t, {}) + NK.gloves(lt, t, { guard: 0.6 }) },
+      { at: 4.5, z: [1.12, 1.0], pan: [0, 0, 0, 0],
+        svg: (lt, t) => NK.deadendB(lt, t, { beam: true }) + NK.sackHang(lt, t, { cx: 600, cy: 244, len: 420 }) + NK.gummies(lt, 4.38 - 4.5, { x: 540, y: 1000, n: 30 }) + NK.gloves(lt, t, { guard: 0.6 }) },
     ],
-    fx: lt => impacts(lt, [[0.82, 'R', 1, 'PAFF!'], [1.3, 'L', 1, 'PAFF!'], [2.3, 'R', 2.4, 'KRACH!'], [2.6, 'L', 3, 'WUMMS!'], [3.7, 'R', 1, 'PAFF!'], [3.95, 'L', 1, 'PAFF!'], [4.2, 'R', 1.2, 'PAFF!'], [4.45, 'L', 1.2, 'PAFF!']]) +
-      (lt >= 4.82 && lt < 4.88 ? NEG : '') + (lt >= 4.84 && lt < 5.3 ? rays(lt, 64, '#fff', 0.5 * (1 - (lt - 4.84) / 0.46), 280) : '') + NK.pow(lt, 4.82, 'K.O.!', 540, 640, { r: 330, rot: -7, dur: 1.0, col: '#ffe14a', col2: '#ff3b3b' }),
+    fx: lt => impacts(lt, H11) + NK.pow(lt, 4.38, 'BUMM!', 540, 640, { r: 330, rot: -7, dur: 0.7, col: '#ffe14a', col2: '#ff3b3b' }),
     sfx: [
-      ['cheer', 0.2, 4.6, 0.14], ['whoosh', 0.73, 0.3, 0.25], ['whoosh', 1.2, 0.3, 0.25], ['whoosh', 2.2, 0.3, 0.3], ['whoosh', 2.5, 0.3, 0.35], ['whoosh', 3.6, 0.3, 0.25], ['whoosh', 3.85, 0.3, 0.25], ['whoosh', 4.1, 0.3, 0.25], ['whoosh', 4.35, 0.3, 0.25], ['whoosh', 4.72, 0.3, 0.45],
-      ['punch', 0.82, 0.5, 1], ['punch', 1.3, 0.5, 1], ['smack', 1.5, 0.3], ['whack', 1.8, 0.3], ['rattle', 1.45, 0.15, 0.8], ['punch', 2.3, 0.7, 1.7], ['punch', 2.6, 0.9, 2], ['smack', 2.62, 0.35],
-      ['punch', 3.7, 0.5, 1], ['punch', 3.95, 0.5, 1], ['punch', 4.2, 0.55, 1.1], ['punch', 4.45, 0.55, 1.1], ['punch', 4.82, 1.0, 2.6], ['smack', 4.84, 0.4],
-      ['boing', 0.9, 0.2], ['boing', 2.7, 0.25], ['gasp', 2.65, 0.3, 0.8], ['bellbox', 4.86, 0.35, 3], ['cheer', 4.95, 2.2, 0.26], ['boing', 5.4, 0.2], ['caw', 5.95, 0.25, 1.4], ['gasp', 5.2, 0.25, 0.9],
+      ['whoosh', 2.25, 0.3, 0.3], ['whoosh', 2.53, 0.3, 0.35], ['whoosh', 3.12, 0.3, 0.25], ['whoosh', 3.37, 0.3, 0.25], ['whoosh', 3.61, 0.3, 0.25], ['whoosh', 3.86, 0.3, 0.25], ['whoosh', 4.11, 0.3, 0.25], ['whoosh', 4.29, 0.3, 0.4],
+      ['rattle', 1.05, 0.15, 0.8], ['smack', 1.6, 0.3], ['whack', 1.9, 0.3],
+      ['punch', 2.34, 0.7, 1.7], ['punch', 2.62, 0.9, 2], ['smack', 2.64, 0.35],
+      ['punch', 3.21, 0.5, 1], ['punch', 3.46, 0.5, 1], ['punch', 3.7, 0.55, 1.1], ['punch', 3.95, 0.55, 1.1], ['punch', 4.2, 0.55, 1.1], ['punch', 4.38, 1.0, 2.6], ['smack', 4.4, 0.4],
+      ['boing', 0.25, 0.2], ['boing', 2.7, 0.25], ['gasp', 2.65, 0.3, 0.8], ['tin', 4.42, 0.35], ['sparkle', 4.42, 0.2], ['pop', 4.45, 0.3], ['pop', 4.53, 0.25], ['pop', 4.62, 0.22], ['pop', 4.71, 0.2],
+      ['boing', 5.0, 0.2], ['gasp', 5.0, 0.25, 0.9], ['crack', 5.22, 0.45], ['caw', 5.9, 0.25, 1.4],
     ],
-    shake: [[0.82, 0.15, 5], [1.3, 0.15, 5], [2.3, 0.35, 11], [2.6, 0.5, 14], [3.7, 0.12, 4], [3.95, 0.12, 4], [4.2, 0.12, 5], [4.45, 0.12, 5], [4.82, 0.7, 18]],
+    shake: [[2.34, 0.35, 11], [2.62, 0.5, 14], [3.21, 0.12, 4], [3.46, 0.12, 4], [3.7, 0.12, 5], [3.95, 0.12, 5], [4.2, 0.12, 5], [4.38, 0.7, 18], [5.22, 0.3, 8]],
   },
-  { // 12 (54,29 – 57,54 s) Antwort auf die große Frage: Yusuf an der Haustür, Schlüssel, Tür geht auf
+  { // 12 (54,47 – 57,72 s) Antwort auf die große Frage: Yusuf an der Haustür (dieselbe Nacht, Mond), Schlüssel, Tür geht auf
     dur: 3.25, trans: 'cut',
     cap: ['Zweihundert Meter.', '*Geschafft.*'],
-    capT: [0.35, 1.95],
+    capT: [0.354, 1.954],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0],
-        svg: (lt, t) => NK.doorScene(lt, t, { open: E(lt, 2.2, 2.7), keys: 0.75,
+        svg: (lt, t) => NK.doorNight(lt, t, { open: E(lt, 2.2, 2.7), keys: 0.75,
           front: NK.yusuf(lt, t, { x: 905, y: 1090, k: 0.62, fear: 0, pant: 0.25, run: false, smile: true, look: [-12, 4], bag: true }) }) },
     ],
     fx: lt => (lt >= 1.95 && lt < 2.1 ? wash('#fff', 0.35 * (1 - (lt - 1.95) / 0.15)) : ''),
-    sfx: [['keys', 0.75, 0.22, 1.2], ['sparkle', 1.95, 0.1], ['door', 2.2, 0.45], ['cheer', 2.0, 1.2, 0.1]],
+    sfx: [['crickets', 0, 3.25, 0.05], ['keys', 0.75, 0.22, 1.2], ['sparkle', 1.95, 0.1], ['door', 2.2, 0.45]],
     shake: [],
   },
   { // 13 (57,54 – 60,32 s) Re-Hook: wieder dunkel, ein Schatten schiebt sich vor den Mond, zwei viel größere rote Augen auf dem Dach
@@ -347,12 +351,12 @@ histVideo({
     pause: [0.35, 0.8, 1.3, 1.3, 1.5, 1.0, 0.2, 0, 0, 0, 0, 0, 0, 0],
     firstWord: { 0: 0.25, 1: 0.3, 2: 0.4, 3: 0.45, 4: 0.45, 5: 0.5, 6: 0.4, 8: 0.45, 9: 0.15, 10: 0.15, 11: 0.35, 12: 0.2, 13: 0.4 },
     anchors: { 7: 39.4 },
-    tail: { 8: 0.6, 9: 0.35, 10: 1.6, 11: 0.5, 12: 0.3 },
+    tail: { 8: 0.6, 9: 0.85, 10: 1.2, 11: 0.5, 12: 0.3 },
   },
   mute: at => [[at(7), at(8)]],     // 0,6 s völlige Stille vor dem Bruch
   music(at) {
     const a = i => at(i), T1 = a(8), R1 = 3.32, P2 = a(1) + 2.35, BELL = a(2) + 1.75, REV = a(2) + 3.95, R5 = a(4) + 4.03, F5 = a(4) + 5.65, L5 = a(4) + 6.4, D6 = a(5) + 1.5, S6 = a(5) + 2.55, B7 = a(6) + 3.7;
-    const FS = a(8) + 0.9, FE = a(10) + 4.97, KO = a(10) + 4.82;
+    const FS = a(8) + 0.9, FE = a(10) + 4.55, KO = a(10) + 4.38;
     return [
       ['dread', 0, T1, {
         bpm: 96,
@@ -367,7 +371,7 @@ histVideo({
       }],
       ['funk', FS, FE - FS, {
         bpm: 108, vol: 1.25,
-        hits: [[a(9) + 0.78 - FS, 0.8], [a(9) + 2.18 - FS, 0.9], [a(10) + 2.3 - FS, 0.8], [a(10) + 2.6 - FS, 0.9], [KO - FS, 1]],
+        hits: [[a(9) + 0.85 - FS, 0.8], [a(9) + 1.1 - FS, 0.95], [a(10) + 2.34 - FS, 0.8], [a(10) + 2.62 - FS, 0.9], [KO - FS, 1]],
         stop: KO - FS,
       }],
       ['funk', a(11) + 0.05, 3.2, { bpm: 108, vol: 0.9, stop: 3.15 }],

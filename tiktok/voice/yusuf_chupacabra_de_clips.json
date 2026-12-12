@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status).",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“.",
  "gap": 1.0,
  "clips": [
   {
@@ -420,47 +420,67 @@
     [
      "[confidently]",
      0,
-     0.137
+     0.069
     ],
     [
-     "Ey",
-     0.16,
-     0.48
+     "Digga,",
+     0.08,
+     0.64
     ],
     [
-     "…",
-     0.88,
-     0.92
+     "der",
+     0.72,
+     0.88
     ],
     [
-     "ich",
-     0.96,
-     1.12
+     "kann",
+     0.933,
+     1.04
     ],
     [
-     "mach",
-     1.2,
+     "mir",
+     1.16,
      1.28
     ],
     [
-     "seit",
-     1.32,
-     1.52
+     "gar",
+     1.36,
+     1.6
     ],
     [
-     "zwei",
-     1.6,
-     1.84
-    ],
-    [
-     "Jahren",
-     1.92,
+     "nichts.",
+     1.64,
      2.16
     ],
     [
-     "Boxen.",
-     2.28,
-     2.88
+     "Ich",
+     2.24,
+     2.32
+    ],
+    [
+     "ring",
+     2.44,
+     2.56
+    ],
+    [
+     "schon",
+     2.6,
+     2.72
+    ],
+    [
+     "seit",
+     2.76,
+     2.96
+    ],
+    [
+     "zwei",
+     3,
+     3.2
+    ],
+    [
+     "Jahren.",
+     3.36,
+     4
     ]
    ]
   },
@@ -474,49 +494,24 @@
      0.067
     ],
     [
-     "Ich",
+     "Das",
      0.08,
-     0.16
+     0.32
     ],
     [
-     "hau",
-     0.24,
-     0.4
-    ],
-    [
-     "dich",
-     0.44,
+     "gibt",
+     0.36,
      0.56
     ],
     [
-     "wie",
+     "einen",
      0.64,
-     0.72
-    ],
-    [
-     "eine",
-     0.76,
      0.96
     ],
     [
-     "Piñata!",
-     1.08,
-     1.88
-    ],
-    [
-     "Alle",
-     2.08,
-     2.32
-    ],
-    [
-     "Bonbons",
-     2.4,
-     2.8
-    ],
-    [
-     "raus!",
-     2.88,
-     3.36
+     "Suplex!",
+     1.04,
+     2
     ]
    ]
   },
@@ -527,92 +522,113 @@
     [
      "[excited]",
      0,
-     0.067
+     0.171
     ],
     [
-     "Ey,",
-     0.08,
-     0.44
+     "Ich",
+     0.206,
+     0.24
     ],
     [
-     "Chupacabra?",
-     0.56,
-     1.56
-    ],
-    [
-     "Du",
-     1.76,
-     1.84
-    ],
-    [
-     "bist",
-     1.867,
-     1.92
+     "bin",
+     0.32,
+     0.4
     ],
     [
      "doch",
+     0.48,
+     0.56
+    ],
+    [
+     "ein",
+     0.64,
+     0.88
+    ],
+    [
+     "Akh",
+     1.2,
+     1.52
+    ],
+    [
+     "und",
+     1.76,
+     1.92
+    ],
+    [
+     "das",
      2,
      2.08
     ],
     [
-     "nur",
+     "ist",
      2.16,
-     2.213
+     2.24
     ],
     [
      "ein",
-     2.24,
-     2.32
+     2.32,
+     2.4
     ],
     [
-     "Kojote",
-     2.36,
-     2.8
-    ],
-    [
-     "mit",
-     2.88,
-     2.96
-    ],
-    [
-     "Räude!",
-     3,
-     3.52
-    ],
-    [
-     "[shouting]",
-     3.68,
-     3.733
-    ],
-    [
-     "Zwei",
-     3.747,
-     4
-    ],
-    [
-     "Jahre",
-     4.08,
-     4.4
-    ],
-    [
-     "Boxen,",
-     4.48,
-     4.84
-    ],
-    [
-     "mein",
-     4.88,
-     5.04
-    ],
-    [
-     "Freund!",
-     5.12,
-     5.68
+     "Gundi!",
+     2.48,
+     3.36
     ]
    ]
   },
   {
    "file": "yusuf_chupacabra_de_y4.mp3",
+   "voice": "yusuf",
+   "words": [
+    [
+     "[shouting]",
+     0,
+     0.067
+    ],
+    [
+     "Hart",
+     0.08,
+     0.32
+    ],
+    [
+     "auf",
+     0.4,
+     0.56
+    ],
+    [
+     "hart",
+     0.64,
+     0.88
+    ],
+    [
+     "hol",
+     0.96,
+     1.04
+    ],
+    [
+     "ich",
+     1.12,
+     1.2
+    ],
+    [
+     "Haribo,",
+     1.32,
+     2
+    ],
+    [
+     "mein",
+     2.08,
+     2.32
+    ],
+    [
+     "Rücken!",
+     2.4,
+     3.2
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_chupacabra_de_y5.mp3",
    "voice": "yusuf",
    "words": [
     [
