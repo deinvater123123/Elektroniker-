@@ -62,6 +62,7 @@
       `<circle cx="-8" cy="-34" r="3.4" fill="${ink}"/><circle cx="8" cy="-34" r="3.4" fill="${ink}"/><path d="M -5 -22 Q 0 -17 5 -22" stroke="${ink}" stroke-width="3" fill="none" stroke-linecap="round"/>` +
       `<path d="M -16 -2 C -22 14 -20 30 -14 42" stroke="${hi}" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.5"/></g>`;
   };
+  NK.bear = bear;
   // Gummibärchen platzen bei t0 (Bildzeit) aus (x, y) und fallen. o: n (Anzahl), x, y, v (Startgeschwindigkeit), g (Fall), spread, k (Größe), seed
   NK.gummies = (lt, t0, o = {}) => {
     const q = lt - t0; if (q < 0) return '';

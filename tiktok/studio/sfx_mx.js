@@ -4,6 +4,7 @@
 //          claws (Krallen auf Stein oder Ziegeln), trumpet (Trompetenstoß), maracas (Rassel)
 //   MUSIC: mariachi (Polka-Takt in D-Dur: Guitarrón, Vihuela, zwei Trompeten in Terzen, Rassel)
 //          Ereignis ['mariachi', t, dauer, { bpm: 116, vol: 1, gain, hits: [[s, stärke], …] (Trompetenstöße), stop: s (letzter Schlag bei s, danach Stille) }]
+//          mexdark (a-Moll, leise: Nylongitarre, ferne Trompete, Güiro; Ereignis ['mexdark', t, dauer, { bpm: 84, vol: 0.4 }])
 module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
   // Biquad-Bandpass (Formantfilter), Zustand je Aufruf
@@ -124,4 +125,46 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
     }
   };
   MUSIC.mariachi = mariachi;
+
+  // ---------- düstere mexikanische Begleitung (ganz leise im Hintergrund, bei jeder Nennung von „Chupacabra“) ----------
+  // a-Moll, andalusische Kadenz Am – G – F – E, je Takt sechs Achtel (3 + 3). Nylongitarre (Karplus-Strong) im Arpeggio, tiefer Guitarrón-Zupfer auf der Eins,
+  // gedämpfte, ferne Trompete mit langsamem Anblasen und Halbtonfall (b – a, dann e), leises Güiro-Schaben. Sanfter Einsatz (0,35 s), langes Ausklingen (1,6 s).
+  // Ereignis ['mexdark', t, dauer, { bpm: 84, vol: 0.4, gain }]; vol 1 = Spitze 0,3 (wie die anderen Musikstücke), also deutlich leiser wählen.
+  const mexdark = (buf, t0, dur, o = {}) => {
+    const bpm = o.bpm || 84, eb = 60 / bpm / 2, N = Math.round(dur * SR), W = new Float32Array(N), nz = noiseGen(4242);
+    const put = (t, len, fn) => { const a = Math.round(t * SR), n = Math.min(len, N - a); for (let i = 0; i < n; i++) if (a + i >= 0) W[a + i] += fn(i / SR, i); };
+    const pluck = (t, f, len, g) => {
+      const L = Math.max(2, Math.round(SR / f)), b = new Float32Array(L); for (let i = 0; i < L; i++) b[i] = nz(); let k = 0, lp = 0;
+      put(t, Math.round(len * SR), (tt, i) => { const y = 0.9972 * 0.5 * (b[k] + b[(k + 1) % L]); b[k] = y; k = (k + 1) % L; lp += (y - lp) * 0.55; return g * lp * Math.min(1, i / 10) * Math.exp(-tt / (len * 0.5)); });
+    };
+    // gedämpfte Trompete: Sägezahn, Tiefpass, langsames Anblasen, Vibrato erst nach dem Einsatz, zweiter Ton fällt einen Halbton
+    const horn = (t, m, len, g, from) => {
+      const f = mtof(m), f0 = from ? mtof(from) : f; let ph = 0, lp = 0;
+      put(t, Math.round((len + 0.5) * SR), (tt, i) => {
+        const slide = from ? (tt < 0.35 ? f0 + (f - f0) * (tt / 0.35) : f) : f, vib = 1 + 0.01 * Math.sin(TAU * 5.2 * tt) * Math.min(1, tt / 0.6);
+        ph += TAU * slide * vib / SR;
+        const x = (2 * ((ph / TAU) % 1) - 1) + 0.4 * Math.sin(2 * ph), fc = 500 + 900 * Math.min(1, tt / 0.5), a = 1 - Math.exp(-TAU * fc / SR); lp += a * (x - lp);
+        return g * lp * Math.min(1, tt / 0.28) * (tt < len ? 1 : Math.exp(-(tt - len) / 0.18));
+      });
+    };
+    // Güiro: kurzes gefiltertes Rauschen, zwei, drei schnelle Schaber
+    const guiro = (t, g) => { let lp = 0; for (let j = 0; j < 3; j++) put(t + j * 0.045, Math.round(0.04 * SR), tt => { const x = nz(); lp += (x - lp) * 0.6; return g * (x - lp) * Math.exp(-tt / 0.012); }); };
+    const CH = { Am: [45, 52, 57, 60, 64], G: [43, 50, 55, 59, 62], F: [41, 48, 53, 57, 60], E: [40, 47, 52, 56, 59] }, PROG = ['Am', 'G', 'F', 'E'];
+    const PAT = [0, 2, 3, 1, 3, 4];
+    const steps = Math.floor(dur / eb);
+    for (let s = 0; s < steps; s++) {
+      const bar = Math.floor(s / 6), k = s % 6, ch = PROG[bar % 4], t = s * eb;
+      pluck(t, mtof(CH[ch][PAT[k]]), 0.9, k === 0 ? 0.9 : 0.55);
+      if (k === 0) pluck(t, mtof(CH[ch][0] - 12), 1.3, 0.8);
+      if (k === 2 || k === 5) guiro(t + eb * 0.5, k === 2 ? 0.25 : 0.16);
+    }
+    horn(0.55, 69, 0.9, 0.5, 70);                 // b → a (Halbtonfall)
+    horn(2.05, 64, Math.max(0.4, dur - 3.7), 0.42);   // e, lang gehalten
+    const fi = Math.round(0.35 * SR), fo = Math.round(1.6 * SR);
+    const smp = []; for (let i = 0; i < N; i += 8) smp.push(Math.abs(W[i]));
+    smp.sort((a, b) => a - b);
+    const g = o.vol === undefined ? 1 : o.vol, gain = o.gain !== undefined ? o.gain : 0.3 * g / Math.max(1e-6, smp[Math.floor(smp.length * 0.997)] || 1), s0 = Math.round(t0 * SR);
+    for (let i = 0; i < N; i++) add(buf, s0, i, W[i] * gain * Math.min(1, i / fi) * Math.min(1, (N - i) / fo));
+  };
+  MUSIC.mexdark = mexdark;
 };

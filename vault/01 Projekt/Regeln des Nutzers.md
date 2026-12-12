@@ -34,7 +34,9 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 
 ## Inhalt der Yusuf-Videos
 - **Bruch bei etwa Sekunde 40**, wenn die Spannung am höchsten ist; sie fällt komplett ab, weil Yusuf keine Angst mehr hat.
-- Yusuf sagt (Wortlaut des Nutzers, 2026-12-12): „Ey, ich mache seit 2 Jahren Boxen, ich hau den fertig, ich hau den kaputt.“ und „Ich bin doch ein **Anch** (A-N-C-H), ich hau diesen **Gundi** fertig … und ich mache seit 2 Jahren Boxen.“ Dann greift er an und macht das Monster fertig. Bedeutung von „Anch“ und „Gundi“ ist offen: [[Offene Fragen]].
+- Yusuf sagt (Wortlaut des Nutzers, 2026-12-12): „Ey, ich mache seit 2 Jahren Boxen, ich hau den fertig, ich hau den kaputt.“ und „Ich bin doch ein **Akh**, ich hau diesen **Gundi** fertig … und ich mache seit 2 Jahren Boxen.“ (erste Fassung, 2026-12-12; später **Akh** geschrieben und neu formuliert, siehe unten). Dann greift er an und macht das Monster fertig. Bedeutung von „Akh“ und „Gundi“ ist offen: [[Offene Fragen]].
+- **Neufassung (2026-12-12, Nachtkrapp):** „Akh, schreibt man so.“ Dasselbe Setting wie davor, nur ein bisschen heller, **nicht** plötzlich in einem Boxring. Yusuf sagt jetzt: „Digga, der kann mir gar nichts. Ich box schon seit 2 Jahren. Ich hau den weg. Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“
+- **Chupacabra-Neufassung (2026-12-12):** dasselbe wie beim Nachtkrapp, nur **Yusuf ist Ringer** („Ich ring schon seit zwei Jahren“), er gibt dem Chupacabra einen **Suplex**, **grillt** ihn und macht ein **Sandwich** aus ihm, benutzt wieder „Akh“ und „Gundi“ und sagt „hol ich Haribo, mein Rücken“ (Diktat „Tim Gioh seinen Rücken“, siehe [[Offene Fragen]]). Der Chupacabra darf am Anfang **nicht in der Luft schweben**. Bei **jeder Nennung von „Chupacabra“** ertönt **ganz leicht im Hintergrund minimale, leicht mexikanische, trotzdem bedrohliche Musik** (`MUSIC.mexdark`, [[Ton und Musik]]).
 - Serie: am Ende ein **Re-Hook** (nächstes Monster), danach Aufforderung zum Folgen.
 - Länge **1 Minute**.
 

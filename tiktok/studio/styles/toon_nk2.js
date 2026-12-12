@@ -93,9 +93,10 @@
 
   // ---------- Sporttasche mit zwei roten Handschuhen (gepflanztes Detail) ----------
   // o: x, y (Mitte der Tasche), k, rot, fall (Zeit im Bild, ab der sie fällt), ground (Boden-y), sway (Pendeln an der Hüfte)
-  const glove = (k = 1) => `<g transform="scale(${k})"><path d="M -22 -4 L 22 -4 L 19 -30 L -19 -30 Z" fill="#171821" ${S(4)}/>` +
+  const gloveBox = (k = 1) => `<g transform="scale(${k})"><path d="M -22 -4 L 22 -4 L 19 -30 L -19 -30 Z" fill="#171821" ${S(4)}/>` +
     `<path d="M -30 -2 C -50 28 -44 74 -18 90 C 6 100 34 90 42 66 C 52 34 40 0 24 -4 Z" fill="${C.glove}" ${S(5)}/><ellipse cx="-27" cy="42" rx="15" ry="27" transform="rotate(-14 -27 42)" fill="#9c1020" ${S(4)}/>` +
     `<path d="M -11 12 C 6 3 24 9 31 25" stroke="${C.gloveHi}" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.85"/></g>`;
+  const glove = (k = 1) => (NK.item === 'boots' && NK.boot ? NK.boot(k) : gloveBox(k));   // NK.item = 'boots': Ringerstiefel statt Boxhandschuhe (Chupacabra-Video)
   NK.glove = glove;
   NK.bag = (lt, t, o = {}) => {
     const k = o.k || 1, tf = o.fall === undefined ? 1e9 : o.fall, x0 = o.x === undefined ? 700 : o.x, y0 = o.y === undefined ? 1500 : o.y, gy = o.ground === undefined ? 1700 : o.ground, G = 4300;

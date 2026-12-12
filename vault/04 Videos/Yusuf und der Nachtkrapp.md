@@ -18,7 +18,7 @@ Der **Nachtkrapp** (Sagenfigur aus Süddeutschland und Österreich: riesiger sch
 - **Gepflanzt:** Boxhandschuhe an der Tasche (Szene 2, 5, 6 → 9, 10); Sack in den Krallen (Szene 1 → 11, der Nachtkrapp steckt im eigenen Sack).
 
 ## Drehbuch (Deutsch, Erzähler dunkel, Yusuf locker)
-Die Zeiten sind die **tatsächlichen** des fertigen Videos (64,2 s). Die Stimme bestimmt die Szenenlängen, ein **Anker** hält Schwarz bei 39,4 s und den Bruch bei 40,0 s ein ([[Stimmen mit ElevenLabs]]).
+Die Zeiten sind die **tatsächlichen** des fertigen Videos (Neufassung 2026-12-12, 64,4 s). Die Stimme bestimmt die Szenenlängen, ein **Anker** hält Schwarz bei 39,4 s und den Bruch bei 40,0 s ein ([[Stimmen mit ElevenLabs]]).
 
 | Nr | Zeit (s) | Schritt | Bild | Text (Stimme) |
 |---|---|---|---|---|
@@ -30,14 +30,14 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (64,2 s). Die Stimme 
 | 6 | 28,91–34,61 | Mini-Frage: Und jetzt? | Sackgasse, Tasche fällt, Handschuhe blitzen im Licht, Flügelschatten wächst | „Sackgasse. Kein *Ausweg.* Sein Atem im Nacken.“ |
 | 7 | 34,61–39,40 | Höhepunkt | Nahaufnahmen: Yusufs Augen mit roter Spiegelung, Schnabel öffnet sich in Zeitlupe; Shepard-Ton, Musik am Maximum; harter Schnitt | „Der Schnabel öffnete sich. Yusuf schloss die Augen. Und *dann …*“ |
 | 8 | 39,40–40,00 | Bruch | Schwarz, **0,6 s völlige Stille** | – |
-| 9 | 40,00–43,77 | **Head Fake** (Ego) | Plötzlich grelle Comic-Farben, heller Boxring; Ego-Blick: Yusufs rote Handschuhe im Bild, der Nachtkrapp schielt, verheddert im Sack; Boxglocke | Yusuf: „Ey … ich mach seit *zwei Jahren* Boxen.“ |
-| 10 | 43,77–47,07 | Auflösung 1 | Schläge, Schlagbilder, Sternchen, Federn, „PAFF“ | Yusuf: „Ich hau den *fertig!* Ich hau den *kaputt!*“ |
-| 11 | 47,07–54,29 | Auflösung 2 | Der Nachtkrapp steckt im eigenen Sack, nur der Schnabel schaut raus, an der Laterne aufgehängt, schwaches „Krah …“ | Yusuf: „Ich bin doch ein *Anch!* Ich hau diesen *Gundi* fertig! Und ich mach seit zwei Jahren Boxen!“ |
-| 12 | 54,29–57,54 | Antwort | Haustür, Schlüssel, Tür; helle Comic-Farben | Yusuf: „Zweihundert Meter. *Geschafft.*“ |
-| 13 | 57,54–60,32 | **Re-Hook** | Wieder dunkel: ein Schatten schiebt sich vor den Mond, zwei viel größere rote Augen auf dem Dach | Erzähler (dunkel): „Doch auf dem Dach saß schon der *Nächste.*“ |
-| 14 | 60,32–64,20 | Abspann | Schwarz, Schriftzug, ohne Kanalname | „Folge mir für Folge *zwei.*“ |
+| 9 | 40,00–44,81 | **Head Fake** (Ego) | **dieselbe Sackgasse, nur heller** (`NK.deadendB`, Mond und Laternen bleiben, kein Boxring); Ego-Blick: Yusufs rote Boxhandschuhe im Bild, der Nachtkrapp schielt, verheddert im Sack; „KLONK!“ | Yusuf: „Digga, der kann *mir gar nichts.* Ich box schon seit *zwei Jahren.*“ |
+| 10 | 44,81–47,25 | Auflösung 1 | vier Schläge, Schlagbilder, Federn, „PAFF!“, „BAM!“, „BOOM!“, der Nachtkrapp wird weggeschleudert | Yusuf: „Ich hau den *weg!*“ |
+| 11 | 47,25–54,47 | Auflösung 2 | fünf Untertitelblöcke: bei „Haribo“ fliegen **Gummibärchen** (`NK.gummies`), K.O.; der Nachtkrapp hängt im eigenen Sack an der Eisenstange (`NK.sackHang`), schwaches „Krah …“ | Yusuf: „Ich bin doch ein *Akh* und das ist ein *Gundi.* Hart auf *hart* hol ich *Haribo,* mein *Rücken.*“ |
+| 12 | 54,47–57,72 | Antwort | Haustür **bei Nacht** (`NK.doorNight`), Schlüssel, Tür geht auf, Yusuf lächelt | Yusuf: „Zweihundert Meter. *Geschafft.*“ |
+| 13 | 57,72–60,50 | **Re-Hook** | Wieder dunkel: ein Schatten schiebt sich vor den Mond, zwei viel größere rote Augen auf dem Dach | Erzähler (dunkel): „Doch auf dem Dach saß schon der *Nächste.*“ |
+| 14 | 60,50–64,40 | Abspann | Schwarz, Schriftzug, ohne Kanalname | „Folge mir für Folge *zwei.*“ |
 
-**Annahmen:** „Anch“ und „Gundi“ wörtlich gebaut ([[Offene Fragen]]); „tot“ weggelassen; Abspann ohne Kanalname; Yusufs Text in Ich-Form. Yusuf boxt seit **zwei** Jahren (Wortlaut des Nutzers, die Preview-Planung hatte drei).
+**Annahmen:** „Akh“ (so schreibt es der Nutzer, 2026-12-12: „Akh, schreibt man so“) und „Gundi“ wörtlich gebaut ([[Offene Fragen]]); „tot“ weggelassen; Abspann ohne Kanalname; Yusufs Text in Ich-Form. Yusuf boxt seit **zwei** Jahren (Wortlaut des Nutzers, die Preview-Planung hatte drei). „Hart auf hart hol ich Haribo, mein Rücken“ wörtlich mit Gummibärchen-Gag.
 
 ## Ton (gebaut)
 - **0 bis 39,4 s:** `MUSIC.dread` (Horror, a-Moll mit Halbton und Tritonus, Spiccato-Sechzehntel, Cluster, Blech, Schläge), **sehr laut**, Spannungsbogen bis zum Maximum bei 39,4 s mit Shepard-Ton, dann **hart abgeschnitten** (`gaps`).
@@ -51,3 +51,4 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (64,2 s). Die Stimme 
 - 2026-12-12: Nutzer verlangt das **komplette Video, 1 Minute, mit ElevenLabs (Erzähler + Yusuf)** und danach [[Yusuf und der Chupacabra]].
 - 2026-12-12: **Fertig** (Commits `5831cf3`, `ba75ada`): 64,2 s, 14 Szenen, −16,0 LUFS, Spitze −2,3 dBFS. Stimmen: Erzähler „Mike“ (`zfc8CJQpe8Kqyl0vvCzo`) in zwei Clips, Yusuf „Timon“ (`0i5UT3fATBWphA0jBZug`) in vier Clips, **439 Credits (≈ 8,8 ¢)**, einmal erzeugt; keine Bildkosten (kein fal.ai). Dem Nutzer geschickt, **nicht gepostet** (Posting nur auf Wunsch).
 - Länge 64,2 s statt 60 s, weil die Stimme länger braucht. Kürzer ginge nur mit kürzeren Sätzen und neuer Stimme.
+- 2026-12-12: **Neufassung der Szenen 9 bis 12** auf Wunsch des Nutzers („Akh, schreibt man so“; dasselbe Setting, nur heller, kein Boxring; neue Zeilen „Digga, der kann mir gar nichts. Ich box schon seit zwei Jahren. Ich hau den weg. Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“). Commits `7bca2fc` und `58ae323` (die zweite korrigiert die Stimmenspur: der Render hatte zuerst die alte MP3 benutzt, siehe [[Stimmen mit ElevenLabs]]). Ergebnis: 64,4 s, −16,0 LUFS, Spitze −2,3 dBFS, Schwarz und Stille 39,4 bis 40,0 s geprüft; neue Yusuf-Clips einmal erzeugt. Dem Nutzer geschickt, **nicht gepostet**.

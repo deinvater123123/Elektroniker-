@@ -26,9 +26,9 @@ Dies ist der Obsidian-Vault des TikTok-Projekts (Kanal „Explanation by me“, 
 
 ## Aktueller Stand (2026-12-12)
 - Neue Richtung: **Monster-Comedy-Serie mit Yusuf** (Referenz ungefähr nachbauen, nie 1:1), komplett Deutsch zuerst, Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai.
-- Video 1 **Yusuf und der Nachtkrapp**: **fertig** (64,2 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s). Nicht gepostet.
-- Video 2 **Yusuf in Mexiko gegen den Chupacabra**: **fertig** (64,1 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s, am Ende der Teaser auf Folge 3 mit La Llorona). Nicht gepostet.
-- Offen: Kanal für die Yusuf-Videos, Kanalname im Abspann, „POV“ in der Beschreibung, was mit „Anch“ und „Gundi“ gemeint war ([[Offene Fragen]]).
+- Video 1 **Yusuf und der Nachtkrapp**: **fertig, Neufassung** (64,4 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s, nach dem Bruch dasselbe Setting heller). Nicht gepostet.
+- Video 2 **Yusuf in Mexiko gegen den Chupacabra**: **fertig, Neufassung** (66,0 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s, Yusuf als Ringer mit Suplex, Grill und Sandwich, leise mexikanische Musik bei jeder Nennung von „Chupacabra“, Teaser auf Folge 3 mit La Llorona). Nicht gepostet.
+- Offen: Kanal für die Yusuf-Videos, Kanalname im Abspann, „POV“ in der Beschreibung, was mit „Akh“, „Gundi“ und „Tim Gioh seinen Rücken“ gemeint war ([[Offene Fragen]]).
 - Tiervideos sind abgeschlossen (Wolf EN gepostet, Katze EN geplant), der Nutzer will keine weiteren.
 
 ## Vault in Obsidian öffnen (für den Nutzer)
