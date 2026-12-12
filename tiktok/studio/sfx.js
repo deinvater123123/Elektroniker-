@@ -716,5 +716,7 @@ require('./score')(MUSIC, { SR, TAU, noiseGen, add, SFX });
 
 // Effekte und Musik für den komischen Bruch (Plattenkratzer, Boxglocke, Schläge, Funk-Groove), siehe sfx_comic.js
 require('./sfx_comic')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+// Effekte und Musik für die Mexiko-Folge (Ziegen, Klagegesang, Stacheln, Krallen, Trompeten, Mariachi), siehe sfx_mx.js
+require('./sfx_mx')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

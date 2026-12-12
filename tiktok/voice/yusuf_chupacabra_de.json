@@ -1,0 +1,438 @@
+{
+ "source": "yusuf_chupacabra_de.mp3",
+ "total": 64.1,
+ "sceneDur": [
+  6.771,
+  4.807,
+  6.792,
+  5.135,
+  6.512,
+  5.072,
+  4.31,
+  0.6,
+  3.77,
+  3.78,
+  6.8,
+  3.33,
+  2.66,
+  3.76
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.132,
+   "end": 6.27,
+   "dst": 0.142
+  },
+  {
+   "scene": 1,
+   "src": 6.312,
+   "end": 10.11,
+   "dst": 6.914
+  },
+  {
+   "scene": 2,
+   "src": 10.114,
+   "end": 15.35,
+   "dst": 11.852
+  },
+  {
+   "scene": 3,
+   "src": 15.369,
+   "end": 18.91,
+   "dst": 18.682
+  },
+  {
+   "scene": 4,
+   "src": 18.945,
+   "end": 23.71,
+   "dst": 23.804
+  },
+  {
+   "scene": 5,
+   "src": 23.785,
+   "end": 27.51,
+   "dst": 30.333
+  },
+  {
+   "scene": 6,
+   "src": 27.473,
+   "end": 31.11,
+   "dst": 35.397
+  },
+  {
+   "scene": 8,
+   "src": 32.16,
+   "end": 35.23,
+   "dst": 40.25
+  },
+  {
+   "scene": 9,
+   "src": 35.88,
+   "end": 39.51,
+   "dst": 43.72
+  },
+  {
+   "scene": 10,
+   "src": 40.24,
+   "end": 46.19,
+   "dst": 47.55
+  },
+  {
+   "scene": 11,
+   "src": 47.0,
+   "end": 49.83,
+   "dst": 54.5
+  },
+  {
+   "scene": 12,
+   "src": 50.56,
+   "end": 53.07,
+   "dst": 57.68
+  },
+  {
+   "scene": 13,
+   "src": 53.36,
+   "end": 56.03,
+   "dst": 60.54
+  }
+ ],
+ "captions": [
+  {
+   "text": "Mexiko. *Mitternacht.*",
+   "start": 0.25,
+   "words": [
+    0.25,
+    1.37
+   ],
+   "end": 2.39
+  },
+  {
+   "text": "Yusuf rannte um sein *Leben.*",
+   "start": 2.41,
+   "words": [
+    2.41,
+    2.81,
+    3.09,
+    3.25,
+    3.45
+   ],
+   "end": 4.07
+  },
+  {
+   "text": "Hinter ihm: der *Chupacabra.*",
+   "start": 4.09,
+   "words": [
+    4.09,
+    4.41,
+    4.97,
+    5.13
+   ],
+   "end": 6.83
+  },
+  {
+   "text": "Noch *zweihundert* Meter",
+   "start": 7.071,
+   "words": [
+    7.071,
+    7.322,
+    7.802
+   ],
+   "end": 8.102
+  },
+  {
+   "text": "bis zum Haus von Abuela Rosa.",
+   "start": 8.122,
+   "words": [
+    8.122,
+    8.255,
+    8.415,
+    8.602,
+    8.762,
+    9.122
+   ],
+   "end": 9.822
+  },
+  {
+   "text": "Schafft er *es?*",
+   "start": 9.842,
+   "words": [
+    9.842,
+    10.082,
+    10.242
+   ],
+   "end": 11.262
+  },
+  {
+   "text": "Abuela sagte *immer:*",
+   "start": 11.978,
+   "words": [
+    11.978,
+    12.498,
+    13.018
+   ],
+   "end": 13.598
+  },
+  {
+   "text": "Wenn nachts die Ziegen *verstummen,*",
+   "start": 13.618,
+   "words": [
+    13.618,
+    13.845,
+    14.138,
+    14.298,
+    14.698
+   ],
+   "end": 15.398
+  },
+  {
+   "text": "ist der *Chupacabra* nah.",
+   "start": 15.418,
+   "words": [
+    15.418,
+    15.538,
+    15.658,
+    16.458
+   ],
+   "end": 17.638
+  },
+  {
+   "text": "Etwas raschelte zwischen den *Kakteen.*",
+   "start": 18.82,
+   "words": [
+    18.82,
+    19.153,
+    19.593,
+    19.913,
+    20.033
+   ],
+   "end": 20.866
+  },
+  {
+   "text": "Dann flogen *Stacheln.*",
+   "start": 20.886,
+   "words": [
+    20.886,
+    21.073,
+    21.393
+   ],
+   "end": 22.773
+  },
+  {
+   "text": "Er rannte über den Dorfplatz.",
+   "start": 23.956,
+   "words": [
+    23.956,
+    24.059,
+    24.299,
+    24.499,
+    24.619
+   ],
+   "end": 25.399
+  },
+  {
+   "text": "Eine Abkürzung.",
+   "start": 25.419,
+   "words": [
+    25.419,
+    25.659
+   ],
+   "end": 26.492
+  },
+  {
+   "text": "Doch der Chupacabra *wartete* schon.",
+   "start": 26.512,
+   "words": [
+    26.512,
+    26.659,
+    26.779,
+    27.499,
+    27.939
+   ],
+   "end": 29.119
+  },
+  {
+   "text": "Eine *Mauer.*",
+   "start": 30.517,
+   "words": [
+    30.517,
+    30.627
+   ],
+   "end": 31.247
+  },
+  {
+   "text": "Kein *Ausweg.*",
+   "start": 31.267,
+   "words": [
+    31.267,
+    31.587
+   ],
+   "end": 32.407
+  },
+  {
+   "text": "Heißer Atem im Nacken.",
+   "start": 32.427,
+   "words": [
+    32.427,
+    32.787,
+    33.107,
+    33.24
+   ],
+   "end": 34.607
+  },
+  {
+   "text": "Das *Maul* öffnete sich.",
+   "start": 35.49,
+   "words": [
+    35.49,
+    35.604,
+    35.924,
+    36.364
+   ],
+   "end": 36.984
+  },
+  {
+   "text": "Yusuf schloss die *Augen.*",
+   "start": 37.004,
+   "words": [
+    37.004,
+    37.404,
+    37.684,
+    37.844
+   ],
+   "end": 38.464
+  },
+  {
+   "text": "Und *dann…*",
+   "start": 38.484,
+   "words": [
+    38.484,
+    38.604
+   ],
+   "end": 39.584
+  },
+  {
+   "text": "Ey… ich mach seit",
+   "start": 40.45,
+   "words": [
+    40.45,
+    41.25,
+    41.49,
+    41.61
+   ],
+   "end": 41.87
+  },
+  {
+   "text": "*zwei Jahren* Boxen.",
+   "start": 41.89,
+   "words": [
+    41.89,
+    42.21,
+    42.57
+   ],
+   "end": 43.87
+  },
+  {
+   "text": "Ich hau dich wie eine *Piñata!*",
+   "start": 43.92,
+   "words": [
+    43.92,
+    44.08,
+    44.28,
+    44.48,
+    44.6,
+    44.92
+   ],
+   "end": 45.9
+  },
+  {
+   "text": "Alle *Bonbons* raus!",
+   "start": 45.92,
+   "words": [
+    45.92,
+    46.24,
+    46.72
+   ],
+   "end": 47.73
+  },
+  {
+   "text": "Ey, Chupacabra?",
+   "start": 47.75,
+   "words": [
+    47.75,
+    48.23
+   ],
+   "end": 49.41
+  },
+  {
+   "text": "Du bist doch nur ein *Kojote* mit Räude!",
+   "start": 49.43,
+   "words": [
+    49.43,
+    49.537,
+    49.67,
+    49.83,
+    49.91,
+    50.03,
+    50.55,
+    50.67
+   ],
+   "end": 51.397
+  },
+  {
+   "text": "Zwei Jahre *Boxen,* mein Freund!",
+   "start": 51.417,
+   "words": [
+    51.417,
+    51.75,
+    52.15,
+    52.55,
+    52.79
+   ],
+   "end": 54.05
+  },
+  {
+   "text": "Zweihundert Meter.",
+   "start": 54.7,
+   "words": [
+    54.7,
+    55.26
+   ],
+   "end": 56.2
+  },
+  {
+   "text": "*Geschafft.*",
+   "start": 56.22,
+   "words": [
+    56.22
+   ],
+   "end": 57.86
+  },
+  {
+   "text": "Doch vom Fluss hörte man ein *Weinen.*",
+   "start": 57.88,
+   "words": [
+    57.88,
+    58.16,
+    58.44,
+    58.84,
+    59.16,
+    59.32,
+    59.56
+   ],
+   "end": 60.72
+  },
+  {
+   "text": "Folge mir für Folge *drei.*",
+   "start": 60.74,
+   "words": [
+    60.74,
+    61.14,
+    61.7,
+    61.94,
+    62.26
+   ],
+   "end": 64.08
+  }
+ ]
+}
