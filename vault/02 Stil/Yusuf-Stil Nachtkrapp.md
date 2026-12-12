@@ -23,8 +23,11 @@ Duster, Comic-Anime ein bisschen wie **Death Note**, Farben **nur** von Straßen
 ## Bewegung (gratis, ohne Animationsprogramm)
 Zittern, Wippen beim Rennen (14 Hz), Armschwung, Atmen, Blinzeln, Flügelschlag, flackernde Augen und Laternen, Kamera (Zoom `z`, Schwenk `pan`), Vibration, Schlag-Bilder (Negativ-Frame per `mix-blend-mode:difference`, Konzentrationslinien `rays`, Blitz, Zoom-Schlag).
 
-## Der Bruch bei 40 s (geplanter Look)
+## Der Bruch bei 40 s (gebaut in `toon_nk3.js`)
 Plötzlich **grelle Comic-Farben** (Gelb, Magenta, Cyan, Halbton-Raster, Sonnenstrahlen), das Setting wechselt in einen **hellen Boxring** mit Scheinwerfer und Publikum-Silhouetten. **Ego-Perspektive:** Yusufs rote Handschuhe groß im Bild unten, der Nachtkrapp wird dumm (schielt, Schnabel schief, verheddert im eigenen Sack, Sternchen kreisen). Schlagwörter als Comic-Schriftzug („PAFF“). Danach zurück ins Dunkle für den Re-Hook.
+
+## Mexiko-Look (Video 2, [[Yusuf und der Chupacabra]])
+Gleicher Tusche-Stil wie hier (Mondblau, Laternenorange, rote Augen), nur Vektoren. **Dunkel:** Dorfgasse mit Lehmhäusern, Papel-picado-Girlanden und Lichterketten, Kakteen, Kirchturm, am Ende das Haus von Abuela Rosa; Dorfplatz mit der riesigen Piñata; Fluss mit der weinenden Frau (La Llorona) und kalten Augen. Der **Chupacabra** hat Stachelkamm und Stachelrücken, rote Augen, Fänge und lange Zunge (von vorn, von der Seite oder nur als Schattenriss). **Hell nach dem Bruch:** Fiesta mit Sonne, Papel picado und Sombrero-Publikum, der Chupacabra als Piñata an der Schnur mit wechselnden Gesichtern (Fell fällt ab, am Ende ein dünner Kojote mit Räude), Bonbonregen, Abuelas türkise Haustür. Dateien `toon_nk4.js` (dunkel) und `toon_nk5.js` (dunkel und hell), Liste in [[Zeichenhelfer toon_nk]].
 
 ## Lehren aus dem Bauen
 - Zeichenfläche 1080×1920 **großzügig über den Rand** zeichnen (Zoom, Schwenk, Vibration dürfen keine Leere zeigen). Verlauf-IDs eindeutig halten, Funktionsnamen mit `TOON` beginnen lassen.

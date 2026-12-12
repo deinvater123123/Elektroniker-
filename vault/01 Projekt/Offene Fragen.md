@@ -9,7 +9,7 @@ Immer nur **eine** Frage am Ende einer Antwort stellen, die anderen hier sammeln
 ## Yusuf-Serie
 1. **Kanal:** Auf welchem Kanal laufen die Yusuf-Videos? (Bestehender Kanal wird „Eye of the Animal“, passt nicht zu Monstern; Buffer-Tarif erlaubt 3 Kanäle.)
 2. **Kanalname im Abspann** und **„POV“ in der Beschreibung**: gelten die Regeln der Tiervideos auch hier? Bisher: Abspann ohne Kanalname, „POV“ weggelassen.
-3. **„Anch“ und „Gundi“:** Der Nutzer sagte „Ich bin doch ein Ach, A-N-C-H“ und „ich hau diesen Gundi fertig tot“. Das Diktat ist unklar (mögliche Deutungen: ein Wort wie „Akhi/Achi“ oder „Macher“, „Gundi“ als Spottname für den Vogel). Gebaut wird **wörtlich** („Anch“, „Gundi“), die Zeilen von Yusuf liegen als **eigene kurze Clips**, damit nur dieser Clip neu erzeugt werden muss. Austausch später: neuer Clip, `--audio-only` (nur Tonspur), Untertitel im Video anpassen.
+3. **„Anch“ und „Gundi“:** Der Nutzer sagte „Ich bin doch ein Ach, A-N-C-H“ und „ich hau diesen Gundi fertig tot“. Das Diktat ist unklar (mögliche Deutungen: ein Wort wie „Akhi/Achi“ oder „Macher“, „Gundi“ als Spottname für den Vogel). Gebaut wurde **wörtlich** („Anch“, „Gundi“, nur im Nachtkrapp-Video), die Zeilen von Yusuf liegen als **eigene kurze Clips**, damit nur dieser Clip neu erzeugt werden muss. Austausch später: neuer Clip, `--audio-only` (nur Tonspur), Untertitel im Video anpassen.
 4. **„tot“:** Im Text „fertig tot“ wurde „tot“ weggelassen (TikTok-sicherer, Monster ist ein Vogel). Auf Wunsch einsetzen.
 5. **Sound beim Bruch:** Der Satz des Nutzers („auf einmal kommt ein Sound, der macht so …“) kam abgeschnitten an. Eingeplant: Plattenkratzer, Funk-Beat, Boxglocke.
 6. **Aussehen des Nachtkrapp:** Im Netz keine eindeutige Abbildung gefunden (Wikipedia und Wikimedia sind aus dem Container nicht erreichbar), der Look ist eine eigene Zeichnung (Rabe mit Klingenfedern, Sack).
@@ -21,4 +21,9 @@ Immer nur **eine** Frage am Ende einer Antwort stellen, die anderen hier sammeln
 10. Ratte New York: Vollbau der realistischen Neufassung wartet auf Freigabe (hat der Nutzer seit dem Planwechsel nicht mehr erwähnt).
 
 ## Technik
-11. Länge: „1 Minute“ als 60 bis 61 s gebaut.
+11. Länge: „1 Minute“ als 60 bis 61 s geplant, **beide Vollvideos sind 64 s** lang, weil die Stimme länger braucht. Strikt 60 s ginge nur mit kürzeren Sätzen und neuer Stimme.
+
+## Nach den Vollvideos (2026-12-12)
+12. **Rückmeldung zu Ton und Bewegung:** Claude kann beides nicht hören oder sehen, nur messen (−16 LUFS, Spitzen, Stille). Ob Musik, Mariachi, Boxglocke, Plattenkratzer und die Vibration (Standard 0,325) passen, kann nur der Nutzer sagen.
+13. **Folge 3:** Das Chupacabra-Video teasert La Llorona (Weinende am Fluss) an. Nicht beauftragt, nur bauen, wenn der Nutzer es will.
+14. **Dateigröße:** Beide mp4 sind über 60 MB (GitHub warnt ab 50 MB, harte Grenze 100 MB). Für Buffer wird der öffentliche Raw-Link benutzt; bei noch größeren Videos wäre ein anderer Weg nötig.

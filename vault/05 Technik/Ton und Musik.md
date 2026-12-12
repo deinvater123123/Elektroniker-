@@ -16,7 +16,8 @@ Effekt: `['name', t, …args]` in `scene.sfx` (Zeit relativ zur Szene). Musik: `
 - Vögel: `caw(vol, size)`, `caws(n, vol, size)`, `crows(dur, vol)`, `flap`, `flaps(dur, vol, rate)`.
 - Glocke und Uhr: `churchbell(vol, f, dur)`, `clocktick(vol)`, `bell`, `tick`.
 - Sonstiges: `rustle`, `scratch(vol, count)` (Krallen), `hiss`, `drip`, `chitter`, `boing`, `sparkle`, `clunk`, `click`, `fanfare`.
-- **Neu für den Bruch** (siehe Commit-Verlauf): Plattenkratzer, Boxglocke, Schläge, Schlüssel, Tür, Jubel, Funk-Beat, Mariachi.
+- **Neu für den Bruch** (`sfx_comic.js`, von `sfx.js` eingebunden): `vinyl` (Plattenkratzer), `bellbox` (Boxglocke), `punch(dur, vol)`, `smack`, `whack`, `keys`, `door`, `cheer(dur, vol)` (Jubel), `gasp`, `tin`, `down`, `crash`, `rattle`; Musik `MUSIC.funk(bpm, vol, hits, stop)` (Funk-Beat).
+- **Mexiko** (`sfx_mx.js`, nach `sfx_comic.js` eingebunden): `goat(vol, pitch, len)` (Ziegenmeckern), `wail(dur, vol)` (Klagegesang der Weinenden), `thwip(vol)`, `needles(n, vol)` (Stachelsalve), `claws(dur, vol, rate)` (Krallen auf Dachziegeln), `trumpet(vol, notes, len)`, `maracas(dur, vol, bpm)`; Musik **`MUSIC.mariachi(bpm 116, vol, hits, stop)`** (D-Dur-Polka D–G–A7–D: Guitarrón, Vihuela, Shaker, zwei Trompeten in Terzen, alle 8 Takte ein Lauf; `stop` = Sekunde, ab der Stille ist).
 
 ## Musik
 - **`MUSIC.dread`** (Horror, `score.js`): a-Moll mit Halbton und Tritonus, rastlose Spiccato-Sechzehntel (3+3+2), dissonante Streicher-Cluster, tiefes Blech mit Tritonus, Taiko, Sub-Drohne, Shepard-Ton, Hall per FFT-Faltung. Optionen: `bpm` (96), `arc: [[s, stufe 0..1], …]` (welche Schichten spielen), `hits: [[s, stärke], …]` (große Schläge), `sync: [s, …]` (Takt neu starten, Schläge auf einen Taktanfang legen), `shepard: [von, bis]` (auch Liste), `gaps: [[von, bis]]` (harte Stille mit 12-ms-Fades), `mix: { drone, cluster, air, brass, ostinato, taiko, hits, shepard }`, `rt`, `hall`, `vol`, `gain`. Die Musik wird vor der Mischung auf p99,7 = 0,3 normiert und dann mit `mix.music` gewichtet.
@@ -26,6 +27,9 @@ Effekt: `['name', t, …args]` in `scene.sfx` (Zeit relativ zur Szene). Musik: `
 ## Mischung (`mix` in `histVideo`)
 Standard `{ sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice: 1, narrReverb: 0 }`. Die Gesamtmischung wird aus der **ungewichteten Summe** normiert, danach werden die Gewichte angewendet, dann Weichbegrenzer (tanh). Mit Erzählerstimme (`narr`) duckt die Stimme Musik und Effekte per Hüllkurve. Musik bekommt Hall 0,3.
 - Nachtkrapp-Preview: `music: 2.4, sfx: 0.8, duckMusic: 0.45, master: 0.95` (Musik etwa 1 LU über den Effekten; erste Mischung hatte die Effekte 7 LU zu laut).
+- **Nachtkrapp (Vollvideo)** `music: 2.4, sfx: 0.8, vox: 0.8`: Stems (je einzeln gemischt) Effekte −21,1, Musik −18,1, Stimme −14,7 LUFS, gesamt −13,7 vor der Lautheitsanpassung.
+- **Chupacabra** `music: 2.0, sfx: 0.95, vox: 0.8`: gleiche Verhältnisse (Effekte −21,2, Musik −18,1, Stimme −14,6). Erste Fassung mit `music: 2.4, sfx: 0.8` hatte die Musik 1,5 dB zu laut und die Effekte 1,5 dB zu leise.
+- **Stems messen:** `MIX_JSON='{"music":0,"voice":0}'` (nur Effekte), `'{"sfx":0,"vox":0,"voice":0}'` (nur Musik), `'{"sfx":0,"vox":0,"music":0}'` (nur Stimme), jeweils mit `--wav-only`; Abschnittspegel per Python (`wave`, Effektive Leistung je Fenster). Stille-Fenster (`cfg.mute`) muss −120 dBFS zeigen.
 - Wolf: `music: 2.2, duckMusic: 0.4, narrReverb: 0.45` (Musik 8 LU unter der Stimme).
 
 ## Lautheit

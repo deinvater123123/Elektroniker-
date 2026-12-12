@@ -29,5 +29,18 @@ Alles liefert **SVG-Text** zurück und wird in `shots[].svg` oder `front`/`behin
 - Figuren in `front` (volle Spannweite sichtbar), Zeichenfläche über den Rand, Namen mit `TOON` beginnen, IDs eindeutig.
 - Frisur nach der Stirn zeichnen, Brauen nach den Haaren, Hoodie nach Tasche und Händen, damit nichts verdeckt wird. Tasche und Handschuhe werden **nach** dem Hoodie gezeichnet.
 
-## Neu für die Serie (siehe Videodateien)
-Hecke mit Augenpaaren, Gasse, Sackgasse, Augen-Nahaufnahme, heller Boxring, Ego-Handschuhe, alberner Nachtkrapp, Haustür; für Mexiko Lehmhaus-Dorf, Kakteen, Chupacabra, Piñata ([[Yusuf und der Chupacabra]]).
+## Weitere Dateien der Reihe (alle erweitern `TOON.nk`, Ladereihenfolge ist alphabetisch)
+`render.js` lädt `lib.js`, dann **alle** `styles/*.js` in alphabetischer Reihenfolge, dann `videos/<name>.js`. Style-Dateien stehen in `(() => { … })();`; neue Dateien, die `TOON.nk` erweitern, müssen **nach** `toon_nk.js` einsortiert werden (`toon_nk2.js` … `toon_nk5.js`). Verlauf-IDs eindeutig halten (Präfix `nk`, `mx`).
+
+| Datei | Inhalt |
+|---|---|
+| `toon_nk2.js` | `NK.bump(q, auf, ab)` (Impulskurve), `feathers`, `hedge` (Hecke mit Augenpaaren), `glint(x, y, r, q)` (Blitzstern), `glove`, `bag(lt, t, {x, y, k, fall, ground})` (Tasche mit Handschuhen, fällt und springt), `deadend` (Sackgasse), `wingShadow`, `eyeClose(lt, t, {shut, red})` (Yusufs Augen in Nahaufnahme, Lider schließen sich), `giantEyes` (Re-Hook über dem Dach) |
+| `toon_nk3.js` | **helle Welt** (`NK.B`-Palette): `bdefs`, `burst` (Sonnenstrahlen), `star`, `rays`, `pow(lt, t0, 'PAFF!', x, y, {…})` (Zackenstern mit Lautmalerei), `ring` (Boxring mit Publikum), `gloves(lt, t, {L, R, bump, guard})` (Ego-Handschuhe), `sillyRaven` (alberner Nachtkrapp), `sackHang`, `doorScene` (Haustür mit Schlüssel) |
+| `toon_nk4.js` | **Mexiko dunkel** (`TOON.nk.mx`): `street` (Lehmhäuser, Papel picado, Lichterketten, Kirche, Abuelas türkises Haus am Ende), `chupaFront`, `chupaSide(p 0 Lauern … 1 Sprung)`, `goats` (stehende Ziegen mit Glocken, `gdy` verschiebt nur die Tiere, `empty` zeigt den leeren Pferch mit Glocke und Strick), `cactusField` (rote Augen, Stachelsalve: `needles` = Zeit seit der Salve), `cactus` |
+| `toon_nk5.js` | Mexiko dunkel: `plaza` (Dorfplatz mit riesiger Piñata), `pinata`, `roofPeek` (Chupacabra über der Dachkante), `wall` (Sackgasse, Tor, wachsender Schatten), `river` (La Llorona am Ufer, `raise` hebt den Kopf, kalte Augen), `eyesCold`. **Mexiko hell** (`TOON.nk.mxb`): `fiesta` (Sonne, Papel picado, Sombrero-Publikum, Terrakotta-Boden), `hang` + `sillyChupa` (Piñata-Chupacabra an der Schnur; Gesichter `cocky`, `confused`, `scared`, `dizzy`, `ko`, `mange`; `fringe` = Papierfransen, `bald` = Kostüm fällt ab, dünner Kojote mit Räude), `candy` (Bonbons bei Schlägen), `candyRain`, `abuela` (Tür geht auf, Abuela mit Kochlöffel) |
+
+## Zeichenregeln, die sich bewährt haben
+- Wirkung der Figur in der **Untertitelzone** (bei 70 % der Höhe, y ≈ 1290 bis 1430) nicht verstecken: Ziegen und Gesichter oberhalb halten.
+- Große, einfache Formen und dicke Kontur: dünne Details (Stacheln, Konturen) sehen im Daumenbild wie Kratzer aus. Effekte wie die Stachelsalve brauchen Länge 700+ px und Breite 40+ px.
+- Gesichter: Brauen hoch und schief, riesige Augen mit kleinen wandernden Pupillen, schmales „Oh“ als Mund (ein breiter offener Mund wirkt wie Lachen).
+- Nach jedem Umbau Probebilder ziehen (`--frames`) und ein Übersichtsblatt bauen, bevor das Video gerendert wird.

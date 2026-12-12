@@ -26,9 +26,16 @@ Dies ist der Obsidian-Vault des TikTok-Projekts (Kanal „Explanation by me“, 
 
 ## Aktueller Stand (2026-12-12)
 - Neue Richtung: **Monster-Comedy-Serie mit Yusuf** (Referenz ungefähr nachbauen, nie 1:1), komplett Deutsch zuerst, Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai.
-- Video 1 **Yusuf und der Nachtkrapp**: 10-s-Preview vom Nutzer freigegeben („gefällt mir super“), Vollbau (60 s, zwei ElevenLabs-Stimmen) in Arbeit.
-- Video 2 **Yusuf in Mexiko gegen den Chupacabra**: auf Wunsch des Nutzers direkt als Vollvideo mit ElevenLabs, nach Video 1.
+- Video 1 **Yusuf und der Nachtkrapp**: **fertig** (64,2 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s). Nicht gepostet.
+- Video 2 **Yusuf in Mexiko gegen den Chupacabra**: **fertig** (64,1 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s, am Ende der Teaser auf Folge 3 mit La Llorona). Nicht gepostet.
+- Offen: Kanal für die Yusuf-Videos, Kanalname im Abspann, „POV“ in der Beschreibung, was mit „Anch“ und „Gundi“ gemeint war ([[Offene Fragen]]).
 - Tiervideos sind abgeschlossen (Wolf EN gepostet, Katze EN geplant), der Nutzer will keine weiteren.
+
+## Vault in Obsidian öffnen (für den Nutzer)
+1. Die ZIP-Datei `Videoprojekt-Vault.zip` entpacken (am Computer Rechtsklick und „Alle extrahieren“, am Handy in der Dateien-App antippen).
+2. Obsidian starten, **„Ordner als Vault öffnen“** (englisch „Open folder as vault“) wählen und den entpackten Ordner `Videoprojekt-Vault` auswählen.
+3. Diese Seite ist die Startseite. Nach neuen Absprachen schickt Claude eine neue ZIP-Datei, die alte entpackte Fassung einfach ersetzen.
+Claude kann Obsidian nicht selbst auf dem Computer des Nutzers starten (keine Verbindung zu seinem Computer in der Sitzung).
 
 > [!warning] Öffentliches Repository
 > Das Repository ist öffentlich. In den Vault gehören keine Schlüssel, keine E-Mail-Adressen, keine fremden Videos oder Bilder. Siehe [[Zugänge und Schlüssel]].

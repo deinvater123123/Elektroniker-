@@ -15,7 +15,8 @@ Der **ElevenLabs-Connector** funktioniert ohne API-Schlüssel (der Nutzer hat ke
 
 ## Stimmen
 - **Erzähler:** Voice-ID `zfc8CJQpe8Kqyl0vvCzo` (die Stimme des Nutzers), Modell `eleven_v4`.
-- **Yusuf:** zweite, junge, lockere deutsche Männerstimme aus `creative_list_voices` (Auswahl und Name stehen in [[Yusuf und der Nachtkrapp]], sobald gewählt).
+- **Yusuf:** „Timon - Energetic & Clear“, Voice-ID `0i5UT3fATBWphA0jBZug` (junge, energische deutsche Männerstimme aus `creative_list_voices`), Modell `eleven_v4`.
+- **Kosten:** Nachtkrapp 439 Credits (≈ 8,8 ¢), Chupacabra 467 Credits (≈ 9,3 ¢, Flow `QgrRlaGk8iuU1DIGLqyF`), jeweils einmal erzeugt, nichts wiederholt.
 
 ## Gefühl über Tags
 `[mysteriously] [softly] [sad] [nervous] [breathless] [trembling voice] [cautiously] [dramatically] [warmly] [exhales]`, „…“ für Pausen. Die Tags werden nicht gesprochen (≈ 0,05 bis 0,1 s pro Tag in den Wortzeiten), `[exhales]` wird als Atemgeräusch gespielt. Vor dem Ausrichten Tags aus den Wortzeiten entfernen. Zahlen im Sprechtext **ausschreiben** („zweihundert“, „zwei Jahre“), damit Wortzahl und Untertitel zusammenpassen.
@@ -28,6 +29,13 @@ Tempo ≈ 2,6 Wörter pro Sekunde (≈ 155 Wörter pro Minute); ist der Text zu 
 4. Rendern: `node tiktok/studio/render.js <video> --lang de` (liest die JSON automatisch). Pausen steuert `voice.pause` (Gewichte pro Szene), Abstand Szenenstart → erstes Wort `voice.firstWord`.
 
 ## Zwei Stimmen in einem Video (Nachtkrapp, Chupacabra)
+**Ablauf, der für beide Videos funktioniert hat (Befehle):**
+1. Clips erzeugen (`creative_generate_speech`, je ein Aufruf pro Clip, vorher `estimate_only`), die Wortzeiten kommen aus `creative_get_flow_run_status` (Feld mit Wörtern und Zeiten) in `tiktok/voice/<video>_de_clips.json`, die MP3s heißen `<video>_de_<clip>.mp3`.
+2. `python3 -I tiktok/studio/voice_clips.py <clips.json> <out.mp3> <words.json> <out.raw16>` fügt die Clips zur Quelldatei `tiktok/voice/<video>_de.mp3` zusammen, schreibt die Wortzeiten (`[text, start, end]`, Tags entfernt) und eine 16-kHz-Rohdatei für den Aligner.
+3. `node tiktok/studio/dump_captions.js <video> de <caps.json>` (Trockenlauf ohne Stimme: Szenenlängen und Satzstücke).
+4. Aus `tiktok/voice/`: `WORDS_JSON=<words.json> WORDS_STRICT=1 python3 -I ../studio/align_voice.py <voice.raw16> <caps.json> <video>_de.json <video>_de.mp3 [gesamt]`. Das letzte Argument ist nur der Name der Quelldatei in der JSON; die Quelle wird dabei **nicht überschrieben**. Ausgabe: Szenenlängen, Segmente, Untertitel mit Wortzeiten.
+5. In die Video-Datei die ausgerichteten Werte als Tabellen einsetzen (`D` = Szenenlängen, `C` = Satzanfänge je Szene, `T` = Schlüsselwörter, Szenenzeit = Wortzeit − Szenenstart), danach Probebilder, `--wav-only`, Vollrender.
+Der **gesprochene Text** nutzt Aussprache-Schreibweisen (Tschupakabra, Abwela, Pinjata), damit die deutsche Stimme es richtig sagt. In der `<video>_de_clips.json` stehen die Wörter dagegen in der **Untertitel-Schreibweise** (Chupacabra, Abuela, Piñata) mit den Zeiten aus ElevenLabs, so passt die Wortzahl für `WORDS_STRICT=1`.
 - Erzähler und Yusuf werden als **getrennte Clips** erzeugt (Yusufs Zeilen je Szene einzeln, damit nur ein Clip neu entsteht, falls ein Wort ausgetauscht wird, z. B. „Anch“/„Gundi“).
 - Die Clips werden mit kurzer Stille zu **einer Quelldatei** `tiktok/voice/<video>_de.mp3` zusammengefügt, die Wortzeiten bekommen den jeweiligen Versatz. So bleibt die Pipeline (`narrationTrack`, `align_voice.py`) unverändert.
 - **Szenen ohne Sprechtext** (Schwarz bei 39,4 s) behalten ihre feste Länge, **Anker** (`voice.anchors`) legen Szenenstarts auf feste Zeiten (Bruch genau bei 40,0 s). Die Pausen davor und danach werden getrennt aufgefüllt, die Gesamtlänge bleibt.
