@@ -4,6 +4,7 @@
 //  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), rain? (Regen), grade? (Stärke des dunklen Verlaufs, Standard 0.78), noPill? (kein Label oben), captionStyle? ('serif' = Stil der Referenz), scenes: [scene] }
 //  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?, hud?: { bpm:[von,bis], label },
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
+//  shot.over?(lokaleZeit, t) => SVG-Text, wird in Bildkoordinaten über das Standbild gelegt (z. B. blinkende Augen), bewegt sich mit der Kamera
 //  tri = drei Streifen nebeneinander (cx = Mitte der Hauptfigur im Bild, 0..1080), label: [3 Texte]
 // =====================================================================
 PILLARS.hist = { label: 'MEN OF HISTORY', de: 'MÄNNER DER GESCHICHTE', color: '#B8742A', icon: 'shield' };
@@ -67,7 +68,7 @@ function histVideo(cfg) {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
     return {
       dur: s.dur, cap: s.cap, capT: s.capT, sfx: s.sfx, shake: s.shake, trans: s.trans || 'flash', transColor: '#000', zoom: 0,
-      draw(lt) { return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(s.shots[shotAt(s, lt)]); },
+      draw(lt, t) { const sh = s.shots[shotAt(s, lt)]; return `<rect width="1080" height="1920" fill="#000"/>` + drawShot(sh) + (sh.over ? sh.over(lt - sh.at, t) : ''); },   // over: Zeichnung in Bildkoordinaten über dem Standbild (bewegt sich mit der Kamera)
       camera(lt, t) {
         const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t), v = vib(t);
         return { x: 540 + lerp(pan[0], pan[2], p) + j.x + v.x, y: 960 + lerp(pan[1], pan[3], p) + j.y + v.y, z: lerp(z[0], z[1], p) * (1 + 0.02 * Math.min(vb, 1.5)), r: j.r + v.r };
