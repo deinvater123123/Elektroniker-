@@ -563,6 +563,14 @@ function reverb(inp, wet = 0.2) {
 const MIX_DEFAULT = { sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice: 1, narrReverb: 0 };
 
 function renderAudio(events, total, mixOpt = null, narr = null) {
+  const out = renderAudioInner(events, total, mixOpt, narr), MU = (mixOpt && mixOpt.mute) || [], fd = Math.round(0.004 * SR);
+  for (const [a, b] of MU) {   // harte Stille im Fenster [a, b] Sekunden, 4-ms-Rampen innen
+    const i0 = Math.max(0, Math.floor(a * SR)), i1 = Math.min(out.length, Math.ceil(b * SR));
+    for (let i = i0; i < i1; i++) out[i] *= 1 - Math.min(1, (i - i0) / fd, (i1 - 1 - i) / fd);
+  }
+  return out;
+}
+function renderAudioInner(events, total, mixOpt = null, narr = null) {
   const MX = { ...MIX_DEFAULT, ...(mixOpt || {}) };
   const N = Math.ceil(total * SR), sfx = new Float32Array(N), vox = new Float32Array(N), mus = new Float32Array(N);
   for (const ev of events) {

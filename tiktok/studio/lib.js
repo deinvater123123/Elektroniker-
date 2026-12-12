@@ -609,6 +609,7 @@ function VIDEO(spec) {
   // Musik nach den fertigen Szenengrenzen: spec.music(sceneAt), sceneAt(szene, sekunde) = Zeitpunkt im Video (Tempo bleibt gleich)
   const sceneAt = (i, lt = 0) => i >= spec.scenes.length ? acc : spec.scenes[i].start + (spec.scenes[i].fwd ? spec.scenes[i].fwd(lt) : lt);
   for (const [type, t0, ...args] of (spec.music ? spec.music(sceneAt) : [])) spec.sfxEvents.push({ type, t: t0, args });
+  if (spec.mute) spec.mix = Object.assign({}, spec.mix || {}, { mute: spec.mute(sceneAt) });   // harte Stille (Sekundenfenster), z. B. der Bruch bei 40 s
   spec.total = Math.round(acc * 1000) / 1000;
 }
 

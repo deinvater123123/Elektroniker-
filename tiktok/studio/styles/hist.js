@@ -1,7 +1,7 @@
 // =====================================================================
 //  Geschichts-Kanal: KI-Standbilder mit Kamerafahrt, Untertitel, Musik – histVideo(cfg)
 //  Bilder: tiktok/studio/assets/<ordner>/, erzeugt mit tiktok/studio/fal_gen.sh (Bild 9:16, 720x1280)
-//  cfg: { pillar?, handle?, mix?, music(at)?, voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), rain? (Regen), grade? (Stärke des dunklen Verlaufs, Standard 0.78), noPill? (kein Label oben), captionStyle? ('serif' = Stil der Referenz), scenes: [scene] }
+//  cfg: { pillar?, handle?, mix?, music(at)?, mute(at)? (Liste [[von, bis], …] in Videosekunden, dort harte Stille mit 4-ms-Rampen), voice?, embers? (schwebende Glut), handheld? (Wackeln, Standard 1), rain? (Regen), grade? (Stärke des dunklen Verlaufs, Standard 0.78), noPill? (kein Label oben), captionStyle? ('serif' = Stil der Referenz), scenes: [scene] }
 //  scene: { dur, cap[], capT[], sfx[], shake[], trans?, fx(lt)?, hud?: { bpm:[von,bis], label },
 //           shots: [{ at, img | tri:[{img, cx} x3], z:[von,bis], pan:[dx0,dy0,dx1,dy1] }] }
 //  shot.over?(lokaleZeit, t) => SVG-Text, wird in Bildkoordinaten über das Standbild gelegt (z. B. blinkende Augen), bewegt sich mit der Kamera
@@ -91,6 +91,7 @@ function histVideo(cfg) {
     handle: cfg.handle || tr('Eye of the Animal', 'Auge des Tieres'),
     mix: cfg.mix || { sfx: 0.8, vox: 0.75, music: 1.3, master: 0.95 },
     music: cfg.music || (() => []),
+    mute: cfg.mute,
     voice: cfg.voice || { pause: [0.5], firstWord: { 0: 0.2 } },
     scenes,
   });

@@ -1,0 +1,421 @@
+{
+ "source": "yusuf_nachtkrapp_de.mp3",
+ "total": 64.2,
+ "sceneDur": [
+  5.034,
+  4.629,
+  6.76,
+  5.343,
+  7.148,
+  5.691,
+  4.795,
+  0.6,
+  3.77,
+  3.3,
+  7.224,
+  3.25,
+  2.78,
+  3.876
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.079,
+   "end": 4.27,
+   "dst": 0.185
+  },
+  {
+   "scene": 1,
+   "src": 4.268,
+   "end": 7.47,
+   "dst": 5.213
+  },
+  {
+   "scene": 2,
+   "src": 7.503,
+   "end": 12.11,
+   "dst": 9.914
+  },
+  {
+   "scene": 3,
+   "src": 12.114,
+   "end": 15.23,
+   "dst": 16.747
+  },
+  {
+   "scene": 4,
+   "src": 15.265,
+   "end": 19.95,
+   "dst": 22.065
+  },
+  {
+   "scene": 5,
+   "src": 19.992,
+   "end": 23.767,
+   "dst": 29.257
+  },
+  {
+   "scene": 6,
+   "src": 23.755,
+   "end": 27.75,
+   "dst": 34.943
+  },
+  {
+   "scene": 8,
+   "src": 28.8,
+   "end": 31.87,
+   "dst": 40.25
+  },
+  {
+   "scene": 9,
+   "src": 32.6,
+   "end": 35.75,
+   "dst": 43.72
+  },
+  {
+   "scene": 10,
+   "src": 36.606,
+   "end": 42.43,
+   "dst": 47.02
+  },
+  {
+   "scene": 11,
+   "src": 43.24,
+   "end": 45.99,
+   "dst": 54.444
+  },
+  {
+   "scene": 12,
+   "src": 46.64,
+   "end": 49.27,
+   "dst": 57.544
+  },
+  {
+   "scene": 13,
+   "src": 49.362,
+   "end": 52.11,
+   "dst": 60.526
+  }
+ ],
+ "captions": [
+  {
+   "text": "Yusuf rannte um sein *Leben.*",
+   "start": 0.25,
+   "words": [
+    0.25,
+    0.746,
+    1.226,
+    1.426,
+    1.626
+   ],
+   "end": 2.406
+  },
+  {
+   "text": "Hinter ihm: der *Nachtkrapp.*",
+   "start": 2.426,
+   "words": [
+    2.426,
+    2.746,
+    3.346,
+    3.466
+   ],
+   "end": 4.926
+  },
+  {
+   "text": "Noch *zweihundert* Meter bis zur Haustür.",
+   "start": 5.334,
+   "words": [
+    5.334,
+    5.505,
+    5.985,
+    6.305,
+    6.425,
+    6.545
+   ],
+   "end": 7.405
+  },
+  {
+   "text": "Schafft er *es?*",
+   "start": 7.425,
+   "words": [
+    7.425,
+    7.745,
+    7.945
+   ],
+   "end": 8.965
+  },
+  {
+   "text": "Oma sagte *immer:*",
+   "start": 10.063,
+   "words": [
+    10.063,
+    10.33,
+    10.81
+   ],
+   "end": 11.35
+  },
+  {
+   "text": "Wer nachts noch draußen ist,",
+   "start": 11.37,
+   "words": [
+    11.37,
+    11.57,
+    11.93,
+    12.17,
+    12.57
+   ],
+   "end": 13.03
+  },
+  {
+   "text": "den holt der *Nachtkrapp.*",
+   "start": 13.05,
+   "words": [
+    13.05,
+    13.21,
+    13.45,
+    13.65
+   ],
+   "end": 15.07
+  },
+  {
+   "text": "Etwas raschelte in der Hecke.",
+   "start": 16.873,
+   "words": [
+    16.873,
+    17.273,
+    17.673,
+    17.793,
+    17.913
+   ],
+   "end": 18.533
+  },
+  {
+   "text": "Dann fielen *Federn.*",
+   "start": 18.553,
+   "words": [
+    18.553,
+    18.793,
+    19.113
+   ],
+   "end": 20.413
+  },
+  {
+   "text": "Er bog in eine Gasse ab.",
+   "start": 22.216,
+   "words": [
+    22.216,
+    22.292,
+    22.479,
+    22.612,
+    22.799,
+    23.119
+   ],
+   "end": 23.659
+  },
+  {
+   "text": "Eine Abkürzung.",
+   "start": 23.679,
+   "words": [
+    23.679,
+    23.839
+   ],
+   "end": 24.832
+  },
+  {
+   "text": "Doch der Nachtkrapp *wartete* schon.",
+   "start": 24.852,
+   "words": [
+    24.852,
+    25.039,
+    25.199,
+    25.799,
+    26.159
+   ],
+   "end": 27.299
+  },
+  {
+   "text": "Sackgasse.",
+   "start": 29.414,
+   "words": [
+    29.414
+   ],
+   "end": 30.365
+  },
+  {
+   "text": "Kein *Ausweg.*",
+   "start": 30.385,
+   "words": [
+    30.385,
+    30.705
+   ],
+   "end": 31.525
+  },
+  {
+   "text": "Sein Atem im Nacken.",
+   "start": 31.545,
+   "words": [
+    31.545,
+    31.825,
+    32.145,
+    32.278
+   ],
+   "end": 33.645
+  },
+  {
+   "text": "Der Schnabel öffnete sich.",
+   "start": 35.005,
+   "words": [
+    35.005,
+    35.108,
+    35.668,
+    36.148
+   ],
+   "end": 36.768
+  },
+  {
+   "text": "Yusuf schloss die Augen.",
+   "start": 36.788,
+   "words": [
+    36.788,
+    37.228,
+    37.588,
+    37.748
+   ],
+   "end": 38.368
+  },
+  {
+   "text": "Und *dann…*",
+   "start": 38.388,
+   "words": [
+    38.388,
+    38.628
+   ],
+   "end": 39.488
+  },
+  {
+   "text": "Ey… ich mach seit",
+   "start": 40.45,
+   "words": [
+    40.45,
+    41.197,
+    41.33,
+    41.49
+   ],
+   "end": 41.75
+  },
+  {
+   "text": "*zwei Jahren* Boxen.",
+   "start": 41.77,
+   "words": [
+    41.77,
+    42.05,
+    42.45
+   ],
+   "end": 43.87
+  },
+  {
+   "text": "Ich hau den *fertig!*",
+   "start": 43.92,
+   "words": [
+    43.92,
+    44.04,
+    44.24,
+    44.48
+   ],
+   "end": 45.26
+  },
+  {
+   "text": "Ich hau den *kaputt!*",
+   "start": 45.28,
+   "words": [
+    45.28,
+    45.48,
+    45.68,
+    45.96
+   ],
+   "end": 47.2
+  },
+  {
+   "text": "Ich bin doch ein *Anch!*",
+   "start": 47.22,
+   "words": [
+    47.22,
+    47.334,
+    47.494,
+    47.654,
+    47.894
+   ],
+   "end": 48.594
+  },
+  {
+   "text": "Ich hau diesen *Gundi* fertig!",
+   "start": 48.614,
+   "words": [
+    48.614,
+    48.827,
+    49.014,
+    49.361,
+    49.654
+   ],
+   "end": 50.644
+  },
+  {
+   "text": "Und ich mach seit zwei Jahren *Boxen!*",
+   "start": 50.664,
+   "words": [
+    50.664,
+    50.774,
+    50.934,
+    51.054,
+    51.334,
+    51.654,
+    51.894
+   ],
+   "end": 53.394
+  },
+  {
+   "text": "Zweihundert Meter.",
+   "start": 54.644,
+   "words": [
+    54.644,
+    55.284
+   ],
+   "end": 56.224
+  },
+  {
+   "text": "*Geschafft.*",
+   "start": 56.244,
+   "words": [
+    56.244
+   ],
+   "end": 57.724
+  },
+  {
+   "text": "Doch auf dem Dach saß schon der *Nächste.*",
+   "start": 57.744,
+   "words": [
+    57.744,
+    57.984,
+    58.184,
+    58.344,
+    58.624,
+    58.904,
+    59.104,
+    59.264
+   ],
+   "end": 60.704
+  },
+  {
+   "text": "Folge mir für Folge *zwei.*",
+   "start": 60.724,
+   "words": [
+    60.724,
+    61.124,
+    61.684,
+    61.924,
+    62.324
+   ],
+   "end": 64.18
+  }
+ ]
+}
