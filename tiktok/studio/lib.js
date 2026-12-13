@@ -485,7 +485,40 @@ function captionToonSVG(str, k) {
   const sc = 0.82 + 0.18 * ease.back(k);
   return `<g opacity="${clamp(k * 4)}" transform="translate(540 ${CY}) scale(${sc}) translate(-540 ${-CY})">${s}</g>`;
 }
+// Kasten-Untertitel für die Schach-Erklärvideos (Wunsch des Nutzers 2026-12-13, SPEC.captionStyle === 'box'): jedes Wort in einem eigenen schwarzen Kasten,
+// weiße fette Schrift, oben im Bild. Schlüsselwörter farbig: *wort* gold (auch über mehrere Wörter bis zum nächsten *), #wort orange, +wort grün.
+function captionBoxSVG(str, k) {
+  const size = 78, boxH = 112, gap = 12, padX = 20, maxW = 980, CY = 330;
+  MC.font = `800 ${size}px Montserrat`;
+  let emph = false; const words = [];
+  for (let w of str.split(/\s+/).filter(Boolean)) {
+    let tone = emph ? 'gold' : '';
+    if (w.startsWith('*')) { tone = 'gold'; emph = true; w = w.slice(1); }
+    if (w.includes('*')) { w = w.replace(/\*/g, ''); emph = false; }
+    if (w.startsWith('#')) { tone = 'orange'; w = w.slice(1); } else if (w.startsWith('+')) { tone = 'green'; w = w.slice(1); }
+    words.push({ w, tone, width: MC.measureText(w).width + padX * 2 });
+  }
+  const lines = [[]]; let lw = 0;
+  for (const wd of words) {
+    const cur = lines[lines.length - 1], add = (cur.length ? gap : 0) + wd.width;
+    if (lw + add > maxW && cur.length) { lines.push([wd]); lw = wd.width; } else { cur.push(wd); lw += add; }
+  }
+  const lh = boxH + 14, cy0 = CY - (lines.length - 1) * lh / 2, FILL = { '': '#0b0b0d', gold: '#D8A32E', orange: '#C8613A', green: '#8E9F72' };
+  let s = '';
+  lines.forEach((ln, li) => {
+    const total = ln.reduce((a, w) => a + w.width, 0) + gap * (ln.length - 1);
+    let x = 540 - total / 2; const y = cy0 + li * lh;
+    for (const wd of ln) {
+      s += `<rect x="${x.toFixed(1)}" y="${(y - boxH / 2).toFixed(1)}" width="${wd.width.toFixed(1)}" height="${boxH}" rx="9" fill="${FILL[wd.tone]}"/>`;
+      s += txt(x + wd.width / 2, y + 4, wd.w, { size, family: 'Montserrat', weight: 800, fill: wd.tone ? '#0b0b0d' : '#fff', sw: 0 });
+      x += wd.width + gap;
+    }
+  });
+  const sc = 0.9 + 0.1 * ease.back(k);
+  return `<g opacity="${clamp(k * 5)}" transform="translate(540 ${CY}) scale(${sc}) translate(-540 ${-CY})">${s}</g>`;
+}
 function captionSVG(str, k, active, P) {
+  if (SPEC.captionStyle === 'box') return captionBoxSVG(str, k);
   if (SPEC.captionStyle === 'serif') return captionSerifSVG(str, k);
   if (SPEC.captionStyle === 'toon') return captionToonSVG(str, k);
   const size = 74, lh = 94, maxW = 920, CY = 1390;

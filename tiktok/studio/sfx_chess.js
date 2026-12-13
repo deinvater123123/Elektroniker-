@@ -2,6 +2,7 @@
 // Wird von sfx.js geladen: require('./sfx_chess')(SFX, MUSIC, { SR, TAU, noiseGen, add }).
 //   SFX: woodslide (t, dauer, vol)   Figur gleitet über das Holzbrett (Schleifen, tiefes Reiben, leises Klopfen am Ende)
 //        woodtap   (t, vol, pitch)   Figur wird abgesetzt: Holz-Klack mit dumpfem Körper (pitch > 1 = heller und kleiner)
+//        chessmove (t, vol, pitch) / chesscapture (t, vol) / chesscheck (t, vol) / chessend (t, vol)   Zugsounds wie bei Online-Schach (Zug, Schlagen, Schach, Matt)
 module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
   Object.assign(SFX, {
     woodslide(buf, t, dur = 0.8, vol = 0.35) {
@@ -30,6 +31,41 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
         lp += (nz() - lp) * 0.5;
         add(buf, s0, i, vol * (0.75 * x + 0.5 * (nz() - lp) * Math.exp(-tt / 0.0022) + 0.35 * lp * Math.exp(-tt / 0.006)));   // Klack aus hellem Rauschen
       }
+    },
+    // --- Zugsounds im Stil der Online-Schachbretter (Wunsch des Nutzers 2026-12-13): bei jedem Zug ein kleiner Klack ---
+    // chessmove: trockenes, helles Holz-Klopfen (Figur wird abgesetzt); pitch verschiebt die Tonhöhe leicht, damit sich Züge nicht wie Maschinengewehr anhören
+    chessmove(buf, t, vol = 0.5, pitch = 1) {
+      const s0 = Math.round(t * SR), len = Math.round(0.16 * SR), nz = noiseGen(Math.round(t * 811) + 29);
+      let lp = 0;
+      for (let i = 0; i < len; i++) {
+        const tt = i / SR;
+        const body = Math.exp(-tt / 0.022) * Math.sin(TAU * 430 * pitch * tt + 0.4) + 0.55 * Math.exp(-tt / 0.012) * Math.sin(TAU * 1180 * pitch * tt) + 0.25 * Math.exp(-tt / 0.008) * Math.sin(TAU * 2300 * pitch * tt);
+        lp += (nz() - lp) * 0.6;
+        add(buf, s0, i, vol * (0.7 * body + 0.5 * (nz() - lp) * Math.exp(-tt / 0.0016)));
+      }
+    },
+    // chesscapture: Schlagen = lauterer, tieferer Doppelklack (die Figur trifft, die geschlagene wird weggenommen)
+    chesscapture(buf, t, vol = 0.65) {
+      SFX.chessmove(buf, t, vol, 0.85);
+      SFX.chessmove(buf, t + 0.052, vol * 0.8, 1.15);
+      const s0 = Math.round(t * SR), len = Math.round(0.2 * SR);
+      for (let i = 0; i < len; i++) { const tt = i / SR; add(buf, s0, i, vol * 0.45 * Math.exp(-tt / 0.05) * Math.sin(TAU * 150 * tt) * Math.min(1, i / 40)); }   // kurzer dumpfer Körper darunter
+    },
+    // chesscheck: Zug mit hellem Metall-Ping obendrauf (Schach)
+    chesscheck(buf, t, vol = 0.65) {
+      SFX.chessmove(buf, t, vol, 1.05);
+      const s0 = Math.round((t + 0.02) * SR), len = Math.round(0.45 * SR);
+      for (let i = 0; i < len; i++) { const tt = i / SR; add(buf, s0, i, vol * 0.32 * Math.exp(-tt / 0.14) * (Math.sin(TAU * 1568 * tt) + 0.4 * Math.sin(TAU * 2349 * tt)) * Math.min(1, i / 30)); }
+    },
+    // chessend: Partie zu Ende (Matt): Schlagen, tiefer Schlag und weiches Glockenspiel mit drei Tönen
+    chessend(buf, t, vol = 0.7) {
+      SFX.chesscapture(buf, t, vol);
+      const s0 = Math.round(t * SR), len = Math.round(0.5 * SR);
+      for (let i = 0; i < len; i++) { const tt = i / SR; add(buf, s0, i, vol * 0.7 * Math.exp(-tt / 0.16) * Math.sin(TAU * 62 * tt) * Math.min(1, i / 60)); }
+      [[0.12, 659], [0.3, 784], [0.48, 1047]].forEach(([d, f]) => {
+        const b0 = Math.round((t + d) * SR), bl = Math.round(0.9 * SR);
+        for (let i = 0; i < bl; i++) { const tt = i / SR; add(buf, b0, i, vol * 0.3 * Math.exp(-tt / 0.28) * (Math.sin(TAU * f * tt) + 0.3 * Math.sin(TAU * f * 2.01 * tt)) * Math.min(1, i / 60)); }
+      });
     },
   });
 };
