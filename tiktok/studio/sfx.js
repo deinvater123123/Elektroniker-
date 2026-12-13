@@ -587,6 +587,8 @@ function renderAudioInner(events, total, mixOpt = null, narr = null) {
   smp.sort((a, b) => a - b);
   const p997 = smp[Math.floor(smp.length * 0.997)] || peak;
   const g = Math.min(0.8 / Math.max(p997, 1e-6), 3 / Math.max(peak, 1e-6)), sc = Math.tanh(1.2);
+  // mix.raw: keine Lautheitsnormierung (für sehr dünne Spuren wie die Zug-Klacks der Schach-Videos, sonst würden sie auf das 99,7-%-Perzentil hochgezogen und übersteuern)
+  if (MX.raw) { for (let i = 0; i < N; i++) mix[i] = Math.tanh((sfx[i] * MX.sfx + v[i] * MX.vox + m[i] * MX.music) * MX.master); return mix; }
   // Referenzpegel aus der ungewichteten Mischung, dann Busse einzeln absenken
   if (!narr) {
     for (let i = 0; i < N; i++) mix[i] = 0.95 * Math.tanh(1.2 * (sfx[i] * MX.sfx + v[i] * MX.vox + m[i] * MX.music) * g * MX.master) / sc;

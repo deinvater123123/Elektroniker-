@@ -139,6 +139,6 @@ const SCENES = [
 
 histVideo({
   rain: false, embers: false, noPill: true, captionStyle: 'box', grade: 0, handheld: 0, vibrate: 0,
-  mix: { sfx: 1.0, vox: 0, music: 0, master: 0.9, duckMusic: 0 },
+  mix: { raw: true, sfx: 1.0, vox: 0, music: 0, master: 0.58, duckMusic: 0 },
   scenes: SCENES,
 });
