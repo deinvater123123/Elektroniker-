@@ -16,12 +16,12 @@ const FG = 'rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R';         // na
 const FH = 'rn1q1bnr/ppp1kB1p/3p2p1/3NN3/4P3/8/PPPP1PPP/R1BbK2R';          // nach 7. Sd5#
 const GOLD = '#f2b633', RED = '#d2452e', BLUE = '#8ea4cf';
 // Kameras: Überblick (Brett füllt die Mitte, oben und unten bleibt Platz für die Szene) und Zwischenstufen
-const O = { pos: [0, 16.6, 20.8], look: [0, 0, -0.9], fov: 40 };
-const O2 = { pos: [1.2, 14.8, 18.4], look: [0.3, 0, -0.7], fov: 40 };
-const OL = { pos: [-5.8, 14.2, 18.2], look: [0, 0, -0.7], fov: 40 };
-const OR = { pos: [5.8, 14.2, 18.2], look: [0, 0, -0.7], fov: 40 };
-const Z1 = { pos: [-2.4, 10.2, 13.2], look: [-0.6, 0, 0.6], fov: 40 };      // Dame d1 und Läufer g4 näher
-const Z2 = { pos: [0.8, 11.0, 13.0], look: [0.4, 0, -0.3], fov: 40 };       // Mitte, e5 und f7
+const O = { pos: [0, 14.2, 17.7], look: [0, 0, -0.9], fov: 40 };            // Überblick: Brett füllt fast die ganze Breite (Wunsch des Nutzers: Brett größer)
+const O2 = { pos: [1.0, 12.6, 15.7], look: [0.3, 0, -0.7], fov: 40 };
+const OL = { pos: [-5.0, 12.2, 15.6], look: [0, 0, -0.7], fov: 40 };
+const OR = { pos: [5.0, 12.2, 15.6], look: [0, 0, -0.7], fov: 40 };
+const Z1 = { pos: [-2.2, 8.9, 11.4], look: [-0.6, 0, 0.6], fov: 40 };      // Dame d1 und Läufer g4 näher
+const Z2 = { pos: [0.7, 9.6, 11.2], look: [0.4, 0, -0.3], fov: 40 };       // Mitte, e5 und f7
 
 // Stempel „MISTAKE“ (orange, schräg) und Quiz-Leiste „THE ▢▢▢▢▢ TRAP?“
 const stamp = k => k <= 0 ? '' : `<g transform="translate(540 760) rotate(-7) scale(${(0.55 + 0.45 * Math.min(1, k * 1.3) + 0.08 * Math.sin(k * Math.PI)).toFixed(3)})" opacity="${Math.min(1, k * 3).toFixed(3)}">` +

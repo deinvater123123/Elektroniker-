@@ -117,13 +117,28 @@
     g.computeBoundingBox(); g.translate(0, 0, -(g.boundingBox.max.z + g.boundingBox.min.z) / 2); g.computeVertexNormals(); return g;
   }
   const MATS = {
-    w: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0xf1e8d4, roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.4, emissive: 0x000000 })
+    w: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0xe9e0cb, roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.4, emissive: 0x000000 })
       : new THREE.MeshPhysicalMaterial({ color: 0xece4d0, roughness: 0.34, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: 0x000000 }),
     b: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0x0f0f14, roughness: 0.36, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: 0x000000 })
       : new THREE.MeshPhysicalMaterial({ color: 0x0e0e15, roughness: 0.3, metalness: 0.25, clearcoat: 0.7, clearcoatRoughness: 0.2, emissive: 0x000000 }),
   };
+  // Umriss (Wunsch des Nutzers 2026-12-13: Figuren, vor allem die weißen, mit stärkerer Kontur): „umgestülpte Hülle“, eine zweite Rückseiten-Hülle, entlang glatter Normalen nach außen geschoben
+  function smoothNormals(g) {
+    const pos = g.attributes.position, nor = g.attributes.normal, map = new Map(), key = i => Math.round(pos.getX(i) * 1e4) + ',' + Math.round(pos.getY(i) * 1e4) + ',' + Math.round(pos.getZ(i) * 1e4);
+    for (let i = 0; i < pos.count; i++) { const k = key(i); let a = map.get(k); if (!a) { a = [0, 0, 0]; map.set(k, a); } a[0] += nor.getX(i); a[1] += nor.getY(i); a[2] += nor.getZ(i); }
+    const out = new Float32Array(pos.count * 3);
+    for (let i = 0; i < pos.count; i++) { const a = map.get(key(i)), l = Math.hypot(a[0], a[1], a[2]) || 1; out[i * 3] = a[0] / l; out[i * 3 + 1] = a[1] / l; out[i * 3 + 2] = a[2] / l; }
+    g.setAttribute('normal', new THREE.BufferAttribute(out, 3)); return g;
+  }
+  const OUTLINE_W = { w: 0.05, b: 0.026 }, OUTLINE_COL = { w: 0x10131c, b: 0x2a2f3d };
+  const outlineMat = (col, k, minY) => new THREE.ShaderMaterial({ side: THREE.BackSide, uniforms: { w: { value: OUTLINE_W[col] * k }, c: { value: new THREE.Color(OUTLINE_COL[col]) }, minY: { value: minY } },
+    vertexShader: 'uniform float w; varying float vY; void main() { vY = position.y; vec3 p = position + normalize(normal) * w; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }',
+    fragmentShader: 'uniform vec3 c; uniform float minY; varying float vY; void main() { if (vY < minY) discard; gl_FragColor = vec4(c, 1.0); }' });
   function makePiece(type, col) {
-    const grp = new THREE.Group(), mat = MATS[col](), add = (geo, x = 0, y = 0, z = 0, m = mat) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; grp.add(o); return o; };
+    const OLM = THEME === 'bright' ? { big: outlineMat(col, 1, 0.004), small: outlineMat(col, 0.45, -100) } : null;
+    const grp = new THREE.Group(), mat = MATS[col](), add = (geo, x = 0, y = 0, z = 0, m = mat) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = true; o.receiveShadow = true; grp.add(o);
+      if (OLM && m === mat) { const big = geo.type === 'LatheGeometry' || geo.type === 'ExtrudeGeometry' || (geo.type === 'SphereGeometry' && geo.parameters.radius >= 0.18); const h = new THREE.Mesh(smoothNormals(geo.clone()), big ? OLM.big : OLM.small); h.castShadow = false; h.receiveShadow = false; o.add(h); }
+      return o; };
     const dark = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.6 });
     add(lathe(PROFILE[type]));
     if (type === 'P') add(new THREE.SphereGeometry(0.19, 28, 20), 0, 0.68, 0);
