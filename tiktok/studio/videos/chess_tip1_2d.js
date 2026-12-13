@@ -48,7 +48,7 @@ const SCENES = [
   },
   { // 2 (4,2 – 9,6 s) Aufbau: Fesselung erklärt
     dur: 5.4, trans: 'cut',
-    cap: [tr('His bishop pins your knight.', 'Sein Läufer fesselt deinen Springer.'), tr('Everyone saves the *queen.*', 'Alle retten die *Dame.*')],
+    cap: [tr('His bishop pins your knight.', 'Sein Läufer fesselt deinen Springer.'), tr('Everyone rushes to save the *queen.*', 'Alle wollen die *Dame* retten.')],
     capT: [0.2, 2.9],
     shots: [{ at: 0, z: [1, 1], pan: [0, 0, 0, 0],
       svg: lt => CH2D.svg({ bg: 'savanna', t: lt, fen: FB, moves: [],
@@ -115,7 +115,7 @@ const SCENES = [
   },
   { // 7 (29 – 33,5 s) Lehre
     dur: 4.5, trans: 'cut',
-    cap: [tr('Before you save your queen,', 'Bevor du die Dame rettest,'), tr('count every *check.*', 'zähle jedes *Schach.*')],
+    cap: [tr('Before you save your queen,', 'Bevor du die Dame rettest,'), tr('count every *check* and capture.', 'zähle jedes *Schach* und jeden Schlag.')],
     capT: [0.2, 2.2],
     shots: [{ at: 0, z: [1, 1], pan: [0, 0, 0, 0],
       svg: lt => CH2D.svg({ bg: 'savanna', t: lt, fen: FH, moves: [],
@@ -135,6 +135,10 @@ const SCENES = [
 
 histVideo({
   rain: false, embers: false, noPill: true, captionStyle: 'box', grade: 0, handheld: 0, vibrate: 0,
-  mix: { raw: true, sfx: 1.0, vox: 0, music: 0, master: 0.58, duckMusic: 0 },
+  // Erzähler (ElevenLabs, ein Take pro Sprache) bestimmt die Szenenlängen; Szene 4 behält 2,3 s Stille nach dem letzten Wort für die Quiz-Leiste
+  voice: { pause: [0.5, 0.5, 0.5, 0.5, 0.6, 0.6, 0.5, 0], firstWord: { 0: 0.25 }, tail: { 3: 2.3 } },
+  // leichte Musik (Groove: E-Piano, weicher Bass, Fingerschnipsen, Marimba) unter der Stimme; Glöckchen beim Auftauchen der Quiz-Leiste und beim Schachmatt
+  music: at => [['groove', 0, at(8), { bpm: 100, intro: 1, hits: [[at(3, 3.3), 'ding', 0.8], [at(5, 1.75), 'sparkle', 0.9]] }]],
+  mix: { sfx: 0.4, vox: 0, music: 0.5, master: 0.85, duckMusic: 0.35, voice: 0.75 },
   scenes: SCENES,
 });

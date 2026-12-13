@@ -45,3 +45,7 @@ Vor dem Bruch **Ton wegnehmen** (0,5 bis 0,9 s Stille), dann der Schlag. Nach de
 ## Nachtkrapp-Fassung vom 2026-12-13 (zweite Absprache)
 - **69,9 s, −16,0 LUFS, Spitze −1,8 dBFS** (TP=−2,0 nötig, bei −1,7 kam −1,4 heraus), Stille und Schwarz 39,4 bis 40,0 s. Musik-Anker im Code: Schlag bei „Nachtkrapp“ (`R1 = 4,05 s`), Höhepunkt `B7 = Szene 7 + 4,4 s` („Und dann“), `CLAP` bei „bin“, Schläge bei „Sparring“, „Tim“, „Gioh“, `KO` bei „Eins!“ (Schlussschlag auf einem Taktanfang, `sync`), danach warme Auflösung in Dur bis zum Re-Hook.
 - **Stimme je Fenster (voice-only-Render):** alle 34 Untertitelfenster mit RMS 0,08 bis 0,26, kein leises Fenster.
+
+
+## Groove-Musik für die Schach-Videos (2026-12-13)
+`MUSIC.groove` in `tiktok/studio/sfx_groove.js` (von `sfx.js` geladen): leichte Musik mit E-Piano, weichem Bass, Fingerschnipsen, Hi-Hat, Marimba und Glöckchen, 100 bpm, C – Am – F – G. Optionen: `bpm`, `vol`, `swing`, `intro` (Takte nur E-Piano und Hi-Hat), `bass`, `melody`, `drums` (0 schaltet aus), `hits` (`[s, 'ding'|'sparkle', stärke]`), `end`, `fade`. Auf 99,7-%-Perzentil = 0,3 normiert. Messwerte der Demo: Anteil unter 120 Hz −7,7 dB, 120 bis 500 Hz −4,1 dB, 500 bis 2000 Hz −4,0 dB, 2 bis 6 kHz −16,7 dB (zu viel Bass hatte die erste Fassung: −4,7 dB unter 120 Hz).

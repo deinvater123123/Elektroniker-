@@ -1,16 +1,16 @@
-[0:00.2] Next game,
-[0:01.2] when he pins your knight,
-[0:02.5] don't save your queen.
-[0:04.4] His bishop pins your knight.
-[0:07.1] Everyone saves the queen.
-[0:09.8] Play knight takes e5.
-[0:12.3] Now f7 is attacked twice.
-[0:14.7] He takes your queen.
-[0:16.9] Nobody refuses a free queen.
-[0:19.7] Bishop takes f7. Check.
-[0:22.0] His king has one move.
-[0:25.2] Knight to d5.
-[0:26.7] Checkmate.
-[0:29.2] Before you save your queen,
-[0:31.2] count every check.
-[0:33.7] Next game,
+[0:00.3] Next game,
+[0:01.1] when he pins your knight,
+[0:02.6] don't save your queen.
+[0:04.6] His bishop pins your knight.
+[0:06.4] Everyone rushes to save the queen.
+[0:09.3] Play knight takes e5.
+[0:11.5] Now f7 is attacked twice.
+[0:14.4] He takes your queen.
+[0:15.8] Nobody refuses a free queen.
+[0:20.4] Bishop takes f7. Check.
+[0:22.9] His king has one move.
+[0:25.3] Knight to d5.
+[0:27.0] Checkmate.
+[0:28.5] Before you save your queen,
+[0:30.0] count every check and capture.
+[0:32.7] Next game,

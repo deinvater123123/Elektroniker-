@@ -1,16 +1,16 @@
-[0:00.2] Nächstes Spiel,
-[0:01.2] wenn er den Springer fesselt,
-[0:02.5] rette nicht deine Dame.
-[0:04.4] Sein Läufer fesselt deinen Springer.
-[0:07.1] Alle retten die Dame.
-[0:09.8] Spiele Springer schlägt e5.
-[0:12.3] f7 wird doppelt angegriffen.
-[0:14.7] Er schlägt deine Dame.
-[0:16.9] Wer lehnt Gratis-Damen ab?
-[0:19.7] Läufer schlägt f7. Schach.
-[0:22.0] Der König hat einen Zug.
-[0:25.2] Springer nach d5.
-[0:26.7] Schachmatt.
-[0:29.2] Bevor du die Dame rettest,
-[0:31.2] zähle jedes Schach.
-[0:33.7] Nächstes Spiel,
+[0:00.3] Nächstes Spiel,
+[0:01.3] wenn er den Springer fesselt,
+[0:02.7] rette nicht deine Dame.
+[0:05.0] Sein Läufer fesselt deinen Springer.
+[0:06.9] Alle wollen die Dame retten.
+[0:09.0] Spiele Springer schlägt e5.
+[0:11.2] f7 wird doppelt angegriffen.
+[0:13.6] Er schlägt deine Dame.
+[0:15.0] Wer lehnt Gratis-Damen ab?
+[0:19.2] Läufer schlägt f7. Schach.
+[0:21.3] Der König hat einen Zug.
+[0:23.2] Springer nach d5.
+[0:24.6] Schachmatt.
+[0:26.1] Bevor du die Dame rettest,
+[0:27.6] zähle jedes Schach und jeden Schlag.
+[0:30.5] Nächstes Spiel,

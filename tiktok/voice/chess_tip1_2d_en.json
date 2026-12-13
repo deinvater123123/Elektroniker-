@@ -1,0 +1,243 @@
+{
+ "source": "chess_tip1_2d_en.mp3",
+ "total": 34.5,
+ "sceneDur": [
+  4.32,
+  4.65,
+  5.13,
+  6.04,
+  4.89,
+  3.13,
+  4.25,
+  2.09
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": -0.02,
+   "end": 3.87,
+   "dst": 0.23
+  },
+  {
+   "scene": 1,
+   "src": 3.83,
+   "end": 8.03,
+   "dst": 4.53
+  },
+  {
+   "scene": 2,
+   "src": 8.008,
+   "end": 12.59,
+   "dst": 9.198
+  },
+  {
+   "scene": 3,
+   "src": 12.604,
+   "end": 16.11,
+   "dst": 14.364
+  },
+  {
+   "scene": 4,
+   "src": 16.124,
+   "end": 20.43,
+   "dst": 20.404
+  },
+  {
+   "scene": 5,
+   "src": 20.444,
+   "end": 23.07,
+   "dst": 25.294
+  },
+  {
+   "scene": 6,
+   "src": 23.048,
+   "end": 26.75,
+   "dst": 28.388
+  },
+  {
+   "scene": 7,
+   "src": 26.764,
+   "end": 27.52,
+   "dst": 32.674
+  }
+ ],
+ "captions": [
+  {
+   "text": "Next game,",
+   "start": 0.25,
+   "words": [
+    0.25,
+    0.57
+   ],
+   "end": 1.11
+  },
+  {
+   "text": "when he pins your knight,",
+   "start": 1.13,
+   "words": [
+    1.13,
+    1.29,
+    1.45,
+    1.77,
+    1.93
+   ],
+   "end": 2.55
+  },
+  {
+   "text": "don't save *your queen.*",
+   "start": 2.57,
+   "words": [
+    2.57,
+    2.97,
+    3.21,
+    3.37
+   ],
+   "end": 4.6
+  },
+  {
+   "text": "His bishop pins your knight.",
+   "start": 4.62,
+   "words": [
+    4.62,
+    4.86,
+    5.38,
+    5.58,
+    5.74
+   ],
+   "end": 6.36
+  },
+  {
+   "text": "Everyone rushes to save the *queen.*",
+   "start": 6.38,
+   "words": [
+    6.38,
+    7.02,
+    7.5,
+    7.7,
+    7.86,
+    7.98
+   ],
+   "end": 9.25
+  },
+  {
+   "text": "Play *knight* takes *e5.*",
+   "start": 9.27,
+   "words": [
+    9.27,
+    9.67,
+    10.15,
+    10.39
+   ],
+   "end": 11.49
+  },
+  {
+   "text": "Now *f7* is attacked *twice.*",
+   "start": 11.51,
+   "words": [
+    11.51,
+    11.83,
+    12.35,
+    12.47,
+    12.95
+   ],
+   "end": 14.38
+  },
+  {
+   "text": "He takes your *queen.*",
+   "start": 14.4,
+   "words": [
+    14.4,
+    14.56,
+    14.88,
+    15.04
+   ],
+   "end": 15.74
+  },
+  {
+   "text": "Nobody refuses a free queen.",
+   "start": 15.76,
+   "words": [
+    15.76,
+    16.16,
+    16.72,
+    16.92,
+    17.12
+   ],
+   "end": 18.54
+  },
+  {
+   "text": "Bishop takes *f7.* *Check.*",
+   "start": 20.44,
+   "words": [
+    20.44,
+    20.92,
+    21.16,
+    22.12
+   ],
+   "end": 22.86
+  },
+  {
+   "text": "His king has *one* move.",
+   "start": 22.88,
+   "words": [
+    22.88,
+    23.08,
+    23.4,
+    23.8,
+    23.96
+   ],
+   "end": 25.31
+  },
+  {
+   "text": "Knight to *d5.*",
+   "start": 25.33,
+   "words": [
+    25.33,
+    25.65,
+    25.81
+   ],
+   "end": 26.99
+  },
+  {
+   "text": "*Checkmate.*",
+   "start": 27.01,
+   "words": [
+    27.01
+   ],
+   "end": 28.44
+  },
+  {
+   "text": "Before you save your queen,",
+   "start": 28.46,
+   "words": [
+    28.46,
+    28.7,
+    28.94,
+    29.1,
+    29.42
+   ],
+   "end": 30.0
+  },
+  {
+   "text": "count every *check* and capture.",
+   "start": 30.02,
+   "words": [
+    30.02,
+    30.38,
+    30.62,
+    30.94,
+    31.1
+   ],
+   "end": 32.69
+  },
+  {
+   "text": "Next game,",
+   "start": 32.71,
+   "words": [
+    32.71,
+    32.95
+   ],
+   "end": 34.48
+  }
+ ]
+}
