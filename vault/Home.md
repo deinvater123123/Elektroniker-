@@ -20,7 +20,7 @@ Dies ist der Obsidian-Vault des TikTok-Projekts. Der Ordner `vault/` im Reposito
 - **Projekt:** [[Projekt und Ziel]] · [[Regeln des Nutzers]] · [[Arbeitsablauf]] · [[Kanäle und Posting]] · [[Offene Fragen]]
 - **Stil:** [[Yusuf-Stil Nachtkrapp]] (aktueller Look, nur SVG) · [[Referenzvideo]]
 - **Dramaturgie:** [[Story Loop]]
-- **Videos:** [[Videos Übersicht]] · [[Yusuf und der Nachtkrapp]] · [[Yusuf und der Chupacabra]]
+- **Videos:** [[Videos Übersicht]] · [[Yusuf und der Nachtkrapp]] · [[Yusuf und der Chupacabra]] · [[Schach-Versuch Légal-Falle]]
 - **Technik:** [[Studio-Engine]] · [[Zeichenhelfer toon_nk]] · [[Ton und Musik]] · [[Stimmen mit ElevenLabs]] · [[Rendern und Prüfen]] · [[Zugänge und Schlüssel]]
 
 ## Aktueller Stand (2026-12-13)
