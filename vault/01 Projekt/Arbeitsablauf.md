@@ -37,3 +37,10 @@ updated: 2026-12-12
 - Keine Unter-Agenten ohne Wunsch des Nutzers.
 - Nur Prozesse beenden, die Claude selbst gestartet hat.
 - Dateien für den Nutzer in den Arbeitsordner oder den Scratchpad legen (die App öffnet nur diese).
+
+## Tagesrhythmus (2026-12-13, Wunsch des Nutzers: „jeden Tag ein Schach auf beiden Sprachen und ein Akh-Ahmed-Video“)
+- **Jeden Tag zwei Videos:** (1) ein Schach-Video in Englisch **und** Deutsch (dieselbe Vorlage, nur Stimme und Untertitel wechseln) für die beiden Schach-Kanäle, (2) ein Akh-Ahmed-Video (nur Deutsch) für den Ahmed-Kanal.
+- **Vorrat, fertig und ungepostet:** Schach-Tipp 1 (EN, DE), Nachtkrapp, Chupacabra. Neue Folgen kommen dazu.
+- **Credits (Schätzung aus früheren Videos, nicht gemessen):** Schach etwa 410 pro Tag (194 EN + 215 DE), Ahmed etwa 500 bis 700 (zwei Stimmen). Zusammen etwa 900 bis 1.100 pro Tag, also etwa 27.000 bis 33.000 im Monat bei 40.000 im Tarif. Bilder entfallen (Schach und Ahmed ohne fal.ai).
+- **Engpass:** Neue Ahmed-Folgen brauchen neue gezeichnete Szenen und Monster, das ist die meiste Arbeit. Die Drehbuch-Freigabe pro Video bremst. Vorschlag: eine Wochenliste von Drehbüchern auf einmal freigeben, danach täglich bauen.
+- **Posten** weiter nur auf ausdrücklichen Wunsch, Kanalnamen und Buffer-Verbindung des deutschen Kanals sind noch offen.

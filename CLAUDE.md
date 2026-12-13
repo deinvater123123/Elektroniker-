@@ -12,6 +12,8 @@
 
 **KONTEN UND GELD (2026-12-13, Details und Quellen in `vault/01 Projekt/Konten und Monetarisierung.md`):** Der Nutzer führt **3 TikTok-Konten**: Schach Englisch (das bestehende „Explanation by Me“, bekommt neuen Namen), Schach Deutsch (neu, heißt noch „Auge des Tieres“) und „Ahmed und seine Geschichte“ (Deutsch). Die Tierkanalnamen „Eye of the Animal“ und „Auge des Tieres“ entfallen. Schach-Videos sind **reine Erklärvideos** zu Zügen und Eröffnungen (DE und EN, dieselben Videos). **Geldweg: Affiliate** (fremde Schachbretter bewerben, kein eigener Shop). Reichweiten-Videos (Ahmed, Schach-Lehrvideos) **über 60 s** und **ohne Verkaufslink**, damit TikTok Creator Rewards möglich bleibt; Shop-Clips getrennt und kurz (Provision hängt nicht an der Länge). Ob KI-Videos bei Creator Rewards zugelassen sind, ist ungeklärt; bei YouTube droht der Regelverstoß „generisch oder wiederholend“, wenn alle Videos nach Schablone entstehen; bei Instagram ist für Deutschland keine Auszahlung belegt. Die Länge des Schach-Drehbuchs hat der Nutzer später mit „möglichst kurz“ beantwortet (siehe SCHACH-REIHE).
 
+**TAGESRHYTHMUS (2026-12-13, Details in `vault/01 Projekt/Arbeitsablauf.md`):** Jeden Tag ein Schach-Video auf Englisch und Deutsch und ein Akh-Ahmed-Video (nur Deutsch). Vorrat fertig: Schach-Tipp 1, Nachtkrapp, Chupacabra. Credits grob 900 bis 1.100 pro Tag (Schätzung). Vorschlag: Drehbücher als Wochenliste auf einmal freigeben lassen.
+
 Der Nutzer spricht **Deutsch**. Antworte auf Deutsch.
 
 Dieses Repository enthält zwei Dinge:
