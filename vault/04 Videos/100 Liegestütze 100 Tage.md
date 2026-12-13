@@ -1,6 +1,6 @@
 ---
 tags: [video, erklärkanal, fitness, entwurf]
-status: Drehbuch-Entwurf, wartet auf Freigabe (2026-12-13)
+status: Video EN und DE gebaut (2026-12-13), nicht gepostet
 ---
 # 100 Liegestütze, 100 Tage (Erklär-Kanal, 30 s)
 
@@ -36,3 +36,7 @@ Der Nutzer schickte ein zweites Referenzvideo (Konto cal.ixfit: flacher Cartoon,
 
 ## Look-Entscheidung 3 (2026-12-13, ersetzt die SVG-Cartoon-Richtung)
 Der Nutzer schickte ein drittes Referenzvideo (Plank-Video: Anime-Look, glänzende rote Muskelgruppen auf weißer gesichtsloser Figur im schwarzen Shirt, cremefarbener Hintergrund, große Zahl "TAG 1", Stoppuhr, Nervensystem in Blau, Zitter-Diagramm, Skelett-Röntgenblick) und wünschte: **"mehr wie das hier und Anime"**. Neue Richtung: **fal.ai-Bilder** (`bash tiktok/studio/fal_ref.sh <out.jpg> "<prompt>" fal-ai/nano-banana/edit <ref1> <ref2>`, zwei aus dem Referenzvideo zugeschnittene Einzelbilder ohne TikTok-Oberfläche nur als Stil-Vorbild, nur im Scratchpad, nie ins Repo, neue Figur und neue Orte, keine Kopie), Anime-Cel-Shading, rote Muskelgruppen, Orte Gym / NYC-Park / Wohnzimmer, schwarzer Kasten-Untertitel. Zusätzlich als SVG-Einblendungen: Tag-Zähler, Stoppuhr, Balken, Herz, Quellenzeile. Probe mit drei Bildern (etwa 12 Cent): Gym und Wohnzimmer gelungen, die Park-Figur zeigte keine saubere Liegestütz-Haltung (Prompt im Vollbau schärfen). Grenze: Standbilder mit Kamera und Effekten, keine echte Bewegung. Die SVG-Figur-Probe (schwarz/gelb) bleibt verworfen.
+
+## Endstand (2026-12-13)
+`videos/pushups100.js` → `tiktok/videos/pushups100_en.mp4` (33,1 s) und `pushups100_de.mp4` (32,7 s), je etwa 11 MB, 7 Szenen, −16,2 / −15,9 LUFS, Spitze −2,2 / −1,7 dBFS, keine schwarzen Bilder. Bilder `tiktok/studio/assets/pushups/` (6 Stück, fal-ai/nano-banana/edit mit zwei Referenz-Ausschnitten als Stil, erstes Bild als Figur-Vorlage). **Szene „Wachstum wird langsamer“ gestrichen** (nicht belegt, Länge), Szenen: Gym Tag 1, Gym Gesicht + gepflanzte 40, Gym Tag 7 mit Funken, Park (Wachstumskurve), Wohnzimmer Tag 66 (Gewohnheits-Ring), stehende Figur mit Herz und Quellenzeile, Tag 100 + Aufforderung. Stimmen: EN „Mike Mills – Engaging Social Media“ (227 Credits), DE „Timon – Energetic & Clear“ (262 Credits), je ein Take, danach ffmpeg `atempo` 1,2 (EN) und 1,1 (DE) gegen die Länge; Wortzeiten aus `creative_get_flow_run_status`, Zahlen im Wortzeiten-JSON wie `align_voice.py` in Zahlwörter zerlegt (100 = one hundred). Musik `groove` mit 112 bpm, Herzschlag, Zähl-Ticks. Länge liegt über den gewünschten 30 s, weil die Stimme etwa 3 s Pausen braucht; weiter kürzen ginge nur über Text streichen (z. B. Szene Woche eins).
+**Posten:** Beschreibung auf Englisch/Deutsch mit Quellen (Yang 2019, Lally 2009/2010, Metaanalyse 2021) und Hinweis „KI-generiert“. Offen: Kanalnamen des Erklär-Kanals, Posten.
