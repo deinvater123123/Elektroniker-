@@ -44,3 +44,9 @@ updated: 2026-12-12
 - **Credits (Schätzung aus früheren Videos, nicht gemessen):** Schach etwa 410 pro Tag (194 EN + 215 DE), Ahmed etwa 500 bis 700 (zwei Stimmen). Zusammen etwa 900 bis 1.100 pro Tag, also etwa 27.000 bis 33.000 im Monat bei 40.000 im Tarif. Bilder entfallen (Schach und Ahmed ohne fal.ai).
 - **Engpass:** Neue Ahmed-Folgen brauchen neue gezeichnete Szenen und Monster, das ist die meiste Arbeit. Die Drehbuch-Freigabe pro Video bremst. Vorschlag: eine Wochenliste von Drehbüchern auf einmal freigeben, danach täglich bauen.
 - **Posten** weiter nur auf ausdrücklichen Wunsch, Kanalnamen und Buffer-Verbindung des deutschen Kanals sind noch offen.
+
+## Morgen-Ablauf (2026-12-13, Wunsch des Nutzers, ersetzt die Wochenliste)
+- **Jeden Morgen um etwa 08:10 Uhr (Berlin)** schickt ein geplanter Auftrag (`trig_01QP1CTJNLqNJtfwP2WsLuHQ`, feuert in die laufende Sitzung, mit `update_trigger` änderbar) 3 Monster-Vorschläge für die Ahmed-Reihe ([[Ahmed-Reihe]]) und 3 Schach-Themen. Der Nutzer wählt aus, daraufhin kommt das Drehbuch zur Freigabe, danach wird gebaut.
+- **Drei Videos pro Tag:** Schach EN, Schach DE (Schach-Qualität wie [[Schach-Reihe]]) und Ahmed DE (Ahmed-Qualität wie [[Yusuf und der Nachtkrapp]]).
+- **Teaser-Regel:** Das Monster der nächsten Ahmed-Folge steht schon vorher fest, damit es am Ende der Folge davor angeteasert werden kann. Nächstes Monster: La Llorona.
+- Der Nutzer sagte „8-Minuten-Video“. Gelesen als „Ahmed-Video“ (Spracheingabe), Länge bleibt 60 bis 70 s. Falls wirklich 8 Minuten gemeint sind, wäre das ein ganz anderes Projekt.
