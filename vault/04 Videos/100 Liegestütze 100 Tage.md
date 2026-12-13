@@ -30,3 +30,6 @@ status: Drehbuch-Entwurf, wartet auf Freigabe (2026-12-13)
 - Tag-Zähler (DAY 1 → 100) als Anzeige, Muskelleuchten per `fx`, Herz-Pulsieren in Szene 7.
 - Ton: Erzähler (EN Mike Mills, DE Timon wie Schach), Groove-Musik schneller (etwa 112 bpm), Herzschlag, Wiederholungs-Ticks, Ding beim Leuchten. Kosten Stimme etwa 4 Cent pro Sprache.
 - Keine Bildvibration (Erklärvideo-Regel).
+
+## Look-Entscheidung (2026-12-13, später)
+Der Nutzer schickte ein zweites Referenzvideo (Konto cal.ixfit: flacher Cartoon, schwarz/gelb, große Überschriften, Anzeige-Balken, Diagramm mit Quellenzeile) und wünschte eine **Mischung aus beiden Referenzen**. Neue Richtung statt der fal.ai-Anatomie-Bilder: **gezeichneter Cartoon-Mensch als SVG** (gleiche Figur in jeder Szene, echte Liegestütz-Bewegung möglich, keine Bildkosten), Palette schwarz/gelb, große Überschrift oben, schwarzer Kasten-Untertitel, **Muskelleuchten** rot/orange (aus dem Anatomie-Video), Anzeigen (Tag-Zähler, Gewohnheits-Balken, Herz) und Quellenzeile klein im Bild. Orte: Gym, NYC-Park (Skyline mit Fenstern), zuhause. Look-Probe mit drei Bildern gezeigt; die Figur ist noch grob (Arm, Körperform) und wird im Vollbau verfeinert. Keine Fremdbilder im Repo.
