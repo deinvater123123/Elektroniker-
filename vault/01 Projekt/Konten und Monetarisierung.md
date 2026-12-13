@@ -44,3 +44,6 @@ Der Nutzer will **Affiliate** (fremde Schachbretter bewerben, Provision, kein ei
 - Damit 5 Kanäle: Schach EN, Schach DE, Ahmed DE, Erklären DE, Erklären EN. Buffer kostenlos deckt nur 3 ab.
 - Buffer kostenlos erlaubt 3 Kanäle; der 4. Kanal braucht einen Bezahltarif (Essentials, etwa 5 bis 6 US-Dollar pro Kanal und Monat, nicht nachgeprüft) oder wird direkt in der TikTok-App gepostet.
 - Empfehlung: ein roter Faden für Kanal 4 (z. B. „Wissen, das dich stärker macht“), damit TikTok eine feste Zielgruppe findet.
+
+## Erklär-Kanal verworfen (2026-12-13, später, Entscheidung des Nutzers: „also kommen keine Erklärvideos“)
+Der geplante Erklär-Kanal (Studien, Fitness, Geschichte, DE und EN, Kanal 4 und 5 oben) kommt **nicht**. Es bleiben drei Kanäle: Schach EN, Schach DE, Ahmed (nur Deutsch), also genau die Zahl, die Buffer kostenlos erlaubt. Die Schach-Lehrvideos gehören zu den Schach-Kanälen und bleiben davon unberührt. Das fertige Video „100 Liegestütze, 100 Tage“ bleibt im Repo, wird aber nicht gepostet, solange der Nutzer nichts anderes sagt.

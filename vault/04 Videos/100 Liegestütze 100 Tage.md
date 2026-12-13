@@ -1,6 +1,6 @@
 ---
 tags: [video, erklärkanal, fitness, entwurf]
-status: Video EN und DE gebaut (2026-12-13), nicht gepostet
+status: Video EN und DE gebaut (2026-12-13), nicht gepostet, Erklär-Kanal verworfen (kein Posten geplant)
 ---
 # 100 Liegestütze, 100 Tage (Erklär-Kanal, 30 s)
 
