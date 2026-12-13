@@ -4,6 +4,8 @@ updated: 2026-12-13
 ---
 # Kanäle und Posting
 
+> **Neuer Stand (2026-12-13):** drei Konten (Schach DE, Schach EN, Ahmed DE) und der Affiliate-Weg, siehe [[Konten und Monetarisierung]]. Die Tierkanalnamen unten gelten nicht mehr.
+
 ## Kanäle
 - **Bestehend:** TikTok „Explanation by me“ (@explanationbyme), **Buffer-Kanal-ID `6b15864e5ead0a865d33d2c0`**. Der Nutzer benennt ihn in ein paar Tagen in **„Eye of the Animal“** um (englischer Kanal). Bis dahin nur **englische** Videos dort. Auf diesem Kanal laufen noch frühere Tiervideo-Posts (Wolf gepostet, Katze für 2026-12-13 10:30 geplant), die nicht zur Yusuf-Serie gehören und unverändert bleiben.
 - **Deutscher Kanal:** „Auge des Tieres“ (noch nicht angelegt oder in Buffer verbunden). Der Buffer-Tarif erlaubt 3 Kanäle, einer ist belegt.
