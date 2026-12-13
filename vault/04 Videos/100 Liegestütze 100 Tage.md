@@ -1,0 +1,32 @@
+---
+tags: [video, erklärkanal, fitness, entwurf]
+status: Drehbuch-Entwurf, wartet auf Freigabe (2026-12-13)
+---
+# 100 Liegestütze, 100 Tage (Erklär-Kanal, 30 s)
+
+**Wunsch des Nutzers (2026-12-13):** Erklärvideo, 30 s, Story-Loop, Musik und Soundeffekte. Mischung aus dem Fitonomy-Look (weißer Anatomie-Mensch, grün leuchtende Muskeln) und der Schach-Reihe (schwarze Kasten-Untertitel, Ortswechsel pro Szene). Ort wechselt: Gym, Calisthenics-Park in NYC, zuhause. Körperliche und gesellschaftliche Vorteile bildhaft, sachlich, motivierend. fal.ai erlaubt. Look-Probe vom Nutzer freigegeben ("ist gut").
+
+**Story-Loop:** Stakes = 10.000 Wiederholungen, wird es dich stärken oder kaputtmachen? Big Question = Was passiert wirklich? Gepflanzt: die Zahl 40. Head Fake = Erwartung "riesige Brust", Wirklichkeit "die größte Änderung ist die Gewohnheit". Re-Hook = Was passiert an Tag 101, wenn du aufhörst?
+
+| Nr | Zeit | Ort | Text EN | Text DE |
+|---|---|---|---|---|
+| 1 | 0–3,5 | Gym | 100 push-ups a day. *100 days.* | 100 Liegestütze am Tag. *100 Tage.* |
+| 2 | 3,5–7 | Gym | 10,000 reps. Strong or *broken?* Remember one number: *40.* | 10.000 Wiederholungen. Stark oder *kaputt?* Merk dir eine Zahl: *40.* |
+| 3 | 7–11 | Gym | Week one: sore chest and triceps. Your body isn't used to it. | Woche eins: Muskelkater in Brust und Trizeps. Dein Körper kennt das nicht. |
+| 4 | 11–15 | Park NYC | Light reps still build muscle, if you train close to *failure.* | Auch leichte Wiederholungen bauen Muskeln, wenn du nah ans *Limit* gehst. |
+| 5 | 15–19 | Park NYC | But the same 100 every day? Growth slows down. | Aber immer dieselben 100? Das Wachstum wird langsamer. |
+| 6 | 19–23 | Zuhause | Around day 66, the biggest change isn't your chest. It's your *habit.* | Um Tag 66 ist die größte Änderung nicht deine Brust, sondern deine *Gewohnheit.* |
+| 7 | 23–27 | Zuhause | And that 40? Men who managed 40+ had a far lower heart risk. Not proof, but a *signal.* | Und die 40? Männer mit über 40 hatten ein viel geringeres Herzrisiko. Kein Beweis, aber ein *Hinweis.* |
+| 8 | 27–30 | Zuhause | Day 100: you showed up 100 times. And on day 101? *Follow.* | Tag 100: du bist 100-mal erschienen. Und Tag 101? *Folgen.* |
+
+## Quellen und Grenzen
+- **66 Tage:** Lally et al., UCL 2009/2010. Mittel 66 Tage, Spanne 18 bis 254 Tage, etwa die Hälfte nach 84 Tagen noch nicht an der Schwelle. Im Video "Um Tag 66" nur als Durchschnitt nennen.
+- **40 Liegestütze:** Yang et al. 2019, JAMA Network Open, 1.104 aktive Männer, 10 Jahre, nur Beobachtung, nicht auf Frauen oder andere Gruppen übertragbar. Im Video "Hinweis", nicht "Beweis".
+- **Leichte Last:** Netzwerk-Metaanalyse 2021 (PubMed 33433148), Muskelwachstum lastunabhängig, wenn bis zum Versagen trainiert; Kraft besser mit schwerer Last.
+- **Nicht belegt, im Video vorsichtig:** Szene 3 (Muskelkater, Allgemeinwissen), Szene 5 (Wachstum verlangsamt sich ohne Steigerung, Allgemeinwissen), Szene 8 (gesellschaftlicher Nutzen: "du erscheinst 100-mal" ist eine Behauptung ohne Studie).
+
+## Umsetzung (Plan)
+- Bilder: fal.ai, Anatomie-Figur wie in der Probe, je Ort 2 bis 3 Bilder (etwa 8 Bilder, geschätzt 30 Cent), Ken-Burns und Leuchteffekte per Studio.
+- Tag-Zähler (DAY 1 → 100) als Anzeige, Muskelleuchten per `fx`, Herz-Pulsieren in Szene 7.
+- Ton: Erzähler (EN Mike Mills, DE Timon wie Schach), Groove-Musik schneller (etwa 112 bpm), Herzschlag, Wiederholungs-Ticks, Ding beim Leuchten. Kosten Stimme etwa 4 Cent pro Sprache.
+- Keine Bildvibration (Erklärvideo-Regel).
