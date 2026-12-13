@@ -1,7 +1,7 @@
 ---
 tags: [video, yusuf, nachtkrapp]
 status: fertig (nicht gepostet)
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
 
@@ -10,15 +10,18 @@ updated: 2026-12-12
 ## Idee (Wunsch des Nutzers, 2026-12-12)
 Der **Nachtkrapp** (Sagenfigur aus Süddeutschland und Österreich: riesiger schwarzer Rabenvogel, holt Kinder, die nachts draußen sind, und steckt sie in einen Sack; Variante „Eisenflügel“ aus Norddeutschland) jagt **Yusuf** (20). Der Nutzer sagte „Nachtkrab“, gemeint ist der Nachtkrapp (Aussprache gleich). Bis **Sekunde 40** Grusel, **sehr laute finstere Musik**, auf dem Höhepunkt der **Bruch**: Yusuf hat keine Angst mehr, spricht in **Ich-Form und Ego-Perspektive**, packt den Nachtkrapp und macht ihn fertig. Dazu ein Sound-Bruch. Danach Re-Hook.
 
+## Neue Richtung (Wunsch des Nutzers, 2026-12-13)
+Nach dem Bruch **nicht komisch**, die Story bleibt ernst. Yusuf ist auf einmal ein **Macher** und besiegt den Nachtkrapp. **Kein kompletter Cut:** dieselbe Sackgasse, das Licht nur **minimal heller**, der Nachtkrapp sieht **unverändert** aus (schwarz, rote Augen, kein albernes Gesicht) und wird von Yusuf fertig gemacht. Die gebaute Fassung (Szenen 9 bis 12 unten, mit heller Comic-Palette, Gummibärchen und schielendem Raben) entstand nach dem **alten** Konzept und ist noch **nicht** umgebaut; ein Neubau braucht einen Auftrag ([[Offene Fragen]]).
+
 ## Story Loop ([[Story Loop]])
 - **Stakes:** Yusuf rennt kurz nach Mitternacht nach Hause, der Nachtkrapp (Sack in den Krallen) ist dicht hinter ihm.
 - **Big Question:** Schafft Yusuf es bis zur Haustür (noch 200 Meter)?
-- **Head Fake bei 0:40:** Erwartung A: Der Nachtkrapp kriegt ihn. Wirklichkeit B: Yusuf ist Boxer, der Nachtkrapp sieht dumm aus und wird fertiggemacht.
+- **Head Fake bei 0:40:** Erwartung A: Der Nachtkrapp kriegt ihn. Wirklichkeit B: Yusuf ist ein Macher (Boxer) und macht den Nachtkrapp fertig.
 - **Re-Hook:** Auf dem Dach sitzt schon der Nächste (Serie).
 - **Gepflanzt:** Boxhandschuhe an der Tasche (Szene 2, 5, 6 → 9, 10); Sack in den Krallen (Szene 1 → 11, der Nachtkrapp steckt im eigenen Sack).
 
 ## Drehbuch (Deutsch, Erzähler dunkel, Yusuf locker)
-Die Zeiten sind die **tatsächlichen** des fertigen Videos (Neufassung 2026-12-12, 64,4 s). Die Stimme bestimmt die Szenenlängen, ein **Anker** hält Schwarz bei 39,4 s und den Bruch bei 40,0 s ein ([[Stimmen mit ElevenLabs]]).
+Szenen 9 bis 12 zeigen den Stand **vor** der neuen Regel vom 2026-12-13. Die Zeiten sind die **tatsächlichen** des fertigen Videos (Neufassung 2026-12-12, 64,4 s). Die Stimme bestimmt die Szenenlängen, ein **Anker** hält Schwarz bei 39,4 s und den Bruch bei 40,0 s ein ([[Stimmen mit ElevenLabs]]).
 
 | Nr | Zeit (s) | Schritt | Bild | Text (Stimme) |
 |---|---|---|---|---|

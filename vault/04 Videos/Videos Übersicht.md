@@ -1,6 +1,6 @@
 ---
 tags: [videos, status]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Videos Übersicht
 
@@ -15,13 +15,4 @@ Dateien: Szenen `tiktok/studio/videos/<name>.js`, fertige Videos `tiktok/videos/
 
 Beide Yusuf-Videos liegen nur im Repository und sind **nicht gepostet**; Kanal und Abspann sind offen ([[Offene Fragen]]). Folge 3 (La Llorona) ist angeteasert, aber nicht beauftragt.
 
-## Tiervideos (Traum-Stil, fal.ai-Bilder), siehe [[Tiervideos]]
-| Video | Datei | Sprachen | Stand |
-|---|---|---|---|
-| Wolf (Welpe an der Straße) | `wolf_pup.js` | EN, DE mit Stimme | EN gepostet 2026-12-12 08:31, DE wartet |
-| Katze im Tierheim | `cat_shelter.js` | EN, DE mit Stimme | EN geplant 2026-12-13 10:30, DE wartet |
-| Ratte New York | `rat_nyc.js` (EN stumm), `rat_dream.js` (realistische 5-s-Vorschau) | EN | Vollbau wartet |
-
-## Ältere Formate (bleiben im Code)
-- Flat-Cartoon mit Gusto: `hypnic_jerk_story.js`, `hypnic_jerk.js`; Opp-Format: `trex_opp.js`, `capybara_opp.js`; POV Gen-Z: `burj_chicken.js` (Huhn auf dem Burj Khalifa).
-- Anime-Ego-Stil: `ego_fight.js`, `spartan_story.js` (Spartaner, Boxer, Mann, Ich-Form), `wolf_story.js`, `wolf_dream.js`.
+**Hinweis (2026-12-13):** Beide Videos entstanden nach dem **alten** Konzept (heller Comic-Look und Gags nach dem Bruch). Die neue Regel (nicht komisch, dieselbe Szene minimal heller, Monster unverändert, Yusuf besiegt es, [[Regeln des Nutzers]]) ist noch **nicht** umgesetzt; ein Umbau ist nicht beauftragt ([[Offene Fragen]]).

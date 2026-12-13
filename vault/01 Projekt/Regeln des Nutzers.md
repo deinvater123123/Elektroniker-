@@ -1,6 +1,6 @@
 ---
 tags: [regeln]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Regeln des Nutzers (gelten immer, solange der Nutzer nichts anderes sagt)
 
@@ -24,33 +24,36 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 - **Yusuf-Videos: Grafik nur als SVG-Zeichnung durch Claude, kein fal.ai** (2026-12-12: „und kein fal. ai“, „mach es ohne falai im“). Look: duster, Comic-Anime wie Death Note, Farben nur von Straßenlaternen (warmes Orange) und Mondlicht (kaltes Blauweiß), Monster sehr gruselig mit roten Augen ([[Yusuf-Stil Nachtkrapp]]).
 - **Bildvibration immer** (2026-12-11, zuletzt auf 0,325 reduziert): `cfg.vibrate`, Standard in `histVideo`. Bei den Yusuf-Videos nicht abschalten.
 - Der Nutzer hat den Look des Nachtkrapp-Previews freigegeben („Genauso gefällt mir das super von der Grafik“, 2026-12-12).
-- **Yusuf ist 20** (junger Mann, nicht Kind). Beim Bruch spricht er in **Ich-Form und Ego-Perspektive** (Hände in roten Boxhandschuhen im Bild).
+- **Yusuf ist 20** (junger Mann, nicht Kind). Beim Bruch spricht er in **Ich-Form und Ego-Perspektive** (Hände im Bild).
 
 ## Ton
-- **Bis Sekunde 40: sehr laute, finstere, eindringliche Musik** (eigene Filmmusik `dread`), danach ein deutlicher **Sound-Bruch** auf dem Höhepunkt der Spannung: Stille, Plattenkratzer, Funk-Beat, Boxglocke ([[Ton und Musik]]).
+- **Bis Sekunde 40: sehr laute, finstere, eindringliche Musik** (eigene Filmmusik `dread`), danach ein deutlicher **Sound-Bruch** auf dem Höhepunkt der Spannung: erst Stille (39,4 bis 40,0 s), dann der Klang für Yusufs Gegenangriff ([[Ton und Musik]]). Welche Klänge das sein sollen (bisher Plattenkratzer, Funk-Beat, Boxglocke), ist nach der neuen Regel unten **offen**.
 - **Musik ohne ElevenLabs** (2026-12-12: „das schaffst du auch so“): eigene Synthese in `tiktok/studio/score.js`.
-- **Lautstärke:** als letzter Schritt auf **−16 LUFS**, Spitze höchstens −1,5 dBFS (2026-12-11, 20 % weniger eindringlich als früher). Verhältnis Stimme zu Musik bleibt wie in `mix`.
+- **Lautstärke:** als letzter Schritt auf **−16 LUFS**, Spitze höchstens −1,5 dBFS (2026-12-11). Verhältnis Stimme zu Musik bleibt wie in `mix`.
 - **Stimmen:** Erzähler = ElevenLabs-Stimme des Nutzers (Voice-ID in [[Stimmen mit ElevenLabs]]), zweite Stimme für Yusuf aus der Stimmenliste.
 
 ## Inhalt der Yusuf-Videos
-- **Bruch bei etwa Sekunde 40**, wenn die Spannung am höchsten ist; sie fällt komplett ab, weil Yusuf keine Angst mehr hat.
-- Yusuf sagt (Wortlaut des Nutzers, 2026-12-12): „Ey, ich mache seit 2 Jahren Boxen, ich hau den fertig, ich hau den kaputt.“ und „Ich bin doch ein **Akh**, ich hau diesen **Gundi** fertig … und ich mache seit 2 Jahren Boxen.“ (erste Fassung, 2026-12-12; später **Akh** geschrieben und neu formuliert, siehe unten). Dann greift er an und macht das Monster fertig. Bedeutung von „Akh“ und „Gundi“ ist offen: [[Offene Fragen]].
-- **Neufassung (2026-12-12, Nachtkrapp):** „Akh, schreibt man so.“ Dasselbe Setting wie davor, nur ein bisschen heller, **nicht** plötzlich in einem Boxring. Yusuf sagt jetzt: „Digga, der kann mir gar nichts. Ich box schon seit 2 Jahren. Ich hau den weg. Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“
-- **Chupacabra-Neufassung (2026-12-12):** dasselbe wie beim Nachtkrapp, nur **Yusuf ist Ringer** („Ich ring schon seit zwei Jahren“), er gibt dem Chupacabra einen **Suplex**, **grillt** ihn und macht ein **Sandwich** aus ihm, benutzt wieder „Akh“ und „Gundi“ und sagt „hol ich Haribo, mein Rücken“ (Diktat „Tim Gioh seinen Rücken“, siehe [[Offene Fragen]]). Der Chupacabra darf am Anfang **nicht in der Luft schweben**. Bei **jeder Nennung von „Chupacabra“** ertönt **ganz leicht im Hintergrund minimale, leicht mexikanische, trotzdem bedrohliche Musik** (`MUSIC.mexdark`, [[Ton und Musik]]).
-- Serie: am Ende ein **Re-Hook** (nächstes Monster), danach Aufforderung zum Folgen.
-- Länge **1 Minute**.
+- **NEUE REGEL zum Bruch (2026-12-13, ersetzt „Bruch ins Helle und Komische“ und „Yusuf lässt die Monster dumm aussehen“):** Der Nutzer: „Es soll nicht komisch bleiben, es soll trotzdem so noch die Story beibehalten. Aber Yusuf ist auf einmal ein Macher geworden und wird jetzt das Monster besiegen. Es soll kein kompletter Cut sein. Also, die Szene bleibt dieselbe. Das Licht wird minimal heller, ein bisschen heller, aber nicht viel. Und das Monster sieht auch immer noch gleich aus, wird aber nun von Yusuf fertig gemacht.“ Das heißt für jeden Bau:
+  - Nach dem Bruch **nicht komisch**: keine albernen Monstergesichter, keine Gags als Grundton, die Geschichte bleibt ernst.
+  - **Dieselbe Szene** wie davor (gleicher Ort, kein Wechsel in einen Boxring, keinen hellen Comic-Hintergrund).
+  - **Licht nur minimal heller**, nicht viel (Mond und Laternen bleiben, keine neue grelle Palette).
+  - **Das Monster bleibt gleich** (schwarz, rote Augen, gruselig) und wird von Yusuf **fertig gemacht**.
+  - **Yusuf ist ein Macher geworden**: kein Angst mehr, er packt zu und gewinnt.
+- **Bruch bei etwa Sekunde 40**, wenn die Spannung am höchsten ist; Yusufs Angst fällt komplett ab. Länge **1 Minute**. Am Ende ein **Re-Hook** (nächstes Monster), danach Aufforderung zum Folgen.
+- **Wortlaut der Fassungen vom 2026-12-12** (Stand der gebauten Videos, entstanden nach dem alten Konzept; bei einer Neufassung offen, [[Offene Fragen]]): Yusuf sagt „Digga, der kann mir gar nichts. Ich box schon seit zwei Jahren. Ich hau den weg. Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“ (Nachtkrapp, „Akh“ so geschrieben, Bedeutung offen). Chupacabra: dasselbe, nur **Yusuf ist Ringer** („Ich ring schon seit zwei Jahren“), Suplex, grillen, Sandwich, der Chupacabra darf am Anfang **nicht in der Luft schweben**, bei **jeder Nennung von „Chupacabra“** ganz leise, minimale, leicht mexikanische, trotzdem bedrohliche Musik (`MUSIC.mexdark`, [[Ton und Musik]]).
 
 ## Posten und Kanal
 - **Nichts posten ohne Auftrag.** Die Yusuf-Videos sind weder geplant noch gepostet.
-- Bis zur Umbenennung des Kanals in „Eye of the Animal“ werden nur **englische** Videos auf dem bestehenden Kanal gepostet, deutsche warten auf „Auge des Tieres“.
-- Tiervideos: Abspann mit Kanalname (EN „Eye of the Animal“, DE „Auge des Tieres“); Beschreibung beginnt mit „POV: …“ und enthält `#pov`; auf das Video selbst kein „POV“. Für die Yusuf-Videos offen ([[Offene Fragen]]).
-- KI-Label in Buffer immer setzen ([[Kanäle und Posting]]).
+- Bis zur Umbenennung des bestehenden Kanals in „Eye of the Animal“ werden nur **englische** Videos dort gepostet, deutsche warten auf „Auge des Tieres“ ([[Kanäle und Posting]]).
+- Für die Yusuf-Videos offen: Kanal, Kanalname im Abspann, „POV“ in der Beschreibung ([[Offene Fragen]]).
+- KI-Label in Buffer immer setzen.
 
 ## Sicherheit
 - **Schlüssel nie im Chat** und nie ins Repo. Der Nutzer hat früher fal.ai-Schlüssel in den Chat geschrieben; sie wurden nicht benutzt, gespeichert oder wiederholt ([[Zugänge und Schlüssel]]).
 - Kein ElevenLabs-API-Schlüssel hinterlegt, **nicht erneut anfragen**; der Connector funktioniert ohne.
 - Das Repository ist öffentlich: keine fremden Videos oder Bildschirmaufnahmen, keine Referenzbilder, keine persönlichen Daten (E-Mail, Name) committen oder an externe Dienste schicken.
-- Fremde Plugins und Skills nicht ungeprüft installieren ([[Fremde Tools und Plugins]]).
+- Fremde Plugins und Skills nicht ungeprüft installieren.
 
-## Ablage (2026-12-13)
-- Alles Speicherwürdige kommt in den Vault, `CLAUDE.md` bleibt kurz und verweist hierher (schnellerer Zugriff, weniger Token für den Nutzer).
+## Ablage
+- **Alles Speicherwürdige kommt in den Vault** (2026-12-13), `CLAUDE.md` bleibt kurz und verweist hierher (schnellerer Zugriff, weniger Token für den Nutzer).
+- **Nur die Yusuf-Geschichten bleiben im Vault** (2026-12-13, Auftrag des Nutzers: „lösch alles, was nicht mit den Yusuf-Geschichten zu tun hat“). Notizen zu Tiervideos, Traum-Stil, fal.ai, vidIQ und Plugin-Recherche wurden gelöscht.

@@ -1,10 +1,10 @@
 ---
 tags: [stil, svg, yusuf]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Yusuf-Stil „Nachtkrapp“ (aktueller Look, nur SVG)
 
-**Vom Nutzer freigegeben** am 2026-12-12 nach der 10-s-Preview („Genauso gefällt mir das super von der Grafik“). Alle anderen Looks stehen in [[Grafikstil]]. Code: `tiktok/studio/styles/toon_nk.js` ([[Zeichenhelfer toon_nk]]), Vorlage `tiktok/studio/videos/yusuf_nachtkrapp.js`. **Kein fal.ai, keine KI-Bilder**, alles per Code gezeichnet, Bildvibration 0,325.
+**Vom Nutzer freigegeben** am 2026-12-12 nach der 10-s-Preview („Genauso gefällt mir das super von der Grafik“). Code: `tiktok/studio/styles/toon_nk.js` ([[Zeichenhelfer toon_nk]]), Vorlage `tiktok/studio/videos/yusuf_nachtkrapp.js`. **Kein fal.ai, keine KI-Bilder**, alles per Code gezeichnet, Bildvibration 0,325.
 
 ## Wunsch des Nutzers
 Duster, Comic-Anime ein bisschen wie **Death Note**, Farben **nur** von Straßenlaternen (warmes Orange) und Mondlicht (kaltes Blauweiß), das Monster sehr gruselig mit roten Augen. Das Setting und die Animation sollen so aussehen.
@@ -23,11 +23,14 @@ Duster, Comic-Anime ein bisschen wie **Death Note**, Farben **nur** von Straßen
 ## Bewegung (gratis, ohne Animationsprogramm)
 Zittern, Wippen beim Rennen (14 Hz), Armschwung, Atmen, Blinzeln, Flügelschlag, flackernde Augen und Laternen, Kamera (Zoom `z`, Schwenk `pan`), Vibration, Schlag-Bilder (Negativ-Frame per `mix-blend-mode:difference`, Konzentrationslinien `rays`, Blitz, Zoom-Schlag).
 
-## Der Bruch bei 40 s (Neufassung 2026-12-12, `toon_nk6.js`)
+## Der Bruch bei 40 s
+**Neue Regel (2026-12-13, [[Regeln des Nutzers]]):** kein kompletter Cut und nicht komisch. Dieselbe Szene wie davor, das Licht nur **minimal heller** (Mond und Laternen bleiben, keine neue grelle Palette), das Monster **unverändert** (schwarz, rote Augen, gruselig) und von Yusuf fertig gemacht, der jetzt ein Macher ist. Die Fassung unten entstand davor und ist **noch nicht** angepasst.
+
+### Bisherige Fassung (2026-12-12, `toon_nk6.js`, vor der neuen Regel)
 **Dasselbe Setting, nur heller** (Wunsch des Nutzers: „soll sich ein bisschen heller werden, aber es soll nicht auf einmal in einen Boxring kommen“): die Sackgasse mit dem Tor bleibt (`NK.deadendB`, Farben nach oben gezogen, Mond und Laternenschein bleiben), dazu **grelle Comic-Effekte** (Gelb, Magenta, Cyan, Halbton-Raster, Sonnenstrahlen, Negativ-Blitz). **Ego-Perspektive:** Yusufs rote Handschuhe groß im Bild unten, der Nachtkrapp wird dumm (schielt, Schnabel schief, verheddert im eigenen Sack, Sternchen kreisen). Schlagwörter als Comic-Schriftzug („KLONK!“, „PAFF!“, „BOOM!“); bei „Haribo“ regnen Gummibärchen. Am Ende die Haustür bei Nacht (`NK.doorNight`). Danach zurück ins Dunkle für den Re-Hook. Der alte Boxring (`NK.ring` in `toon_nk3.js`) wird nicht mehr benutzt.
 
 ## Mexiko-Look (Video 2, [[Yusuf und der Chupacabra]])
-Gleicher Tusche-Stil wie hier (Mondblau, Laternenorange, rote Augen), nur Vektoren. **Dunkel:** Dorfgasse mit Lehmhäusern, Papel-picado-Girlanden und Lichterketten, Kakteen, Kirchturm, am Ende das Haus von Abuela Rosa; Dorfplatz mit der riesigen Piñata; Fluss mit der weinenden Frau (La Llorona) und kalten Augen. Der **Chupacabra** hat Stachelkamm und Stachelrücken, rote Augen, Fänge und lange Zunge (von vorn, von der Seite oder nur als Schattenriss). **Hell nach dem Bruch (Neufassung 2026-12-12):** dieselbe Sackgasse mit dem Tor, nur heller (`MXB.wallB`, Mond und Laternen bleiben); der Chupacabra wird zur albernen türkisen Figur (`MXB.sillyChupa`, ohne Piñata-Fransen) mit wechselnden Gesichtern; Yusuf ist Ringer (Ego-Fäuste `NK.fists`, Ringerstiefel an der Tasche), gibt ihm einen **Suplex** (Chupacabra fliegt aus dem Bild und kracht von oben auf den Boden, Staub), **grillt** ihn (Ölfass-Grill mit Flammen, Zange, Chupacabra wird goldbraun) und macht ein **Sandwich** daraus (Tisch, Brötchen, Salat, Tomate, Gummibärchen). Die erste Fassung mit Fiesta, Piñata und Kojote ist abgelöst.
+Gleicher Tusche-Stil wie hier (Mondblau, Laternenorange, rote Augen), nur Vektoren. **Dunkel:** Dorfgasse mit Lehmhäusern, Papel-picado-Girlanden und Lichterketten, Kakteen, Kirchturm, am Ende das Haus von Abuela Rosa; Dorfplatz mit der riesigen Piñata; Fluss mit der weinenden Frau (La Llorona) und kalten Augen. Der **Chupacabra** hat Stachelkamm und Stachelrücken, rote Augen, Fänge und lange Zunge (von vorn, von der Seite oder nur als Schattenriss). **Hell nach dem Bruch (bisherige Fassung 2026-12-12, vor der neuen Regel vom 2026-12-13):** dieselbe Sackgasse mit dem Tor, nur heller (`MXB.wallB`, Mond und Laternen bleiben); der Chupacabra wird zur albernen türkisen Figur (`MXB.sillyChupa`, ohne Piñata-Fransen) mit wechselnden Gesichtern; Yusuf ist Ringer (Ego-Fäuste `NK.fists`, Ringerstiefel an der Tasche), gibt ihm einen **Suplex** (Chupacabra fliegt aus dem Bild und kracht von oben auf den Boden, Staub), **grillt** ihn (Ölfass-Grill mit Flammen, Zange, Chupacabra wird goldbraun) und macht ein **Sandwich** daraus (Tisch, Brötchen, Salat, Tomate, Gummibärchen). Die erste Fassung mit Fiesta, Piñata und Kojote ist abgelöst.
 
 ## Lehren aus dem Bauen
 - Zeichenfläche 1080×1920 **großzügig über den Rand** zeichnen (Zoom, Schwenk, Vibration dürfen keine Leere zeigen). Verlauf-IDs eindeutig halten, Funktionsnamen mit `TOON` beginnen lassen.

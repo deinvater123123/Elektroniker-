@@ -1,6 +1,6 @@
 ---
 tags: [technik, stimme, elevenlabs]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Stimmen mit ElevenLabs
 
@@ -11,7 +11,6 @@ Der **ElevenLabs-Connector** funktioniert ohne API-Schlüssel (der Nutzer hat ke
 - **Immer erst `estimate_only`**, dann den Preis nennen. **Einen Erzeugungsaufruf nie wiederholen** (ein zweiter Aufruf berechnet ein zweites Mal). `generations_count` auf dem Standard lassen.
 - Eine `voice_id` nur aus `creative_list_voices` oder vom Nutzer, nie aus dem Gedächtnis; die gewählte Stimme beim Namen nennen.
 - Danach `creative_get_flow_run_status` mit `flow_id` und `session_ids` abfragen (Wartezeit `poll_after_seconds`) bis `all_completed`, die MP3 von `elevenlabsusercontent.com` laden (Host ist freigegeben) nach `tiktok/voice/`.
-- Kosten bisher: Wolf 612 bis 724 Credits pro Sprache (≈ 12 ¢), Katze 465 und 502.
 
 ## Stimmen
 - **Erzähler:** Voice-ID `zfc8CJQpe8Kqyl0vvCzo` (die Stimme des Nutzers), Modell `eleven_v4`.

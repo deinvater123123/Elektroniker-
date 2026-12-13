@@ -1,6 +1,6 @@
 ---
 tags: [technik, sicherheit]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Zugänge und Schlüssel (ohne Geheimnisse)
 
@@ -10,8 +10,7 @@ updated: 2026-12-12
 |---|---|---|
 | **ElevenLabs** (Stimmen) | Connector, kein Schlüssel | [[Stimmen mit ElevenLabs]]. Schlüsselformular wurde abgelehnt, nicht erneut anfragen. |
 | **Buffer** (Posten) | Connector | [[Kanäle und Posting]]. |
-| **vidIQ** (Trends, Sounds) | Connector | [[vidIQ und Trends]]. |
-| **fal.ai** (Bilder) | Network secret der Umgebung (Host `queue.fal.run`) | Nur für die Traum-Stil-Tiervideos; die Yusuf-Videos brauchen es nicht. [[Bildmodelle fal.ai]]. |
+| **fal.ai** (Bilder) | nicht benutzt | Die Yusuf-Videos sind reine SVG-Zeichnungen, kein fal.ai ([[Regeln des Nutzers]]). |
 | **GitHub** | Zugriff über die Sitzung, Repo `deinvater123123/Elektroniker-` | Push nur auf den Arbeitsbranch. |
 
 ## Regeln

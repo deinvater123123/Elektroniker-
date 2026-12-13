@@ -1,6 +1,6 @@
 ---
 tags: [dramaturgie, skill]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Story Loop (Dramaturgie für 60 bis 70 Sekunden)
 
@@ -11,7 +11,7 @@ Kurzfassung des Skills **`.claude/skills/story-loop/SKILL.md`** (eigene Fassung 
 ## Vier Schritte
 1. **Stakes:** Figur, Einsatz, Dringlichkeit schon im ersten Bild und im ersten Satz (Weiß ein Fremder nach 3 s, wer da ist, was auf dem Spiel steht, warum jetzt?).
 2. **Big Question:** eine Frage („Schafft Yusuf es nach Hause?“), bis etwa Sekunde 10 im Raum, bleibt offen. Hier ein Detail **pflanzen**, das später zurückkommt (Boxhandschuhe, Sack).
-3. **Head Fake:** Erwartung A (Yusuf wird gefangen) kippt zu Wirklichkeit B (Yusuf hat keine Angst, das Monster sieht dumm aus). Bild **und** Ton wechseln, nicht nur der Text. Die Wendung muss fair sein (gepflanztes Detail).
+3. **Head Fake:** Erwartung A (Yusuf wird gefangen) kippt zu Wirklichkeit B (Yusuf hat keine Angst mehr und besiegt das Monster; Regel 2026-12-13: nicht komisch, dieselbe Szene, Licht nur minimal heller, Monster unverändert). Bild **und** Ton wechseln, nicht nur der Text. Die Wendung muss fair sein (gepflanztes Detail).
 4. **Re-Hook:** innerhalb von 1 bis 2 s nach der Auflösung eine **neue Frage** (nächstes Monster). Die Aufforderung zum Folgen kommt **nach** dem Re-Hook.
 
 **Verschachtelte Schleifen:** zusätzlich alle 5 bis 15 s eine Mini-Frage, die sich öffnet und schließt („Was ist in der Hecke?“). Nie mehr als 15 s ohne offene Frage.
@@ -31,7 +31,7 @@ Textmenge mit Stimme: etwa 2,6 Wörter pro Sekunde. Untertitel in Blöcken von 2
 
 ## Umsetzung im Studio
 - Zeiten der Schritte → `at` der Shots und `capT` der Untertitel; Schlüsselwort in `*…*` (rot im Stil `toon`).
-- **Head Fake:** kurz vorher Ton wegnehmen (0,5 bis 0,9 s Stille), dann Schlag (`stinger`/`boom`, `shake`, Schlagbild per `fx`), Palettenwechsel, Ton kippt (Humor statt Drone). **Re-Hook:** letzte Einstellung mit neuer Bedrohung, tiefer `stinger`, hart auf den Abspann.
+- **Head Fake:** kurz vorher Ton wegnehmen (0,5 bis 0,9 s Stille), dann Schlag (`stinger`/`boom`, `shake`, Schlagbild per `fx`), leichter Lichtwechsel (nur minimal heller), Ton kippt (Drone raus, Klang für Yusufs Gegenangriff). **Re-Hook:** letzte Einstellung mit neuer Bedrohung, tiefer `stinger`, hart auf den Abspann.
 - Yusuf-Serie: [[Yusuf und der Nachtkrapp]] (Schritte mit Sekunden), [[Yusuf und der Chupacabra]].
 
 ## Messwerte aus dem Tutorial-Video (118 s, nur Orientierung)

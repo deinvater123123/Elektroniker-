@@ -1,6 +1,6 @@
 ---
 tags: [technik, studio]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Studio-Engine (`tiktok/studio/`)
 
@@ -10,7 +10,7 @@ SVG-Szenen → Chromium (Playwright) → Einzelbilder → ffmpeg. 1080×1920, 30
 | Pfad | Inhalt |
 |---|---|
 | `lib.js` | Engine: Untertitel (`captionToonSVG` u. a.), Zeitachse `VIDEO()` mit Stimmen-Anpassung, `renderFrame(t)`, Szenenwechsel |
-| `styles/hist.js` | `histVideo(cfg)`: Standbild- und SVG-Szenen, Kamera, Vibration, Herzfrequenz-Anzeige |
+| `styles/hist.js` | `histVideo(cfg)`: SVG-Szenen (und Standbild-Szenen), Kamera, Vibration |
 | `styles/toon_nk.js` | Zeichenhelfer des Yusuf-Stils ([[Zeichenhelfer toon_nk]]) |
 | `styles/toon.js` | ältere SVG-Helfer (`TOON.street`, `TOON.boy`, `TOON.monster`, `TOON.limb` …) |
 | `videos/<name>.js` | Szenen-Konfiguration eines Videos |
@@ -18,9 +18,7 @@ SVG-Szenen → Chromium (Playwright) → Einzelbilder → ffmpeg. 1080×1920, 30
 | `sfx.js`, `score.js` | Effekte und Filmmusik ([[Ton und Musik]]) |
 | `align_voice.py`, `add_voice.sh`, `dump_captions.js` | Stimmen einbauen ([[Stimmen mit ElevenLabs]]) |
 | `loudnorm.sh` | zweistufige Lautheitsanpassung auf −16 LUFS |
-| `fal_gen.sh`, `fal_ref.sh` | Bildmodelle ([[Bildmodelle fal.ai]]) |
 | `fonts/` | Fredoka, Montserrat (500, 800, 900), Libre Baskerville, Press Start 2P |
-| `assets/<video>/` | KI-Bilder (nur Traum-Stil) |
 | `out/` | Testbilder und WAVs (git-ignoriert) |
 
 ## `histVideo(cfg)`

@@ -1,13 +1,16 @@
 ---
 tags: [video, yusuf, chupacabra]
 status: fertig (nicht gepostet)
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Yusuf und der Chupacabra (Video 2 der Serie)
 
 **Auftrag des Nutzers (2026-12-12):** „Hier wird Yusuf in Mexiko von einem Chupacabra verfolgt. Und macht das direkt fertig auf 1 Minute. Nutzt auch direkt schon 11 Labs. Es gibt einmal den Erzähler und dann gibt es noch die Stimme von Yusuf.“ Also ohne Zwischenfreigabe: Drehbuch nach [[Story Loop]], dann direkt Vollvideo (60 s, Deutsch, zwei Stimmen). Gleicher Look und gleiche Technik wie [[Yusuf und der Nachtkrapp]].
 
 **Dateien:** Szenen `tiktok/studio/videos/yusuf_chupacabra.js`, Zeichenhelfer `styles/toon_nk4.js`, `toon_nk5.js` und `toon_nk7.js` (Neufassung: Dachlauf, Ringer-Fäuste, helle Sackgasse, Grill, Sandwich, Nacht-Haustür; [[Zeichenhelfer toon_nk]]), Effekte und Musik `sfx_mx.js` ([[Ton und Musik]]), Drehbuch `tiktok/scripts/yusuf_chupacabra_drehbuch.md`, Sprechertext `tiktok/scripts/yusuf_chupacabra_de.txt`, Stimmen `tiktok/voice/yusuf_chupacabra_de*` ([[Stimmen mit ElevenLabs]]), fertiges Video `tiktok/videos/yusuf_chupacabra_de.mp4` (50,1 MB, GitHub warnt ab 50 MB).
+
+## Neue Richtung (Wunsch des Nutzers, 2026-12-13)
+Nach dem Bruch **nicht komisch**, die Story bleibt ernst. Yusuf ist auf einmal ein **Macher** und besiegt den Chupacabra. **Kein kompletter Cut:** dieselbe Sackgasse mit dem Tor, das Licht nur **minimal heller**, der Chupacabra sieht **unverändert** aus (schwarz, Stacheln, rote Augen, nicht türkis und albern) und wird von Yusuf fertig gemacht. Die gebaute Fassung (Szenen 9 bis 13 unten, mit türkisem Chupacabra, Gummibärchen, Grill und Sandwich) entstand nach dem **alten** Konzept und ist noch **nicht** umgebaut; ein Neubau braucht einen Auftrag ([[Offene Fragen]]).
 
 ## Legende (vorsichtig, nichts erfinden)
 Der Chupacabra („Ziegensauger“) ist eine **Legende**: Er wurde erstmals 1995 aus Puerto Rico gemeldet und später aus Mexiko und dem Süden der USA, meist nach toten Nutztieren (Ziegen). Beschreibungen schwanken (aufrecht gehendes Reptilienwesen mit Stacheln, oder kahles hundeähnliches Tier). Im Video als Legende kennzeichnen, keine Tatsachen behaupten.
@@ -16,7 +19,7 @@ Der Chupacabra („Ziegensauger“) ist eine **Legende**: Er wurde erstmals 1995
 Die erste Fassung (Fiesta, Piñata, Kojote) ist abgelöst. Die Wünsche des Nutzers: **dasselbe Setting wie davor, nur ein bisschen heller, kein Boxring**; **Yusuf ist Ringer** (er „ringt“ statt zu boxen); nach dem Chupacabra gibt er ihm einen **Suplex**, **grillt** ihn und macht ein **Sandwich** aus ihm; er benutzt wieder **„Akh“ und „Gundi“** und sagt **„Hart auf hart hol ich Haribo, mein Rücken“** (der Nutzer sagte „Tim Gioh seinen Rücken“, gedeutet als dieselbe Zeile, siehe [[Offene Fragen]]); der Chupacabra darf **am Anfang nicht in der Luft schweben**; bei **jeder Nennung von „Chupacabra“** soll **ganz leise, minimale, leicht mexikanische, trotzdem bedrohliche Musik** ertönen.
 
 ## Aufbau (fertig, 15 Szenen, 66,0 s)
-Zeiten sind die tatsächlichen nach der Stimme ([[Stimmen mit ElevenLabs]]); Schlüsselzeiten stehen in der Tabelle `T` der Video-Datei.
+Szenen 9 bis 13 zeigen den Stand **vor** der neuen Regel vom 2026-12-13. Zeiten sind die tatsächlichen nach der Stimme ([[Stimmen mit ElevenLabs]]); Schlüsselzeiten stehen in der Tabelle `T` der Video-Datei.
 
 | Nr | Zeit (s) | Schritt | Bild | Text |
 |---|---|---|---|---|
@@ -52,7 +55,7 @@ Erzähler „Mike“ (`zfc8CJQpe8Kqyl0vvCzo`) in zwei Clips (Szenen 1 bis 7, Sze
 - Der feste Spruch der Serie: „Digga, der kann mir gar nichts. Ich ring schon seit zwei Jahren.“ (Yusuf ist hier Ringer; im Nachtkrapp-Video boxt er zwei Jahre).
 - Der Chupacabra wird nur als **Legende** erzählt („Abuela sagte immer …“). La Llorona ist nur Teaser.
 - „Hart auf hart hol ich Haribo, mein Rücken“ wurde **wörtlich** gebaut: Gummibärchen fallen auf das Sandwich, beim „Rücken“ knackt es. Der Nutzer sagte „Tim Gioh seinen Rücken“, das gilt als dieselbe Zeile ([[Offene Fragen]]).
-- Der Chupacabra bleibt dieselbe Figur (türkis, albern) nach dem Bruch; die Szenen davor zeigen ihn als schwarze Silhouette mit roten Augen.
+- Gebaute Fassung (vor der Regel vom 2026-12-13): Der Chupacabra wird nach dem Bruch türkis und albern; die Szenen davor zeigen ihn als schwarze Silhouette mit roten Augen.
 - Abspann ohne Kanalname, ohne „POV“ in der Beschreibung (Kanal für die Serie noch offen, [[Offene Fragen]]).
 
 ## Status

@@ -1,6 +1,6 @@
 ---
 tags: [technik, ton, musik]
-updated: 2026-12-12
+updated: 2026-12-13
 ---
 # Ton und Musik
 
@@ -21,7 +21,7 @@ Effekt: `['name', t, …args]` in `scene.sfx` (Zeit relativ zur Szene). Musik: `
 
 ## Musik
 - **`MUSIC.dread`** (Horror, `score.js`): a-Moll mit Halbton und Tritonus, rastlose Spiccato-Sechzehntel (3+3+2), dissonante Streicher-Cluster, tiefes Blech mit Tritonus, Taiko, Sub-Drohne, Shepard-Ton, Hall per FFT-Faltung. Optionen: `bpm` (96), `arc: [[s, stufe 0..1], …]` (welche Schichten spielen), `hits: [[s, stärke], …]` (große Schläge), `sync: [s, …]` (Takt neu starten, Schläge auf einen Taktanfang legen), `shepard: [von, bis]` (auch Liste), `gaps: [[von, bis]]` (harte Stille mit 12-ms-Fades), `mix: { drone, cluster, air, brass, ostinato, taiko, hits, shepard }`, `rt`, `hall`, `vol`, `gain`. Die Musik wird vor der Mischung auf p99,7 = 0,3 normiert und dann mit `mix.music` gewichtet.
-- **`MUSIC.epic`** (heroisch, Am–F–C–G, Auflösung A-Dur): für Rattenvorschau und Heldenstellen.
+- **`MUSIC.epic`** (heroisch, Am–F–C–G, Auflösung A-Dur): für Heldenstellen.
 - **`MUSIC.mexdark`** (`sfx_mx.js`, 2026-12-12, Wunsch des Nutzers: bei jeder Nennung von „Chupacabra“ ganz leise, minimal, leicht mexikanisch, trotzdem bedrohlich): a-Moll, andalusische Kadenz Am–G–F–E, sechs Achtel je Takt (3+3, `bpm` 84), Nylongitarre im Arpeggio (Karplus-Strong), tiefer Guitarrón-Zupfer auf der Eins, ferne gedämpfte Trompete mit Halbtonfall (b→a, dann e), Güiro-Schaben; Ereignis `['mexdark', t, dauer, { vol: 0.42 }]` (`vol 1` = Spitze 0,3 wie die anderen Stücke, deshalb klein wählen; Einsatz 0,35 s, Ausklingen 1,6 s). Die Musik ist so leise, dass sie die Stimme nicht stört: Spitze etwa 0,13 gegen 0,33 bei `mariachi`.
 - **`MUSIC.mariachi`** (`sfx_mx.js`, Polka-Takt in D-Dur): nach dem Bruch im Chupacabra-Video, `hits` = Trompetenstöße, `stop` = letzter Schlag, danach Stille.
 - Weitere Generatoren im Studio: `drone`, `pad`, `bell`, `chip` u. a. (ältere Folgen).
@@ -32,7 +32,6 @@ Standard `{ sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice
 - **Nachtkrapp (Vollvideo)** `music: 2.4, sfx: 0.8, vox: 0.8`: Stems (je einzeln gemischt) Effekte −21,1, Musik −18,1, Stimme −14,7 LUFS, gesamt −13,7 vor der Lautheitsanpassung.
 - **Chupacabra** `music: 2.0, sfx: 0.95, vox: 0.8`: gleiche Verhältnisse (Effekte −21,2, Musik −18,1, Stimme −14,6). Erste Fassung mit `music: 2.4, sfx: 0.8` hatte die Musik 1,5 dB zu laut und die Effekte 1,5 dB zu leise.
 - **Stems messen:** `MIX_JSON='{"music":0,"voice":0}'` (nur Effekte), `'{"sfx":0,"vox":0,"voice":0}'` (nur Musik), `'{"sfx":0,"vox":0,"music":0}'` (nur Stimme), jeweils mit `--wav-only`; Abschnittspegel per Python (`wave`, Effektive Leistung je Fenster). Stille-Fenster (`cfg.mute`) muss −120 dBFS zeigen.
-- Wolf: `music: 2.2, duckMusic: 0.4, narrReverb: 0.45` (Musik 8 LU unter der Stimme).
 
 ## Lautheit
 - Ziel **−16 LUFS**, Spitze ≤ −1,5 dBFS (`bash tiktok/studio/loudnorm.sh in.mp4 out.mp4 [TP]`, zweistufig und linear; bei Spitze über −1,5 dBFS mit `TP=-2.5` wiederholen; Feinstellen mit `ffmpeg -i in.mp4 -c:v copy -af volume=0.4dB …`).
@@ -40,4 +39,4 @@ Standard `{ sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice
 - Pegel je Schicht: `node tiktok/studio/music_stems.js`; 70-s-Hörprobe: `node tiktok/studio/music_demo.js <out.wav>`; Spektrogramm per `ffmpeg … showspectrumpic`.
 
 ## Dramaturgie des Tons ([[Story Loop]])
-Vor dem Bruch **Ton wegnehmen** (0,5 bis 0,9 s Stille), dann der Schlag. Nach dem Bruch kippt der Ton: Grillen und Drone raus, Humor rein (Plattenkratzer, Funk, Boing). Re-Hook: tiefer `stinger`, dann Abspann.
+Vor dem Bruch **Ton wegnehmen** (0,5 bis 0,9 s Stille), dann der Schlag. Nach dem Bruch kippt der Ton: Drone raus, Klang für Yusufs Gegenangriff. Die bisherige Fassung nutzt Plattenkratzer, Funk und Boing; nach der Regel vom 2026-12-13 (nicht komisch) ist das offen ([[Regeln des Nutzers]]). Re-Hook: tiefer `stinger`, dann Abspann.
