@@ -3,7 +3,7 @@
 #   python3 -I tiktok/studio/voice_clips.py <clips.json> <ausgabe.mp3> <wortliste.json> <ausgabe.raw16>
 #
 # clips.json: { "gap": 1.0, "clips": [ { "file": "clip.mp3", "words": [[text, start, end], ...] }, ... ] }   (Dateien relativ zur clips.json)
-# Die Clips stehen in der Reihenfolge der Szenen; zwischen ihnen liegt `gap` Sekunden Stille. Ausgabe:
+# Die Clips stehen in der Reihenfolge der Szenen; zwischen ihnen liegt `gap` Sekunden Stille. Ein Clip kann mit "gap": 0.25 eine eigene Stille danach bekommen (zwei Clips in einer Szene). Ausgabe:
 #   - <ausgabe.mp3>     alle Clips hintereinander (44,1 kHz, mono)
 #   - <wortliste.json>  Wörter [text, start, end] in der Reihenfolge des Untertitel-Textes (WORDS_JSON für align_voice.py);
 #                       [Stimmungs-Tags] wie [dramatically] und Zeichen ohne Buchstaben (…) werden entfernt
@@ -34,7 +34,7 @@ for k, c in enumerate(spec['clips']):
         words.append([text, round(a + off, 3), round(b + off, 3)])
     print(f'Clip {k + 1}: {c["file"]}  Start {off:6.2f} s  Länge {len(x) / SR:5.2f} s  Wörter bisher {len(words)}')
     parts.append(x)
-    gap = np.zeros(int((GAP if k + 1 < len(spec['clips']) else 0.5) * SR), dtype='<f4')
+    gap = np.zeros(int((float(c.get('gap', GAP)) if k + 1 < len(spec['clips']) else 0.5) * SR), dtype='<f4')   # optional je Clip: "gap" = Stille danach (zwei Clips in einer Szene eng setzen)
     parts.append(gap)
     off += (len(x) + len(gap)) / SR
 

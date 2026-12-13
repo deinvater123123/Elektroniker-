@@ -1,27 +1,34 @@
-[0:00.3] Yusuf rannte um sein Leben.
-[0:02.4] Hinter ihm: der Nachtkrapp.
-[0:05.3] Noch zweihundert Meter bis zur Haustür.
-[0:07.4] Schafft er es?
-[0:10.1] Oma sagte immer:
-[0:11.4] Wer nachts noch draußen ist,
-[0:13.1] den holt der Nachtkrapp.
-[0:16.9] Etwas raschelte in der Hecke.
-[0:18.6] Dann fielen Federn.
-[0:22.2] Er bog in eine Gasse ab.
-[0:23.7] Eine Abkürzung.
-[0:24.9] Doch der Nachtkrapp wartete schon.
-[0:29.4] Sackgasse.
-[0:30.4] Kein Ausweg.
-[0:31.5] Sein Atem im Nacken.
-[0:35.0] Der Schnabel öffnete sich.
-[0:36.8] Yusuf schloss die Augen.
+[0:00.3] Akh Ahmed rannte um sein Leben.
+[0:03.2] Hinter ihm: der Nachtkrapp.
+[0:06.0] Noch zweihundert Meter bis zur Haustür.
+[0:08.1] Schafft er es?
+[0:10.5] Oma sagte immer:
+[0:11.8] Wer nachts noch draußen ist,
+[0:13.5] den holt der Nachtkrapp.
+[0:17.0] Etwas raschelte in der Hecke.
+[0:18.7] Dann fielen Federn.
+[0:22.1] Er bog in eine Gasse ab.
+[0:23.5] Eine Abkürzung.
+[0:24.7] Doch der Nachtkrapp wartete schon.
+[0:28.9] Sackgasse.
+[0:29.9] Kein Ausweg.
+[0:31.0] Sein Atem im Nacken.
+[0:34.3] Der Schnabel öffnete sich.
+[0:36.4] Akh Ahmed schloss die Augen.
 [0:38.4] Und dann…
-[0:40.5] Digga, der kann mir gar nichts.
-[0:42.5] Ich box schon seit zwei Jahren.
-[0:45.0] Ich hau den weg!
-[0:47.4] Ich bin doch ein Akh
-[0:48.7] und das ist ein Gundi.
-[0:52.1] Zweihundert Meter.
-[0:53.7] Geschafft.
-[0:55.4] Doch auf dem Dach saß schon der Nächste.
-[0:58.4] Folge mir für Folge zwei.
+[0:40.5] Doch Akh Ahmed
+[0:41.6] öffnete die Augen.
+[0:43.4] Dieser dumme Gundi.
+[0:45.1] Der weiß nicht,
+[0:45.8] dass ich Remo bin.
+[0:48.0] Er ballte die Fäuste.
+[0:50.2] Ich komm von zehn Runden
+[0:51.5] Sparring mit Tim Gioh.
+[0:54.3] Ich hau den weg
+[0:55.1] wie ne Eins!
+[0:56.7] Ein Schlag.
+[0:58.1] Dann war es still.
+[1:00.2] Zweihundert Meter.
+[1:01.8] Geschafft.
+[1:03.5] Doch auf dem Dach saß schon der Nächste.
+[1:06.4] Folge mir für Folge zwei.

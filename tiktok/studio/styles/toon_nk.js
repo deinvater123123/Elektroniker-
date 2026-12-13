@@ -306,7 +306,7 @@ TOON.nk = (() => {
     for (let i = 0; i < 46; i++) { const a = rnd(i, 70) * Math.PI * 0.9 + 0.1, r0 = 70 + 36 * rnd(i, 71); const x = Math.cos(a) * r0 * (rnd(i, 72) > 0.5 ? 1 : -1) * 0.9, y = 40 + Math.sin(a) * 150 * 0.8 + 20; if (y > 70) g += `<circle cx="${f1(x)}" cy="${f1(y)}" r="1.9" fill="${ink}" opacity="0.5"/>`; }
     // Augen: weit aufgerissen, Weiß rundum sichtbar (Schreck), kleine wandernde Pupillen, Randlicht, rotes Spiegelbild
     [-1, 1].forEach(sd => {
-      const ex = sd * 64, ey = -38, h = (30 + 12 * fear) * blink, w = 50 + 6 * fear, id = 'nkYe' + (sd < 0 ? 'L' : 'R'), eye = `M ${-w} 0 C ${-w * 0.55} ${-h * 1.35} ${w * 0.55} ${-h * 1.35} ${w} 0 C ${w * 0.55} ${h} ${-w * 0.55} ${h} ${-w} 0 Z`;
+      const ex = sd * 64, ey = -38, h = (30 + 12 * fear - (o.grim ? 9 : 0)) * blink, w = 50 + 6 * fear, id = 'nkYe' + (sd < 0 ? 'L' : 'R'), eye = `M ${-w} 0 C ${-w * 0.55} ${-h * 1.35} ${w * 0.55} ${-h * 1.35} ${w} 0 C ${w * 0.55} ${h} ${-w * 0.55} ${h} ${-w} 0 Z`;
       g += `<defs><clipPath id="${id}"><path d="${eye}"/></clipPath></defs><g transform="translate(${ex} ${ey})"><path d="${eye}" fill="#e6e9f3"/><g clip-path="url(#${id})">` +
         `<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(25 - 3 * fear)}" fill="#2b1b12"/><circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(12 + 4 * fear)}" fill="#050409"/>` +
         `<circle cx="${f1(px - 8)}" cy="${f1(py - 9)}" r="5.5" fill="#fff" opacity="0.95"/>` + (o.red ? `<circle cx="${f1(px + 8)}" cy="${f1(py + 7)}" r="5" fill="#ff2b2b" opacity="${(0.55 + 0.45 * o.red).toFixed(2)}"/>` : '') +
@@ -314,13 +314,15 @@ TOON.nk = (() => {
         `<path d="M ${-w * 0.8} ${h * 0.55} Q 0 ${h * 1.2} ${w * 0.8} ${h * 0.55}" stroke="${C.skinSh}" stroke-width="5" fill="none" opacity="0.8" stroke-linecap="round"/></g>`;
     });
     // Brauen: hoch und zusammengezogen, innen oben (Angst)
-    g += TOON.limb([[-124, -66 - 8 * fear], [-80, -108 - 18 * fear], [-22, -108 - 34 * fear]], 24, 12, C.hair, ink, 3) + TOON.limb([[124, -66 - 8 * fear], [80, -108 - 18 * fear], [22, -108 - 34 * fear]], 24, 12, C.hair, ink, 3);
+    g += o.grim ? TOON.limb([[-128, -96], [-82, -92], [-18, -64]], 28, 14, C.hair, ink, 3) + TOON.limb([[128, -96], [82, -92], [18, -64]], 28, 14, C.hair, ink, 3)
+      : TOON.limb([[-124, -66 - 8 * fear], [-80, -108 - 18 * fear], [-22, -108 - 34 * fear]], 24, 12, C.hair, ink, 3) + TOON.limb([[124, -66 - 8 * fear], [80, -108 - 18 * fear], [22, -108 - 34 * fear]], 24, 12, C.hair, ink, 3);
     // Nase
     g += `<path d="M -12 -24 C -16 20 -24 52 -30 68" stroke="${C.skinSh}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M -36 74 C -24 90 -8 90 0 82 C 8 90 24 90 36 74" stroke="${ink}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>` +
       `<ellipse cx="-17" cy="78" rx="7" ry="4.5" fill="${ink}"/><ellipse cx="17" cy="78" rx="7" ry="4.5" fill="${ink}"/>`;
     // Mund: offen, schwer atmend (Mundhöhe folgt dem Atem)
     const mh = 16 + 20 * pant * (0.55 + 0.45 * (0.5 + 0.5 * br)) + 8 * fear;
-    if (o.smile) g += `<path d="M -66 112 C -36 196 36 196 66 112 C 30 134 -30 134 -66 112 Z" fill="#2a0a12" ${S(6)}/><path d="M -54 120 C -28 140 28 140 54 120 L 49 144 C 26 156 -26 156 -49 144 Z" fill="#e9e4d8" ${S(3)}/><path d="M -36 168 C -14 150 14 150 36 168 C 20 186 -20 186 -36 168 Z" fill="#a33a4a"/><path d="M -84 100 C -96 112 -98 128 -90 140 M 84 100 C 96 112 98 128 90 140" stroke="${C.skinSh}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+    if (o.grim) g += `<path d="M -52 134 C -26 124 26 124 52 134" stroke="${ink}" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M -96 70 C -92 112 -70 150 -44 170 M 96 70 C 92 112 70 150 44 170" stroke="${C.skinSh}" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+    else if (o.smile) g += `<path d="M -66 112 C -36 196 36 196 66 112 C 30 134 -30 134 -66 112 Z" fill="#2a0a12" ${S(6)}/><path d="M -54 120 C -28 140 28 140 54 120 L 49 144 C 26 156 -26 156 -49 144 Z" fill="#e9e4d8" ${S(3)}/><path d="M -36 168 C -14 150 14 150 36 168 C 20 186 -20 186 -36 168 Z" fill="#a33a4a"/><path d="M -84 100 C -96 112 -98 128 -90 140 M 84 100 C 96 112 98 128 90 140" stroke="${C.skinSh}" stroke-width="6" fill="none" stroke-linecap="round"/>`;
     else g += `<path d="M -54 128 C -30 106 30 106 54 128 C 46 ${f1(128 + mh * 2.1)} -46 ${f1(128 + mh * 2.1)} -54 128 Z" fill="#2a0a12" ${S(6)}/>` +
       `<path d="M -44 126 C -20 112 20 112 44 126 L 40 ${f1(126 + 14)} C 20 ${f1(126 + 6)} -20 ${f1(126 + 6)} -40 ${f1(126 + 14)} Z" fill="#e9e4d8" ${S(3)}/>` +
       `<ellipse cx="0" cy="${f1(128 + mh * 1.5)}" rx="26" ry="${f1(6 + mh * 0.2)}" fill="#8a2c3a"/>`;

@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal.",
  "gap": 1.0,
  "clips": [
   {
@@ -8,388 +8,439 @@
    "words": [
     [
      "[dramatically]",
-     0.0,
-     0.128
+     0,
+     0.067
     ],
     [
-     "Yusuf",
-     0.144,
-     0.56
+     "Akh",
+     0.08,
+     0.32
+    ],
+    [
+     "Ahmed",
+     0.4,
+     0.88
     ],
     [
      "rannte",
-     0.64,
-     1.04
+     0.96,
+     1.36
     ],
     [
      "um",
-     1.12,
-     1.2
+     1.44,
+     1.52
     ],
     [
      "sein",
-     1.32,
-     1.44
+     1.64,
+     1.76
     ],
     [
      "Leben.",
-     1.52,
-     1.92
+     1.84,
+     2.64
     ],
     [
      "Hinter",
-     2.32,
-     2.56
+     2.99,
+     3.23
     ],
     [
      "ihm:",
-     2.64,
-     3.2
+     3.31,
+     3.87
     ],
     [
      "der",
-     3.24,
-     3.28
+     3.91,
+     3.95
     ],
     [
      "Nachtkrapp.",
-     3.36,
-     4.12
+     4.03,
+     4.79
     ],
     [
      "[breathless]",
-     4.32,
-     4.377
+     4.99,
+     5.047
     ],
     [
      "Noch",
-     4.389,
-     4.48
+     5.059,
+     5.15
     ],
     [
      "zweihundert",
-     4.56,
-     4.96
+     5.23,
+     5.63
     ],
     [
      "Meter",
-     5.04,
-     5.28
+     5.71,
+     5.95
     ],
     [
      "bis",
-     5.36,
-     5.44
+     6.03,
+     6.11
     ],
     [
      "zur",
-     5.48,
-     5.56
+     6.15,
+     6.23
     ],
     [
      "Haustür.",
-     5.6,
-     6.28
+     6.27,
+     6.95
     ],
     [
      "Schafft",
-     6.48,
-     6.72
+     7.15,
+     7.39
     ],
     [
      "er",
-     6.8,
-     6.88
+     7.47,
+     7.55
     ],
     [
      "es?",
-     7.0,
-     7.32
+     7.67,
+     7.99
     ],
     [
      "[mysteriously]",
-     7.52,
-     7.627
+     8.19,
+     8.297
     ],
     [
      "Oma",
-     7.653,
-     7.84
+     8.323,
+     8.51
     ],
     [
      "sagte",
-     7.92,
-     8.24
+     8.59,
+     8.91
     ],
     [
      "immer:",
-     8.4,
-     8.64
+     9.07,
+     9.31
     ],
     [
      "Wer",
-     8.96,
-     9.12
+     9.63,
+     9.79
     ],
     [
      "nachts",
-     9.16,
-     9.44
+     9.83,
+     10.11
     ],
     [
      "noch",
-     9.52,
-     9.68
+     10.19,
+     10.35
     ],
     [
      "draußen",
-     9.76,
-     10.08
+     10.43,
+     10.75
     ],
     [
      "ist,",
-     10.16,
-     10.56
+     10.83,
+     11.23
     ],
     [
      "den",
-     10.64,
-     10.72
+     11.31,
+     11.39
     ],
     [
      "holt",
-     10.8,
-     10.96
+     11.47,
+     11.63
     ],
     [
      "der",
-     11.04,
-     11.12
+     11.71,
+     11.79
     ],
     [
      "Nachtkrapp.",
-     11.24,
-     11.96
+     11.91,
+     12.63
     ],
     [
      "[nervous]",
-     12.16,
-     12.224
+     12.83,
+     12.894
     ],
     [
      "Etwas",
-     12.24,
-     12.56
+     12.91,
+     13.23
     ],
     [
      "raschelte",
-     12.64,
-     12.96
+     13.31,
+     13.63
     ],
     [
      "in",
-     13.04,
-     13.12
+     13.71,
+     13.79
     ],
     [
      "der",
-     13.16,
-     13.2
+     13.83,
+     13.87
     ],
     [
      "Hecke.",
-     13.28,
-     13.72
+     13.95,
+     14.39
     ],
     [
      "Dann",
-     13.92,
-     14.08
+     14.59,
+     14.75
     ],
     [
      "fielen",
-     14.16,
-     14.4
+     14.83,
+     15.07
     ],
     [
      "Federn.",
-     14.48,
-     15.08
+     15.15,
+     15.75
     ],
     [
      "[cautiously]",
-     15.28,
-     15.394
+     15.95,
+     16.064
     ],
     [
      "Er",
-     15.417,
-     15.44
+     16.087,
+     16.11
     ],
     [
      "bog",
-     15.493,
-     15.6
+     16.163,
+     16.27
     ],
     [
      "in",
-     15.68,
-     15.76
+     16.35,
+     16.43
     ],
     [
      "eine",
-     15.813,
-     15.92
+     16.483,
+     16.59
     ],
     [
      "Gasse",
-     16.0,
-     16.24
+     16.67,
+     16.91
     ],
     [
      "ab.",
-     16.32,
-     16.8
+     16.99,
+     17.47
     ],
     [
      "Eine",
-     16.88,
-     16.96
+     17.55,
+     17.63
     ],
     [
      "Abkürzung.",
-     17.04,
-     18.0
+     17.71,
+     18.67
     ],
     [
      "Doch",
-     18.053,
-     18.16
+     18.723,
+     18.83
     ],
     [
      "der",
-     18.24,
-     18.32
+     18.91,
+     18.99
     ],
     [
      "Nachtkrapp",
-     18.4,
-     18.88
+     19.07,
+     19.55
     ],
     [
      "wartete",
-     19.0,
-     19.28
+     19.67,
+     19.95
     ],
     [
      "schon.",
-     19.36,
-     19.8
+     20.03,
+     20.47
     ],
     [
      "[trembling",
-     20.0,
-     20.103
+     20.67,
+     20.773
     ],
     [
      "voice]",
-     20.114,
-     20.137
+     20.784,
+     20.807
     ],
     [
      "Sackgasse.",
-     20.149,
-     20.92
+     20.819,
+     21.59
     ],
     [
      "Kein",
-     21.12,
-     21.36
+     21.79,
+     22.03
     ],
     [
      "Ausweg.",
-     21.44,
-     22.24
+     22.11,
+     22.91
     ],
     [
      "Sein",
-     22.28,
-     22.4
+     22.95,
+     23.07
     ],
     [
      "Atem",
-     22.56,
-     22.8
+     23.23,
+     23.47
     ],
     [
      "im",
-     22.88,
-     22.96
+     23.55,
+     23.63
     ],
     [
      "Nacken.",
-     23.013,
-     23.68
+     23.683,
+     24.35
     ],
     [
      "[dramatically]",
-     23.703,
-     23.794
+     24.41,
+     24.477
     ],
     [
      "Der",
-     23.817,
-     23.84
+     24.49,
+     24.65
     ],
     [
      "Schnabel",
-     23.92,
-     24.4
+     24.73,
+     25.21
     ],
     [
      "öffnete",
-     24.48,
-     24.88
+     25.29,
+     25.69
     ],
     [
      "sich.",
-     24.96,
-     25.52
+     25.77,
+     26.29
     ],
     [
-     "Yusuf",
-     25.6,
-     26.0
+     "Akh",
+     26.57,
+     26.81
+    ],
+    [
+     "Ahmed",
+     26.89,
+     27.21
     ],
     [
      "schloss",
-     26.04,
-     26.32
+     27.29,
+     27.53
     ],
     [
      "die",
-     26.4,
-     26.48
+     27.61,
+     27.69
     ],
     [
      "Augen.",
-     26.56,
-     27.12
+     27.77,
+     28.33
     ],
     [
      "Und",
-     27.2,
-     27.36
+     28.57,
+     28.73
     ],
     [
      "dann",
-     27.44,
-     27.6
+     28.77,
+     29.05
     ],
     [
      "…",
-     27.72,
-     27.92
+     29.13,
+     29.45
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_nachtkrapp_de_n1.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.067
+    ],
+    [
+     "Doch",
+     0.08,
+     0.32
+    ],
+    [
+     "Akh",
+     0.4,
+     0.64
+    ],
+    [
+     "Ahmed",
+     0.72,
+     1.12
+    ],
+    [
+     "öffnete",
+     1.28,
+     1.68
+    ],
+    [
+     "die",
+     1.76,
+     1.84
+    ],
+    [
+     "Augen.",
+     1.92,
+     2.56
     ]
    ]
   },
@@ -403,100 +454,91 @@
      0.069
     ],
     [
-     "Digga,",
+     "Dieser",
      0.08,
-     0.48
-    ],
-    [
-     "der",
-     0.64,
-     0.8
-    ],
-    [
-     "kann",
-     0.853,
-     0.96
-    ],
-    [
-     "mir",
-     1.08,
-     1.2
-    ],
-    [
-     "gar",
-     1.32,
-     1.44
-    ],
-    [
-     "nichts.",
-     1.52,
-     2.12
-    ],
-    [
-     "Ich",
-     2.16,
-     2.24
-    ],
-    [
-     "box",
-     2.32,
-     2.48
-    ],
-    [
-     "schon",
-     2.52,
-     2.64
-    ],
-    [
-     "seit",
-     2.68,
-     2.88
-    ],
-    [
-     "zwei",
-     2.92,
-     3.12
-    ],
-    [
-     "Jahren.",
-     3.2,
-     3.84
-    ]
-   ]
-  },
-  {
-   "file": "yusuf_nachtkrapp_de_y2.mp3",
-   "voice": "yusuf",
-   "words": [
-    [
-     "[shouting]",
-     0,
-     0.133
-    ],
-    [
-     "Ich",
-     0.16,
-     0.32
-    ],
-    [
-     "hau",
-     0.36,
      0.56
     ],
     [
-     "den",
-     0.72,
-     0.88
+     "dumme",
+     0.64,
+     0.96
     ],
     [
-     "weg!",
-     1.08,
-     1.6
+     "Gundi.",
+     1.04,
+     1.64
+    ],
+    [
+     "Der",
+     1.84,
+     2.0
+    ],
+    [
+     "weiß",
+     2.08,
+     2.24
+    ],
+    [
+     "nicht,",
+     2.32,
+     2.44
+    ],
+    [
+     "dass",
+     2.48,
+     2.72
+    ],
+    [
+     "ich",
+     2.8,
+     2.96
+    ],
+    [
+     "Remo",
+     3.04,
+     3.36
+    ],
+    [
+     "bin.",
+     3.44,
+     3.92
     ]
    ]
   },
   {
-   "file": "yusuf_nachtkrapp_de_y3.mp3",
+   "file": "yusuf_nachtkrapp_de_n2.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.067
+    ],
+    [
+     "Er",
+     0.08,
+     0.24
+    ],
+    [
+     "ballte",
+     0.4,
+     0.8
+    ],
+    [
+     "die",
+     0.88,
+     0.96
+    ],
+    [
+     "Fäuste.",
+     1.04,
+     2.0
+    ]
+   ],
+   "gap": 0.25
+  },
+  {
+   "file": "yusuf_nachtkrapp_de_y2.mp3",
    "voice": "yusuf",
    "words": [
     [
@@ -510,49 +552,132 @@
      0.24
     ],
     [
-     "bin",
-     0.32,
+     "komm",
+     0.293,
      0.4
     ],
     [
-     "doch",
-     0.48,
+     "von",
+     0.52,
+     0.64
+    ],
+    [
+     "zehn",
+     0.72,
+     0.96
+    ],
+    [
+     "Runden",
+     1.04,
+     1.28
+    ],
+    [
+     "Sparring",
+     1.36,
+     1.76
+    ],
+    [
+     "mit",
+     1.84,
+     2.0
+    ],
+    [
+     "Tim",
+     2.12,
+     2.24
+    ],
+    [
+     "Gioh.",
+     2.32,
+     3.12
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_nachtkrapp_de_y3.mp3",
+   "voice": "yusuf",
+   "words": [
+    [
+     "[shouting]",
+     0,
+     0.067
+    ],
+    [
+     "Ich",
+     0.08,
+     0.16
+    ],
+    [
+     "hau",
+     0.2,
+     0.32
+    ],
+    [
+     "den",
+     0.4,
      0.56
     ],
     [
-     "ein",
-     0.68,
+     "weg",
+     0.64,
      0.8
     ],
     [
-     "Akh",
+     "wie",
      0.88,
-     1.12
+     0.96
     ],
     [
-     "und",
-     1.36,
-     1.6
+     "ne",
+     1.08,
+     1.2
     ],
     [
-     "das",
-     1.8,
-     2
+     "Eins!",
+     1.28,
+     2.08
+    ]
+   ],
+   "gap": 0.25
+  },
+  {
+   "file": "yusuf_nachtkrapp_de_n3.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.133
     ],
     [
-     "ist",
+     "Ein",
+     0.16,
+     0.4
+    ],
+    [
+     "Schlag.",
+     0.48,
+     1.04
+    ],
+    [
+     "Dann",
+     1.6,
+     1.84
+    ],
+    [
+     "war",
+     1.92,
+     2.0
+    ],
+    [
+     "es",
      2.08,
      2.24
     ],
     [
-     "ein",
-     2.36,
-     2.48
-    ],
-    [
-     "Gundi.",
-     2.52,
-     3.2
+     "still.",
+     2.44,
+     2.88
     ]
    ]
   },

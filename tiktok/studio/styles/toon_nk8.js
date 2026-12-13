@@ -1,0 +1,59 @@
+// Yusuf („Akh Ahmed“) in der dritten Person: Blick von hinten über seine Schulter auf den Nachtkrapp (Fassung 2026-12-13, kein Ego-Blick mehr)
+(() => {
+  const NK = TOON.nk, f = TOON.f, C = NK.C, ink = C.ink;
+  const c01 = x => Math.max(0, Math.min(1, x));
+  const lp = (a, b, k) => a + (b - a) * k;
+  const S = n => `stroke="${ink}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"`;
+
+  // roter Handschuh (Fäuste nach oben), Ursprung = Mitte der Faust, sc = Maßstab, rot = Drehung in Grad
+  const glove = (x, y, sc, rot = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${sc.toFixed(3)})">` +
+    `<path d="M -42 40 C -60 6 -54 -50 -18 -64 C 12 -74 52 -62 56 -24 C 60 4 52 28 46 40 Z" fill="${C.glove}" ${S(6)}/>` +
+    `<ellipse cx="-36" cy="-2" rx="14" ry="27" transform="rotate(-18 -36 -2)" fill="#9c1020" ${S(4)}/>` +
+    `<path d="M -22 -52 C -4 -64 26 -60 42 -40" stroke="${C.gloveHi}" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/>` +
+    `<path d="M -44 36 L 48 36 L 52 70 L -42 70 Z" fill="#d9d4c3" ${S(5)}/><path d="M -43 49 L 50 49 M -42 61 L 51 61" stroke="#8c8672" stroke-width="3"/></g>`;
+
+  // Yusuf von hinten (Kopf, Kapuzenpullover, zwei Arme mit Boxhandschuhen). Ursprung der Maße = Kopfmitte.
+  // o: x, y (Kopfmitte), k (Maßstab), L, R (0..1 Schlag mit links/rechts), bump (0..1 beide Fäuste vor der Brust zusammen), guard (Wippen 0..1),
+  //    rise (0..1 Fäuste von unten in die Deckung heben), target [x, y] Ziel der Schläge in Bildkoordinaten, shake (Zittern), fade (0..1 dunkler, z. B. im Schatten)
+  NK.hero = (lt, t, o = {}) => {
+    const k = o.k || 1, rise = o.rise === undefined ? 1 : c01(o.rise), g = o.guard === undefined ? 1 : o.guard, L = c01(o.L || 0), R = c01(o.R || 0), bump = c01(o.bump || 0), tgt = o.target || [540, 1040];
+    const bob = g * (5 * Math.sin(lt * 4.4) + 1.6 * Math.sin(lt * 15)), x0 = (o.x === undefined ? 330 : o.x) + (o.shake || 0) * 3 * Math.sin(lt * 70), y0 = (o.y === undefined ? 1560 : o.y) + bob;
+    const lean = (R - L) * 2.2 + 1.2 * Math.sin(lt * 3.1) * g, P = (dx, dy) => [x0 + dx * k, y0 + dy * k];
+    const arm = (sd, ext) => {
+      const [sx, sy] = P(sd * 245, 205), gx0 = x0 + sd * (150 - 50 * (1 - rise)) * k, gy0 = y0 - 60 * k + 230 * (1 - rise) * k + 7 * g * Math.sin(lt * 5.2 + (sd > 0 ? 1.1 : 0));
+      let gx = lp(gx0, tgt[0] + sd * 28, ext), gy = lp(gy0, tgt[1], ext), sc = lp(0.9 * k, 0.5 * k, ext), rot = lp(sd * -10, 0, ext);
+      gx = lp(gx, 540 + sd * 56, bump); gy = lp(gy, y0 - 215 * k, bump); sc = lp(sc, 0.78 * k, bump); rot = lp(rot, sd * -24, bump);
+      const wx = gx - sd * 6 * sc, wy = gy + 50 * sc, ex = lp(sx, wx, 0.5) + sd * (90 - 60 * Math.max(ext, bump)) * k, ey = lp(sy, wy, 0.5) + (70 - 30 * Math.max(ext, bump)) * k;
+      const w0 = 84 * k, w1 = 54 * sc;
+      const limb = TOON.limb([[sx, sy], [ex, ey], [wx, wy]], w0, w1, C.hood, ink, 6) +
+        TOON.limb([[sx, sy], [ex, ey], [wx, wy]], w0 * 0.34, w1 * 0.3, C.hoodSh, null, 0).replace('<path ', '<path opacity="0.5" ') +
+        `<path d="M ${f(sx + sd * 18 * k)} ${f(sy - 10 * k)} Q ${f(ex + sd * 30 * k)} ${f(ey - 26 * k)} ${f(wx + sd * 14 * sc)} ${f(wy - 6 * sc)}" stroke="${sd < 0 ? C.rim : C.warm}" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/>`;
+      return { limb, glove: glove(gx, gy, sc, rot) };
+    };
+    const aL = arm(-1, Math.max(L, 0)), aR = arm(1, Math.max(R, 0));
+    let s = `<g opacity="${(1 - 0.5 * c01(o.fade || 0)).toFixed(2)}">`;
+    // Oberkörper (leicht gedreht beim Schlag)
+    s += `<g transform="rotate(${f(lean)} ${f(x0)} ${f(y0 + 700 * k)})">`;
+    const tx = (a, b) => `${f(x0 + a * k)} ${f(y0 + b * k)}`;
+    s += `<path d="M ${tx(-250, 200)} C ${tx(-242, 150)} ${tx(-170, 126)} ${tx(-60, 118)} L ${tx(60, 118)} C ${tx(170, 126)} ${tx(242, 150)} ${tx(250, 200)} C ${tx(292, 340)} ${tx(322, 520)} ${tx(334, 760)} L ${tx(-334, 760)} C ${tx(-322, 520)} ${tx(-292, 340)} ${tx(-250, 200)} Z" fill="${C.hood}" ${S(7)}/>`;
+    s += `<path d="M ${tx(-250, 200)} C ${tx(-242, 150)} ${tx(-170, 126)} ${tx(-60, 118)} L ${tx(0, 118)} L ${tx(0, 760)} L ${tx(-334, 760)} C ${tx(-322, 520)} ${tx(-292, 340)} ${tx(-250, 200)} Z" fill="url(#nkH1)" opacity="0.42"/>`;
+    s += `<path d="M ${tx(0, 200)} L ${tx(0, 760)}" stroke="${ink}" stroke-width="${f(6 * k)}"/><path d="M ${tx(-250, 200)} C ${tx(-292, 340)} ${tx(-322, 520)} ${tx(-334, 760)}" stroke="${C.rim}" stroke-width="${f(5 * k)}" fill="none" opacity="0.6"/><path d="M ${tx(250, 200)} C ${tx(292, 340)} ${tx(322, 520)} ${tx(334, 760)}" stroke="${C.warm}" stroke-width="${f(5 * k)}" fill="none" opacity="0.5"/>`;
+    // Hals und Kapuzenwulst
+    s += `<path d="M ${tx(-54, 60)} L ${tx(-60, 150)} L ${tx(60, 150)} L ${tx(54, 60)} Z" fill="${C.skinSh}" ${S(6)}/>`;
+    s += `<path d="M ${tx(-130, 150)} C ${tx(-110, 106)} ${tx(110, 106)} ${tx(130, 150)} C ${tx(150, 232)} ${tx(-150, 232)} ${tx(-130, 150)} Z" fill="${C.hoodSh}" ${S(6)}/><path d="M ${tx(-104, 160)} C ${tx(-70, 214)} ${tx(70, 214)} ${tx(104, 160)}" stroke="#3a4062" stroke-width="${f(4 * k)}" fill="none" opacity="0.7"/>`;
+    s += `</g>`;
+    // Kopf von hinten: Ohren, kurzes schwarzes Haar, ausrasierter Nacken, Mondrand links, Laternenrand rechts
+    s += `<g transform="rotate(${f(lean * 0.6)} ${f(x0)} ${f(y0 + 80 * k)})">`;
+    s += `<ellipse cx="${f(x0 - 104 * k)}" cy="${f(y0 + 12 * k)}" rx="${f(17 * k)}" ry="${f(31 * k)}" fill="${C.skin}" ${S(5)}/><ellipse cx="${f(x0 + 104 * k)}" cy="${f(y0 + 12 * k)}" rx="${f(17 * k)}" ry="${f(31 * k)}" fill="${C.skin}" ${S(5)}/>`;
+    const head = `M ${tx(0, -116)} C ${tx(80, -116)} ${tx(110, -54)} ${tx(108, 20)} C ${tx(106, 80)} ${tx(68, 114)} ${tx(0, 118)} C ${tx(-68, 114)} ${tx(-106, 80)} ${tx(-108, 20)} C ${tx(-110, -54)} ${tx(-80, -116)} ${tx(0, -116)} Z`;
+    s += `<path d="${head}" fill="${C.hair}" ${S(7)}/><path d="${head}" fill="url(#nkH1)" opacity="0.35"/>`;
+    s += `<path d="M ${tx(-92, 42)} C ${tx(-70, 100)} ${tx(-30, 116)} ${tx(0, 118)} C ${tx(30, 116)} ${tx(70, 100)} ${tx(92, 42)} C ${tx(60, 64)} ${tx(-60, 64)} ${tx(-92, 42)} Z" fill="#2a1c14" opacity="0.85"/>`;
+    for (let i = 0; i < 9; i++) { const a = -150 + i * 36, b = -96 + 8 * Math.sin(i * 1.7); s += `<path d="M ${tx(a * 0.55, 30)} Q ${tx(a * 0.62, b * 0.4)} ${tx(a * 0.7, b)}" stroke="#2c3252" stroke-width="${f(4 * k)}" fill="none" stroke-linecap="round" opacity="0.8"/>`; }
+    s += `<path d="M ${tx(-108, 20)} C ${tx(-112, -54)} ${tx(-80, -116)} ${tx(0, -116)}" stroke="${C.rim}" stroke-width="${f(6 * k)}" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M ${tx(108, 20)} C ${tx(110, -54)} ${tx(80, -116)} ${tx(10, -116)}" stroke="${C.warm}" stroke-width="${f(5 * k)}" fill="none" stroke-linecap="round" opacity="0.55"/>`;
+    s += `</g>`;
+    // Arme und Handschuhe vor dem Körper (der Schlagarm über dem anderen)
+    const first = L >= R ? aR : aL, second = L >= R ? aL : aR;
+    s += first.limb + second.limb + first.glove + second.glove + `</g>`;
+    return s;
+  };
+})();

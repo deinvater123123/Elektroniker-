@@ -41,3 +41,7 @@ Standard `{ sfx: 0.55, vox: 0.7, music: 0.9, master: 0.85, duckMusic: 0.6, voice
 
 ## Dramaturgie des Tons ([[Story Loop]])
 Vor dem Bruch **Ton wegnehmen** (0,5 bis 0,9 s Stille), dann der Schlag. Nach dem Bruch (seit 2026-12-13, ernst): `dread` leiser weiter, dahinter wächst die Heldenmusik `epic` bis zum Schlussschlag, dann warme Auflösung an der Haustür; Effekte nur ernst (Wuuusch, `punch`, `smack`, `thud`, `crash`, `boom`, Flügelschläge, Knurren). Plattenkratzer, Funk, Boing, Jubel, Sternchen-Klirren und Gummibärchen-Ploppen sind für Yusuf-Videos nicht mehr vorgesehen. Re-Hook: tiefer `stinger`, dann Abspann.
+
+## Nachtkrapp-Fassung vom 2026-12-13 (zweite Absprache)
+- **69,9 s, −16,0 LUFS, Spitze −1,8 dBFS** (TP=−2,0 nötig, bei −1,7 kam −1,4 heraus), Stille und Schwarz 39,4 bis 40,0 s. Musik-Anker im Code: Schlag bei „Nachtkrapp“ (`R1 = 4,05 s`), Höhepunkt `B7 = Szene 7 + 4,4 s` („Und dann“), `CLAP` bei „bin“, Schläge bei „Sparring“, „Tim“, „Gioh“, `KO` bei „Eins!“ (Schlussschlag auf einem Taktanfang, `sync`), danach warme Auflösung in Dur bis zum Re-Hook.
+- **Stimme je Fenster (voice-only-Render):** alle 34 Untertitelfenster mit RMS 0,08 bis 0,26, kein leises Fenster.

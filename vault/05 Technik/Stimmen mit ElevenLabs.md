@@ -39,3 +39,10 @@ Der **gesprochene Text** nutzt Aussprache-Schreibweisen (Tschupakabra, Abwela, P
 - Die Clips werden mit kurzer Stille zu **einer Quelldatei** `tiktok/voice/<video>_de.mp3` zusammengefügt, die Wortzeiten bekommen den jeweiligen Versatz. So bleibt die Pipeline (`narrationTrack`, `align_voice.py`) unverändert.
 - **Szenen ohne Sprechtext** (Schwarz bei 39,4 s) behalten ihre feste Länge, **Anker** (`voice.anchors`) legen Szenenstarts auf feste Zeiten (Bruch genau bei 40,0 s). Die Pausen davor und danach werden getrennt aufgefüllt, die Gesamtlänge bleibt.
 - Helfer-Skripte und Aufrufe: siehe Commit-Verlauf und Kommentare in `tiktok/studio/align_voice.py`.
+
+## Nachtkrapp, zweite Absprache (2026-12-13)
+- **Neue Clips:** Erzähler Mike: `narrA` (neu zusammengesetzt, 29,4 s), `n1` „Doch Ach Ahmed öffnete die Augen.“, `n2` „Er ballte die Fäuste.“, `n3` „Ein Schlag. Dann war es still.“; Yusuf (Elias – Deep): `y1` „Dieser dumme Gundi. Der weiß nicht, dass ich Remo bin.“, `y2` „Ich komm von zehn Runden Sparring mit Tim Gioh.“, `y3` „Ich hau den weg wie ne Eins!“. `y4` („Zweihundert Meter. Geschafft.“) und `narrB` (Re-Hook, Abspann) blieben unverändert.
+- **`narrA` ohne neuen Erzeugungsaufruf für den ganzen Text:** Nur der neue Anfang („Ach Ahmed rannte um sein Leben.“) und der neue Schluss („… Ach Ahmed schloss die Augen. Und dann …“) wurden neu erzeugt (headA, tailA) und per `tiktok/studio/nk_voice_build.py` an den alten, wortgenau getimten Mittelteil (Schnittpunkte 2,28 s und 23,74 s, 8-ms-Fades) gespleißt. Dadurch blieben die Untertitel-Zeiten der Szenen 2 bis 6 unverändert.
+- **Kosten:** 211 Credits (≈ 4,2 ¢): headA 23, tailA 40, n1 24, n2 18, n3 22, y1 34, y2 30, y3 20, jeder Clip genau einmal.
+- **`voice_clips.py`:** pro Clip optional `"gap"` (Stille danach in Sekunden, Standard 1,0); der letzte Clip hat 0,5 s Nachlauf.
+- **Ablauf wie gehabt** (Stolperstein: kombinierte MP3 muss als `tiktok/voice/<video>_de.mp3` liegen). Ergebnis der Ausrichtung: 15 Szenen, 69,9 s, die `dur`-Werte der Video-Datei stimmen mit `sceneDur` überein (per Skript geprüft).
