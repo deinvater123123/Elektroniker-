@@ -51,3 +51,6 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 - Kein ElevenLabs-API-Schlüssel hinterlegt, **nicht erneut anfragen**; der Connector funktioniert ohne.
 - Das Repository ist öffentlich: keine fremden Videos oder Bildschirmaufnahmen, keine Referenzbilder, keine persönlichen Daten (E-Mail, Name) committen oder an externe Dienste schicken.
 - Fremde Plugins und Skills nicht ungeprüft installieren ([[Fremde Tools und Plugins]]).
+
+## Ablage (2026-12-13)
+- Alles Speicherwürdige kommt in den Vault, `CLAUDE.md` bleibt kurz und verweist hierher (schnellerer Zugriff, weniger Token für den Nutzer).
