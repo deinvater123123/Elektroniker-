@@ -51,6 +51,8 @@ async function openPage(browser, lang) {
     if (fs.existsSync(fp)) await page.addStyleTag({ content: `@font-face{font-family:${fam};font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(fp).toString('base64')}) format('woff2');}` });
   }
   await page.addScriptTag({ path: path.join(ROOT, 'lib.js') });
+  const three = path.join(ROOT, 'vendor', 'three.min.js');   // 3D-Schach (styles/chess3d.js) braucht three.js; andere Videos merken nichts davon
+  if (fs.existsSync(three)) await page.addScriptTag({ path: three });
   for (const f of fs.readdirSync(path.join(ROOT, 'styles')).filter(f => f.endsWith('.js')).sort()) {
     await page.addScriptTag({ path: path.join(ROOT, 'styles', f) });
   }
@@ -68,7 +70,7 @@ async function renderLang(browser, lang) {
 
   if (frameTimes) {
     for (const t of frameTimes) {
-      await page.evaluate(t => renderFrame(t), t);
+      await page.evaluate(async t => { renderFrame(t); if (window.FRAME_WAIT) await window.FRAME_WAIT(); }, t);
       const file = path.join(OUT_DIR, `${name}${suffix}_${t.toFixed(2)}.png`);
       await page.screenshot({ path: file });
       console.log(file);
@@ -103,7 +105,7 @@ async function renderLang(browser, lang) {
     '-c:a', 'aac', '-b:a', '192k', '-movflags', '+faststart', '-shortest', outFile], { stdio: ['pipe', 'inherit', 'inherit'] });
   const n = Math.round(info.total * FPS), t0 = Date.now();
   for (let i = 0; i < n; i++) {
-    await page.evaluate(t => renderFrame(t), i / FPS);
+    await page.evaluate(async t => { renderFrame(t); if (window.FRAME_WAIT) await window.FRAME_WAIT(); }, i / FPS);
     const buf = await page.screenshot({ type: 'png' });
     if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));
     if (i % 300 === 0) console.log(`${lang || ''} frame ${i}/${n} (${((Date.now() - t0) / 1000).toFixed(0)} s)`);

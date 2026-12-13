@@ -719,4 +719,7 @@ require('./sfx_comic')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Effekte und Musik für die Mexiko-Folge (Ziegen, Klagegesang, Stacheln, Krallen, Trompeten, Mariachi), siehe sfx_mx.js
 require('./sfx_mx')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 
+// Effekte für das 3D-Schachvideo (Holz-Rutschen, Holz-Klack), siehe sfx_chess.js
+require('./sfx_chess')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

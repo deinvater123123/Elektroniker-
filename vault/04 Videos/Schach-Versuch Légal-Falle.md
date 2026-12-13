@@ -1,6 +1,6 @@
 ---
 tags: [video, schach, entwurf]
-status: Drehbuch-Entwurf, wartet auf Freigabe (nichts gebaut)
+status: Vorschau der ersten 10 s gebaut (3D, ohne Stimme), wartet auf Freigabe fürs Vollvideo
 updated: 2026-12-13
 ---
 # Schach-Versuch: die Légal-Falle (kleiner Test, ohne Stimme)
@@ -37,8 +37,13 @@ Zugfolge: 1. e4 e5 2. Sf3 d6 3. Lc4 Lg4 4. Sc3 g6? (Weiß am Zug), FEN `rn1qkbnr
 | 10 | 44–50 | Re-Hook | zurück zur Stellung, der Läufer g4 zögert | „Und wenn er die Dame *nicht* nimmt?“ | dunkel, Herzschlag |
 | 11 | 50–54 | Abspann | Schwarz, zwei Augen | „Folge mir für *Teil zwei.*“ | – |
 
-## Bau (nach Freigabe)
-Alles als SVG im Studio (kein fal.ai, keine Bildkosten): Brett in Schrägsicht, flache Figuren, Zug als Gleiten, Schlagen mit Staub und Strahlen; gleicher dunkler Comic-Look wie die Yusuf-Videos ([[Yusuf-Stil Nachtkrapp]]), neue Effekte `Holz-Klack` und `Fallbeil`. Vorschau der ersten 10 s, dann das ganze Video, ohne Stimme.
+## Bau (Stand 2026-12-13: Vorschau fertig)
+**Wunsch des Nutzers (2026-12-13): „von der grafik soll es ein 3d schachspiel sein“.** Deshalb kein SVG-Comic, sondern echte 3D-Grafik mit **three.js** (r149, MIT, `tiktok/studio/vendor/three.min.js`), ohne fal.ai und ohne Bildkosten.
+- **Datei:** `tiktok/studio/videos/chess_legal.js` → `tiktok/videos/chess_legal_de.mp4` (10,2 s, Szenen 1 bis 3 des Drehbuchs: Fesselung, Big Question, Diagonale und d5; ohne Stimme; −16,1 LUFS, Spitze −4,6 dBFS; 8,2 MB).
+- **3D-Szene:** `tiktok/studio/styles/chess3d.js` (`CH3D.svg(spec)` liefert pro Bild ein gerendertes 3D-Bild als `<image>` für `shots[].svg`). Holzbrett mit Maserung, gedrechselte Figuren (Springer als aufgeblasener Pferdekopf), Elfenbein gegen fast schwarzen Lack, warme Lampe mit Schatten plus kaltes Mondlicht, Staub im Licht, rote Leuchtmarken als flache Bänder auf dem Brett, goldener Bogen für den Springerzug, Figur glimmt rot. Brett: Feld 1×1, Weiß unten.
+- **Technik:** WebGL läuft im Container-Chromium über SwiftShader (Software), `render.js` lädt three.js und wartet pro Bild auf `window.FRAME_WAIT`. **Renderzeit ≈ 1,3 s pro Bild** (10 s ≈ 7 min, das Vollvideo von 55 s etwa 35 bis 40 min, im Hintergrund starten und mit einer Schleife warten).
+- **Ton:** neue Effekte `woodslide` (Figur gleitet) und `woodtap` (Holz-Klack) in `tiktok/studio/sfx_chess.js`; später `Fallbeil` und ein Rollen/Kippen der geschlagenen Dame. Musik `dread` mit Spannungsbogen, im Matt `epic`.
+- **Gelernt:** Die Messingeinfassung darf nicht als Platte über dem Brett liegen (verdeckte das Schachmuster). Springer zeigen zur Seite (weiß nach rechts, schwarz nach links), sonst sehen sie von hinten wie Platten aus. Kamera mindestens ≈ 9 Einheiten weit weg, weil das Hochformat nur etwa 2,3 Einheiten Breite je 5 Einheiten Abstand zeigt (Sichtfeld 40°). Figuren oberhalb von y ≈ 1300 halten (Untertitel).
 
 ## Offen
-Freigabe des Drehbuchs, Länge (etwa 55 s statt 60 bis 70 s), Kanal, Spielfarbe (Weiß), Stilfrage (dunkler Comic wie Yusuf oder heller Lehrstil).
+Freigabe der Vorschau fürs Vollvideo (11 Szenen, etwa 55 s, ohne Stimme), Länge (etwa 55 s statt 60 bis 70 s), Kanal, Spielfarbe (Weiß). Die Stilfrage ist entschieden: 3D.
