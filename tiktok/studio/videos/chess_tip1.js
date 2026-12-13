@@ -31,8 +31,8 @@ const quiz = k => {
   const y = 1590, q = tr('THE', 'DIE'), t2 = tr('TRAP?', '-FALLE?');
   let sq = ''; for (let i = 0; i < 5; i++) sq += `<rect x="${i * 74 - 185}" y="-46" width="62" height="86" rx="8" fill="#fff" stroke="#111" stroke-width="5" opacity="0.95"/>`;
   return `<g transform="translate(540 ${y + (1 - sm(k)) * 80})" opacity="${sm(k).toFixed(3)}"><rect x="-470" y="-100" width="940" height="270" rx="26" fill="#0e1014" opacity="0.88"/>` +
-    `${txt(-300, 20, q, { size: 56, family: 'Montserrat', weight: 800, fill: '#fff', anchor: 'end' })}<g transform="translate(40 0)">${sq}</g>${txt(300, 20, t2, { size: 56, family: 'Montserrat', weight: 800, fill: '#fff', anchor: 'start' })}` +
-    `${txt(0, 118, tr('Know the name of this trap? Comment below.', 'Kennst du den Namen? Schreib ihn in die Kommentare.'), { size: 34, family: 'Montserrat', weight: 600, fill: '#e8e8e8' })}</g>`;
+    `${txt(-212, 20, q, { size: 52, family: 'Montserrat', weight: 800, fill: '#fff', anchor: 'end' })}<g transform="translate(6 0)">${sq}</g>${txt(198, 20, t2, { size: 52, family: 'Montserrat', weight: 800, fill: '#fff', anchor: 'start' })}` +
+    `${txt(0, 118, tr('Know the name of this trap? Comment below.', 'Kennst du den Namen? Schreib es unten.'), { size: 34, family: 'Montserrat', weight: 600, fill: '#e8e8e8' })}</g>`;
 };
 const pulse = (lt, f) => 0.55 + 0.45 * Math.sin(lt * f);
 

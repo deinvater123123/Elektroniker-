@@ -33,4 +33,6 @@ updated: 2026-12-13
 |---|---|---|---|
 | 1 | Légal-Falle (Dame opfern, wenn der Springer gefesselt ist) | `videos/chess_tip1.js` → `tiktok/videos/chess_tip1_en.mp4`, `chess_tip1_de.mp4` | siehe [[Schach-Versuch Légal-Falle]] |
 
+**Messwerte Tipp 1 (2026-12-13):** 35,7 s, 8 Szenen, 1080 × 1920, 30 Bilder pro Sekunde, je 23 bis 24 MB, keine schwarzen Bilder. Ton: nur Zug-Klacks, `mix: { raw: true, … master: 0.58 }`, **−23,8 LUFS und Spitze −2,9 dBFS (bewusst nicht auf −16 LUFS normiert**, sonst würden die Klacks sehr laut). Der Modus `raw` in `sfx.js` umgeht die Lautheitsnormierung auf das 99,7-%-Perzentil, die bei dünnen Klack-Spuren alles übersteuert hätte. Szene 4 (Quiz-Leiste) nachträglich nur in den betroffenen 54 Bildern neu gerendert und per ffmpeg-Overlay eingesetzt (spart 35 min Renderzeit). Hören und Bewegung kann Claude nicht prüfen, nur messen.
+
 Offen: Länge (Tipp 1 ist 35,7 s, die Monetarisierungs-Notiz empfahl für Creator Rewards über 60 s, der Nutzer wünscht aber „möglichst kurz“), Kanalnamen der Schach-Konten, Stimme.
