@@ -165,5 +165,13 @@
     const vg = c.createLinearGradient(0, 0, 0, H); vg.addColorStop(0, 'rgba(0,0,0,0.16)'); vg.addColorStop(0.3, 'rgba(0,0,0,0)'); vg.addColorStop(0.75, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.3)'); c.fillStyle = vg; c.fillRect(0, 0, W, H);
   }
 
-  window.ECO = { scenes: { savanna }, draw: (c, t, name = 'savanna') => { c.save(); c.clearRect(0, 0, W, H); (window.ECO.scenes[name] || savanna)(c, t); c.restore(); }, W, H, HZ };
+  // Hintergrund zurückhaltend (Wunsch des Nutzers 2026-12-13: „etwas dunkler und weniger hervorstechend“): Farben teilweise entsättigt und abgedunkelt, damit Brett und Figuren im Vordergrund stehen
+  const DIM = { desat: 0.42, dark: 0.33, tint: '#0b1020' };
+  window.ECO = { scenes: { savanna }, dim: DIM, W, H, HZ,
+    draw: (c, t, name = 'savanna') => {
+      c.save(); c.clearRect(0, 0, W, H); (window.ECO.scenes[name] || savanna)(c, t); c.restore();
+      const D = window.ECO.dim; if (!D) return;
+      c.save(); c.globalCompositeOperation = 'saturation'; c.globalAlpha = D.desat; c.fillStyle = '#808080'; c.fillRect(0, 0, W, H);
+      c.globalCompositeOperation = 'source-over'; c.globalAlpha = D.dark; c.fillStyle = D.tint; c.fillRect(0, 0, W, H); c.restore();
+    } };
 })();
