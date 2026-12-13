@@ -15,37 +15,15 @@
   const easeIO = u => u * u * (3 - 2 * u);
   const clamp01 = x => Math.max(0, Math.min(1, x));
 
-  // ---------- Figuren (Fußpunkt bei (0,0), nach oben negativ, Höhe etwa 80 bis 110 Einheiten) ----------
-  const OUT = { w: '#34343a', b: '#17171b' }, OW = 3.4;
+  // ---------- Figuren: cburnett-Satz (styles/chess2d_pieces.js, 45 x 45 Einheiten, Fußpunkt etwa bei (22,5 | 38,5)) ----------
   const GRAD = `<defs>
     <linearGradient id="c2w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fffffa"/><stop offset="0.55" stop-color="#f2f0e6"/><stop offset="1" stop-color="#d4d1c4"/></linearGradient>
     <linearGradient id="c2b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a6a70"/><stop offset="0.5" stop-color="#46464b"/><stop offset="1" stop-color="#2b2b2f"/></linearGradient>
     <radialGradient id="c2r" cx="0.5" cy="0.5" r="0.6"><stop offset="0" stop-color="#ff4a3a" stop-opacity="0.95"/><stop offset="0.7" stop-color="#e02a22" stop-opacity="0.55"/><stop offset="1" stop-color="#e02a22" stop-opacity="0"/></radialGradient>
   </defs>`;
-  const P = (d, col, extra = '') => `<path d="${d}" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW}" stroke-linejoin="round" stroke-linecap="round" ${extra}/>`;
-  const E = (x, y, rx, ry, col) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW}"/>`;
-  const base = col => P('M-31 0 Q-31 -11 -23 -13 L23 -13 Q31 -11 31 0 Z', col) + P('M-26 -13 Q-26 -19 -19 -20 L19 -20 Q26 -19 26 -13 Z', col);
-  const SPR = {
-    P: col => base(col) + P('M-19 -20 Q-14 -30 -10 -50 L10 -50 Q14 -30 19 -20 Z', col) + E(0, -52, 17, 6, col) + `<circle cx="0" cy="-67" r="15.5" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW}"/>`,
-    R: col => base(col) + P('M-21 -20 L-16 -62 L16 -62 L21 -20 Z', col) + P('M-24 -62 L-24 -70 L24 -70 L24 -62 Z', col)
-      + P('M-24 -70 L-24 -92 L-12 -92 L-12 -82 L-4.5 -82 L-4.5 -92 L4.5 -92 L4.5 -82 L12 -82 L12 -92 L24 -92 L24 -70 Z', col),
-    B: col => base(col) + P('M-20 -20 Q-13 -32 -9 -52 L9 -52 Q13 -32 20 -20 Z', col) + E(0, -54, 17, 6, col)
-      + P('M0 -112 C16 -98 20 -84 14 -68 Q9 -58 0 -58 Q-9 -58 -14 -68 C-20 -84 -16 -98 0 -112 Z', col) + `<circle cx="0" cy="-114" r="5.4" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW - 0.6}"/>`
-      + `<path d="M-9 -84 L9 -96" stroke="${OUT[col]}" stroke-width="3.6" stroke-linecap="round"/>`,
-    N: col => base(col) + P('M-24 -20 C-26 -38 -12 -50 -12 -62 C-22 -64 -36 -68 -39 -76 C-40 -82 -34 -86 -27 -88 L-20 -102 L-14 -96 L-8 -106 C8 -102 26 -84 27 -56 C27 -44 25 -30 25 -20 Z', col)
-      + `<path d="M-22 -78 Q-30 -78 -33 -73" fill="none" stroke="${OUT[col]}" stroke-width="2.6" stroke-linecap="round"/><circle cx="-14" cy="-87" r="3.6" fill="${OUT[col]}"/>`
-      + `<path d="M-2 -98 Q8 -86 10 -66 M6 -98 Q16 -84 17 -64" fill="none" stroke="${OUT[col]}" stroke-width="2.4" stroke-linecap="round" opacity="0.8"/>`,
-    Q: col => base(col) + P('M-22 -20 Q-14 -32 -12 -58 L12 -58 Q14 -32 22 -20 Z', col) + E(0, -60, 18, 6, col)
-      + P('M-24 -64 L-31 -102 L-15 -84 L-9 -110 L0 -88 L9 -110 L15 -84 L31 -102 L24 -64 Z', col)
-      + [-31, -9, 9, 31].map(x => `<circle cx="${x}" cy="${x < 0 ? (x < -20 ? -104 : -112) : (x > 20 ? -104 : -112)}" r="5" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW - 0.8}"/>`).join('')
-      + `<circle cx="0" cy="-92" r="5" fill="url(#c2${col})" stroke="${OUT[col]}" stroke-width="${OW - 0.8}"/>`,
-    K: col => base(col) + P('M-22 -20 Q-14 -32 -12 -58 L12 -58 Q14 -32 22 -20 Z', col) + E(0, -60, 18, 6, col)
-      + P('M-25 -64 Q-30 -90 -12 -94 L12 -94 Q30 -90 25 -64 Z', col)
-      + P('M-5 -94 L-5 -102 L-13 -102 L-13 -110 L-5 -110 L-5 -118 L5 -118 L5 -110 L13 -110 L13 -102 L5 -102 L5 -94 Z', col),
-  };
-  const SC = { P: 1.26, R: 1.2, B: 1.12, N: 1.15, Q: 1.08, K: 1.04 };
+  const PK = 3.0;                                                                            // Skalierung 45 Einheiten -> Brettfeld (126)
   const piece = (type, col, x, y, s = 1, flip = false, a = 1, rot = 0) =>
-    `<g transform="translate(${x.toFixed(1)} ${(y + SQ * 0.38).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(SC[type] * s * (type === 'N' && flip ? -1 : 1)).toFixed(3)} ${(SC[type] * s).toFixed(3)})" opacity="${a.toFixed(3)}">${SPR[type](col)}</g>`;
+    `<g transform="translate(${x.toFixed(1)} ${(y + SQ * 0.38).toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${(PK * s).toFixed(3)}) translate(-22.5 -38.5)" opacity="${a.toFixed(3)}">${window.CH2D_PIECES[col + type]}</g>`;
 
   // ---------- Hintergrund (Ökosystem, gemalt per Canvas) ----------
   let bgC = null, bgX = null;
