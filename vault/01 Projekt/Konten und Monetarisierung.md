@@ -34,3 +34,11 @@ Der Nutzer will **Affiliate** (fremde Schachbretter bewerben, Provision, kein ei
 ## Folgen für die Videos
 - Schach-Lehrvideo auf etwa **65 s** verlängern (statt 55 s), ohne Verkaufslink; Shop-Clips getrennt und kurz, mit dem echten Brett des Händlers, nicht mit dem 3D-Brett aus den Videos.
 - Ob die Ahmed-Videos bei TikTok wegen KI-Anteil von Creator Rewards ausgeschlossen werden könnten, ist offen: im TikTok Studio unter Creator Rewards prüfen, sobald das Konto Follower hat.
+
+## Kanalplan (2026-12-13, Wunsch des Nutzers)
+- Kanal 1: Schach Englisch (bestehendes „Explanation by Me“, wird umbenannt)
+- Kanal 2: Schach Deutsch (heißt noch „Auge des Tieres“)
+- Kanal 3: „Ahmed und seine Geschichte“ (nur Deutsch, Ahmed-Humor lebt von deutscher Straßensprache)
+- Kanal 4 (neu gewünscht): allgemeine Erklärvideos zu Studien, Fitness und Geschichte. Sprache und Name noch offen.
+- Buffer kostenlos erlaubt 3 Kanäle; der 4. Kanal braucht einen Bezahltarif (Essentials, etwa 5 bis 6 US-Dollar pro Kanal und Monat, nicht nachgeprüft) oder wird direkt in der TikTok-App gepostet.
+- Empfehlung: ein roter Faden für Kanal 4 (z. B. „Wissen, das dich stärker macht“), damit TikTok eine feste Zielgruppe findet.
