@@ -1,0 +1,6 @@
+[0:00.3] Dein Gegner fesselt deinen Springer.
+[0:02.1] Er will deine Dame.
+[0:03.8] Fast jeder rettet jetzt die Dame.
+[0:05.5] Doch es gibt einen Zug, der sie opfert.
+[0:07.6] Merk dir diese Diagonale.
+[0:08.9] Und dieses Feld: d5.
