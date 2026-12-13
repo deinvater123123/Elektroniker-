@@ -64,6 +64,8 @@ function histVideo(cfg) {
     y: vb * (3.4 * Math.sin(t * 53.3 + 2.2) + 2.2 * Math.sin(t * 71.9 + 0.6) + 1.2 * Math.sin(t * 81.7 + 1.4)),
     r: vb * 0.12 * Math.sin(t * 58.3 + 1.1),
   });
+  // Takt-Puls: cfg.pulse = { bpm, amt, start } lässt die Kamera auf jedem Schlag kurz hineinzoomen und abklingen
+  const pulseAt = t => { const P = cfg.pulse; if (!P || t < (P.start || 0)) return 0; const per = 60 / P.bpm; return P.amt * Math.exp(-(((t - (P.start || 0)) % per)) * 7); };
   const shotAt = (s, lt) => { let k = 0; s.shots.forEach((sh, i) => { if (lt >= sh.at) k = i; }); return k; };
   const scenes = cfg.scenes.map(s => {
     s.shots.forEach((sh, i) => { sh.end = i + 1 < s.shots.length ? s.shots[i + 1].at : s.dur; });
@@ -72,7 +74,7 @@ function histVideo(cfg) {
       draw(lt, t) { const sh = s.shots[shotAt(s, lt)]; return `<rect width="1080" height="1920" fill="#000"/>` + (sh.svg ? sh.svg(lt - sh.at, t) : drawShot(sh)) + (sh.over ? sh.over(lt - sh.at, t) : ''); },   // over: Zeichnung in Bildkoordinaten über dem Standbild (bewegt sich mit der Kamera)
       camera(lt, t) {
         const sh = s.shots[shotAt(s, lt)], p = ease.inOut(prog(lt, sh.at, sh.end - sh.at)), z = sh.z || [1.02, 1.12], pan = sh.pan || [0, 0, 0, 0], j = jit(t), v = vib(t);
-        return { x: 540 + lerp(pan[0], pan[2], p) + j.x + v.x, y: 960 + lerp(pan[1], pan[3], p) + j.y + v.y, z: lerp(z[0], z[1], p) * (1 + 0.02 * Math.min(vb, 1.5)), r: j.r + v.r };
+        return { x: 540 + lerp(pan[0], pan[2], p) + j.x + v.x, y: 960 + lerp(pan[1], pan[3], p) + j.y + v.y, z: lerp(z[0], z[1], p) * (1 + 0.02 * Math.min(vb, 1.5)) * (1 + pulseAt(t)), r: j.r + v.r };
       },
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
