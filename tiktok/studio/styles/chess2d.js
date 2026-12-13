@@ -8,7 +8,7 @@
 //          { type: 'x', sq, a } (rotes Kreuz im Ring mit Eckklammern, „Fehler“)
 (() => {
   const SQ = 126, BX = 36, BYT = 580, BW = SQ * 8;                         // Feldgröße, linke Kante, obere Kante, Brettbreite (1008 von 1080 Pixeln)
-  const LIGHT = '#eeeed2', DARK = '#769656';
+  const LIGHT = '#f7f7e6', DARK = '#93bf6e';
   const FILES = 'abcdefgh';
   const fx = sq => FILES.indexOf(sq[0]), rk = sq => +sq[1] - 1;
   const cx = sq => BX + fx(sq) * SQ + SQ / 2, cy = sq => BYT + (7 - rk(sq)) * SQ + SQ / 2;

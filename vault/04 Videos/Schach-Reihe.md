@@ -44,3 +44,5 @@ Offen: Länge (Tipp 1 ist 35,7 s, die Monetarisierungs-Notiz empfahl für Creato
 **2D-Fassung Tipp 1 (2026-12-13):** gleiche 8 Szenen, gleiche Texte und Zugsounds wie die 3D-Fassung, 35,7 s, 1080 × 1920, je 16 MB, keine schwarzen Bilder, **−23,8 LUFS, Spitze −2,9 dBFS**. Gestempeltes „MISTAKE“/„FEHLER“ und Quiz-Leiste wie in der 3D-Fassung.
 
 **2D-Fassung mit cburnett (2026-12-13):** `tiktok/videos/chess_tip1_2d_en.mp4` und `_de.mp4` neu gerendert (35,7 s, je 16 MB, −23,8 LUFS, Spitze −2,9 dBFS, keine schwarzen Bilder, Rendern etwa 5 Minuten für beide Sprachen).
+
+**Brett heller (Wunsch des Nutzers, 2026-12-13: „Mach das Feld heller“):** `LIGHT = '#f7f7e6'`, `DARK = '#93bf6e'` in `styles/chess2d.js` (vorher `#eeeed2` und `#769656`); gilt für alle künftigen Schach-Videos. Videos `chess_tip1_2d_en/de.mp4` neu gerendert.
