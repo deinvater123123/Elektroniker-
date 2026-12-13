@@ -14,8 +14,8 @@ Der **ElevenLabs-Connector** funktioniert ohne API-Schlüssel (der Nutzer hat ke
 
 ## Stimmen
 - **Erzähler:** Voice-ID `zfc8CJQpe8Kqyl0vvCzo` (die Stimme des Nutzers), Modell `eleven_v4`.
-- **Yusuf:** „Timon - Energetic & Clear“, Voice-ID `0i5UT3fATBWphA0jBZug` (junge, energische deutsche Männerstimme aus `creative_list_voices`), Modell `eleven_v4`.
-- **Kosten:** Nachtkrapp 439 Credits (≈ 8,8 ¢), Chupacabra 467 Credits (≈ 9,3 ¢, Flow `QgrRlaGk8iuU1DIGLqyF`), jeweils einmal erzeugt, nichts wiederholt.
+- **Yusuf (seit 2026-12-13):** „Elias – Deep“, Voice-ID `NFCTs2PEwMqIpAIvfdnd` (tiefere deutsche Männerstimme, Wunsch des Nutzers: „Yusuf soll eine tiefere Stimme bekommen“), Modell `eleven_v4`. Vorher „Timon – Energetic & Clear“ (`0i5UT3fATBWphA0jBZug`, jung und energisch). Im Sprechtext steht „Ach“, im Untertitel „Akh“, damit die Stimme das Wort sicher ausspricht (nicht gehört, Claude kann nur messen).
+- **Kosten:** Erstfassungen: Nachtkrapp 439 Credits (≈ 8,8 ¢), Chupacabra 467 Credits (≈ 9,3 ¢, Flow `QgrRlaGk8iuU1DIGLqyF`). Neufassung 2026-12-13: nur Yusufs Zeilen neu, zusammen etwa 185 Credits (≈ 3,7 ¢) für beide Videos, einschließlich eines verworfenen Testclips; der Erzähler blieb gleich. Jede Zeile einmal erzeugt, nichts wiederholt.
 
 ## Gefühl über Tags
 `[mysteriously] [softly] [sad] [nervous] [breathless] [trembling voice] [cautiously] [dramatically] [warmly] [exhales]`, „…“ für Pausen. Die Tags werden nicht gesprochen (≈ 0,05 bis 0,1 s pro Tag in den Wortzeiten), `[exhales]` wird als Atemgeräusch gespielt. Vor dem Ausrichten Tags aus den Wortzeiten entfernen. Zahlen im Sprechtext **ausschreiben** („zweihundert“, „zwei Jahre“), damit Wortzahl und Untertitel zusammenpassen.

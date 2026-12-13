@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“.",
  "gap": 1.0,
  "clips": [
   {
@@ -425,62 +425,62 @@
     [
      "Digga,",
      0.08,
-     0.64
+     0.56
     ],
     [
      "der",
-     0.72,
-     0.88
+     0.64,
+     0.8
     ],
     [
      "kann",
-     0.933,
-     1.04
+     0.84,
+     0.96
     ],
     [
      "mir",
-     1.16,
-     1.28
+     1.08,
+     1.2
     ],
     [
      "gar",
-     1.36,
-     1.6
+     1.28,
+     1.52
     ],
     [
      "nichts.",
-     1.64,
-     2.16
+     1.6,
+     2.12
     ],
     [
      "Ich",
      2.24,
-     2.32
+     2.4
     ],
     [
      "ring",
-     2.44,
-     2.56
+     2.52,
+     2.64
     ],
     [
      "schon",
-     2.6,
-     2.72
+     2.68,
+     2.8
     ],
     [
      "seit",
-     2.76,
-     2.96
+     2.84,
+     3.04
     ],
     [
      "zwei",
-     3,
-     3.2
+     3.12,
+     3.36
     ],
     [
      "Jahren.",
-     3.36,
-     4
+     3.44,
+     4.16
     ]
    ]
   },
@@ -500,13 +500,13 @@
     ],
     [
      "gibt",
-     0.36,
+     0.4,
      0.56
     ],
     [
      "einen",
      0.64,
-     0.96
+     0.88
     ],
     [
      "Suplex!",
@@ -520,13 +520,13 @@
    "voice": "yusuf",
    "words": [
     [
-     "[excited]",
+     "[confidently]",
      0,
-     0.171
+     0.069
     ],
     [
      "Ich",
-     0.206,
+     0.08,
      0.24
     ],
     [
@@ -541,88 +541,37 @@
     ],
     [
      "ein",
-     0.64,
-     0.88
+     0.68,
+     0.8
     ],
     [
      "Akh",
-     1.2,
-     1.52
+     0.88,
+     1.12
     ],
     [
      "und",
-     1.76,
-     1.92
+     1.36,
+     1.6
     ],
     [
      "das",
-     2,
-     2.08
+     1.8,
+     2
     ],
     [
      "ist",
-     2.16,
+     2.08,
      2.24
     ],
     [
      "ein",
-     2.32,
-     2.4
+     2.36,
+     2.48
     ],
     [
-     "Gundi!",
-     2.48,
-     3.36
-    ]
-   ]
-  },
-  {
-   "file": "yusuf_chupacabra_de_y4.mp3",
-   "voice": "yusuf",
-   "words": [
-    [
-     "[shouting]",
-     0,
-     0.067
-    ],
-    [
-     "Hart",
-     0.08,
-     0.32
-    ],
-    [
-     "auf",
-     0.4,
-     0.56
-    ],
-    [
-     "hart",
-     0.64,
-     0.88
-    ],
-    [
-     "hol",
-     0.96,
-     1.04
-    ],
-    [
-     "ich",
-     1.12,
-     1.2
-    ],
-    [
-     "Haribo,",
-     1.32,
-     2
-    ],
-    [
-     "mein",
-     2.08,
-     2.32
-    ],
-    [
-     "Rücken!",
-     2.4,
+     "Gundi.",
+     2.52,
      3.2
     ]
    ]
@@ -634,22 +583,22 @@
     [
      "[relieved]",
      0,
-     0.2
+     0.14
     ],
     [
      "Zweihundert",
-     0.24,
-     0.72
+     0.16,
+     0.64
     ],
     [
      "Meter.",
-     0.8,
-     1.48
+     0.72,
+     1.44
     ],
     [
      "Geschafft.",
      1.76,
-     2.72
+     2.8
     ]
    ]
   },

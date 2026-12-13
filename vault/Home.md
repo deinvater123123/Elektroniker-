@@ -26,7 +26,7 @@ Dies ist der Obsidian-Vault des TikTok-Projekts. Der Ordner `vault/` im Reposito
 ## Aktueller Stand (2026-12-13)
 - **Serie:** Monster jagen den Jungen **Yusuf** (20), Grusel bis etwa Sekunde 40, dann der Bruch. Referenz wird ungefähr nachgebaut, nie 1:1 ([[Referenzvideo]]). Komplett Deutsch, Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai.
 - **Neue Regel zum Bruch (2026-12-13):** Es wird **nicht komisch**. Die Story bleibt, Yusuf ist auf einmal ein **Macher** und besiegt das Monster. **Kein kompletter Cut:** dieselbe Szene, das Licht nur **minimal heller**, das Monster sieht **unverändert** aus und wird von Yusuf fertig gemacht ([[Regeln des Nutzers]]).
-- **Video 1** [[Yusuf und der Nachtkrapp]] und **Video 2** [[Yusuf und der Chupacabra]] sind fertig (je etwa 65 s, zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s), aber nach dem **alten** Konzept gebaut (heller Comic-Look, Gags). Ein Umbau nach der neuen Regel ist **nicht beauftragt**. Nichts gepostet.
+- **Video 1** [[Yusuf und der Nachtkrapp]] (61,8 s) und **Video 2** [[Yusuf und der Chupacabra]] (62,6 s) sind fertig und **nach der neuen Regel umgebaut** (2026-12-13: ernster Bruch, dieselbe Szene minimal heller, Monster unverändert, Heldenmusik hinter dem Grusel, Yusuf tiefer, Haribo raus; zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s). Nichts gepostet.
 - Offen: [[Offene Fragen]].
 
 ## Vault in Obsidian öffnen (für den Nutzer)
