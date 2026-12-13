@@ -12,9 +12,19 @@
     `<path d="M -22 -52 C -4 -64 26 -60 42 -40" stroke="${C.gloveHi}" stroke-width="7" fill="none" stroke-linecap="round" opacity="0.85"/>` +
     `<path d="M -44 36 L 48 36 L 52 70 L -42 70 Z" fill="#d9d4c3" ${S(5)}/><path d="M -43 49 L 50 49 M -42 61 L 51 61" stroke="#8c8672" stroke-width="3"/></g>`;
 
-  // Yusuf von hinten (Kopf, Kapuzenpullover, zwei Arme mit Boxhandschuhen). Ursprung der Maße = Kopfmitte.
+  // bloße Ringer-Faust (Haut, Fingerlinien, weißes Tape, rotes Handgelenkband), gleiche Maße wie glove()
+  const fist = (x, y, sc, rot = 0) => `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${sc.toFixed(3)})">` +
+    `<path d="M -42 40 C -60 6 -54 -50 -18 -64 C 12 -74 52 -62 56 -24 C 60 4 52 28 46 40 Z" fill="${C.skin}" ${S(6)}/>` +
+    `<path d="M -42 40 C -60 6 -54 -50 -18 -64 C -4 -56 -8 0 -4 40 Z" fill="${C.skinSh}" opacity="0.55"/>` +
+    [-28, -6, 16, 38].map(x => `<path d="M ${x} -60 L ${x} -18" stroke="${ink}" stroke-width="4" opacity="0.75" stroke-linecap="round"/>`).join('') +
+    `<path d="M 22 -66 C 40 -62 54 -44 56 -24" stroke="#d9a47c" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.7"/>` +
+    `<path d="M -44 34 L 48 34 L 52 64 L -42 64 Z" fill="#f2efe4" ${S(5)}/><path d="M -43 46 L 50 46" stroke="#c9c4b2" stroke-width="3"/>` +
+    `<path d="M -42 62 L 52 62 L 54 82 L -40 82 Z" fill="#d01a2c" ${S(5)}/><path d="M -40 70 L 52 70" stroke="#ff7a86" stroke-width="4" opacity="0.7"/></g>`;
+
+  // Yusuf von hinten (Kopf, Kapuzenpullover, zwei Arme mit Boxhandschuhen oder, mit o.bare, bloßen Ringer-Fäusten). Ursprung der Maße = Kopfmitte.
   // o: x, y (Kopfmitte), k (Maßstab), L, R (0..1 Schlag mit links/rechts), bump (0..1 beide Fäuste vor der Brust zusammen), guard (Wippen 0..1),
-  //    rise (0..1 Fäuste von unten in die Deckung heben), target [x, y] Ziel der Schläge in Bildkoordinaten, shake (Zittern), fade (0..1 dunkler, z. B. im Schatten)
+  //    rise (0..1 Fäuste von unten in die Deckung heben), target [x, y] Ziel der Schläge in Bildkoordinaten, shake (Zittern), fade (0..1 dunkler, z. B. im Schatten),
+  //    bare (true = bloße Ringer-Fäuste statt Boxhandschuhe, Chupacabra-Video)
   NK.hero = (lt, t, o = {}) => {
     const k = o.k || 1, rise = o.rise === undefined ? 1 : c01(o.rise), g = o.guard === undefined ? 1 : o.guard, L = c01(o.L || 0), R = c01(o.R || 0), bump = c01(o.bump || 0), tgt = o.target || [540, 1040];
     const bob = g * (5 * Math.sin(lt * 4.4) + 1.6 * Math.sin(lt * 15)), x0 = (o.x === undefined ? 330 : o.x) + (o.shake || 0) * 3 * Math.sin(lt * 70), y0 = (o.y === undefined ? 1560 : o.y) + bob;
@@ -28,7 +38,7 @@
       const limb = TOON.limb([[sx, sy], [ex, ey], [wx, wy]], w0, w1, C.hood, ink, 6) +
         TOON.limb([[sx, sy], [ex, ey], [wx, wy]], w0 * 0.34, w1 * 0.3, C.hoodSh, null, 0).replace('<path ', '<path opacity="0.5" ') +
         `<path d="M ${f(sx + sd * 18 * k)} ${f(sy - 10 * k)} Q ${f(ex + sd * 30 * k)} ${f(ey - 26 * k)} ${f(wx + sd * 14 * sc)} ${f(wy - 6 * sc)}" stroke="${sd < 0 ? C.rim : C.warm}" stroke-width="5" fill="none" opacity="0.5" stroke-linecap="round"/>`;
-      return { limb, glove: glove(gx, gy, sc, rot) };
+      return { limb, glove: o.bare ? fist(gx, gy, sc, rot) : glove(gx, gy, sc, rot) };
     };
     const aL = arm(-1, Math.max(L, 0)), aR = arm(1, Math.max(R, 0));
     let s = `<g opacity="${(1 - 0.5 * c01(o.fade || 0)).toFixed(2)}">`;

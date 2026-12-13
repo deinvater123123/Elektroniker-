@@ -46,3 +46,8 @@ Der **gesprochene Text** nutzt Aussprache-Schreibweisen (Tschupakabra, Abwela, P
 - **Kosten:** 211 Credits (≈ 4,2 ¢): headA 23, tailA 40, n1 24, n2 18, n3 22, y1 34, y2 30, y3 20, jeder Clip genau einmal.
 - **`voice_clips.py`:** pro Clip optional `"gap"` (Stille danach in Sekunden, Standard 1,0); der letzte Clip hat 0,5 s Nachlauf.
 - **Ablauf wie gehabt** (Stolperstein: kombinierte MP3 muss als `tiktok/voice/<video>_de.mp3` liegen). Ergebnis der Ausrichtung: 15 Szenen, 69,9 s, die `dur`-Werte der Video-Datei stimmen mit `sceneDur` überein (per Skript geprüft).
+
+## Chupacabra, zweite Absprache (2026-12-13)
+- **Neue Clips (100 Credits ≈ 2 ¢, Flow `ZHpLCYLO72JAOWD8TojZ`, je einmal):** Yusuf (Elias – Deep) `y1` „Dieser Hund, dieser Gundi. Was will der mir?“ (29), `y2` „Ich geb dem Suplex.“ (16,5), `y3` „Ich mach Hundebraten aus dem.“ (20); Erzähler (Mike) `n2` „Er packte zu.“ (14), `n3` „Ein Wurf. Dann war es still.“ (21,5).
+- **Zusammengesetzt statt neu erzeugt:** `tiktok/studio/cc_voice_build.py` baut aus dem alten Chupacabra-Erzählerclip und den Nachtkrapp-Clips (gleiche Stimme, gleicher Text) den neuen `narrA` (Kopf und Schluss mit „Ach Ahmed“, Wortzeiten verschoben) und die `clips.json`; `n1` ist eine Kopie des Nachtkrapp-Clips. Aufruf `python3 -I tiktok/studio/cc_voice_build.py <Quellordner> tiktok/voice`.
+- **Ablauf wie gehabt**, das letzte Argument von `align_voice.py` ist nur die vorläufige Gesamtlänge (hier 71,0; der Rest ergibt sich aus den Pausen). Ergebnis: 15 Szenen, 68,2 s, Bruch genau bei 40,0 s.

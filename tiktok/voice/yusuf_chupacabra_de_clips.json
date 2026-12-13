@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal).",
  "gap": 1.0,
  "clips": [
   {
@@ -22,394 +22,445 @@
      2.16
     ],
     [
-     "Yusuf",
-     2.4,
-     2.72
+     "Akh",
+     2.38,
+     2.62
+    ],
+    [
+     "Ahmed",
+     2.7,
+     3.18
     ],
     [
      "rannte",
-     2.8,
-     3.04
+     3.26,
+     3.66
     ],
     [
      "um",
-     3.08,
-     3.12
+     3.74,
+     3.82
     ],
     [
      "sein",
-     3.24,
-     3.36
+     3.94,
+     4.06
     ],
     [
      "Leben.",
-     3.44,
-     3.88
+     4.14,
+     4.94
     ],
     [
      "Hinter",
-     4.08,
-     4.32
+     5.16,
+     5.4
     ],
     [
      "ihm:",
-     4.4,
-     4.76
+     5.48,
+     5.84
     ],
     [
      "der",
-     4.96,
-     5.04
-    ],
-    [
-     "Chupacabra.",
-     5.12,
+     6.04,
      6.12
     ],
     [
+     "Chupacabra.",
+     6.2,
+     7.2
+    ],
+    [
      "[breathless]",
-     6.4,
-     6.457
+     7.48,
+     7.537
     ],
     [
      "Noch",
-     6.469,
-     6.64
+     7.549,
+     7.72
     ],
     [
      "zweihundert",
-     6.72,
-     7.12
+     7.8,
+     8.2
     ],
     [
      "Meter",
-     7.2,
-     7.44
+     8.28,
+     8.52
     ],
     [
      "bis",
-     7.52,
-     7.6
+     8.6,
+     8.68
     ],
     [
      "zum",
-     7.653,
-     7.76
+     8.733,
+     8.84
     ],
     [
      "Haus",
-     7.813,
-     7.92
+     8.893,
+     9.0
     ],
     [
      "von",
-     8,
-     8.08
+     9.08,
+     9.16
     ],
     [
      "Abuela",
-     8.16,
-     8.48
+     9.24,
+     9.56
     ],
     [
      "Rosa.",
-     8.52,
-     9.2
+     9.6,
+     10.28
     ],
     [
      "Schafft",
-     9.24,
-     9.44
+     10.32,
+     10.52
     ],
     [
      "er",
-     9.48,
-     9.52
+     10.56,
+     10.6
     ],
     [
      "es?",
-     9.64,
-     9.96
+     10.72,
+     11.04
     ],
     [
      "[mysteriously]",
-     10.16,
-     10.224
+     11.24,
+     11.304
     ],
     [
      "Abuela",
-     10.24,
-     10.72
+     11.32,
+     11.8
     ],
     [
      "sagte",
-     10.76,
-     11.12
+     11.84,
+     12.2
     ],
     [
      "immer:",
-     11.28,
-     11.76
+     12.36,
+     12.84
     ],
     [
      "Wenn",
-     11.88,
-     12
+     12.96,
+     13.08
     ],
     [
      "nachts",
-     12.107,
-     12.32
+     13.187,
+     13.4
     ],
     [
      "die",
-     12.4,
-     12.48
+     13.48,
+     13.56
     ],
     [
      "Ziegen",
-     12.56,
-     12.88
+     13.64,
+     13.96
     ],
     [
      "verstummen,",
-     12.96,
-     13.6
+     14.04,
+     14.68
     ],
     [
      "ist",
-     13.68,
-     13.76
+     14.76,
+     14.84
     ],
     [
      "der",
-     13.8,
-     13.84
+     14.88,
+     14.92
     ],
     [
      "Chupacabra",
-     13.92,
-     14.64
+     15.0,
+     15.72
     ],
     [
      "nah.",
-     14.72,
-     15.2
+     15.8,
+     16.28
     ],
     [
      "[nervous]",
-     15.44,
-     15.493
+     16.52,
+     16.573
     ],
     [
      "Etwas",
-     15.507,
-     15.76
+     16.587,
+     16.84
     ],
     [
      "raschelte",
-     15.84,
-     16.24
+     16.92,
+     17.32
     ],
     [
      "zwischen",
-     16.28,
-     16.56
+     17.36,
+     17.64
     ],
     [
      "den",
-     16.6,
-     16.64
+     17.68,
+     17.72
     ],
     [
      "Kakteen.",
-     16.72,
-     17.52
+     17.8,
+     18.6
     ],
     [
      "Dann",
-     17.573,
-     17.68
-    ],
-    [
-     "flogen",
-     17.76,
-     18
-    ],
-    [
-     "Stacheln.",
-     18.08,
+     18.653,
      18.76
     ],
     [
+     "flogen",
+     18.84,
+     19.08
+    ],
+    [
+     "Stacheln.",
+     19.16,
+     19.84
+    ],
+    [
      "[cautiously]",
-     18.96,
-     19.074
+     20.04,
+     20.154
     ],
     [
      "Er",
-     19.097,
-     19.12
+     20.177,
+     20.2
     ],
     [
      "rannte",
-     19.2,
-     19.36
-    ],
-    [
-     "über",
-     19.44,
-     19.6
-    ],
-    [
-     "den",
-     19.64,
-     19.68
-    ],
-    [
-     "Dorfplatz.",
-     19.76,
+     20.28,
      20.44
     ],
     [
+     "über",
+     20.52,
+     20.68
+    ],
+    [
+     "den",
+     20.72,
+     20.76
+    ],
+    [
+     "Dorfplatz.",
+     20.84,
+     21.52
+    ],
+    [
      "Eine",
-     20.56,
-     20.72
+     21.64,
+     21.8
     ],
     [
      "Abkürzung.",
-     20.8,
-     21.6
+     21.88,
+     22.68
     ],
     [
      "Doch",
-     21.653,
-     21.76
+     22.733,
+     22.84
     ],
     [
      "der",
-     21.8,
-     21.84
+     22.88,
+     22.92
     ],
     [
      "Chupacabra",
-     21.92,
-     22.56
+     23.0,
+     23.64
     ],
     [
      "wartete",
-     22.64,
-     23.04
+     23.72,
+     24.12
     ],
     [
      "schon.",
-     23.08,
-     23.56
+     24.16,
+     24.64
     ],
     [
      "[trembling voice]",
-     23.76,
-     23.94
+     24.84,
+     25.02
     ],
     [
      "Eine",
-     23.97,
-     24
+     25.05,
+     25.08
     ],
     [
      "Mauer.",
-     24.08,
-     24.56
+     25.16,
+     25.64
     ],
     [
      "Kein",
-     24.72,
-     24.96
+     25.8,
+     26.04
     ],
     [
      "Ausweg.",
-     25.04,
-     25.84
+     26.12,
+     26.92
     ],
     [
      "Heißer",
-     25.88,
-     26.16
+     26.96,
+     27.24
     ],
     [
      "Atem",
-     26.24,
-     26.48
+     27.32,
+     27.56
     ],
     [
      "im",
-     26.56,
-     26.64
+     27.64,
+     27.72
     ],
     [
      "Nacken.",
-     26.693,
-     27.36
+     27.773,
+     28.44
     ],
     [
      "[dramatically]",
-     27.394,
-     27.531
+     28.474,
+     28.611
     ],
     [
      "Das",
-     27.566,
-     27.6
+     28.646,
+     28.68
     ],
     [
      "Maul",
-     27.68,
-     27.92
+     28.76,
+     29.0
     ],
     [
      "öffnete",
-     28,
-     28.4
+     29.08,
+     29.48
     ],
     [
      "sich.",
-     28.44,
-     29.04
+     29.52,
+     30.12
     ],
     [
-     "Yusuf",
-     29.08,
-     29.44
+     "Akh",
+     30.38,
+     30.62
+    ],
+    [
+     "Ahmed",
+     30.7,
+     31.02
     ],
     [
      "schloss",
-     29.48,
-     29.68
+     31.1,
+     31.34
     ],
     [
      "die",
-     29.76,
-     29.84
+     31.42,
+     31.5
     ],
     [
      "Augen.",
-     29.92,
-     30.48
+     31.58,
+     32.14
     ],
     [
      "Und",
-     30.56,
-     30.64
+     32.38,
+     32.54
     ],
     [
      "dann",
-     30.68,
-     30.96
+     32.58,
+     32.86
     ],
     [
      "…",
-     31.08,
-     31.28
+     32.94,
+     33.26
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_chupacabra_de_n1.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.067
+    ],
+    [
+     "Doch",
+     0.08,
+     0.32
+    ],
+    [
+     "Akh",
+     0.4,
+     0.64
+    ],
+    [
+     "Ahmed",
+     0.72,
+     1.12
+    ],
+    [
+     "öffnete",
+     1.28,
+     1.68
+    ],
+    [
+     "die",
+     1.76,
+     1.84
+    ],
+    [
+     "Augen.",
+     1.92,
+     2.56
     ]
    ]
   },
@@ -423,100 +474,76 @@
      0.069
     ],
     [
-     "Digga,",
+     "Dieser",
      0.08,
-     0.56
+     0.48
+    ],
+    [
+     "Hund,",
+     0.64,
+     1.16
+    ],
+    [
+     "dieser",
+     1.28,
+     1.6
+    ],
+    [
+     "Gundi.",
+     1.84,
+     2.52
+    ],
+    [
+     "Was",
+     2.72,
+     2.96
+    ],
+    [
+     "will",
+     3.04,
+     3.28
     ],
     [
      "der",
-     0.64,
-     0.8
+     3.36,
+     3.44
     ],
     [
-     "kann",
-     0.84,
-     0.96
-    ],
-    [
-     "mir",
-     1.08,
-     1.2
-    ],
-    [
-     "gar",
-     1.28,
-     1.52
-    ],
-    [
-     "nichts.",
-     1.6,
-     2.12
-    ],
-    [
-     "Ich",
-     2.24,
-     2.4
-    ],
-    [
-     "ring",
-     2.52,
-     2.64
-    ],
-    [
-     "schon",
-     2.68,
-     2.8
-    ],
-    [
-     "seit",
-     2.84,
-     3.04
-    ],
-    [
-     "zwei",
-     3.12,
-     3.36
-    ],
-    [
-     "Jahren.",
-     3.44,
-     4.16
+     "mir?",
+     3.52,
+     4.08
     ]
    ]
   },
   {
-   "file": "yusuf_chupacabra_de_y2.mp3",
-   "voice": "yusuf",
+   "file": "yusuf_chupacabra_de_n2.mp3",
+   "voice": "narrator",
    "words": [
     [
-     "[shouting]",
+     "[dramatically]",
      0,
      0.067
     ],
     [
-     "Das",
+     "Er",
      0.08,
-     0.32
+     0.24
     ],
     [
-     "gibt",
+     "packte",
      0.4,
-     0.56
-    ],
-    [
-     "einen",
-     0.64,
      0.88
     ],
     [
-     "Suplex!",
-     1.04,
-     2
+     "zu.",
+     0.96,
+     1.68
     ]
-   ]
+   ],
+   "gap": 0.25
   },
   {
-   "file": "yusuf_chupacabra_de_y3.mp3",
+   "file": "yusuf_chupacabra_de_y2.mp3",
    "voice": "yusuf",
    "words": [
     [
@@ -527,52 +554,100 @@
     [
      "Ich",
      0.08,
-     0.24
+     0.16
     ],
     [
-     "bin",
-     0.32,
+     "geb",
+     0.24,
      0.4
     ],
     [
-     "doch",
+     "dem",
      0.48,
      0.56
     ],
     [
-     "ein",
-     0.68,
-     0.8
+     "Suplex.",
+     0.72,
+     1.68
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_chupacabra_de_y3.mp3",
+   "voice": "yusuf",
+   "words": [
+    [
+     "[shouting]",
+     0,
+     0.067
     ],
     [
-     "Akh",
-     0.88,
-     1.12
+     "Ich",
+     0.08,
+     0.16
     ],
     [
-     "und",
-     1.36,
-     1.6
+     "mach",
+     0.24,
+     0.4
     ],
     [
-     "das",
-     1.8,
-     2
+     "Hundebraten",
+     0.48,
+     1.28
     ],
     [
-     "ist",
-     2.08,
-     2.24
+     "aus",
+     1.4,
+     1.52
     ],
     [
-     "ein",
-     2.36,
-     2.48
+     "dem.",
+     1.68,
+     2.0
+    ]
+   ],
+   "gap": 0.25
+  },
+  {
+   "file": "yusuf_chupacabra_de_n3.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.133
     ],
     [
-     "Gundi.",
+     "Ein",
+     0.16,
+     0.4
+    ],
+    [
+     "Wurf.",
+     0.48,
+     1.28
+    ],
+    [
+     "Dann",
+     1.6,
+     1.84
+    ],
+    [
+     "war",
+     2,
+     2.16
+    ],
+    [
+     "es",
+     2.24,
+     2.32
+    ],
+    [
+     "still.",
      2.52,
-     3.2
+     2.96
     ]
    ]
   },
