@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“.",
  "gap": 1.0,
  "clips": [
   {
@@ -405,61 +405,61 @@
     [
      "Digga,",
      0.08,
-     0.44
+     0.48
     ],
     [
      "der",
-     0.56,
-     0.72
+     0.64,
+     0.8
     ],
     [
      "kann",
-     0.773,
-     0.88
+     0.853,
+     0.96
     ],
     [
      "mir",
-     1,
-     1.12
+     1.08,
+     1.2
     ],
     [
      "gar",
-     1.2,
+     1.32,
      1.44
     ],
     [
      "nichts.",
      1.52,
-     2.133
+     2.12
     ],
     [
      "Ich",
-     2.187,
+     2.16,
      2.24
     ],
     [
      "box",
      2.32,
-     2.4
+     2.48
     ],
     [
      "schon",
-     2.44,
-     2.56
+     2.52,
+     2.64
     ],
     [
      "seit",
-     2.6,
-     2.8
+     2.68,
+     2.88
     ],
     [
      "zwei",
-     2.84,
-     3.04
+     2.92,
+     3.12
     ],
     [
      "Jahren.",
-     3.12,
+     3.2,
      3.84
     ]
    ]
@@ -471,27 +471,27 @@
     [
      "[shouting]",
      0,
-     0.067
+     0.133
     ],
     [
      "Ich",
-     0.08,
-     0.24
+     0.16,
+     0.32
     ],
     [
      "hau",
-     0.32,
-     0.48
+     0.36,
+     0.56
     ],
     [
      "den",
-     0.56,
-     0.8
+     0.72,
+     0.88
     ],
     [
      "weg!",
-     1,
-     1.52
+     1.08,
+     1.6
     ]
    ]
   },
@@ -500,13 +500,13 @@
    "voice": "yusuf",
    "words": [
     [
-     "[excited]",
+     "[confidently]",
      0,
-     0.171
+     0.069
     ],
     [
      "Ich",
-     0.206,
+     0.08,
      0.24
     ],
     [
@@ -521,83 +521,38 @@
     ],
     [
      "ein",
-     0.64,
+     0.68,
      0.8
     ],
     [
      "Akh",
-     1.12,
-     1.44
+     0.88,
+     1.12
     ],
     [
      "und",
-     1.52,
-     1.76
+     1.36,
+     1.6
     ],
     [
      "das",
-     1.88,
+     1.8,
      2
     ],
     [
      "ist",
      2.08,
-     2.16
+     2.24
     ],
     [
      "ein",
-     2.24,
-     2.32
+     2.36,
+     2.48
     ],
     [
      "Gundi.",
-     2.4,
-     3
-    ],
-    [
-     "[shouting]",
-     3.2,
-     3.253
-    ],
-    [
-     "Hart",
-     3.267,
-     3.44
-    ],
-    [
-     "auf",
-     3.52,
-     3.68
-    ],
-    [
-     "hart",
-     3.76,
-     4
-    ],
-    [
-     "hol",
-     4.08,
-     4.16
-    ],
-    [
-     "ich",
-     4.24,
-     4.32
-    ],
-    [
-     "Haribo,",
-     4.44,
-     4.96
-    ],
-    [
-     "mein",
-     5,
-     5.2
-    ],
-    [
-     "Rücken.",
-     5.28,
-     6.08
+     2.52,
+     3.2
     ]
    ]
   },
@@ -607,23 +562,23 @@
    "words": [
     [
      "[relieved]",
-     0.0,
-     0.133
+     0,
+     0.14
     ],
     [
      "Zweihundert",
      0.16,
-     0.72
+     0.64
     ],
     [
      "Meter.",
-     0.8,
-     1.2
+     0.72,
+     1.44
     ],
     [
      "Geschafft.",
      1.76,
-     2.56
+     2.8
     ]
    ]
   },

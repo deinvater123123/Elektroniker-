@@ -114,7 +114,7 @@
     const one = (sd, ext) => {
       const bob = g * (9 * Math.sin(lt * 5.2 + (sd > 0 ? 1.1 : 0)) + 3 * Math.sin(lt * 17)), bx = 540 + sd * 232, by = 1640 + bob, ex = 540 + sd * 52, ey = 1020;
       let x = lp(bx, ex, ext), y = lp(by, ey, ext), sc = lp(1, 0.6, ext), rot = lp(sd * -12, 0, ext);
-      x = lp(x, 540 + sd * 70, bump); y = lp(y, 1330, bump); sc = lp(sc, 0.82, bump); rot = lp(rot, sd * -22, bump);
+      x = lp(x, 540 + sd * 70, bump); y = lp(y, o.bumpY === undefined ? 1330 : o.bumpY, bump); sc = lp(sc, 0.82, bump); rot = lp(rot, sd * -22, bump);
       return `<g transform="translate(${f(x)} ${f(y)}) rotate(${f(rot)}) scale(${(sc * k).toFixed(3)}) scale(${sd < 0 ? 1 : -1} 1)">${gloveSvg(sd, Math.max(ext, bump * 0.5))}</g>`;
     };
     return one(-1, c01(o.L || 0)) + one(1, c01(o.R || 0));
