@@ -1,6 +1,6 @@
 ---
 tags: [video, schach, entwurf]
-status: Vorschau der ersten 10 s gebaut (3D, ohne Stimme), wartet auf Freigabe fürs Vollvideo
+status: Vollvideo als Schach-Tipp 1 gebaut (2026-12-13, 35,7 s, EN und DE, ohne Stimme), Regeln in Schach-Reihe; die alte Vorschau (dunkler Holz-Look, 10 s) bleibt im Repo
 updated: 2026-12-13
 ---
 # Schach-Versuch: die Légal-Falle (kleiner Test, ohne Stimme)

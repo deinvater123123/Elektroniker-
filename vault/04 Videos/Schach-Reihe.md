@@ -1,0 +1,36 @@
+---
+tags: [video, schach, regeln]
+status: Reihe läuft, Tipp 1 (Légal-Falle) gebaut, wartet auf Rückmeldung des Nutzers
+updated: 2026-12-13
+---
+# Schach-Reihe (Regeln des Nutzers, 2026-12-13)
+
+**Unabhängig von den Ahmed-Regeln.** Für Schach-Videos gelten **nicht** die Anforderungen der Yusuf-Videos (Story-Loop, Bildvibration, Ahmed-Stimmen, dunkler Look). Der Nutzer hat das ausdrücklich verlangt.
+
+## Was die Reihe ist
+- **Nur auf TikTok** (nicht YouTube, nicht Instagram). Konto-Aufteilung siehe [[Konten und Monetarisierung]].
+- **Reine Erklärvideos, keine Geschichte.** Drei Arten: (1) ganz kurze Tipps, um ein besserer Spieler zu werden, (2) ein bestimmtes Szenario („wenn der Gegner so spielt, tu das“), (3) ein bestimmtes Opening erklären.
+- **Möglichst kurz**, aber so lang, wie der Zug zum Erklären braucht.
+- **Immer ein Hook-Satz am Anfang** (nicht der Name des Openings): „So verlierst du nicht das nächste Mal“, „So gewinnst du Schach“, „So täuschst du deinen Gegner“ und ähnlich, spannend.
+- **Erzählweise wie im Beispielvideo** (Ablauf, Tempo, kurze Sätze in der zweiten Person, Quiz-Leiste „Kennst du den Namen?“, Schleife am Ende mit „Next game,“ bzw. „Nächstes Spiel,“). Das Beispielvideo gehört einem fremden Konto und liegt **nicht** im Repo, nur Muster abgeleitet, nichts kopiert.
+- **Bei jedem Zug ein kleiner Klack** wie bei chess.com (`chessmove`, `chesscapture`, `chesscheck`, `chessend` in `sfx_chess.js`).
+- **Keine Bildvibration** (`vibrate: 0`, `handheld: 0`, `grade: 0`).
+- Grafik **ohne fal.ai, nur von Claude** (three.js für das Brett, Canvas für den Hintergrund).
+- Das **erste Video ohne Ton** (gedeutet: ohne Stimme und Musik, nur die Zugsounds). Später mit Stimme nur auf Wunsch.
+- Zwei Sprachen: dieselben Videos auf Englisch und Deutsch (`tr(en, de)`).
+
+## Look (Mischung aus zwei Beispielvideos, Wunsch des Nutzers)
+- **Vordergrund:** helles 3D-Brett im chess.com-Stil (Theme `bright`: grün-cremefarbenes Brett, Elfenbein- und Schwarz-Figuren, schwarzer Rahmen mit Koordinaten), schräge Kamera mit ständiger Kamerafahrt.
+- **Untertitel:** oben, jedes Wort in einem schwarzen Kasten (`captionStyle: 'box'`), Schlüsselwörter gold (`*wort*`), orange (`#wort`), grün (`+wort`).
+- **Markierungen:** gelbe Zugfelder, Pfeile (blaugrau = Drohung, Springer als L-Pfeil), roter König bei Schach, oranger Stempel „MISTAKE“/„FEHLER“, Quiz-Leiste mit fünf verdeckten Buchstaben.
+- **Hintergrund = Ökosystem (Wunsch des Nutzers, 2026-12-13):** nicht Schwarz, sondern eine gemalte Naturszene, ungefähr wie im zweiten Beispielvideo (dort Steampunk-Stadt oben und Zahnräder unten). **In jedem Video-Hintergrund immer mehrere Tiere und mehrere Pflanzen, die zu EINEM Lebensraum gehören, ein ganzes Ökosystem mit allen Teilnehmern, Tiere und Pflanzen bewegen sich minimal.** Jedes Video bekommt einen anderen Lebensraum (z. B. Savanne, Ozean mit Haien und Fischen, Regenwald, Arktis, Korallenriff …).
+  - **Savanne (Video 1):** Löwe, Löwin und Junges, Giraffen, Elefanten mit Kalb, Zebras, Gnus, Geier, Flusspferd, Krokodil, Flamingos, Erdmännchen; Akazien, Baobab, Gras, Blumen, Kilimandscharo, Sonnenuntergang.
+  - Technik: `styles/eco.js` (`ECO.scenes.<name>`, Canvas 2D, 1080 × 1920, Horizont bei y = 470), Einbau über `CH3D.setBackground('savanna')` neben `CH3D.setTheme('bright')`. Neue Lebensräume als weitere Funktion in `ECO.scenes` schreiben (Ozean, Regenwald …).
+  - Das Brett **schwebt** vor der Szene und wirft einen weichen Schatten (`ShadowMaterial`). Die Kamera schaut so, dass das Brett die Mitte füllt und oben (Untertitel) und unten (Vordergrund, Wasserloch) die Szene sichtbar bleibt.
+
+## Videos
+| Nr. | Thema | Datei | Stand |
+|---|---|---|---|
+| 1 | Légal-Falle (Dame opfern, wenn der Springer gefesselt ist) | `videos/chess_tip1.js` → `tiktok/videos/chess_tip1_en.mp4`, `chess_tip1_de.mp4` | siehe [[Schach-Versuch Légal-Falle]] |
+
+Offen: Länge (Tipp 1 ist 35,7 s, die Monetarisierungs-Notiz empfahl für Creator Rewards über 60 s, der Nutzer wünscht aber „möglichst kurz“), Kanalnamen der Schach-Konten, Stimme.

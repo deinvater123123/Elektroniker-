@@ -25,6 +25,7 @@
   const clamp01 = x => Math.max(0, Math.min(1, x));
   const ease = x => { x = clamp01(x); return x * x * (3 - 2 * x); };
   let R = null, used = false, lastKey = '', lastUrl = '';
+  let BG = null;                                             // Ökosystem-Hintergrund (Name aus ECO.scenes), nur mit Theme 'bright': Szene statt Tisch, Brett schwebt mit Kontaktschatten
   let THEME = 'noir';                                        // 'noir' (dunkle Holzstimmung) oder 'bright' (helles grünes Brett wie chess.com, weiches Studiolicht)
 
   // Zufallszahlen mit festem Startwert (gleiche Bilder bei jedem Render)
@@ -118,7 +119,7 @@
   const MATS = {
     w: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0xf1e8d4, roughness: 0.5, metalness: 0, clearcoat: 0.25, clearcoatRoughness: 0.4, emissive: 0x000000 })
       : new THREE.MeshPhysicalMaterial({ color: 0xece4d0, roughness: 0.34, metalness: 0, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: 0x000000 }),
-    b: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0x1b1b21, roughness: 0.36, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: 0x000000 })
+    b: () => THEME === 'bright' ? new THREE.MeshPhysicalMaterial({ color: 0x0f0f14, roughness: 0.36, metalness: 0.1, clearcoat: 0.5, clearcoatRoughness: 0.25, emissive: 0x000000 })
       : new THREE.MeshPhysicalMaterial({ color: 0x0e0e15, roughness: 0.3, metalness: 0.25, clearcoat: 0.7, clearcoatRoughness: 0.2, emissive: 0x000000 }),
   };
   function makePiece(type, col) {
@@ -152,6 +153,7 @@
   }
 
   // ---------- Szene ----------
+  let bgCanvas = null, bgCtx = null, bgTex = null;
   function init() {
     if (R) return R;
     if (typeof THREE === 'undefined') throw new Error('three.js fehlt (render.js muss vendor/three.min.js laden)');
@@ -159,14 +161,14 @@
     renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false);
     renderer.outputEncoding = THREE.sRGBEncoding; renderer.toneMapping = THEME === 'bright' ? THREE.NoToneMapping : THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = THEME === 'bright' ? 1 : 0.8;
     renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    const scene = new THREE.Scene(); if (THEME === 'bright') scene.background = new THREE.Color(0x6e7fa0); else { scene.background = new THREE.Color(0x03040a); scene.fog = new THREE.FogExp2(0x03040a, 0.05); }
+    const scene = new THREE.Scene(); if (THEME === 'bright' && BG && window.ECO) { bgCanvas = document.createElement('canvas'); bgCanvas.width = ECO.W; bgCanvas.height = ECO.H; bgCtx = bgCanvas.getContext('2d'); bgTex = new THREE.CanvasTexture(bgCanvas); bgTex.encoding = THREE.sRGBEncoding; scene.background = bgTex; } else if (THEME === 'bright') scene.background = new THREE.Color(0x6e7fa0); else { scene.background = new THREE.Color(0x03040a); scene.fog = new THREE.FogExp2(0x03040a, 0.05); }
     const camera = new THREE.PerspectiveCamera(40, 1080 / 1920, 0.1, 80);
 
     // Licht: warme Lampe von rechts oben (Straßenlaterne), kaltes Mondlicht von links hinten, dazu zwei Punktlichter für Leuchtmarken
     let hemi, lamp, moon;
     if (THEME === 'bright') {                                                  // weiches Studiolicht: Himmelslicht, Hauptlicht von vorn oben, Aufheller von hinten
-      hemi = new THREE.HemisphereLight(0xffffff, 0x8f98ac, 1.05); scene.add(hemi);
-      lamp = new THREE.DirectionalLight(0xffffff, 1.35); lamp.position.set(3.5, 11, 7); lamp.target.position.set(0, 0, 0);
+      hemi = new THREE.HemisphereLight(0xffffff, 0x8f98ac, 0.72); scene.add(hemi);
+      lamp = new THREE.DirectionalLight(0xfff4e4, 1.0); lamp.position.set(3.5, 11, 7); lamp.target.position.set(0, 0, 0);
       lamp.castShadow = true; lamp.shadow.mapSize.set(2048, 2048); lamp.shadow.bias = -0.0004; lamp.shadow.radius = 4;
       Object.assign(lamp.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 2, far: 30 }); lamp.shadow.camera.updateProjectionMatrix();
       scene.add(lamp); scene.add(lamp.target);
@@ -182,7 +184,7 @@
 
     // Tisch und Brett
     if (THEME === 'bright') {
-      const table = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.85, metalness: 0 }));
+      const table = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), bgTex ? new THREE.ShadowMaterial({ opacity: 0.38 }) : new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.85, metalness: 0 }));
       table.rotation.x = -Math.PI / 2; table.position.y = -0.002; table.receiveShadow = true; scene.add(table);
       const frame = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.25, 9.2), new THREE.MeshStandardMaterial({ color: 0x101216, roughness: 0.5 })); frame.position.y = 0.125; frame.castShadow = true; frame.receiveShadow = true; scene.add(frame);
       const fTop = new THREE.Mesh(new THREE.PlaneGeometry(9.2, 9.2), new THREE.MeshBasicMaterial({ map: brightFrameTexture() })); fTop.rotation.x = -Math.PI / 2; fTop.position.y = 0.2505; scene.add(fTop);
@@ -223,7 +225,7 @@
     for (let i = 0; i < dn; i++) { dpos[i * 3] = (dr() - 0.5) * 14; dpos[i * 3 + 1] = 0.4 + dr() * 6; dpos[i * 3 + 2] = (dr() - 0.5) * 14; }
     dg.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
     const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0xffd9a0, size: 0.045, transparent: true, opacity: 0.55, blending: THREE.AdditiveBlending, depthWrite: false })); dust.visible = THEME !== 'bright'; scene.add(dust);
-    R = { renderer, scene, camera, lamp, moon, hemi, pl, pool, glowSq, ribbons, arcs, hl, arrows, dust, dpos0: dpos.slice(), THREE, lampBase: THEME === 'bright' ? 1.35 : 1.5, moonBase: THEME === 'bright' ? 0.55 : 0.75 };
+    R = { renderer, scene, camera, lamp, moon, hemi, pl, pool, glowSq, ribbons, arcs, hl, arrows, dust, dpos0: dpos.slice(), THREE, bgTex, bgCtx, lampBase: THEME === 'bright' ? 1.0 : 1.5, moonBase: THEME === 'bright' ? 0.55 : 0.75 };
     return R;
   }
 
@@ -332,6 +334,7 @@
     const dp = r.dust.geometry.attributes.position;
     for (let i = 0; i < dp.count; i++) { dp.array[i * 3] = r.dpos0[i * 3] + Math.sin(t * 0.3 + i) * 0.25; dp.array[i * 3 + 1] = r.dpos0[i * 3 + 1] + Math.sin(t * 0.21 + i * 1.7) * 0.2 - (t * 0.05) % 0.5; dp.array[i * 3 + 2] = r.dpos0[i * 3 + 2] + Math.cos(t * 0.27 + i) * 0.25; }
     dp.needsUpdate = true;
+    if (r.bgTex) { ECO.draw(r.bgCtx, t, BG); r.bgTex.needsUpdate = true; }                  // Hintergrund bewegt sich mit der Zeit (Tiere atmen, Gras wiegt sich)
     r.renderer.render(r.scene, r.camera);
     lastUrl = r.renderer.domElement.toDataURL('image/jpeg', 0.92); lastKey = key;
     return lastUrl;
@@ -339,7 +342,7 @@
   const svg = spec => { used = true; return `<image href="${frame(spec)}" x="0" y="0" width="1080" height="1920" preserveAspectRatio="none"/>`; };
   // render.js wartet nach jedem Bild darauf, dass der Browser das Bild gezeichnet hat
   window.FRAME_WAIT = () => { if (!used) return null; used = false; return new Promise(res => requestAnimationFrame(() => requestAnimationFrame(res))); };
-  window.CH3D = { frame, svg, init, sqx, sqz, BY, setTheme: n => { THEME = n; }, FEN: {
+  window.CH3D = { frame, svg, init, sqx, sqz, BY, setTheme: n => { THEME = n; }, setBackground: n => { BG = n; }, FEN: {
     A: 'rnbqkbnr/ppp2ppp/3p4/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R',      // nach 3. Lc4 (Schwarz am Zug)
     B: 'rn1qkbnr/ppp2p1p/3p2p1/4p3/2B1P1b1/2N2N2/PPPP1PPP/R1BQK2R',  // nach 4 … g6 (Weiß am Zug)
     C: 'rn1q1bnr/ppp1kB1p/3p2p1/4N3/4P3/2N5/PPPP1PPP/R1BbK2R',      // nach 6 … Ke7

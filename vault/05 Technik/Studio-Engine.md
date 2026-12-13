@@ -49,7 +49,7 @@ Shot: `{ at, z: [von, bis], pan: [dx0, dy0, dx1, dy1], img | svg: (lt, t) => svg
 `cfg.vibrate` (Standard 0,325 ≈ Spitze 2,2 px bei 8 bis 12 Hz). Untertitel und Anzeige bleiben ruhig, ein Zoom-Puffer verhindert schwarze Ränder.
 
 ## 3D (three.js, seit 2026-12-13)
-- `tiktok/studio/vendor/three.min.js` (r149, MIT, Lizenz daneben) wird von `render.js` vor den Styles geladen; `styles/chess3d.js` ist das erste 3D-Modul (`CH3D.svg(spec)` in `shots[].svg`, Brett-Schach). Details und Fallstricke: [[Schach-Versuch Légal-Falle]].
+- `tiktok/studio/vendor/three.min.js` (r149, MIT, Lizenz daneben) wird von `render.js` vor den Styles geladen; `styles/chess3d.js` ist das erste 3D-Modul (`CH3D.svg(spec)` in `shots[].svg`, Brett-Schach). Details und Fallstricke: [[Schach-Versuch Légal-Falle]]. Seit 2026-12-13: Theme `bright`, Hintergründe aus `styles/eco.js` (`ECO.draw`, Canvas 2D, Ökosystem-Szenen, `CH3D.setBackground(name)`), Kasten-Untertitel `captionStyle: 'box'` in `lib.js`, Marken `hl`, `arrow`, `tint`, Zugsounds in `sfx_chess.js`; Renderzeit etwa 1,3 s pro Bild (35,7 s ≈ 1071 Bilder ≈ 25 bis 35 min je Sprache, zwei Sprachen parallel möglich). Regeln und Look: [[Schach-Reihe]].
 - `render.js` wartet nach jedem `renderFrame(t)` auf `window.FRAME_WAIT`, damit das 3D-Bild vor dem Screenshot gezeichnet ist (andere Videos merken nichts davon).
 - WebGL läuft per SwiftShader (Software): **≈ 1,3 s pro Bild** bei 1080×1920 mit Schatten.
 
