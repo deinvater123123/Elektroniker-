@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20).",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20). | 2026-12-14 (Tim Gioh dazu): neue Erzähler-Clips n1b „Neben ihm stand Tim Gioh.“ (20 Credits) und n2b „Der Chupacabra schlug zurück. Seine Krallen packten zu.“ (36), je ein Take; t1 „Ich hab deinen Rücken, Ahmed.“, t2 „Zusammen, Bruder.“ (Timon) und n2c „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen (gleicher Text, kostenlos); n2 „Er packte zu.“ entfällt. Zusammen 56 Credits.",
  "gap": 1.0,
  "clips": [
   {
@@ -462,7 +462,45 @@
      1.92,
      2.56
     ]
-   ]
+   ],
+   "gap": 0.25
+  },
+  {
+   "file": "yusuf_chupacabra_de_n1b.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.133
+    ],
+    [
+     "Neben",
+     0.16,
+     0.48
+    ],
+    [
+     "ihm",
+     0.56,
+     0.72
+    ],
+    [
+     "stand",
+     0.88,
+     1.04
+    ],
+    [
+     "Tim",
+     1.12,
+     1.36
+    ],
+    [
+     "Gioh.",
+     1.44,
+     2.08
+    ]
+   ],
+   "gap": 0.25
   },
   {
    "file": "yusuf_chupacabra_de_y1.mp3",
@@ -516,7 +554,7 @@
    ]
   },
   {
-   "file": "yusuf_chupacabra_de_n2.mp3",
+   "file": "yusuf_chupacabra_de_n2b.mp3",
    "voice": "narrator",
    "words": [
     [
@@ -525,19 +563,112 @@
      0.067
     ],
     [
-     "Er",
+     "Der",
      0.08,
      0.24
     ],
     [
-     "packte",
-     0.4,
-     0.88
+     "Chupacabra",
+     0.32,
+     1.04
+    ],
+    [
+     "schlug",
+     1.12,
+     1.36
+    ],
+    [
+     "zurück.",
+     1.44,
+     2.04
+    ],
+    [
+     "Seine",
+     2.24,
+     2.48
+    ],
+    [
+     "Krallen",
+     2.56,
+     2.96
+    ],
+    [
+     "packten",
+     3.04,
+     3.44
     ],
     [
      "zu.",
-     0.96,
-     1.68
+     3.6,
+     4.0
+    ]
+   ],
+   "gap": 0.25
+  },
+  {
+   "file": "yusuf_chupacabra_de_t1.mp3",
+   "voice": "tim",
+   "words": [
+    [
+     "[confidently]",
+     0,
+     0.137
+    ],
+    [
+     "Ich",
+     0.16,
+     0.32
+    ],
+    [
+     "hab",
+     0.4,
+     0.48
+    ],
+    [
+     "deinen",
+     0.52,
+     0.72
+    ],
+    [
+     "Rücken,",
+     0.8,
+     1.08
+    ],
+    [
+     "Ahmed.",
+     1.12,
+     1.92
+    ]
+   ]
+  },
+  {
+   "file": "yusuf_chupacabra_de_n2c.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[dramatically]",
+     0,
+     0.2
+    ],
+    [
+     "Sie",
+     0.24,
+     0.4
+    ],
+    [
+     "ballten",
+     0.52,
+     0.8
+    ],
+    [
+     "die",
+     0.92,
+     1.04
+    ],
+    [
+     "Fäuste.",
+     1.08,
+     2.0
     ]
    ],
    "gap": 0.25
@@ -587,6 +718,28 @@
      2.56
     ]
    ]
+  },
+  {
+   "file": "yusuf_chupacabra_de_t2.mp3",
+   "voice": "tim",
+   "words": [
+    [
+     "[confidently]",
+     0,
+     0.069
+    ],
+    [
+     "Zusammen,",
+     0.08,
+     0.8
+    ],
+    [
+     "Bruder.",
+     0.88,
+     1.6
+    ]
+   ],
+   "gap": 0.15
   },
   {
    "file": "yusuf_chupacabra_de_y3.mp3",

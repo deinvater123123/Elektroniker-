@@ -82,8 +82,13 @@
   NK.talon = (lt, t, o = {}) => {
     const k = o.k || 1, gr = c01(o.grip === undefined ? 1 : o.grip), x = o.x === undefined ? 560 : o.x, y = (o.y === undefined ? 1730 : o.y) - (o.rise || 0), fr = o.from || [540, 960];
     const tremble = gr > 0.5 ? 3 * Math.sin(lt * 60) : 0, leg = [[fr[0], fr[1]], [lp(fr[0], x, 0.55) + 36, lp(fr[1], y, 0.55)], [x + tremble, y - 90 * k]];
-    let s = TOON.limb(leg, 96 * k, 56 * k, '#161830', ink, 7) + TOON.limb(leg, 22 * k, 14 * k, '#4a5486', null, 0).replace('<path ', '<path opacity="0.6" ') +
+    const arm = !!o.arm;   // arm = Fellarm des Chupacabra (dicker, fast schwarz, Fellzacken) statt Vogelbein
+    let s = TOON.limb(leg, (arm ? 134 : 96) * k, (arm ? 80 : 56) * k, arm ? '#1a2250' : '#161830', ink, 7) + TOON.limb(leg, 22 * k, 14 * k, '#4a5486', null, 0).replace('<path ', '<path opacity="0.6" ') +
       `<path d="M ${f(leg[0][0] - 44 * k)} ${f(leg[0][1])} Q ${f(leg[1][0] - 40 * k)} ${f(leg[1][1])} ${f(leg[2][0] - 26 * k)} ${f(leg[2][1])}" stroke="#86a2ee" stroke-width="6" fill="none" opacity="0.8" stroke-linecap="round"/>`;
+    if (arm) for (let i = 0; i < 5; i++) {
+      const u = (i + 0.6) / 5.4, px = lp(leg[0][0], leg[2][0], u) + 66 * k * (1 - 0.35 * u), py = lp(leg[0][1], leg[2][1], u) + 6 * k;
+      s += `<path d="M ${f(px)} ${f(py)} l ${f(40 * k)} ${f(-34 * k)} l ${f(-6 * k)} ${f(50 * k)} Z" fill="#1a2250" stroke="${ink}" stroke-width="5" stroke-linejoin="round"/>`;
+    }
     [-1, 0, 1].forEach(i => {
       const bx = x + tremble + i * 30 * k, by = y - 80 * k, spread = (1 - gr) * 44 + 6, tx2 = bx + i * (spread + 24 * (1 - gr)) * k, ty2 = by + (96 + 34 * gr) * k;
       s += `<path d="M ${f(bx - 18 * k)} ${f(by)} C ${f(bx - 20 * k)} ${f(by + 50 * k)} ${f(tx2 - 14 * k)} ${f(ty2 - 30 * k)} ${f(tx2 - i * 22 * gr * k)} ${f(ty2)} C ${f(tx2 + 8 * k)} ${f(ty2 - 26 * k)} ${f(bx + 18 * k)} ${f(by + 40 * k)} ${f(bx + 18 * k)} ${f(by)} Z" fill="#161830" ${S(6)}/>`;
