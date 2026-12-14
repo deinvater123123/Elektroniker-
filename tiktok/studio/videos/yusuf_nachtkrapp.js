@@ -59,13 +59,12 @@ const roofRidge = (hh = 0) => `<path d="M -300 ${1000 + hh} L 1400 ${920 + hh} L
 
 // ---------- dritte Person ab 40 s (Fassung 2026-12-13): Zeiten in Szenenzeit, aus der Ausrichtung der Stimmen ----------
 const T = {
-  open0: 1.6, open1: 2.3,                // S9: Lider öffnen sich bei „öffnete die Augen“ (Wort „öffnete“ 1,65 s, „Augen“ 2,29 s)
   dive0: 1.4, clap: 3.5,                 // S10: Sturz des Nachtkrapp, die Fäuste klatschen bei „bin“ (3,51 s)
   face0: 2.3, face1: 3.36,                // S11: Gesicht in Nahaufnahme von „Ich komm von“ bis kurz vor „Sparring“
   p1: 3.51, p2: 4.12, p3: 4.38,            // S11: drei Schläge bei „Sparring“ (3,68), „Tim“ (4,44), „Gioh“ (4,64)
   q1: 1.88, q2: 2.1, q3: 2.33, ko: 3.0,   // S12: Schlaghagel bei „hau“, „den“, „weg“, Schlussschlag bei „Eins!“ (1,35)
   claw0: 2.0, grab: 3.1, tp: 5.2,        // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
-  mx0: 3.7,                              // Teaser: die roten Augen öffnen sich in Mexiko
+  mx0: 4.25,                             // Teaser: die roten Augen öffnen sich in Mexiko bei „Augen“ (Wort bei 4,28 s)
 };
 const TH10 = [[T.p2, 'L', 1.8], [T.p3, 'R', 3]];                       // Tims Schläge in Szene 11 (zweiter und dritter Schlag)
 const TH11 = [[T.q1 + 0.08, 'R'], [T.q2 + 0.05, 'L'], [T.q3 + 0.1, 'R'], [T.ko, 'L']];   // Tims Schläge in Szene 12, Schlussschlag gemeinsam
@@ -293,22 +292,7 @@ const SCENES = [
     shots: [{ at: 0, z: [1, 1], svg: () => BLACK }],
     fx: () => '', sfx: [],
   },
-  { // 9 (40,00 – 43,23 s) Bruch (dritte Person): Nahaufnahme, Yusufs Augen öffnen sich, in den Pupillen das rote Spiegelbild des Nachtkrapp; Erzähler: „Doch Akh Ahmed öffnete die Augen.“
-    dur: 3.23, trans: 'cut',
-    cap: ['Doch Akh Ahmed', 'öffnete die *Augen.*'],
-    capT: [0.45, 1.65],
-    shots: [
-      { at: 0, z: [1.0, 1.1], pan: [0, 0, 0, 0],
-        svg: (lt, t) => NK.eyeClose(lt, t, { shut: 1 - ease.out(E(lt, T.open0, T.open1)), red: 0.9, look: [8, -4] }) },
-    ],
-    fx: lt => NK.vignette(0.55) + wash('#cfe0ff', 0.4 * Math.exp(-lt * 9)) + wash('#9db6ff', 0.04 * E(lt, 0.4, 2.4)),
-    sfx: [
-      ['wind', 0, 3.2, 0.05], ...hearts([0.3, 1.0, 1.7, 2.4], 0.55, 0.45),
-      ['whoosh', T.open0, 0.4, 0.18], ['sparkle', T.open1, 0.1],
-    ],
-    shake: [[T.open1, 0.25, 4]],
-  },
-  { // 10 (43,23 – 47,82 s) Bruch (dritte Person, Blick über Yusufs Schulter, dieselbe Sackgasse, minimal heller): „Dieser dumme Gundi. Der weiß nicht, dass ich Remo bin.“ Der Nachtkrapp stürzt heran, bei „bin“ klatschen die Fäuste zusammen, er zuckt zurück
+  { // 9 (nach der Streichung der Szene „Augen öffnen“, Wunsch des Nutzers 2026-12-14) (43,23 – 47,82 s) Bruch (dritte Person, Blick über Yusufs Schulter, dieselbe Sackgasse, minimal heller): „Dieser dumme Gundi. Der weiß nicht, dass ich Remo bin.“ Der Nachtkrapp stürzt heran, bei „bin“ klatschen die Fäuste zusammen, er zuckt zurück
     dur: 4.43, trans: 'cut',
     cap: ['Dieser dumme *Gundi.*', 'Der weiß nicht,', 'dass ich *Remo* bin.'],
     capT: [0.15, 1.91, 2.55],
@@ -328,9 +312,10 @@ const SCENES = [
             NK.hero(lt, t, { bump: bm, rise: E(lt, 0, 0.5), shake: lt >= T.clap && lt < T.clap + 0.3 ? 1 : 0 });
         } },
     ],
-    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.045 + 0.02 * E(lt, 0, 1.5)) +
+    fx: lt => NK.vignette(0.5) + wash('#cfe0ff', 0.4 * Math.exp(-lt * 9)) + wash('#9db6ff', 0.045 + 0.02 * E(lt, 0, 1.5)) +
       (lt >= T.clap && lt < T.clap + 0.1 ? wash('#fff', 0.25 * (1 - (lt - T.clap) / 0.1)) : '') + (lt >= T.clap && lt < T.clap + 0.4 ? rays(lt, 46, '#fff', 0.2 * (1 - (lt - T.clap) / 0.4), 380) : ''),
     sfx: [
+      ['whoosh', 0, 0.35, 0.22], ['sparkle', 0.08, 0.1],
       ['wind', 0, 4.55, 0.06], ['flaps', 0, T.clap, 0.24, 1.3], ['roar', 0.4, 2.6, 0.2], ['riser', T.clap - 1.3, 1.3, 0.2],
       ...hearts(hits(0.25, T.clap, 0.5), 0.55, 0.85),
       ['whoosh', T.clap - 0.2, 0.25, 0.3], ['smack', T.clap, 0.5], ['thud', T.clap, 0.45], ['caw', T.clap + 0.12, 0.3, 1.5], ['flaps', T.clap + 0.1, 1.4, 0.18, 1.0],
@@ -410,27 +395,27 @@ const SCENES = [
     shake: [],
   },
   { // 14 (neu) Teaser auf Teil 2: Mexiko, Kakteenfeld bei Nacht, zwei rote Augen öffnen sich in der Dunkelheit (leise mexikanische Musik)
-    dur: 5.09, trans: 'cut',
+    dur: 5.17, trans: 'cut',
     cap: ['Doch weit weg, in *Mexiko,*', 'öffneten sich zwei rote *Augen.*'],
-    capT: [0.20, 2.60],
+    capT: [0.20, 2.68],
     shots: [
       { at: 0, z: [1.0, 1.12], pan: [0, 0, 0, -20],
         svg: (lt, t) => MX.cactusField(lt, t, { eyes: E(lt, T.mx0, T.mx0 + 0.3), eyeD: 210 }) },
     ],
     fx: lt => NK.vignette(0.62) + (lt >= T.mx0 && lt < T.mx0 + 0.18 ? wash('#ff1020', 0.2 * (1 - (lt - T.mx0) / 0.18)) : ''),
     sfx: [
-      ['wind', 0, 4.3, 0.09], ['crickets', 0, T.mx0, 0.06], ...hearts([0.4, 0.95, 1.4], 0.5, 0.7),
+      ['wind', 0, 5.0, 0.09], ['crickets', 0, T.mx0, 0.06], ...hearts([0.4, 0.95, 1.4, 2.2, 2.9, 3.5], 0.5, 0.7),
       ['stinger', T.mx0, 1.5, 0.24], ['boom', T.mx0, 0.7], ['roar', T.mx0 + 0.05, 1.4, 0.24],
     ],
     shake: [[T.mx0, 0.5, 9]],
   },
-  { // 15 (66,01 – 69,90 s) Abspann: Schwarz, zwei rote Augen blinzeln langsam, Herzschlag; „Folge mir für Folge zwei.“
-    dur: 4.70, trans: 'cut',
-    cap: ['Folge mir für Teil *zwei:*', 'der *Chupacabra.*'],
-    capT: [0.40, 2.16],
+  { // 15 (73,55 – 76,80 s) Abspann: Schwarz, zwei rote Augen blinzeln langsam, Herzschlag; „Folge mir für Teil zwei.“ (ohne den Namen des Monsters, Wunsch des Nutzers 2026-12-14)
+    dur: 3.25, trans: 'cut',
+    cap: ['Folge mir für Teil *zwei.*'],
+    capT: [0.40],
     shots: [{ at: 0, z: [1.0, 1.04], pan: [0, 0, 0, 0], svg: (lt, t) => BLACK + NK.defs() + NK.eyes(540, 820, 360, 50, E(lt, 0, 0.4), ((lt * 0.55) % 1) > 0.88 ? 0.12 : 1) }],
     fx: () => NK.vignette(0.5),
-    sfx: [['wind', 0, 3.88, 0.06], ...hearts([0.3, 1.1, 1.9, 2.7], 0.5, 0.45)],
+    sfx: [['wind', 0, 2.9, 0.06], ...hearts([0.3, 1.1, 1.9, 2.7], 0.5, 0.45)],
     shake: [],
   },
 ];
@@ -441,15 +426,15 @@ histVideo({
   mix: { sfx: 0.8, vox: 0.8, music: 2.4, master: 0.95, duckMusic: 0.45 },   // Musik etwa 1 LU über den Effekten (Vorschau: Musik allein −14,4, Effekte allein −15,7 LUFS)
   // Stimmen: Erzähler bis 40 s, Yusuf ab 40 s; Szene 8 (Index 7) ist stumm und fest verankert (39,4 s), Szene 9 beginnt bei 40,0 s
   voice: {
-    pause: [0.35, 0.8, 1.3, 1.3, 1.5, 1.0, 0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    firstWord: { 0: 0.25, 1: 0.3, 2: 0.4, 3: 0.45, 4: 0.45, 5: 0.5, 6: 0.4, 8: 0.45, 9: 0.15, 10: 0.2, 11: 0.15, 12: 0.0, 13: 0.35, 14: 0.2, 15: 0.4 },
+    pause: [0.35, 0.8, 1.3, 1.3, 1.5, 1.0, 0.2, 0, 0, 0, 0, 0, 0, 0, 0],
+    firstWord: { 0: 0.25, 1: 0.3, 2: 0.4, 3: 0.45, 4: 0.45, 5: 0.5, 6: 0.4, 8: 0.15, 9: 0.2, 10: 0.15, 11: 0.0, 12: 0.35, 13: 0.2, 14: 0.4 },
     anchors: { 7: 39.4 },
-    tail: { 8: 0.3, 9: 0.6, 10: 0.6, 11: 0.85, 12: 0.5, 13: 0.4, 14: 0.25 },
+    tail: { 8: 0.6, 9: 0.6, 10: 0.85, 11: 0.5, 12: 0.4, 13: 0.25 },
   },
   mute: at => [[at(7), at(8)]],     // 0,6 s völlige Stille vor dem Bruch
   music(at) {
     const a = i => at(i), T1 = a(8), R1 = 4.69, P2 = a(1) + 2.35, BELL = a(2) + 1.75, REV = a(2) + 3.95, R5 = a(4) + 4.03, F5 = a(4) + 5.65, L5 = a(4) + 6.4, D6 = a(5) + 1.5, S6 = a(5) + 2.55, B7 = a(6) + 4.4;
-    const CLAP = a(9) + T.clap, WALL = a(11) + T.p3 + 0.5, KO = a(12) + T.ko, EE = a(14) - 0.3, r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
+    const CLAP = a(8) + T.clap, WALL = a(10) + T.p3 + 0.5, KO = a(11) + T.ko, EE = a(13) - 0.3, M0 = a(13), MD = a(14) + 3.25 - a(13), r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
     return [
       // Grusel: unverändert bis 40 s, danach leise weiter unter der Heldenmusik und beim Schlussschlag abgeschnitten
       ['dread', 0, KO + 0.25 - 0, {
@@ -468,12 +453,15 @@ histVideo({
         vol: 0.5, bell: 98,
         arc: [[0, 0.55], [a(7) - 0.05, 0.8], [a(7) + 0.05, 0.1], [KO + 1.2, 0.1]],
         hits: [[R1, 1], [P2, 0.8], [REV, 1], [a(4) + 3.43, 0.4], [R5, 0.7], [F5, 0.6], [L5, 0.9], [S6, 0.6], [B7, 1],
-          [a(9) + T.dive0, 0.5], [a(10) + 0.44, 0.4], [a(10) + T.grab, 0.9], [KO, 1]],
+          [a(8) + T.dive0, 0.5], [a(9) + 0.44, 0.4], [a(9) + T.grab, 0.9], [KO, 1]],
       }],
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
-      ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(10) + T.grab), 0.7], [r(a(10) + T.tp), 0.8], [r(a(11) + T.p3), 0.8], [r(a(12) + T.q1), 0.5], [r(a(12) + T.q3), 0.6]], mix: {} }],
-      // Teaser auf Teil 2: eindringliche mexikanische Musik (Gitarre im Tremolo, Pauke, Trompete), die roten Augen öffnen sich bei T.mx0
-      ['mexdark', a(14), a(15) + 4.7 - a(14), { vol: 0.5, intense: 0.8, arc: [[0, 0.6], [T.mx0 - 0.3, 0.85], [T.mx0, 1], [a(15) + 4.7 - a(14), 0.8]], hits: [[T.mx0, 1]] }],
+      ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(9) + T.grab), 0.7], [r(a(9) + T.tp), 0.8], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
+      // Teaser auf Teil 2 (Wunsch des Nutzers 2026-12-14): die eindringliche Musik des Nachtkrapp (Orgel und Glocken, dahinter leise die Jagdmusik) zusammen mit dem mexikanischen Lied;
+      // die roten Augen öffnen sich bei T.mx0, dazu schlägt die große Glocke; im Abspann läutet sie noch einmal leise
+      ['mexdark', M0, MD, { vol: 0.5, intense: 0.8, arc: [[0, 0.6], [T.mx0 - 0.3, 0.85], [T.mx0, 1], [MD, 0.8]], hits: [[T.mx0, 1]] }],
+      ['nkTheme', M0, MD, { vol: 0.5, bell: 98, arc: [[0, 0.5], [T.mx0 - 0.3, 0.8], [T.mx0, 1], [MD, 0.7]], hits: [[T.mx0, 1], [a(14) - M0 + 0.1, 0.5]] }],
+      ['dread', M0, MD, { bpm: 96, arc: [[0, 0.3], [T.mx0 - 0.1, 0.5], [T.mx0, 1], [MD, 0.55]], hits: [[T.mx0, 1]], mix: {} }],
     ];
   },
   scenes: SCENES,

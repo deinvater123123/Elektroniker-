@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, nachtkrapp]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 81,4 s
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 76,8 s (ohne die Augen-Szene, Teaser ohne Monsternamen)
 updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
@@ -33,7 +33,7 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (Fassung vom 2026-12-
 | 6 | 28,42–33,87 | Mini-Frage: Und jetzt? | Sackgasse, Tasche fällt, Handschuhe blitzen im Licht, Flügelschatten wächst | „Sackgasse. Kein *Ausweg.* Sein Atem im Nacken.“ |
 | 7 | 33,87–39,40 | Höhepunkt | Nahaufnahmen: Yusufs Augen mit roter Spiegelung, Schnabel öffnet sich in Zeitlupe; Shepard-Ton, Musik am Maximum; harter Schnitt | „Der Schnabel öffnete sich. Akh Ahmed schloss die Augen. Und *dann …*“ |
 | 8 | 39,40–40,00 | Bruch | Schwarz, **0,6 s völlige Stille** | – |
-| 9 | 40,00–43,23 | **Head Fake** (dritte Person) | Nahaufnahme: Akh Ahmeds Augen öffnen sich, in den Pupillen das rote Spiegelbild des Nachtkrapp, Lichtblitz; **kein Boxring, kein Cut ins Helle** | Erzähler (er/sie): „Doch Akh Ahmed öffnete die *Augen.*“ |
+| 9 | – | ~~Head Fake~~ | **gestrichen am 2026-12-14** (Wunsch des Nutzers: „sehr langweilig“): die Augen-Nahaufnahme „Doch Akh Ahmed öffnete die Augen.“ fällt weg, nach dem schwarzen Bild folgt direkt die Kampfszene (Lichtblitz am Anfang). Die Zeiten der Zeilen darunter sind deshalb um 3,23 s früher (Szene 10 beginnt bei 40,0 s). | – |
 | 10 | 43,23–47,82 | Auflösung 1 | **dieselbe dunkle Sackgasse (`NK.deadend`), nur minimal heller** (Laterne kräftiger, blauer Aufheller); Blick **über Yusufs Schulter** (`NK.hero`: von hinten, Kapuze, rote Boxhandschuhe), der Nachtkrapp (unverändert) stürzt heran, bei „bin“ klatschen die Fäuste zusammen (über dem Untertitel), er zuckt zurück, Federn | Yusuf (tief): „Dieser dumme *Gundi.* Der weiß nicht, dass ich *Remo* bin.“ |
 | 11 | 47,82–54,11 | Auflösung 2 | Yusuf hebt die Fäuste, Nahaufnahme seines entschlossenen Gesichts (`grim`: geschlossener Mund, Brauen nach unten, rote Augen im Spiegelbild), dann drei Schläge bei „Sparring“, „Tim“, „Gioh“: der Nachtkrapp fliegt gegen die Wand und rutscht zu Boden | Erzähler: „Er ballte die *Fäuste.*“ Yusuf: „Ich komm von *zehn Runden* *Sparring* mit Tim Gioh.“ |
 | 12 | 54,11–59,89 | Auflösung 3 | der Nachtkrapp steht auf, Schlaghagel bei „hau“, „den“, „weg“, Schlussschlag bei „Eins!“ (Schlagbild, Rückstoß, Federn); Schnitt auf die erlöschenden roten Augen im Dunkeln, dann Yusuf mit gesenkten Fäusten, der Nachtkrapp liegt reglos | Yusuf: „Ich hau den *weg* wie ne *Eins!*“ Erzähler: „Ein Schlag. Dann war es *still.*“ |
@@ -60,4 +60,4 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (Fassung vom 2026-12-
 - **2026-12-13, zweite Absprache** („nenn ihn akh ahmed …“, „nicht mehr aus der Ego-Perspektive und mit einem Erzähler (er/sie) ab Sekunde 40“, „mach aber nur das Video mit dem Nachtkrapp fertig“): Nachtkrapp neu gebaut, **69,9 s, 15 Szenen, −16,0 LUFS**, Szenen 9 bis 12 in dritter Person mit `NK.hero`, acht neue Stimmen-Clips (**211 Credits ≈ 4,2 ¢**, je einmal erzeugt). **Der Chupacabra bleibt unverändert** (Stand Commit `39957b4`, noch Ego-Sicht und alte Zeilen), ein Umbau wäre eine eigene Entscheidung.
 
 ## Fassung mit Tim Gioh (2026-12-14)
-Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **81,4 s, 16 Szenen**, Erzähler nennt am Anfang „Akh Ahmed und Tim Gioh“: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser auf den Chupacabra (Kaktusfeld, zwei rote Augen, mexikanische Musik). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.
+Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **76,8 s, 15 Szenen** (Stand 2026-12-14 ohne die Augen-Szene; davor 81,4 s, 16 Szenen), Erzähler nennt am Anfang „Akh Ahmed und Tim Gioh“: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser (Kaktusfeld, zwei rote Augen, ohne den Namen des Monsters: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“), dazu das Nachtkrapp-Thema zusammen mit dem mexikanischen Lied (Details in [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14“). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.

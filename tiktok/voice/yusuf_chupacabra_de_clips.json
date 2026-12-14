@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20). | 2026-12-14 (Tim Gioh dazu): neue Erzähler-Clips n1b „Neben ihm stand Tim Gioh.“ (20 Credits) und n2b „Der Chupacabra schlug zurück. Seine Krallen packten zu.“ (36), je ein Take; t1 „Ich hab deinen Rücken, Ahmed.“, t2 „Zusammen, Bruder.“ (Timon) und n2c „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen (gleicher Text, kostenlos); n2 „Er packte zu.“ entfällt. Zusammen 56 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14: n1b „Neben ihm stand Tim Gioh.“ entfällt wieder (Tim wird jetzt im Eröffnungssatz genannt, Wunsch des Nutzers); die Datei n1b.mp3 bleibt im Ordner.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20). | 2026-12-14 (Tim Gioh dazu): neue Erzähler-Clips n1b „Neben ihm stand Tim Gioh.“ (20 Credits) und n2b „Der Chupacabra schlug zurück. Seine Krallen packten zu.“ (36), je ein Take; t1 „Ich hab deinen Rücken, Ahmed.“, t2 „Zusammen, Bruder.“ (Timon) und n2c „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen (gleicher Text, kostenlos); n2 „Er packte zu.“ entfällt. Zusammen 56 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14: n1b „Neben ihm stand Tim Gioh.“ entfällt wieder (Tim wird jetzt im Eröffnungssatz genannt, Wunsch des Nutzers); die Datei n1b.mp3 bleibt im Ordner. | 2026-12-14 (Wunsch des Nutzers): Clip n1 „Doch Akh Ahmed öffnete die Augen.“ entfällt (Szene gestrichen, die Datei n1.mp3 bleibt im Ordner).",
  "gap": 1.0,
  "clips": [
   {
@@ -440,47 +440,6 @@
      "…",
      33.56,
      33.88
-    ]
-   ]
-  },
-  {
-   "file": "yusuf_chupacabra_de_n1.mp3",
-   "voice": "narrator",
-   "words": [
-    [
-     "[dramatically]",
-     0,
-     0.067
-    ],
-    [
-     "Doch",
-     0.08,
-     0.32
-    ],
-    [
-     "Akh",
-     0.4,
-     0.64
-    ],
-    [
-     "Ahmed",
-     0.72,
-     1.12
-    ],
-    [
-     "öffnete",
-     1.28,
-     1.68
-    ],
-    [
-     "die",
-     1.76,
-     1.84
-    ],
-    [
-     "Augen.",
-     1.92,
-     2.56
     ]
    ]
   },
