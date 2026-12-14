@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, nachtkrapp]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 76,8 s (ohne die Augen-Szene, Teaser ohne Monsternamen)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 79,0 s (ohne die Augen-Szene, Teaser ohne Monsternamen, Erzähler im Plural, „Tim Gioh war nonchalant.“)
 updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
@@ -60,4 +60,4 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (Fassung vom 2026-12-
 - **2026-12-13, zweite Absprache** („nenn ihn akh ahmed …“, „nicht mehr aus der Ego-Perspektive und mit einem Erzähler (er/sie) ab Sekunde 40“, „mach aber nur das Video mit dem Nachtkrapp fertig“): Nachtkrapp neu gebaut, **69,9 s, 15 Szenen, −16,0 LUFS**, Szenen 9 bis 12 in dritter Person mit `NK.hero`, acht neue Stimmen-Clips (**211 Credits ≈ 4,2 ¢**, je einmal erzeugt). **Der Chupacabra bleibt unverändert** (Stand Commit `39957b4`, noch Ego-Sicht und alte Zeilen), ein Umbau wäre eine eigene Entscheidung.
 
 ## Fassung mit Tim Gioh (2026-12-14)
-Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **76,8 s, 15 Szenen** (Stand 2026-12-14 ohne die Augen-Szene; davor 81,4 s, 16 Szenen), Erzähler nennt am Anfang „Akh Ahmed und Tim Gioh“: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser (Kaktusfeld, zwei rote Augen, ohne den Namen des Monsters: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“), dazu das Nachtkrapp-Thema zusammen mit dem mexikanischen Lied (Details in [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14“). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.
+Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **79,0 s, 15 Szenen** (Stand 2026-12-14: ohne die Augen-Szene, Erzähler im Plural „Hinter ihnen“, dazu die Zeile „Tim Gioh war nonchalant.“; davor 81,4 s, 16 Szenen), Erzähler nennt am Anfang „Akh Ahmed und Tim Gioh“: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser (Kaktusfeld, zwei rote Augen, ohne den Namen des Monsters: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“), dazu das Nachtkrapp-Thema zusammen mit dem mexikanischen Lied (Details in [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14“). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.

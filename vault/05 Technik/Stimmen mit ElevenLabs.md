@@ -77,3 +77,6 @@ Weitere Funde: Firat `5T74vp31m9h8MBsFw71u` (deutsch-türkisch, warm, eher hell)
 - `voice_clips.py` laufen lassen, die Stimme **direkt** nach `tiktok/voice/<video>_de.mp3` schreiben, `dump_captions.js`, `align_voice.py` mit `WORDS_STRICT=1`.
 - In der Video-Datei die Szene aus `SCENES` löschen und alle Indizes ab der gestrichenen Szene um eins senken: `a(n)` in `music()`, `D[n]`, `C[n]`, `at(n)`, in `voice` die Felder `pause` (Element entfernen), `firstWord` und `tail` (Schlüssel verschieben); `anchors` und `mute` nur, wenn sie hinter der Streichung liegen. Danach Szenenlängen und Untertitelzeiten aus der Ausrichtung gegen die Datei vergleichen (müssen für unveränderte Szenen übereinstimmen).
 - Den **ersten Teil eines Clips** nicht durch Abschneiden retten, wenn der Satz mit Doppelpunkt endet („…Teil zwei: der Chupacabra“): die Betonung hängt nach dem Doppelpunkt in der Luft, lieber den Satz neu erzeugen (Teaser-Clip 55,5 Credits).
+
+## Sätze im Erzählerclip ersetzen mit seg_splice.py (2026-12-14)
+Siehe [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14 (später)“. Kurz: neue Sätze einzeln erzeugen (ein Take), Skript passt Tempo, Pausen und Pegel an und setzt das Schlüsselwort auf die alte Zeit; die Gesamtlänge von `narrA` bleibt gleich. Einzeln erzeugte Sätze klingen langsamer als derselbe Satz im langen Take (hier 1,10 bis 1,24-faches Tempo nötig).

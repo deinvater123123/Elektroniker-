@@ -24,24 +24,25 @@ const hearts = (list, v0, v1) => list.map((x, i) => ['heart', x, +(v0 + (v1 - v0
 const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [8.335, 4.494, 6.284, 4.627, 5.926, 4.682, 5.052, 0.6, 4.51, 6.81, 5.57, 9.78, 3.31, 2.61, 3.81];
-const C = [[0.25, 2.36, 5.79], [0.3, 1.35, 3.07], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.91, 3.01], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 2.63], [0.2, 2.36, 4.45], [0.15, 2.24], [0.0, 1.75, 3.51, 4.84, 6.48, 7.92], [0.35, 1.95], [0.2], [0.4]];
+const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 4.51, 8.98, 5.57, 9.78, 3.31, 2.61, 3.74];
+const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 2.63], [0.2, 2.36, 4.37, 6.62], [0.15, 2.24], [0.0, 1.75, 3.51, 4.84, 6.48, 7.92], [0.35, 1.95], [0.2], [0.4]];
 const T = {
-  chupa1: 6.83,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
-  q2: 3.07,                                      // S2: „Schafft er es?“ (Wechsel zum nahenden Chupacabra)
+  chupa1: 6.89,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
+  q2: 3.16,                                      // S2: „Schaffen sie es?“ (Wechsel zum nahenden Chupacabra)
   still3: 3.12, eyes3: 4.08,                     // S3: „verstummen“ (Ziegen verstummen), „Chupacabra“ (rote Augen)
   rustle4: 0.7, eyes4: 1.66, needles4: 3.02,     // S4: Rascheln, „Kakteen“ (Augen), „Stacheln“
-  roof5: 3.01, jaw5: 3.99, leap5: 4.75,          // S5: „Doch“ (Dach), „wartete“ (Maul auf), Sprung (Landung 0,8 s später)
+  roof5: 3.07, jaw5: 4.05, leap5: 4.81,          // S5: „Doch“ (Dach), „wartete“ (Maul auf), Sprung (Landung 0,8 s später)
   gate6: 1.57, shadow6: 2.41,                    // S6: „Ausweg“ (Tor, Tasche fällt), „Heißer Atem“ (Schatten wächst)
   jaw7: 0.52, shut7: 2.15, then7: 4.33,            // S7: „Maul“, „Akh Ahmed schloss die Augen“, „dann“
   dive0: 2.45, catch10: 3.95,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
-  claw0: 1.5, grab: 3.2, tp: 4.85,                 // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
+  claw0: 1.5, grab: 3.2, tp: 7.02,                 // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
+  non0: 4.37, non1: 6.55,                            // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
   face0: 2.16, face1: 3.6,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
   sp11: { squeeze: 0.45, lift: 3.8, up: 4.25, slam: 4.8 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
   eyes12: 6.45, last12: 7.9,                     // S12: Schnitt auf die erlöschenden Augen („Ein Wurf.“), Schlussbild („Dann war es still.“)
   f12: { grab: 2.0, top: 3.1, p1: 4.05, p2: 4.95, slam: 5.75 },       // S12: er steht auf, Griff bei „putz“, Wurf, Aufprall bei „den“
   door13: 1.3,                                   // S13: Tür geht auf
-  chupa5: 3.27,                                  // S5: „Chupacabra“ (für die leise mexikanische Musik)
+  chupa5: 3.33,                                  // S5: „Chupacabra“ (für die leise mexikanische Musik)
   wail14: 0.9, see14: 2.0,                       // S14: Weinen (ab „hörte“), Blick der Weinenden (bei „Weinen“)
 };
 
@@ -100,7 +101,7 @@ const act10b = (lt, t) => {
 const SCENES = [
   { // 1 Stakes: Yusuf rennt durch die Gasse, auf dem Dach rechts läuft der Chupacabra als Silhouette vor dem Mond (Füße auf dem Dach, er schwebt nicht); bei „Chupacabra“ Nahaufnahme mit Schlag
     dur: D[0],
-    cap: ['Mexiko. *Mitternacht.*', 'Akh Ahmed und Tim Gioh rannten um ihr *Leben.*', 'Hinter ihm: der *Chupacabra.*'],
+    cap: ['Mexiko. *Mitternacht.*', 'Akh Ahmed und Tim Gioh rannten um ihr *Leben.*', 'Hinter ihnen: der *Chupacabra.*'],
     capT: C[0],
     shots: [
       { at: 0, z: [1.0, 1.14], pan: [0, 0, 0, 60],
@@ -130,7 +131,7 @@ const SCENES = [
   },
   { // 2 Big Question: Yusuf von vorn mit Angstgesicht, Tasche mit roten Boxhandschuhen (gepflanzt), am Ende der Gasse Abuelas Haus; der Chupacabra holt auf
     dur: D[1], trans: 'cut',
-    cap: ['Noch *zweihundert* Meter', 'bis zum Haus von Abuela Rosa.', 'Schafft er *es?*'],
+    cap: ['Noch *zweihundert* Meter', 'bis zum Haus von Abuela Rosa.', 'Schaffen sie *es?*'],
     capT: C[1],
     shots: [
       { at: 0, z: [1.0, 1.1], pan: [0, 0, 0, 30],
@@ -189,7 +190,7 @@ const SCENES = [
   },
   { // 5 Mini-Schleife „Wohin?“: Dorfplatz mit der riesigen Piñata (gepflanzt), Abkürzung, der Chupacabra lauert auf dem Dach und springt herab
     dur: D[4], trans: 'cut',
-    cap: ['Er rannte über den Dorfplatz.', 'Eine Abkürzung.', 'Doch der Chupacabra *wartete* schon.'],
+    cap: ['Sie rannten über den Dorfplatz.', 'Eine Abkürzung.', 'Doch der Chupacabra *wartete* schon.'],
     capT: C[4],
     shots: [
       { at: 0, z: [1.0, 1.16], pan: [0, 0, 0, 30],
@@ -285,9 +286,14 @@ const SCENES = [
   },
   { // 10b Der Chupacabra schlägt zurück (dritte Person): seine Kralle packt Akh Ahmeds Schulter, Tim schlägt sie bei „Rücken“ los
     dur: D[9], trans: 'cut',
-    cap: ['Der *Chupacabra* schlug zurück.', 'Seine Krallen packten *zu.*', 'Ich hab *deinen Rücken,* Ahmed.'],
+    cap: ['Der *Chupacabra* schlug zurück.', 'Seine Krallen packten *zu.*', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
     capT: C[9],
-    shots: [{ at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) }],
+    shots: [
+      { at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) },
+      { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während die Krallen zugreifen
+        svg: (lt, t) => MX.wall(lt, t, {}) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
+      { at: T.non1, z: [1.03, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.non1, t) },
+    ],
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05) + (lt >= T.grab && lt < T.grab + 0.1 ? wash('#ff1020', 0.22 * (1 - (lt - T.grab) / 0.1)) : '') +
       (lt >= T.tp && lt < T.tp + 0.06 ? NEG : '') + (lt >= T.tp + 0.02 && lt < T.tp + 0.42 ? rays(lt, 56, '#fff', 0.3 * (1 - (lt - T.tp - 0.02) / 0.4), 300) : ''),
     sfx: [
