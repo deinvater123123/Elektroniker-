@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, nachtkrapp]
-status: fertig (nicht gepostet)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 81,4 s
 updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
@@ -58,3 +58,6 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (Fassung vom 2026-12-
 - 2026-12-12: **Neufassung der Szenen 9 bis 12** auf Wunsch des Nutzers („Akh, schreibt man so“; dasselbe Setting, nur heller, kein Boxring; neue Zeilen „Digga, der kann mir gar nichts. Ich box schon seit zwei Jahren. Ich hau den weg. Ich bin doch ein Akh und das ist ein Gundi. Hart auf hart hol ich Haribo, mein Rücken.“). Commits `7bca2fc` und `58ae323` (die zweite korrigiert die Stimmenspur: der Render hatte zuerst die alte MP3 benutzt, siehe [[Stimmen mit ElevenLabs]]). Ergebnis: 64,4 s, −16,0 LUFS, Spitze −2,3 dBFS, Schwarz und Stille 39,4 bis 40,0 s geprüft; neue Yusuf-Clips einmal erzeugt. Dem Nutzer geschickt, **nicht gepostet**.
 - **2026-12-13: Umbau nach der neuen Regel** (Commit `c1340d4`): Szenen 9 bis 11 ernst, dunkle Sackgasse minimal heller, Nachtkrapp unverändert, Yusuf besiegt ihn mit Ego-Fäusten; die Stimme von Yusuf ist tiefer („Elias – Deep“, `NFCTs2PEwMqIpAIvfdnd`, vorher „Timon“); „Haribo, mein Rücken“ raus, „Akh“ und „Gundi“ bleiben; Heldenmusik (`epic`) hinter dem Grusel. **61,8 s**, 14 Szenen, −15,9 LUFS. Stimmen-Kosten: vier neue Yusuf-Clips (zusammen mit denen des Chupacabra etwa 185 Credits ≈ 3,7 ¢, darunter ein verworfener Testclip), keine Bildkosten. Dem Nutzer geschickt, **nicht gepostet**.
 - **2026-12-13, zweite Absprache** („nenn ihn akh ahmed …“, „nicht mehr aus der Ego-Perspektive und mit einem Erzähler (er/sie) ab Sekunde 40“, „mach aber nur das Video mit dem Nachtkrapp fertig“): Nachtkrapp neu gebaut, **69,9 s, 15 Szenen, −16,0 LUFS**, Szenen 9 bis 12 in dritter Person mit `NK.hero`, acht neue Stimmen-Clips (**211 Credits ≈ 4,2 ¢**, je einmal erzeugt). **Der Chupacabra bleibt unverändert** (Stand Commit `39957b4`, noch Ego-Sicht und alte Zeilen), ein Umbau wäre eine eigene Entscheidung.
+
+## Fassung mit Tim Gioh (2026-12-14)
+Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **81,4 s, 16 Szenen**: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser auf den Chupacabra (Kaktusfeld, zwei rote Augen, mexikanische Musik). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.

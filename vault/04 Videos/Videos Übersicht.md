@@ -19,6 +19,6 @@ Beide Yusuf-Videos liegen nur im Repository und sind **nicht gepostet**; Kanal u
 
 **Stand (2026-12-13):** Beide Videos sind nach der neuen Regel umgebaut ([[Regeln des Nutzers]]): Grafik wie zuvor, nach dem Bruch nicht komisch, dieselbe Szene minimal heller, Monster unverändert, Yusuf (tiefere Stimme) besiegt es, heldenhaftere Musik hinter der gruseligen, „Haribo, mein Rücken“ ist raus, „Akh“ und „Gundi“ bleiben. So werden alle künftigen Yusuf-Videos gebaut.
 
-**Stand (2026-12-13, zweite und dritte Absprache):** Beide Videos sind nach „Akh Ahmed“, keine Ego-Sicht ab 40 s, Erzähler er/sie ab 40 s und den neuen Zeilen umgebaut (erst der Nachtkrapp, danach auf Wunsch der Chupacabra).
+**Stand (2026-12-14, mit Tim Gioh: beide Videos 81,4 s und 81,9 s, je 16 Szenen, siehe [[Ahmed-Reihe]]; davor 2026-12-13, zweite und dritte Absprache):** Beide Videos sind nach „Akh Ahmed“, keine Ego-Sicht ab 40 s, Erzähler er/sie ab 40 s und den neuen Zeilen umgebaut (erst der Nachtkrapp, danach auf Wunsch der Chupacabra).
 
 - [[100 Liegestütze 100 Tage]] (Erklär-Kanal, 30 s, Drehbuch-Entwurf, wartet auf Freigabe)

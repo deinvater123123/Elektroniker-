@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, chupacabra]
-status: fertig (nicht gepostet)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 81,9 s
 updated: 2026-12-13
 ---
 # Yusuf und der Chupacabra (Video 2 der Serie)
@@ -70,3 +70,6 @@ Erzähler „Mike“ (`zfc8CJQpe8Kqyl0vvCzo`) und Akh Ahmed mit der tieferen Sti
 - 2026-12-12 (später): **Neufassung fertig** (Wünsche des Nutzers, siehe oben): 66,0 s, 15 Szenen, −16,0 LUFS, Spitze −1,7 dBFS, Schwarz und Stille 39,403 bis 39,996 s (`silencedetect`), Schwarzbild 39,4 bis 40,0 s (`blackdetect`). Kosten der Neufassung: vier neue Yusuf-Clips (214 Credits ≈ 4,3 ¢), keine Bildkosten. Dem Nutzer geschickt, **nicht gepostet**.
 - **2026-12-13: Umbau nach der neuen Regel:** Szenen 9 bis 11 ernst (dieselbe dunkle Mauer minimal heller, Chupacabra unverändert, Suplex und Schmetterwurf), Grill, Sandwich und Haribo-Zeile gestrichen, Stimme von Yusuf tiefer, Heldenmusik (`epic`) hinter dem Grusel. **62,6 s**, 14 Szenen, −16,0 LUFS, Spitze −1,8 dBFS, 47,3 MB. Dem Nutzer geschickt, **nicht gepostet**.
 - **2026-12-13 (zweite Absprache, Akh Ahmed, dritte Person, Erzähler ab 40 s):** Szenen 9 bis 12 neu (15 Szenen), **68,2 s**, −16,0 LUFS, Spitze −1,8 dBFS, Schwarz und Stille 39,4 bis 40,0 s, **53,5 MB** (GitHub warnt ab 50 MB). Dem Nutzer geschickt, **nicht gepostet**. Stimmen: 100 Credits (≈ 2 ¢), keine Bildkosten.
+
+## Fassung mit Tim Gioh (2026-12-14)
+Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **81,9 s, 16 Szenen**: Tim von Anfang an dabei, der Erzähler nennt ihn einmal („Neben ihm stand Tim Gioh.“, neuer Clip n1b), neue **Szene 10b** („Der Chupacabra schlug zurück. Seine Krallen packten zu.“, Fellarm von links über Akh Ahmeds Schulter, Tim schlägt ihn bei „Rücken“ los), „Sie ballten die Fäuste.“, danach Dagestan-Suplex und Wurf wie vorher, dazu Tims Schläge und „Zusammen, Bruder.“. Eigene mexikanische Musik **durchgehend** bis zum Bruch (`mexdark` intense). Neue Clips 56 Credits (n1b, n2b), Tims Zeilen und „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen. Akh Ahmeds Zeile lautet im Untertitel jetzt „Ich putz mit dem den Boden.“ (Wort „den“ war im Untertitel vorher vergessen).

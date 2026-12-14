@@ -63,3 +63,9 @@ Weitere Funde: Firat `5T74vp31m9h8MBsFw71u` (deutsch-türkisch, warm, eher hell)
 - **Erzähler-Proben (Wahl offen):** Spooky Spencer – True Crime `w8zzplIG5KnYGXA7aAGK` (tief, rau, Horror-Erzähler), Leonard Berger `Lpl4mdZ3QP3R1V6iShDZ`, Lazarus – Jaded, Sophisticated & Ominous `M9PBBTZ5jyknwzAesEA3` (je 48,5 Credits). Weitere Funde: Nils Parler `uhAMuGA4NQtQQxKrLO3p`, Firat `5T74vp31m9h8MBsFw71u`, Kiez King Kaan `aTaj6nXgCGGQxP6HgAWP`.
 - **Kosten bei Wechsel des Erzählers:** Alle Erzählerclips neu (je Video etwa 330 Credits, zusammen etwa 13 ¢).
 - Gesprochene Schreibweisen: „Ach Ahmed“ (Untertitel „Akh Ahmed“), „Tschupakabra“.
+
+## Tim Gioh dazu (2026-12-14)
+- **Clip-Wiederverwendung:** Ein Clip kann in mehreren Videos stehen: Datei kopieren (`yusuf_nachtkrapp_de_t1.mp3` → `yusuf_chupacabra_de_t1.mp3`) und den Eintrag samt `words` in die `_clips.json` des anderen Videos übernehmen, kostet nichts.
+- **`gap` in der `_clips.json` ist die Stille NACH dem Clip** (nicht davor). Ohne Angabe gilt der Standard `gap` der Datei (1,0 s). Zwei Clips hintereinander in derselben Szene deshalb am ersten Clip mit `gap` 0,25 verbinden, sonst entsteht eine Lücke von etwa 0,8 s.
+- **Schreibweise:** In den `words` steht die Untertitel-Schreibweise („Chupacabra“, „Akh“), im Sprechtext die Aussprache („Tschupakabra“, „Ach“). Fehlt im Untertitel ein gesprochenes Wort (zum Beispiel „den“ in „Ich putz mit dem den Boden“), bricht `align_voice.py` mit `WORDS_STRICT=1` ab („Wortzeiten passen nicht zum Text“): `diff` der Wortlisten zeigt die Stelle.
+- **Nachtkrapp:** neue Clips n2b (34), t1 (21,5), n2 (19), t2 (15,5), n3 (23), narrB (64,5) = 177,5 Credits. **Chupacabra:** n1b (20), n2b (36) = 56 Credits.
