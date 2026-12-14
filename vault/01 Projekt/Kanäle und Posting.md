@@ -18,3 +18,13 @@ updated: 2026-12-13
 - Zeitpunkt als ISO 8601 mit Offset (Berlin, +01:00 im Winter), `mode: customScheduled`, `schedulingType: automatic`.
 - Beschreibung der Yusuf-Videos: noch nicht festgelegt.
 - **Nichts planen oder posten, solange der Nutzer es nicht verlangt.** Die Yusuf-Videos sind weder geplant noch gepostet.
+
+## TikTok-Regeln zu echten Personen und KI-Inhalten (selbst gelesen am 2026-12-14)
+Quelle: TikTok Community Guidelines, Abschnitt „Edited Media and AI-Generated Content (AIGC)“ (Seitenversion „2026-H2“) und die Seite „Supporting responsible, transparent AI-generated content“. Die Hilfeseite `support.tiktok.com/…/ai-generated-content` lädt ohne JavaScript keinen Text. Dafür wurden die Hosts `www.tiktok.com` und `support.tiktok.com` in der Umgebung freigegeben (auf Wunsch des Nutzers, Genehmigung per Abfrage).
+- **Begriffe:** AIGC umfasst auch „artistic styles, like anime, cartoons, or paintings“. Public Figures = „People 18 and older with a significant public role, such as a government official, politician, business leader, or celebrity“. Private Figures = alle unter 18 und Erwachsene, die keine Public Figures sind.
+- **Kennzeichnen** muss man KI-Inhalte mit „realistic-looking people or scenes“. Nicht nötig bei „artistic styles, like anime“ und bei generischer TTS-Stimme. Nötig, wenn eine Stimme eine echte Person nachahmt. Wir setzen das KI-Label trotzdem immer (Regel des Nutzers).
+- **Erlaubt:** „Humor or art, such as a spoof, meme, or TikTok dance“.
+- **Nicht erlaubt:** Abbilder von Privatpersonen ohne Zustimmung, Abbilder unter 18, „A public figure being degraded, harassed, or linked to criminal behavior“, ein Prominenter, der Positionen vertritt, Produkte bewirbt oder sich äußert, was er nie getan hat (Werbung und Empfehlungen), erfundene politische Zustimmung, Inhalte, die gegen andere Regeln verstoßen (Impersonation, Falschinformation, Hass), auch wenn sie KI-erzeugt sind.
+- **Geistiges Eigentum:** „We don't allow content that violates someone else's intellectual property (IP) rights“ (zum Beispiel fremde Musik).
+- **Nicht geregelt auf diesen Seiten:** verstorbene Personen und die Zulassung zu Creator Rewards.
+- **Folge für uns:** Erfundene Figuren (Akh Ahmed, Schach) sind unproblematisch. Eine echte Berühmtheit als Zeichnung ist als Kunst oder Humor möglich, aber nie mit Straftat-Bezug, nie als Werbefigur für Affiliate-Produkte, nie mit ihrer Stimme oder Musik.
