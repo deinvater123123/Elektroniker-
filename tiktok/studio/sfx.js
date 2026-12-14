@@ -727,5 +727,6 @@ require('./sfx_chess')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Leichte, unterhaltsame Musik für die Schach-Erklärvideos (MUSIC.groove), siehe sfx_groove.js
 require('./sfx_groove')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 require('./sfx_hard')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+require('./sfx_anthem')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

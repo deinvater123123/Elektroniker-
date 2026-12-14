@@ -14,13 +14,19 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 
 - **Wortschatz:** Jugendsprache und Slang für Akh Ahmed in [[Slang für Akh Ahmed]].
 
+## Reihe „Horror-Stories“ mit Nummern (2026-12-14, Wunsch des Nutzers)
+- Die Ahmed-Videos sind eine Reihe namens **Horror-Stories**. **Jedes Video wird nummeriert: Teil 1, 2, 3 …**, **im Bild und auf dem Cover (Thumbnail)**, damit man es sieht.
+- **Im Bild:** Plakette „HORROR-STORIES · TEIL n“ oben mittig, durchgehend sichtbar (`series: { label: 'HORROR-STORIES', part: n }` in `histVideo`, `styles/hist.js`). Mit `NO_SERIES=1` beim Rendern wird sie weggelassen (für Cover-Standbilder).
+- **Cover:** `node tiktok/studio/cover_ahmed.js <standbild.png> <teil> "<MONSTERNAME>" <ausgabe.png>`, fertige Cover in `tiktok/thumbs/` (`ahmed_teil1_nachtkrapp.png`, `ahmed_teil2_chupacabra.png`). Wichtiges liegt in der Mitte, weil das TikTok-Profilraster 3:4 oben und unten je 240 px abschneidet.
+- **Neue Folgen immer mit Nummer anlegen** (nächste: Teil 3 = La Llorona). Vorschlag für die Beschreibung: beginnt mit „Horror-Stories Teil n“ (nicht abgesprochen).
+
 ## Folgen
 | Nr | Monster | Herkunft der Legende | Stand |
 |---|---|---|---|
-| 1 | Nachtkrapp | Sage aus Süddeutschland und Österreich | gebaut, nicht gepostet |
-| 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, nicht gepostet |
-| 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | Monster steht fest, Drehbuch offen |
-| 4 | offen | Der Nutzer wählt aus den Morgen-Vorschlägen, Teaser kommt ans Ende von Folge 3 | offen |
+| Teil 1 | Nachtkrapp | Sage aus Süddeutschland und Österreich | gebaut, nicht gepostet |
+| Teil 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, nicht gepostet |
+| Teil 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | Monster steht fest, Drehbuch offen |
+| Teil 4 | offen | Der Nutzer wählt aus den Morgen-Vorschlägen, Teaser kommt ans Ende von Folge 3 | offen |
 
 ## Offene Punkte
 - Bei jeder Folge muss das nächste Monster schon gewählt sein, damit der Teaser am Ende stehen kann. Die Morgen-Vorschläge gelten deshalb immer für die **übernächste** Folge.
@@ -32,3 +38,10 @@ Noch nicht gewählt. Nicht erneut vorschlagen, solange sie offen oder gewählt s
 - **Bestie von Gévaudan** (historisch: Frankreich, 1764 bis 1767, Margeride-Gebirge; Opferzahl je nach Quelle etwa 60 bis über 100, Jäger Jean Chastel erlegte am 19.06.1767 ein großes Tier, Historiker halten mehrere große Wölfe für wahrscheinlich). Aufwand: vierbeiniges Monster, evtl. teilweise vom Chupacabra übernehmbar (noch zu prüfen).
 - **Wendigo** (Überlieferung algonkinsprachiger Völker wie Ojibwe und Cree: Winter, Hunger, Gier; das moderne Hirschschädel-Bild stammt aus der Popkultur). Respekt: ernstes Wesen dieser Völker, Herkunft im Video nennen, kein Witz. Aufwand: Abwandlung mit Geweih.
 Quellen: history.com (Krampus), Wikipedia (Krampus, Beast of Gévaudan), Smithsonian Magazine (Gévaudan), Canadian Encyclopedia (Windigo).
+
+## Stand 2026-12-14: Stimmen, Chupacabra-Zeilen und Kampfmusik (Umbau läuft)
+- **Akh Ahmed spricht mit Marek** (ElevenLabs „Marek – Rough, Dry & Direct“, `VatflTWtrbEh3nBzvwpy`, rau; Wunsch des Nutzers „die Stimmen sollen rauer sein“, Entscheidung „marek ist gut“). Die Clips liegen fertig in `tiktok/voice/` (Nachtkrapp y1 bis y4, Chupacabra y1, y2, y3, y5), die Wortzeiten stehen in den `_clips.json`.
+- **Chupacabra, neue Zeilen** (Wunsch des Nutzers, die Suplex-Zeile wird nicht mehr gesprochen, das Suplex-Bild bleibt): „Dieser Hund, dieser Gundi. Was will der mir?“, „Ich war zwei, drei Jahre in Dagestan.“ (Suplex-Bild bei „Dagestan“), „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (Wurf bei „den“), „Zweihundert Meter. Geschafft.“ Die Zeilen mit „Suplex“ und „Hundebraten“ sind raus.
+- **Kampfmusik ab dem Bruch** (Wunsch des Nutzers: eindringlich, cool, Ohrwurmpotenzial, dauerhaft bis zum Schlussschlag): neues `MUSIC.anthem` in `tiktok/studio/sfx_anthem.js` (140 bpm, vier Schläge auf dem Boden, 808-Bass, Darbuka, Ohrwurm-Motiv in A-phrygisch-dominant, Riser und Snare-Wirbel vor dem Schlussschlag, Einschlag mit A-Dur). Sie ersetzt `epic` in beiden Videos, die Grusel-Schicht `dread` läuft danach nur noch leise (0,12 bis 0,15).
+- **Erzähler:** soll ebenfalls anders und rauer klingen als Mike. Drei Proben (Spooky Spencer, Leonard Berger, Lazarus) sind beim Nutzer, die Wahl ist offen. Erst danach werden alle Erzählerclips neu erzeugt, die Szenenzeiten (`T`, `C`, `D`) neu abgestimmt und beide Videos gerendert. Bis dahin sind die ausgelieferten mp4 die alten.
+- **Plakette und Cover:** „HORROR-STORIES, Teil n“ im Bild (`cfg.series`, bei Render mit `NO_SERIES=1` aus) und Cover-Dateien in `tiktok/thumbs/` (`node tiktok/studio/cover_ahmed.js <Standbild> <Teil> "<NAME>" <Ausgabe>`, Verlauf von unten deckt die Untertitel ab).

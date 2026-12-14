@@ -16,6 +16,8 @@
 
 **SLANG (2026-12-14, Wunsch des Nutzers: Jugendsprache für Akh Ahmed, auch von Streamern):** Wortliste in `vault/02 Stil/Slang für Akh Ahmed.md`. Die Sprache der genannten Streamer (Mali, Haribo19, Nisi, Agamusa, Vitamin 114) sowie „Gundi“ und „Syrto“ ließ sich per Suche nicht belegen, Bedeutung von Gundi und Syrto ist offen. Bereits diktierte Zeilen bleiben wörtlich.
 
+**HORROR-STORIES (2026-12-14, Wunsch des Nutzers):** Die Ahmed-Videos sind eine Reihe, **jedes Video wird nummeriert (Teil 1, 2, 3 …) im Bild und auf dem Cover**: Plakette per `series` in `histVideo`, Cover mit `tiktok/studio/cover_ahmed.js`, Cover-Dateien in `tiktok/thumbs/`. Teil 1 Nachtkrapp, Teil 2 Chupacabra, Teil 3 La Llorona. Details in `vault/04 Videos/Ahmed-Reihe.md`. **Stimmen und Musik (2026-12-14, Details im Vault `Ahmed-Reihe` und `Stimmen mit ElevenLabs`):** Akh Ahmed spricht jetzt mit **Marek** (`VatflTWtrbEh3nBzvwpy`, rau; ersetzt Elias), der Erzähler soll ebenfalls rauer werden (Proben Spooky Spencer, Leonard Berger, Lazarus, Wahl offen), ab dem Bruch läuft durchgehend die neue Kampfmusik `MUSIC.anthem` (`sfx_anthem.js`, ersetzt `epic`), und im Chupacabra sagt er statt der Suplex- und Hundebraten-Zeile: „Ich war zwei, drei Jahre in Dagestan. Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ Marek-Clips und Config sind fertig vorbereitet, die Videos sind **noch nicht neu gebaut** (wartet auf die Erzählerwahl, danach Erzählerclips, `T`/`C`/`D` neu abstimmen, rendern). Cover: `tiktok/thumbs/`.
+
 Der Nutzer spricht **Deutsch**. Antworte auf Deutsch.
 
 Dieses Repository enthält zwei Dinge:

@@ -51,3 +51,15 @@ Der **gesprochene Text** nutzt Aussprache-Schreibweisen (Tschupakabra, Abwela, P
 - **Neue Clips (100 Credits ≈ 2 ¢, Flow `ZHpLCYLO72JAOWD8TojZ`, je einmal):** Yusuf (Elias – Deep) `y1` „Dieser Hund, dieser Gundi. Was will der mir?“ (29), `y2` „Ich geb dem Suplex.“ (16,5), `y3` „Ich mach Hundebraten aus dem.“ (20); Erzähler (Mike) `n2` „Er packte zu.“ (14), `n3` „Ein Wurf. Dann war es still.“ (21,5).
 - **Zusammengesetzt statt neu erzeugt:** `tiktok/studio/cc_voice_build.py` baut aus dem alten Chupacabra-Erzählerclip und den Nachtkrapp-Clips (gleiche Stimme, gleicher Text) den neuen `narrA` (Kopf und Schluss mit „Ach Ahmed“, Wortzeiten verschoben) und die `clips.json`; `n1` ist eine Kopie des Nachtkrapp-Clips. Aufruf `python3 -I tiktok/studio/cc_voice_build.py <Quellordner> tiktok/voice`.
 - **Ablauf wie gehabt**, das letzte Argument von `align_voice.py` ist nur die vorläufige Gesamtlänge (hier 71,0; der Rest ergibt sich aus den Pausen). Ergebnis: 15 Szenen, 68,2 s, Bruch genau bei 40,0 s.
+
+## Hörproben tiefere Stimme für Akh Ahmed (2026-12-14, Wunsch des Nutzers: tiefer, passt mehr zu einem Südländer)
+Gleiche Zeile („Dieser Hund, dieser Gundi. Was will der mir? Ich geb dem Suplex.“), `eleven_v4`, je 32 Credits (≈ 0,64 ¢), je ein Take:
+- **A: Riffi – Warm Deep Voice** `teXiq4zmFirgEL9fODu9` (tiefer Bariton, marokkanisch-arabische Muttersprache, spricht laut Beschreibung auch Deutsch)
+- **B: Furkan – Deep Turkish Male Narrator** `WxzalgG0j2cVO7dNY5bf` (tiefe türkische Radiostimme)
+Weitere Funde: Firat `5T74vp31m9h8MBsFw71u` (deutsch-türkisch, warm, eher hell), Kiez King Kaan `aTaj6nXgCGGQxP6HgAWP` (frecher Großstadtcharakter, nicht besonders tief). Die bisherige Stimme bleibt „Elias – Deep“ `NFCTs2PEwMqIpAIvfdnd`. **Entscheidung des Nutzers steht aus.** Claude kann die Hörproben nicht hören.
+
+## Rauere Stimmen für Akh Ahmed und den Erzähler (2026-12-14)
+- **Akh Ahmed (entschieden): Marek – Rough, Dry & Direct** `VatflTWtrbEh3nBzvwpy`. Verglichen mit Leonard Berger – Rough & Resonant `Lpl4mdZ3QP3R1V6iShDZ` und Angelo `dDzCk5ZEzlahxTDijb7r` (je 53,5 Credits für eine Probezeile). Preise der Marek-Clips: 34, 30,5, 19,5, 20, 29, 25,5 und 40 Credits (ein Take je Clip, Tags `[confidently]`, `[shouting]`, `[relieved]`).
+- **Erzähler-Proben (Wahl offen):** Spooky Spencer – True Crime `w8zzplIG5KnYGXA7aAGK` (tief, rau, Horror-Erzähler), Leonard Berger `Lpl4mdZ3QP3R1V6iShDZ`, Lazarus – Jaded, Sophisticated & Ominous `M9PBBTZ5jyknwzAesEA3` (je 48,5 Credits). Weitere Funde: Nils Parler `uhAMuGA4NQtQQxKrLO3p`, Firat `5T74vp31m9h8MBsFw71u`, Kiez King Kaan `aTaj6nXgCGGQxP6HgAWP`.
+- **Kosten bei Wechsel des Erzählers:** Alle Erzählerclips neu (je Video etwa 330 Credits, zusammen etwa 13 ¢).
+- Gesprochene Schreibweisen: „Ach Ahmed“ (Untertitel „Akh Ahmed“), „Tschupakabra“.

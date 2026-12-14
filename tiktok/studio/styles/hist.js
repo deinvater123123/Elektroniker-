@@ -42,6 +42,11 @@ function histVideo(cfg) {
     }
     return o;
   };
+  // Reihen-Plakette (cfg.series = { label, part }): „HORROR-STORIES · TEIL 1“, oben mittig und durchgehend sichtbar, damit die Nummer auch im Cover-Bild steht
+  const series = () => (!cfg.series || window.NO_SERIES) ? '' :
+    `<g opacity="0.94"><rect x="330" y="200" width="420" height="118" rx="16" fill="#0a070b" fill-opacity="0.74" stroke="#b3121c" stroke-width="5"/>` +
+    txt(540, 234, cfg.series.label, { size: 26, family: 'Montserrat', weight: 800, fill: '#e9e2d4', sw: 0, ls: 6 }) +
+    txt(540, 286, `${tr('PART', 'TEIL')} ${cfg.series.part}`, { size: 58, family: 'Montserrat', weight: 900, fill: '#fff', stroke: '#7a0008', sw: 7 }) + '</g>';
   // Herzfrequenz-Anzeige (scene.hud = { bpm: [von, bis], label }), Stil der Referenz
   const hud = (s, lt, t) => {
     if (!s.hud) return '';
@@ -79,7 +84,7 @@ function histVideo(cfg) {
       fx(lt, t) {
         const sh = s.shots[shotAt(s, lt)];
         const labels = sh.tri && sh.label ? sh.label.map((l, i) => txt(i * 360 + 180, 345, l, { size: 38, fill: '#fff', stroke: INK, sw: 8, op: clamp((lt - sh.at) * 4) })).join('') : '';
-        return grade + (cfg.embers ? embers(t) : '') + (cfg.rain ? rain(t) : '') + labels + (cfg.hudAlpha === undefined ? hud(s, lt, t) : `<g opacity="${cfg.hudAlpha}">${hud(s, lt, t)}</g>`) + (s.fx ? s.fx(lt) : '');
+        return grade + (cfg.embers ? embers(t) : '') + (cfg.rain ? rain(t) : '') + labels + (cfg.hudAlpha === undefined ? hud(s, lt, t) : `<g opacity="${cfg.hudAlpha}">${hud(s, lt, t)}</g>`) + (s.fx ? s.fx(lt) : '') + series();
       },
     };
   });

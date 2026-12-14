@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal).",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20).",
  "gap": 1.0,
  "clips": [
   {
@@ -480,38 +480,38 @@
     ],
     [
      "Hund,",
-     0.64,
-     1.16
+     0.56,
+     1.04
     ],
     [
      "dieser",
-     1.28,
-     1.6
+     1.2,
+     1.52
     ],
     [
      "Gundi.",
-     1.84,
-     2.52
+     1.76,
+     2.36
     ],
     [
      "Was",
-     2.72,
-     2.96
+     2.56,
+     2.8
     ],
     [
      "will",
-     3.04,
-     3.28
+     2.88,
+     3.04
     ],
     [
      "der",
-     3.36,
-     3.44
+     3.16,
+     3.28
     ],
     [
      "mir?",
-     3.52,
-     4.08
+     3.4,
+     3.84
     ]
    ]
   },
@@ -554,22 +554,37 @@
     [
      "Ich",
      0.08,
-     0.16
+     0.24
     ],
     [
-     "geb",
-     0.24,
-     0.4
+     "war",
+     0.36,
+     0.48
     ],
     [
-     "dem",
-     0.48,
-     0.56
+     "zwei,",
+     0.52,
+     0.827
     ],
     [
-     "Suplex.",
-     0.72,
-     1.68
+     "drei",
+     0.853,
+     1.04
+    ],
+    [
+     "Jahre",
+     1.12,
+     1.44
+    ],
+    [
+     "in",
+     1.52,
+     1.6
+    ],
+    [
+     "Dagestan.",
+     1.707,
+     2.56
     ]
    ]
   },
@@ -585,27 +600,62 @@
     [
      "Ich",
      0.08,
-     0.16
+     0.24
     ],
     [
-     "mach",
-     0.24,
-     0.4
+     "putz",
+     0.32,
+     0.48
     ],
     [
-     "Hundebraten",
-     0.48,
-     1.28
+     "mit",
+     0.56,
+     0.64
     ],
     [
-     "aus",
-     1.4,
-     1.52
+     "dem",
+     0.72,
+     0.8
     ],
     [
-     "dem.",
-     1.68,
-     2.0
+     "den",
+     0.88,
+     1.04
+    ],
+    [
+     "Boden.",
+     1.08,
+     1.64
+    ],
+    [
+     "Dieser",
+     1.84,
+     2.16
+    ],
+    [
+     "Scheißhund,",
+     2.4,
+     3.12
+    ],
+    [
+     "dann",
+     3.173,
+     3.28
+    ],
+    [
+     "frittier",
+     3.32,
+     3.76
+    ],
+    [
+     "ich",
+     3.84,
+     3.92
+    ],
+    [
+     "den.",
+     4.08,
+     4.48
     ]
    ],
    "gap": 0.25
@@ -658,21 +708,21 @@
     [
      "[relieved]",
      0,
-     0.14
+     0.2
     ],
     [
      "Zweihundert",
-     0.16,
-     0.64
+     0.24,
+     0.8
     ],
     [
      "Meter.",
-     0.72,
-     1.44
+     0.88,
+     1.52
     ],
     [
      "Geschafft.",
-     1.76,
+     1.84,
      2.8
     ]
    ]

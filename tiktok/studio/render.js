@@ -41,7 +41,7 @@ async function openPage(browser, lang) {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   page.on('pageerror', e => { console.error('Page error:', e.message); process.exitCode = 1; });
   await page.goto('file://' + path.join(ROOT, 'page.html'));
-  await page.evaluate(([l, n]) => { window.LANG = l || 'en'; window.NARRATION = n; }, [lang, loadNarration(lang)]);
+  await page.evaluate(([l, n, ns]) => { window.LANG = l || 'en'; window.NARRATION = n; window.NO_SERIES = ns; }, [lang, loadNarration(lang), !!process.env.NO_SERIES]);   // NO_SERIES=1: ohne Reihen-Plakette rendern (Cover-Bilder)
   const font = w => fs.readFileSync(path.join(ROOT, 'fonts', `fredoka-latin-${w}-normal.woff2`)).toString('base64');
   await page.addStyleTag({ content: [600, 700].map(w => `@font-face{font-family:Fredoka;font-weight:${w};src:url(data:font/woff2;base64,${font(w)}) format('woff2');}`).join('\n') });
   const pix = path.join(ROOT, 'fonts', 'press-start-2p-latin-400-normal.woff2');

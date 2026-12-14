@@ -2,8 +2,8 @@
 // Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai: dunkler Comic-Anime-Stil wie Death Note, Mexiko bei Nacht (styles/toon_nk.js, toon_nk2.js, toon_nk4.js, toon_nk5.js, toon_nk7.js)
 // bis Sekunde 40, dann der Bruch (Neufassung 2026-12-13, Wunsch des Nutzers): dieselbe dunkle Mauer mit dem Tor, nur minimal heller, der Chupacabra sieht unverändert aus, Yusuf ist Ringer,
 // ernst, nichts Komisches (Grill, Sandwich und Haribo-Zeile entfallen). Zweite Absprache 2026-12-13 (wie beim Nachtkrapp): der Held heißt „Akh Ahmed“, ab 40 s keine Ego-Sicht mehr
-// (Blick über die Schulter, NK.hero mit bloßen Fäusten) und ein Erzähler (er/sie); seine Zeilen: „Dieser Hund, dieser Gundi. Was will der mir? Ich geb dem Suplex. Ich mach Hundebraten aus dem.“
-// Suplex bei „Suplex“, Wurf bei „dem“ (15 Szenen).
+// (Blick über die Schulter, NK.hero mit bloßen Fäusten) und ein Erzähler (er/sie); seine Zeilen: „Dieser Hund, dieser Gundi. Was will der mir? Ich war zwei, drei Jahre in Dagestan. Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (Stimme Marek)
+// Suplex-Bild bei „Dagestan“, Wurf bei „den“ (15 Szenen).
 // Ton: finstere Jagdmusik (MUSIC.dread) bis 39,4 s, bei jeder Nennung von „Chupacabra“ leise, düstere mexikanische Gitarre und Trompete (MUSIC.mexdark),
 // dann 0,6 s harte Stille, danach dread leise weiter und MUSIC.epic als Heldenmusik dahinter, im Re-Hook wieder dread.
 // Stimmen (ElevenLabs): Erzähler (Mike) bis 40 s und im Re-Hook, Yusuf (Elias, tiefer) ab 40 s. Die Szenenlängen entsprechen der Stimme (align_voice.py),
@@ -20,7 +20,7 @@ const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
 const D = [7.748, 4.571, 6.409, 4.752, 6.07, 4.778, 5.072, 0.6, 3.23, 4.75, 4.53, 5.94, 3.39, 2.61, 3.75];
-const C = [[0.25, 2.39, 5.17], [0.3, 1.351, 3.071], [0.401, 2.041, 3.841], [0.451, 2.517], [0.451, 1.914, 3.007], [0.501, 1.251, 2.411], [0.4, 2.134, 4.134], [], [0.45, 1.65], [0.15, 2.79], [0.15, 2.08], [0.15, 1.47, 2.64, 4.08], [0.35, 1.95], [0.2], [0.4]];
+const C = [[0.25, 2.39, 5.17], [0.3, 1.351, 3.071], [0.401, 2.041, 3.841], [0.451, 2.517], [0.451, 1.914, 3.007], [0.501, 1.251, 2.411], [0.4, 2.134, 4.134], [], [0.45, 1.65], [0.15, 2.79], [0.15, 2.08], [0.15, 1.47, 2.64, 4.08, 5.5], [0.35, 1.95], [0.2], [0.4]];
 const T = {
   chupa1: 6.21,                                  // S1: „Chupacabra“
   q2: 3.07,                                      // S2: „Schafft er es?“ (Wechsel zum nahenden Chupacabra)
@@ -31,10 +31,10 @@ const T = {
   jaw7: 0.52, shut7: 2.15, then7: 4.33,            // S7: „Maul“, „Akh Ahmed schloss die Augen“, „dann“
   open0: 1.65, open1: 2.29,                        // S9: Lider öffnen sich bei „öffnete die Augen“
   dive0: 2.6, catch10: 4.25,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
-  face0: 2.0, face1: 2.7,                        // S11: Gesicht in Nahaufnahme von „Ich geb dem“ bis kurz vor „Suplex“
-  sp11: { squeeze: 0.47, lift: 2.76, up: 3.2, slam: 3.72 },   // S11: „packte“ (Griff), „Suplex“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
+  face0: 2.0, face1: 2.7,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
+  sp11: { squeeze: 0.47, lift: 2.76, up: 3.2, slam: 3.72 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
   eyes12: 2.9, last12: 4.05,                     // S12: Schnitt auf die erlöschenden Augen („Ein Wurf.“), Schlussbild („Dann war es still.“)
-  f12: { grab: 0.6, top: 1.5, slam: 2.0 },       // S12: er steht auf, Griff bei „Hundebraten“, Wurf, Aufprall bei „dem“
+  f12: { grab: 0.6, top: 1.5, slam: 2.0 },       // S12: er steht auf, Griff bei „putz“, Wurf, Aufprall bei „den“
   door13: 1.3,                                   // S13: Tür geht auf
   chupa5: 3.27,                                  // S5: „Chupacabra“ (für die leise mexikanische Musik)
   wail14: 0.9, see14: 2.0,                       // S14: Weinen (ab „hörte“), Blick der Weinenden (bei „Weinen“)
@@ -279,9 +279,9 @@ const SCENES = [
     ],
     shake: [[T.catch10, 0.4, 9]],
   },
-  { // 11 Auflösung 1: „Er packte zu.“ – Griff; „Ich geb dem Suplex.“ – Nahaufnahme von Akh Ahmeds Gesicht, bei „Suplex“ hebt er ihn hoch, der Chupacabra fliegt nach oben aus dem Bild und kracht von oben auf den Boden (ernst, dieselbe Mauer)
+  { // 11 Auflösung 1: „Er packte zu.“ – Griff; „Ich war zwei, drei Jahre in Dagestan.“ – Nahaufnahme von Akh Ahmeds Gesicht, bei „Dagestan“ hebt er ihn hoch, der Chupacabra fliegt nach oben aus dem Bild und kracht von oben auf den Boden (ernst, dieselbe Mauer)
     dur: D[10], trans: 'cut',
-    cap: ['Er packte *zu.*', 'Ich geb dem *Suplex.*'],
+    cap: ['Er packte *zu.*', 'Ich war zwei, drei Jahre in *Dagestan.*'],
     capT: C[10],
     shots: [
       { at: 0, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => ots11(lt, t) },
@@ -301,9 +301,9 @@ const SCENES = [
     })(),
     shake: [[T.sp11.squeeze, 0.3, 7], [T.sp11.slam, 0.7, 18]],
   },
-  { // 12 Auflösung 2: „Ich mach Hundebraten aus dem.“ – er steht auf, Akh Ahmed packt zu, hebt ihn hoch und schmettert ihn bei „dem“ auf den Boden; „Ein Wurf. Dann war es still.“ – die roten Augen erlöschen im Dunkeln, dann das Schlussbild
+  { // 12 Auflösung 2: „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ – er steht auf, Akh Ahmed packt zu, hebt ihn hoch und schmettert ihn bei „den“ auf den Boden; „Ein Wurf. Dann war es still.“ – die roten Augen erlöschen im Dunkeln, dann das Schlussbild
     dur: D[11], trans: 'cut',
-    cap: ['Ich mach *Hundebraten*', 'aus *dem.*', 'Ein Wurf.', 'Dann war es *still.*'],
+    cap: ['Ich putz mit dem *Boden.*', 'Dieser *Scheißhund,*', 'dann frittier ich *den.*', 'Ein Wurf.', 'Dann war es *still.*'],
     capT: C[11],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0], svg: (lt, t) => act12(lt, t) },
@@ -361,6 +361,7 @@ const SCENES = [
 ];
 
 histVideo({
+  series: { label: 'HORROR-STORIES', part: 2 },   // Reihen-Nummer im Bild (Wunsch des Nutzers 2026-12-14)
   rain: false, embers: false, noPill: true, captionStyle: 'toon', grade: 0.4,
   mix: { sfx: 0.95, vox: 0.8, music: 2.0, master: 0.95, duckMusic: 0.45 },   // Stimme/Musik/Effekte im selben Verhältnis wie beim Nachtkrapp (Stems: Effekte −21,1, Musik −18,2, Stimme −14,7 LUFS)
   // Stimmen: Erzähler bis 40 s, Yusuf ab 40 s; Szene 8 (Index 7) ist stumm und fest verankert (39,4 s), Szene 9 beginnt bei 40,0 s
@@ -380,7 +381,7 @@ histVideo({
       ['dread', 0, KO + 0.25, {
         bpm: 96,
         arc: [[0, 0.55], [K1 - 0.05, 0.62], [K1, 0.92], [a(1) - 0.05, 0.8], [a(1), 0.62], [P2 - 0.05, 0.72], [P2, 0.82], [a(2) - 0.12, 0.96], [a(2) - 0.03, 0.1],
-          [STILL - 0.1, 0.18], [STILL, 0.08], [EY - 0.05, 0.3], [EY, 1], [a(3) - 0.02, 0.9], [a(3), 0.6], [EY4, 0.66], [ND - 0.05, 0.72], [ND, 0.95], [a(4), 0.7], [RF, 0.85], [LP - 0.05, 0.9], [LP, 0.95], [LD, 1], [a(5) - 0.05, 0.9], [a(5), 0.85], [SH, 0.92], [a(6), 0.96], [TH, 1], [T1 - 0.02, 1], [T1 + 0.05, 0.3], [CLAP, 0.34], [SL, 0.4], [KO - 0.05, 0.42], [KO + 0.2, 0.1]],
+          [STILL - 0.1, 0.18], [STILL, 0.08], [EY - 0.05, 0.3], [EY, 1], [a(3) - 0.02, 0.9], [a(3), 0.6], [EY4, 0.66], [ND - 0.05, 0.72], [ND, 0.95], [a(4), 0.7], [RF, 0.85], [LP - 0.05, 0.9], [LP, 0.95], [LD, 1], [a(5) - 0.05, 0.9], [a(5), 0.85], [SH, 0.92], [a(6), 0.96], [TH, 1], [T1 - 0.02, 1], [T1 + 0.05, 0.12], [CLAP, 0.12], [SL, 0.14], [KO - 0.05, 0.15], [KO + 0.2, 0.1]],
         sync: [K1, a(1), P2, EY, a(3), ND, RF, LD, a(5), a(6), TH],
         hits: [[0, 0.5], [K1, 1], [a(1), 0.5], [P2, 0.5], [EY, 1], [a(3), 0.4], [ND, 0.8], [RF, 0.6], [LP, 0.5], [LD, 1], [a(5), 0.6], [SH, 0.6], [a(6), 0.7], [TH, 1]],
         shepard: [[P2, a(2) - 0.12], [STILL + 0.3, EY + 0.1], [a(4) + 1.2, LD], [SH, T1 - 0.3]],
@@ -391,15 +392,8 @@ histVideo({
       ['mexdark', a(0) + T.chupa1 - 0.1, 5.2, { vol: 0.42 }],
       ['mexdark', a(2) + T.eyes3 - 0.1, 5.0, { vol: 0.42 }],
       ['mexdark', a(4) + T.chupa5 - 0.1, 4.6, { vol: 0.42 }],
-      // Heldenmusik hinter dem Grusel: wächst ab dem Bruch, Höhepunkt beim Schlussschlag (KO) auf einem Taktanfang, danach warme Auflösung in Dur an Abuelas Tür
-      ['epic', E0, EE - E0, {
-        bpm: 96, vol: 0.85,
-        arc: [[0, 0.08], [r(E0 + 2.0), 0.2], [r(CLAP - 0.05), 0.3], [r(CLAP), 0.5], [r(a(10)), 0.42], [r(SL - 0.05), 0.78], [r(SL), 0.85], [r(a(11)), 0.55], [r(a(11) + 0.6), 0.7],
-          [r(KO - 0.05), 0.95], [r(KO), 1], [r(KO + 1.2), 0.6], [EE - E0, 0.4]],
-        hits: [[r(CLAP), 0.5], [r(SL), 0.8], [r(a(11) + T.f12.grab), 0.5], [r(KO), 1]],
-        sync: [r(KO)],
-        ending: 'major', endLen: +(EE - KO - 0.25).toFixed(2), mix: {},
-      }],
+      // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
+      ['anthem', E0, EE - E0, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(SL), 0.8], [r(a(11) + T.f12.grab), 0.5]], mix: {} }],
       ['dread', a(13), a(14) - a(13), { bpm: 96, arc: [[0, 0.3], [T.see14 - 0.1, 0.5], [T.see14, 1], [a(14) - a(13), 1]], hits: [[T.see14, 1]], mix: {} }],
     ];
   },

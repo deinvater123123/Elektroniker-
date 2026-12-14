@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal. | 2026-12-14: Akh Ahmeds Clips y1 bis y4 neu mit der raueren Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take, 104 Credits): Zeilen unverändert, Sprechtext „Remo“, „Tim Gioh“.",
  "gap": 1.0,
  "clips": [
   {
@@ -461,7 +461,7 @@
     [
      "dumme",
      0.64,
-     0.96
+     0.88
     ],
     [
      "Gundi.",
@@ -486,22 +486,22 @@
     [
      "dass",
      2.48,
-     2.72
+     2.64
     ],
     [
      "ich",
-     2.8,
-     2.96
+     2.76,
+     2.88
     ],
     [
      "Remo",
-     3.04,
-     3.36
+     3.0,
+     3.2
     ],
     [
      "bin.",
-     3.44,
-     3.92
+     3.28,
+     3.76
     ]
    ]
   },
@@ -549,47 +549,47 @@
     [
      "Ich",
      0.08,
-     0.24
+     0.16
     ],
     [
      "komm",
-     0.293,
-     0.4
+     0.2,
+     0.32
     ],
     [
      "von",
-     0.52,
-     0.64
+     0.4,
+     0.56
     ],
     [
      "zehn",
-     0.72,
-     0.96
+     0.64,
+     0.88
     ],
     [
      "Runden",
-     1.04,
-     1.28
+     0.96,
+     1.2
     ],
     [
      "Sparring",
-     1.36,
-     1.76
+     1.28,
+     1.68
     ],
     [
      "mit",
-     1.84,
-     2.0
+     1.8,
+     1.92
     ],
     [
      "Tim",
-     2.12,
-     2.24
+     2.0,
+     2.08
     ],
     [
      "Gioh.",
-     2.32,
-     3.12
+     2.16,
+     2.88
     ]
    ]
   },
@@ -609,17 +609,17 @@
     ],
     [
      "hau",
-     0.2,
+     0.213,
      0.32
     ],
     [
      "den",
-     0.4,
+     0.44,
      0.56
     ],
     [
      "weg",
-     0.64,
+     0.68,
      0.8
     ],
     [
@@ -629,13 +629,13 @@
     ],
     [
      "ne",
-     1.08,
-     1.2
+     1.04,
+     1.12
     ],
     [
      "Eins!",
-     1.28,
-     2.08
+     1.2,
+     2.0
     ]
    ],
    "gap": 0.25
@@ -688,21 +688,21 @@
     [
      "[relieved]",
      0,
-     0.14
+     0.2
     ],
     [
      "Zweihundert",
-     0.16,
-     0.64
+     0.24,
+     0.8
     ],
     [
      "Meter.",
-     0.72,
-     1.44
+     0.88,
+     1.52
     ],
     [
      "Geschafft.",
-     1.76,
+     1.84,
      2.8
     ]
    ]

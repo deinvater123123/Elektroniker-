@@ -399,6 +399,7 @@ const SCENES = [
 ];
 
 histVideo({
+  series: { label: 'HORROR-STORIES', part: 1 },   // Reihen-Nummer im Bild (Wunsch des Nutzers 2026-12-14)
   rain: false, embers: false, noPill: true, captionStyle: 'toon', grade: 0.4,
   mix: { sfx: 0.8, vox: 0.8, music: 2.4, master: 0.95, duckMusic: 0.45 },   // Musik etwa 1 LU über den Effekten (Vorschau: Musik allein −14,4, Effekte allein −15,7 LUFS)
   // Stimmen: Erzähler bis 40 s, Yusuf ab 40 s; Szene 8 (Index 7) ist stumm und fest verankert (39,4 s), Szene 9 beginnt bei 40,0 s
@@ -418,22 +419,15 @@ histVideo({
         bpm: 96,
         arc: [[0, 0.55], [R1 - 0.05, 0.62], [R1, 0.92], [a(1) - 0.05, 0.8], [a(1), 0.62], [P2 - 0.05, 0.72], [P2, 0.82], [a(2) - 0.12, 0.96], [a(2) - 0.03, 0.1], [BELL - 0.45, 0.15], [BELL, 0.6],
           [REV - 0.05, 0.8], [REV, 1], [a(3) - 0.02, 0.9], [a(3), 0.7], [a(3) + 1.6, 0.78], [a(3) + 2.2, 0.82], [a(4), 0.62], [a(4) + 3.0, 0.68], [R5 - 0.05, 0.7], [R5, 0.92], [F5, 0.92], [L5, 1],
-          [a(5), 0.85], [S6, 0.92], [a(6), 0.96], [B7, 1], [a(7) - 0.02, 1], [a(7) + 0.05, 0.3], [CLAP, 0.34], [WALL, 0.4], [KO - 0.05, 0.42], [KO + 0.2, 0.1]],
+          [a(5), 0.85], [S6, 0.92], [a(6), 0.96], [B7, 1], [a(7) - 0.02, 1], [a(7) + 0.05, 0.12], [CLAP, 0.12], [WALL, 0.14], [KO - 0.05, 0.15], [KO + 0.2, 0.1]],
         sync: [R1, a(1), P2, BELL + 0.05, REV, a(3), R5, L5, a(5), a(6), B7],
         hits: [[0, 0.5], [R1, 1], [a(1), 0.5], [P2, 0.5], [BELL, 0.45], [REV, 1], [a(3), 0.4], [a(3) + 1.6, 0.5], [R5, 0.7], [F5, 0.6], [L5, 0.9], [a(5), 0.6], [S6, 0.6], [a(6), 0.7], [B7, 1]],
         shepard: [[P2, a(2) - 0.12], [BELL + 0.1, REV + 0.1], [a(4) + 3.2, L5], [S6, a(7) - 0.05]],
         gaps: [[a(2) - 0.03, a(2) + 1.3]],
         mix: {},
       }],
-      // Heldenmusik hinter dem Grusel: wächst ab dem Bruch, Höhepunkt beim Schlussschlag (KO) auf einem Taktanfang, danach warme Auflösung in Dur an der Haustür
-      ['epic', T1, EE - T1, {
-        bpm: 96, vol: 0.85,
-        arc: [[0, 0.08], [r(T1 + 2.0), 0.2], [r(CLAP - 0.05), 0.28], [r(CLAP), 0.5], [r(a(10)), 0.4], [r(a(10) + T.p1), 0.55], [r(a(10) + T.p3), 0.8], [r(a(11)), 0.55],
-          [r(a(11) + 0.9), 0.7], [r(a(11) + T.q3), 0.85], [r(KO - 0.05), 0.95], [r(KO), 1], [r(KO + 1.2), 0.6], [EE - T1, 0.4]],
-        hits: [[r(CLAP), 0.5], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6], [r(KO), 1]],
-        sync: [r(KO)],
-        ending: 'major', endLen: +(EE - KO - 0.25).toFixed(2), mix: {},
-      }],
+      // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
+      ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
       ['dread', a(13), a(14) - a(13), { bpm: 96, arc: [[0, 0.3], [1.5, 0.45], [1.7, 1], [2.78, 1]], hits: [[1.72, 1]], mix: {} }],
     ];
   },

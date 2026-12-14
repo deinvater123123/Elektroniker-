@@ -58,3 +58,8 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 ## Ablage
 - **Alles Speicherwürdige kommt in den Vault** (2026-12-13), `CLAUDE.md` bleibt kurz und verweist hierher (schnellerer Zugriff, weniger Token für den Nutzer).
 - **Nur die Yusuf-Geschichten bleiben im Vault** (2026-12-13, Auftrag des Nutzers: „lösch alles, was nicht mit den Yusuf-Geschichten zu tun hat“). Notizen zu Tiervideos, Traum-Stil, fal.ai, vidIQ und Plugin-Recherche wurden gelöscht.
+
+## Stimmen, Musik und Chupacabra-Zeilen (2026-12-14)
+- Die Stimmen der Ahmed-Videos sollen **rauer** sein. Akh Ahmed spricht mit Marek, der Erzähler wird ebenfalls ausgetauscht (Wahl offen).
+- Ab dem Bruch bei etwa 40 s läuft in beiden Videos **dauerhaft eindringliche, coole Musik mit Ohrwurmpotenzial** (`MUSIC.anthem`).
+- Chupacabra: Das Wort „Suplex“ wird nicht mehr gesprochen. Neue Zeilen: „Ich war zwei, drei Jahre in Dagestan. Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“
