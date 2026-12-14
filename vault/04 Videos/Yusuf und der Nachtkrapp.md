@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, nachtkrapp]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 76,0 s (ohne die Augen-Szene, Teaser ohne Monsternamen, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Nachtkrapp wehrt sich nicht, Akh Ahmed 1,4-mal schneller, Ahmed antwortet Tim „Lak Tim, du bist doch mein Rücken.“, Tuba lauter)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 73,4 s (ohne die Augen-Szene, Teaser ohne Monsternamen, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Nachtkrapp wehrt sich nicht, Akh Ahmed 1,4-mal schneller, Ahmed antwortet Tim „Lak Tim, du bist doch mein Rücken.“, Tuba lauter, später: Erzähler schweigt im Kampf, Ahmed Tempo 1,2, Geigen)
 updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
@@ -66,3 +66,5 @@ Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **79,0 s, 15 Szenen** (Stand 2026-1
 **73,9 s**, 15 Szenen, −16,0 LUFS, Spitze −3,0 dBFS. Der Nachtkrapp steht ab dem Kampf-Beginn regungslos („Der Nachtkrapp wehrte sich nicht.“), keine Kralle mehr, Akh Ahmeds Zeilen laufen 1,4-mal schneller. Siehe [[Ahmed-Reihe]] (Abschnitt „Monster wehrt sich nicht“).
 
 Später am selben Tag: Akh Ahmed sagt nach Tims Zeile „Lak Tim, du bist doch mein Rücken.“, die Tuba ist etwa 2,2-mal so laut. **76,0 s**, 15 Szenen, −16,0 LUFS, Spitze −3,7 dBFS. Siehe [[Ahmed-Reihe]].
+
+Noch später: Der Erzähler schweigt im Kampf (nur Ahmed und Tim sprechen), „Tim Gioh war nonchalant.“ kommt erst nach „Zwei Fäuste. Dann war es still.“, Ahmed Tempo 1,2 statt 1,4, Geigen zur Tuba. **73,4 s**, 15 Szenen, −16,0 LUFS, Spitze −4,6 dBFS. Siehe [[Ahmed-Reihe]].

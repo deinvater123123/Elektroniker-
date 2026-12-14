@@ -730,6 +730,8 @@ require('./sfx_hard')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 require('./sfx_anthem')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Leichtes, tiefes Tuba-Gebläse unter der Musik der Ahmed-Videos (MUSIC.tuba), siehe sfx_tuba.js
 require('./sfx_tuba')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+// Geigen unter der Musik der Ahmed-Videos (MUSIC.violins), zusammen mit der Tuba, siehe sfx_violins.js
+require('./sfx_violins')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 require('./sfx_nk')(SFX, MUSIC, { SR, TAU, noiseGen, add });   // Thema des Nachtkrapp (MUSIC.nkTheme), siehe sfx_nk.js
 
 module.exports = { renderAudio, wavBuffer, synthVoice, VOX, SFX, MUSIC, SR };

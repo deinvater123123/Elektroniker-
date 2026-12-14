@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, chupacabra]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 75,4 s (ohne die Augen-Szene, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Chupacabra wehrt sich nicht, Akh Ahmed 1,4-mal schneller, Ahmed antwortet Tim „Lak Tim, du bist doch mein Rücken.“, Tuba lauter)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 72,8 s (ohne die Augen-Szene, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Chupacabra wehrt sich nicht, Akh Ahmed 1,4-mal schneller, Ahmed antwortet Tim „Lak Tim, du bist doch mein Rücken.“, Tuba lauter, später: Erzähler schweigt im Kampf, Ahmed Tempo 1,2, Geigen)
 updated: 2026-12-13
 ---
 # Yusuf und der Chupacabra (Video 2 der Serie)
@@ -78,3 +78,5 @@ Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **78,5 s, 15 Szenen** (Stand 2026-1
 **73,3 s**, 15 Szenen, −16,0 LUFS, Spitze −2,7 dBFS. Der Chupacabra wehrt sich ab dem Kampf-Beginn nicht mehr („Der Chupacabra wehrte sich nicht.“), kein Fellarm, kein Zappeln, Akh Ahmed redet 1,4-mal schneller (die Dagestan-Zeilen sind jetzt auch im neuen Tempo). Siehe [[Ahmed-Reihe]].
 
 Später am selben Tag: Akh Ahmed sagt nach Tims Zeile „Lak Tim, du bist doch mein Rücken.“, die Tuba ist etwa 2,2-mal so laut. **75,4 s**, 15 Szenen, −16,0 LUFS, Spitze −2,7 dBFS. Siehe [[Ahmed-Reihe]].
+
+Noch später: Der Erzähler schweigt im Kampf (nur Ahmed und Tim sprechen), „Tim Gioh war nonchalant.“ kommt erst nach „Ein Wurf. Dann war es still.“, Ahmed Tempo 1,2 statt 1,4, Geigen zur Tuba. **72,8 s**, 15 Szenen, −15,9 LUFS, Spitze −3,5 dBFS. Siehe [[Ahmed-Reihe]].
