@@ -23,3 +23,10 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 ## Offene Punkte
 - Bei jeder Folge muss das nächste Monster schon gewählt sein, damit der Teaser am Ende stehen kann. Die Morgen-Vorschläge gelten deshalb immer für die **übernächste** Folge.
 - Kanalname und Buffer-Verbindung des Ahmed-Kanals, POV in der Beschreibung (siehe [[Offene Fragen]]).
+
+## Morgen-Vorschläge 2026-12-14 (für Folge 4, Teaser am Ende von Folge 3 La Llorona)
+Noch nicht gewählt. Nicht erneut vorschlagen, solange sie offen oder gewählt sind.
+- **Krampus** (Alpenbrauch rund um den 5. Dezember, Krampusnacht und Krampuslauf in Österreich, Bayern und Nachbarländern; bezeugt ab dem 16. Jahrhundert, ein vorchristlicher Ursprung ist umstritten). Zeichenaufwand: neues Monster (Hörner, Zottelfell, Ketten, Rute), Straße wiederverwendbar, Schnee neu.
+- **Bestie von Gévaudan** (historisch: Frankreich, 1764 bis 1767, Margeride-Gebirge; Opferzahl je nach Quelle etwa 60 bis über 100, Jäger Jean Chastel erlegte am 19.06.1767 ein großes Tier, Historiker halten mehrere große Wölfe für wahrscheinlich). Aufwand: vierbeiniges Monster, evtl. teilweise vom Chupacabra übernehmbar (noch zu prüfen).
+- **Wendigo** (Überlieferung algonkinsprachiger Völker wie Ojibwe und Cree: Winter, Hunger, Gier; das moderne Hirschschädel-Bild stammt aus der Popkultur). Respekt: ernstes Wesen dieser Völker, Herkunft im Video nennen, kein Witz. Aufwand: Abwandlung mit Geweih.
+Quellen: history.com (Krampus), Wikipedia (Krampus, Beast of Gévaudan), Smithsonian Magazine (Gévaudan), Canadian Encyclopedia (Windigo).
