@@ -80,3 +80,24 @@ Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **78,5 s, 15 Szenen** (Stand 2026-1
 Später am selben Tag: Akh Ahmed sagt nach Tims Zeile „Lak Tim, du bist doch mein Rücken.“, die Tuba ist etwa 2,2-mal so laut. **75,4 s**, 15 Szenen, −16,0 LUFS, Spitze −2,7 dBFS. Siehe [[Ahmed-Reihe]].
 
 Noch später: Der Erzähler schweigt im Kampf (nur Ahmed und Tim sprechen), „Tim Gioh war nonchalant.“ kommt erst nach „Ein Wurf. Dann war es still.“, Ahmed Tempo 1,2 statt 1,4, Geigen zur Tuba. **72,8 s**, 15 Szenen, −15,9 LUFS, Spitze −3,5 dBFS. Siehe [[Ahmed-Reihe]].
+
+## Airfryer-Ende (Entwurf, wartet auf Freigabe, 2026-12-14)
+**Wunsch des Nutzers (wörtlich):** „Und macht beim Chupacabra-Video bitte Tim Gio. War mal wieder nonchalant. Und mach bitte ganz neu das in dem Video von Tim Gio und den Chupacabra, Ahmed, Tim Gio und Chupacabra. Kämpfen Sie nicht gegen den Chupacabra, sondern holen am Ende einfach einen Airfryer. Tim Gio holt einen Airfryer raus und da packen Sie den Chupacabra rein und frittieren ihn und dann gehen Sie raus und verteilen den frittierten Chupacabra an die Obdachlosen.“
+
+**Wirkung auf frühere Regeln:** Gilt **nur für den Chupacabra** und ist eine bewusste komische Ausnahme von „nach dem Bruch ernst, Grill und Sandwich gestrichen“ (siehe [[Regeln des Nutzers]]). Die Regeln „das Monster wehrt sich nicht“, „Erzähler im Plural“, „Erzähler schweigt, solange nur Ahmed und Tim reden“ bleiben. Szenen 1 bis 8 (bis 40 s) bleiben unverändert, der Nachtkrapp bleibt unverändert.
+
+**Story-Loop:** Stakes und Big Question unverändert (Schaffen sie es bis zu Abuela Rosa?). **Head Fake:** Der Zuschauer erwartet den Kampf, es kommt ein Airfryer. **Gepflanztes Detail:** Tim trägt von Anfang an einen Rucksack, aus dem ein Stromkabel mit Stecker hängt (Szenen 1 bis 7 und 9). **Re-Hook:** La Llorona, unverändert.
+
+| Szene | Inhalt | Ton und Sprache |
+|---|---|---|
+| 9 (bleibt) | dieselbe Mauer, der Chupacabra springt, Akh Ahmed fängt ihn mit einer Hand, er erstarrt | Ahmed: „Dieser Hund, dieser Gundi. Was will der mir?“ |
+| 10b (bleibt) | Tim tritt neben ihn | Tim: „Ich hab deinen Rücken, Ahmed.“ Ahmed: „Lak Tim, du bist doch mein Rücken.“ |
+| 11 NEU | Tim-Nahaufnahme, lässiges Lächeln, er greift nach hinten und zieht einen glänzenden Airfryer aus dem Rucksack (das Kabel!) | Erzähler: „Tim Gioh war mal wieder nonchalant. Er holte einen Airfryer hervor.“ |
+| 12 NEU | Akh Ahmed hält den erstarrten Chupacabra über den offenen Korb, beide drücken ihn hinein | Ahmed: „Ich war zwei, drei Jahre in Dagestan.“ Tim: „Zusammen, Bruder.“ Ahmed: „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (alle schon vorhandene Clips) |
+| 13 NEU | Airfryer-Nahaufnahme: Korb zu, Anzeige 200 °C und 12:00, Dampf, Ticken, der Korb wackelt, „Ding!“, goldbraune Stücke auf Papptellern; nichts Grausames im Bild | Erzähler: „Zweihundert Grad. Zwölf Minuten. Dann machte es: Ding.“ |
+| 14 NEU | Straße mit Laterne und Feuertonne, beide reichen Papptellern an mehrere Obdachlose, sie lächeln und heben den Daumen | Erzähler: „Dann gingen sie hinaus und verteilten den Chupacabra an die Obdachlosen.“ |
+| 15 bis 17 | Abuelas Tür, Ahmed „Zweihundert Meter. Geschafft.“, Re-Hook La Llorona, Abspann | unverändert |
+
+**Musik:** Die Kampfmusik läuft nach dem Bruch bis zum Einpacken weiter, beim Airfryer wird sie leise (Surren, Ticken), der lange A-Dur-Akkord von Tuba und Geigen liegt auf dem „Ding“, dann warme mexikanische Gitarre (vorhandenes Thema) für die Verteilung. Gestrichen sind die zwei Kampfszenen (Hochheben und Wurf) und „Ein Wurf. Dann war es still.“
+
+**Annahmen:** (1) Ahmeds diktierte Dagestan-Zeilen bleiben wörtlich, auch „Ich putz mit dem den Boden“ (ohne Kampf nur noch Drohung, kann gestrichen werden). (2) Der Erzähler spricht erst wieder ab Szene 11. (3) Tim wird nur freundlich dargestellt, der Airfryer ist neutral ohne Logo. (4) Die Obdachlosen werden würdevoll gezeichnet, freundlich, ohne Klischees, der Witz ist das Monstergericht. (5) Länge etwa 82 bis 84 s statt 72,8 s, 17 Szenen. (6) Kosten: kein fal.ai, 4 neue Erzählersätze etwa 100 bis 140 Credits (2 bis 3 Cent), neue Zeichenhelfer für Airfryer, Teller, Obdachlosen-Gruppe und Tims Rucksack.
