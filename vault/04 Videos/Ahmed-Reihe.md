@@ -12,6 +12,8 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 - **Qualität wie bisher:** Akh Ahmed, Bruch bei etwa Sekunde 40 (ernst, kein Cut, dritte Person ab 40 s, Erzähler er/sie ab 40 s), eigene SVG-Zeichnung ohne fal.ai, Länge 60 bis 70 s, Deutsch, zwei Stimmen (Erzähler und Akh Ahmed), Story-Loop nach `.claude/skills/story-loop/SKILL.md`.
 - **Ablauf pro Folge:** Der Nutzer wählt aus den Morgen-Vorschlägen, Drehbuch kommt zur Freigabe, erst danach wird gebaut.
 
+- **Wortschatz:** Jugendsprache und Slang für Akh Ahmed in [[Slang für Akh Ahmed]].
+
 ## Folgen
 | Nr | Monster | Herkunft der Legende | Stand |
 |---|---|---|---|

@@ -14,6 +14,8 @@
 
 **TAGESRHYTHMUS (2026-12-13, Details in `vault/01 Projekt/Arbeitsablauf.md`):** Jeden Tag ein Schach-Video auf Englisch und Deutsch und ein Akh-Ahmed-Video (nur Deutsch). Vorrat fertig: Schach-Tipp 1, Nachtkrapp, Chupacabra. Credits grob 900 bis 1.100 pro Tag (Schätzung). **Morgen-Ablauf (Wunsch des Nutzers, ersetzt die Wochenliste):** täglich um etwa 08:10 Uhr kommen Vorschläge (3 Monster aus echten Legenden für die Ahmed-Reihe, 3 Schach-Themen), der Nutzer wählt, Drehbuch zur Freigabe, danach Bau; geplanter Auftrag `trig_01QP1CTJNLqNJtfwP2WsLuHQ`. Das Monster der nächsten Ahmed-Folge wird am Ende der Folge davor angeteasert, nächstes Monster ist **La Llorona**. Details in `vault/04 Videos/Ahmed-Reihe.md`.
 
+**SLANG (2026-12-14, Wunsch des Nutzers: Jugendsprache für Akh Ahmed, auch von Streamern):** Wortliste in `vault/02 Stil/Slang für Akh Ahmed.md`. Die Sprache der genannten Streamer (Mali, Haribo19, Nisi, Agamusa, Vitamin 114) sowie „Gundi“ und „Syrto“ ließ sich per Suche nicht belegen, Bedeutung von Gundi und Syrto ist offen. Bereits diktierte Zeilen bleiben wörtlich.
+
 Der Nutzer spricht **Deutsch**. Antworte auf Deutsch.
 
 Dieses Repository enthält zwei Dinge:
