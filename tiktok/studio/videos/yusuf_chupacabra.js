@@ -418,8 +418,18 @@ histVideo({
       ['mexdark', 0, T1 + 0.05, { vol: 0.6, intense: 0.85,
         arc: [[0, 0.5], [K1 - 0.05, 0.6], [K1, 1], [a(1) - 0.05, 0.85], [a(1), 0.6], [P2, 0.85], [a(2) - 0.12, 0.95], [a(2) - 0.03, 0.2], [STILL, 0.2], [EY - 0.05, 0.4], [EY, 1], [a(3), 0.75], [ND, 0.95], [a(4), 0.7], [a(4) + T.chupa5 - 0.1, 0.95], [RF, 0.9], [LP, 1], [a(5), 0.85], [SH, 0.95], [a(6), 0.95], [TH, 1], [T1 - 0.02, 1], [T1 + 0.05, 0.05]],
         hits: [[K1, 1], [EY, 1], [a(4) + T.chupa5, 0.9], [LD, 0.8], [TH, 1]] }],
+      // Tuba-Gebläse (Wunsch des Nutzers 2026-12-14: unter der Musik, leicht, tief, eindringlich): folgt den Grundtönen der Jagdmusik Takt für Takt (gleiche bpm und sync wie dread) und verstummt beim Bruch
+      ['tuba', 0, KO + 0.25, {
+        bpm: 96, vol: 0.6, until: T1 + 0.05,
+        arc: [[0, 0.5], [K1, 0.85], [a(1), 0.6], [P2, 0.8], [a(2) - 0.12, 0.9], [EY, 1], [a(3), 0.65], [ND, 0.9], [a(4), 0.7], [RF, 0.85], [LD, 1], [a(5), 0.85], [SH, 0.9], [a(6), 0.9], [TH, 1], [T1 - 0.02, 0.9], [T1 + 0.05, 0]],
+        sync: [K1, a(1), P2, EY, a(3), ND, RF, LD, a(5), a(6), TH],
+        gaps: [[a(2) - 0.03, a(2) + 0.35], [STILL - 0.1, STILL + 0.9]],
+      }],
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
       ['anthem', E0, EE - E0, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(TPN), 0.8], [r(SL), 0.8], [r(a(11) + T.f12.grab), 0.5]], mix: {} }],
+      // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
+      ['tuba', E0, EE - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.5 }],
+      ['tuba', a(13), a(14) - a(13), { bpm: 96, vol: 0.6, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(14) - a(13), 0.7]] }],
       ['dread', a(13), a(14) - a(13), { bpm: 96, arc: [[0, 0.3], [T.see14 - 0.1, 0.5], [T.see14, 1], [a(13) - a(12), 1]], hits: [[T.see14, 1]], mix: {} }],
     ];
   },

@@ -461,12 +461,22 @@ histVideo({
         hits: [[R1, 1], [P2, 0.8], [REV, 1], [a(4) + 3.43, 0.4], [R5, 0.7], [F5, 0.6], [L5, 0.9], [S6, 0.6], [B7, 1],
           [a(8) + T.dive0, 0.5], [a(9) + 0.44, 0.4], [a(9) + T.grab, 0.9], [KO, 1]],
       }],
+      // Tuba-Gebläse (Wunsch des Nutzers 2026-12-14: unter der Musik, leicht, tief, eindringlich): folgt den Grundtönen der Jagdmusik Takt für Takt (gleiche bpm und sync wie dread) und verstummt beim Bruch
+      ['tuba', 0, KO + 0.25, {
+        bpm: 96, vol: 0.6, until: a(7) + 0.05,
+        arc: [[0, 0.5], [R1, 0.85], [a(1), 0.65], [P2, 0.8], [a(2) - 0.12, 0.95], [REV, 1], [a(3), 0.7], [a(4), 0.6], [R5, 0.9], [L5, 1], [a(5), 0.85], [B7, 1], [a(7) - 0.02, 0.9], [a(7) + 0.05, 0]],
+        sync: [R1, a(1), P2, BELL + 0.05, REV, a(3), R5, L5, a(5), a(6), B7],
+        gaps: [[a(2) - 0.03, a(2) + 1.3]],
+      }],
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
       ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(9) + T.grab), 0.7], [r(a(9) + T.tp), 0.8], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
+      // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
+      ['tuba', T1, EE - T1, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.5 }],
       // Teaser auf Teil 2 (Wunsch des Nutzers 2026-12-14): die eindringliche Musik des Nachtkrapp (Orgel und Glocken, dahinter leise die Jagdmusik) zusammen mit dem mexikanischen Lied;
       // die roten Augen öffnen sich bei T.mx0, dazu schlägt die große Glocke; im Abspann läutet sie noch einmal leise
       ['mexdark', M0, MD, { vol: 0.5, intense: 0.8, arc: [[0, 0.6], [T.mx0 - 0.3, 0.85], [T.mx0, 1], [MD, 0.8]], hits: [[T.mx0, 1]] }],
       ['nkTheme', M0, MD, { vol: 0.5, bell: 98, arc: [[0, 0.5], [T.mx0 - 0.3, 0.8], [T.mx0, 1], [MD, 0.7]], hits: [[T.mx0, 1], [a(14) - M0 + 0.1, 0.5]] }],
+      ['tuba', M0, MD, { bpm: 96, vol: 0.6, arc: [[0, 0.5], [T.mx0 - 0.1, 0.75], [T.mx0, 1], [MD, 0.6]] }],
       ['dread', M0, MD, { bpm: 96, arc: [[0, 0.3], [T.mx0 - 0.1, 0.5], [T.mx0, 1], [MD, 0.55]], hits: [[T.mx0, 1]], mix: {} }],
     ];
   },

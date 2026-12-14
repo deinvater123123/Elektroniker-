@@ -71,3 +71,6 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 
 ## Erzähler spricht im Plural (2026-12-14, gilt für alle Ahmed-Folgen)
 „Hinter ihnen“, „Schaffen sie es?“, „Sie bogen …“: Der Erzähler spricht von Akh Ahmed und Tim Gioh **immer im Plural** (nie „er“, „ihm“, „hinter ihn“). In jedem Video sagt er außerdem **einmal** „Tim Gioh war nonchalant.“ (Kampfszene). Technik und Szenenstelle: [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14 (später)“.
+
+## Tuba-Gebläse unter der Musik (2026-12-14)
+Der Nutzer wünscht unter der Musik beider Ahmed-Videos (Teil 1 Nachtkrapp, Teil 2 Chupacabra) ein **leichtes, tiefes, eindringliches Tuba-Gebläse**. Umgesetzt mit `MUSIC.tuba`, Details in [[Ahmed-Reihe]] und [[Ton und Musik]]. Ob es für künftige Folgen gilt, ist offen (Vorschlag: ja, bis er etwas anderes sagt).
