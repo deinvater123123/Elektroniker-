@@ -63,3 +63,8 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 - Die Stimmen der Ahmed-Videos sollen **rauer** sein. Akh Ahmed spricht mit Marek, der Erzähler wird ebenfalls ausgetauscht (Wahl offen).
 - Ab dem Bruch bei etwa 40 s läuft in beiden Videos **dauerhaft eindringliche, coole Musik mit Ohrwurmpotenzial** (`MUSIC.anthem`).
 - Chupacabra: Das Wort „Suplex“ wird nicht mehr gesprochen. Neue Zeilen: „Ich war zwei, drei Jahre in Dagestan. Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“
+
+## Tim Gioh als Partner, Kampf statt Bruch, Monsterthemen (2026-12-14)
+- Tim Gioh (G-I-O-H) ist in beiden Ahmed-Videos von Anfang an dabei („wie Batman und Robin“) und wird einmal beim Namen genannt. Auf beiden Covern sind Akh Ahmed und Tim Gioh.
+- Ab 40 s kein komplettes Umkippen: es bleibt ernst, die Spannung bleibt, es ist ein Kampf, beide besiegen das Monster.
+- Nachtkrapp-Video endet mit Teaser auf den Chupacabra. Chupacabra bekommt eine eigene eindringliche mexikanische Musik (auch beim Teaser), der Nachtkrapp eine eigene eindringliche, deutscher klingende Musik, die bei Nennung und Sichtung des Nachtkrapp läutet.
