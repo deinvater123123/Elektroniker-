@@ -24,17 +24,17 @@ const hearts = (list, v0, v1) => list.map((x, i) => ['heart', x, +(v0 + (v1 - v0
 const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [7.748, 4.571, 6.409, 4.752, 6.07, 4.778, 5.072, 0.6, 5.48, 4.51, 6.81, 5.57, 9.78, 3.31, 2.61, 3.73];
-const C = [[0.25, 2.39, 5.17], [0.3, 1.351, 3.071], [0.401, 2.041, 3.841], [0.451, 2.517], [0.451, 1.914, 3.007], [0.501, 1.251, 2.411], [0.4, 2.134, 4.134], [], [0.45, 1.65, 3.26], [0.15, 2.63], [0.2, 2.36, 4.45], [0.15, 2.24], [0.0, 1.75, 3.51, 4.84, 6.48, 7.92], [0.35, 1.95], [0.2], [0.4]];
+const D = [8.335, 4.494, 6.284, 4.627, 5.926, 4.682, 5.052, 0.6, 3.23, 4.51, 6.81, 5.57, 9.78, 3.31, 2.61, 3.78];
+const C = [[0.25, 2.36, 5.79], [0.3, 1.35, 3.07], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.91, 3.01], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.45, 1.65], [0.15, 2.63], [0.2, 2.36, 4.45], [0.15, 2.24], [0.0, 1.75, 3.51, 4.84, 6.48, 7.92], [0.35, 1.95], [0.2], [0.4]];
 const T = {
-  chupa1: 6.21,                                  // S1: „Chupacabra“
+  chupa1: 6.83,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
   q2: 3.07,                                      // S2: „Schafft er es?“ (Wechsel zum nahenden Chupacabra)
   still3: 3.12, eyes3: 4.08,                     // S3: „verstummen“ (Ziegen verstummen), „Chupacabra“ (rote Augen)
   rustle4: 0.7, eyes4: 1.66, needles4: 3.02,     // S4: Rascheln, „Kakteen“ (Augen), „Stacheln“
   roof5: 3.01, jaw5: 3.99, leap5: 4.75,          // S5: „Doch“ (Dach), „wartete“ (Maul auf), Sprung (Landung 0,8 s später)
   gate6: 1.57, shadow6: 2.41,                    // S6: „Ausweg“ (Tor, Tasche fällt), „Heißer Atem“ (Schatten wächst)
   jaw7: 0.52, shut7: 2.15, then7: 4.33,            // S7: „Maul“, „Akh Ahmed schloss die Augen“, „dann“
-  open0: 1.65, open1: 2.29, tim9: 3.25,             // S9: Lider öffnen sich bei „öffnete die Augen“, „Tim Gioh“ (Zweier-Gesicht)
+  open0: 1.65, open1: 2.29, tim9: 2.5,             // S9: Lider öffnen sich bei „öffnete die Augen“, „Tim Gioh“ (Zweier-Gesicht)
   dive0: 2.45, catch10: 3.95,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
   claw0: 1.5, grab: 3.2, tp: 4.85,                 // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
   face0: 2.16, face1: 3.6,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
@@ -101,7 +101,7 @@ const act10b = (lt, t) => {
 const SCENES = [
   { // 1 Stakes: Yusuf rennt durch die Gasse, auf dem Dach rechts läuft der Chupacabra als Silhouette vor dem Mond (Füße auf dem Dach, er schwebt nicht); bei „Chupacabra“ Nahaufnahme mit Schlag
     dur: D[0],
-    cap: ['Mexiko. *Mitternacht.*', 'Akh Ahmed rannte um sein *Leben.*', 'Hinter ihm: der *Chupacabra.*'],
+    cap: ['Mexiko. *Mitternacht.*', 'Akh Ahmed und Tim Gioh rannten um ihr *Leben.*', 'Hinter ihm: der *Chupacabra.*'],
     capT: C[0],
     shots: [
       { at: 0, z: [1.0, 1.14], pan: [0, 0, 0, 60],
@@ -260,7 +260,7 @@ const SCENES = [
   },
   { // 9 Bruch (dritte Person): Nahaufnahme, Akh Ahmeds Augen öffnen sich, in den Pupillen das rote Spiegelbild des Chupacabra; Erzähler: „Doch Akh Ahmed öffnete die Augen.“
     dur: D[8], trans: 'cut',
-    cap: ['Doch Akh Ahmed', 'öffnete die *Augen.*', 'Neben ihm stand *Tim Gioh.*'],
+    cap: ['Doch Akh Ahmed', 'öffnete die *Augen.*'],
     capT: C[8],
     shots: [
       { at: 0, z: [1.0, 1.1], pan: [0, 0, 0, 0],

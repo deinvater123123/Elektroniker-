@@ -1,18 +1,18 @@
-[0:00.3] Akh Ahmed rannte um sein Leben.
-[0:03.2] Hinter ihm: der Nachtkrapp.
-[0:06.0] Noch zweihundert Meter bis zur Haustür.
-[0:08.1] Schafft er es?
-[0:10.5] Oma sagte immer:
-[0:11.8] Wer nachts noch draußen ist,
-[0:13.5] den holt der Nachtkrapp.
-[0:17.0] Etwas raschelte in der Hecke.
-[0:18.7] Dann fielen Federn.
-[0:22.1] Er bog in eine Gasse ab.
-[0:23.5] Eine Abkürzung.
-[0:24.7] Doch der Nachtkrapp wartete schon.
-[0:28.9] Sackgasse.
-[0:29.9] Kein Ausweg.
-[0:31.0] Sein Atem im Nacken.
+[0:00.3] Akh Ahmed und Tim Gioh rannten um ihr Leben.
+[0:03.8] Hinter ihm: der Nachtkrapp.
+[0:06.6] Noch zweihundert Meter bis zur Haustür.
+[0:08.7] Schafft er es?
+[0:11.1] Oma sagte immer:
+[0:12.4] Wer nachts noch draußen ist,
+[0:14.0] den holt der Nachtkrapp.
+[0:17.4] Etwas raschelte in der Hecke.
+[0:19.1] Dann fielen Federn.
+[0:22.3] Er bog in eine Gasse ab.
+[0:23.8] Eine Abkürzung.
+[0:25.0] Doch der Nachtkrapp wartete schon.
+[0:29.0] Sackgasse.
+[0:30.0] Kein Ausweg.
+[0:31.2] Sein Atem im Nacken.
 [0:34.3] Der Schnabel öffnete sich.
 [0:36.4] Akh Ahmed schloss die Augen.
 [0:38.4] Und dann…

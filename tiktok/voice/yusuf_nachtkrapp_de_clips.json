@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal. | 2026-12-14: Akh Ahmeds Clips y1 bis y4 neu mit der raueren Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take, 104 Credits): Zeilen unverändert, Sprechtext „Remo“, „Tim Gioh“. | 2026-12-14 (Tim Gioh dazu): neue Clips n2b „Der Nachtkrapp schlug zurück. Seine Kralle packte zu.“ (34 Credits), t1 „Ich hab deinen Rücken, Ahmed.“ (21,5), n2 „Sie ballten die Fäuste.“ (19), t2 „Zusammen, Bruder.“ (15,5), n3 „Zwei Fäuste. Dann war es still.“ (23), narrB Teaser auf Teil 2 (64,5); Tim spricht mit Timon – Energetic & Clear (0i5UT3fATBWphA0jBZug), Erzähler Mike, je ein Take, zusammen 177,5 Credits.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal. | 2026-12-14: Akh Ahmeds Clips y1 bis y4 neu mit der raueren Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take, 104 Credits): Zeilen unverändert, Sprechtext „Remo“, „Tim Gioh“. | 2026-12-14 (Tim Gioh dazu): neue Clips n2b „Der Nachtkrapp schlug zurück. Seine Kralle packte zu.“ (34 Credits), t1 „Ich hab deinen Rücken, Ahmed.“ (21,5), n2 „Sie ballten die Fäuste.“ (19), t2 „Zusammen, Bruder.“ (15,5), n3 „Zwei Fäuste. Dann war es still.“ (23), narrB Teaser auf Teil 2 (64,5); Tim spricht mit Timon – Energetic & Clear (0i5UT3fATBWphA0jBZug), Erzähler Mike, je ein Take, zusammen 177,5 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos).",
  "gap": 1.0,
  "clips": [
   {
@@ -8,7 +8,7 @@
    "words": [
     [
      "[dramatically]",
-     0,
+     0.0,
      0.067
     ],
     [
@@ -19,387 +19,402 @@
     [
      "Ahmed",
      0.4,
-     0.88
+     0.8
     ],
     [
-     "rannte",
-     0.96,
-     1.36
+     "und",
+     0.88,
+     0.96
+    ],
+    [
+     "Tim",
+     1.08,
+     1.2
+    ],
+    [
+     "Gioh",
+     1.24,
+     1.6
+    ],
+    [
+     "rannten",
+     1.68,
+     2.08
     ],
     [
      "um",
-     1.44,
-     1.52
+     2.16,
+     2.24
     ],
     [
-     "sein",
-     1.64,
-     1.76
+     "ihr",
+     2.32,
+     2.48
     ],
     [
      "Leben.",
-     1.84,
-     2.64
+     2.56,
+     3.28
     ],
     [
      "Hinter",
-     2.99,
-     3.23
-    ],
-    [
-     "ihm:",
-     3.31,
+     3.63,
      3.87
     ],
     [
+     "ihm:",
+     3.95,
+     4.51
+    ],
+    [
      "der",
-     3.91,
-     3.95
+     4.55,
+     4.59
     ],
     [
      "Nachtkrapp.",
-     4.03,
-     4.79
+     4.67,
+     5.43
     ],
     [
      "[breathless]",
-     4.99,
-     5.047
+     5.63,
+     5.687
     ],
     [
      "Noch",
-     5.059,
-     5.15
+     5.699,
+     5.79
     ],
     [
      "zweihundert",
-     5.23,
-     5.63
+     5.87,
+     6.27
     ],
     [
      "Meter",
-     5.71,
-     5.95
+     6.35,
+     6.59
     ],
     [
      "bis",
-     6.03,
-     6.11
+     6.67,
+     6.75
     ],
     [
      "zur",
-     6.15,
-     6.23
+     6.79,
+     6.87
     ],
     [
      "Haustür.",
-     6.27,
-     6.95
+     6.91,
+     7.59
     ],
     [
      "Schafft",
-     7.15,
-     7.39
+     7.79,
+     8.03
     ],
     [
      "er",
-     7.47,
-     7.55
+     8.11,
+     8.19
     ],
     [
      "es?",
-     7.67,
-     7.99
+     8.31,
+     8.63
     ],
     [
      "[mysteriously]",
-     8.19,
-     8.297
+     8.83,
+     8.937
     ],
     [
      "Oma",
-     8.323,
-     8.51
+     8.963,
+     9.15
     ],
     [
      "sagte",
-     8.59,
-     8.91
+     9.23,
+     9.55
     ],
     [
      "immer:",
-     9.07,
-     9.31
+     9.71,
+     9.95
     ],
     [
      "Wer",
-     9.63,
-     9.79
+     10.27,
+     10.43
     ],
     [
      "nachts",
-     9.83,
-     10.11
-    ],
-    [
-     "noch",
-     10.19,
-     10.35
-    ],
-    [
-     "draußen",
-     10.43,
+     10.47,
      10.75
     ],
     [
-     "ist,",
+     "noch",
      10.83,
-     11.23
+     10.99
     ],
     [
-     "den",
-     11.31,
+     "draußen",
+     11.07,
      11.39
     ],
     [
-     "holt",
+     "ist,",
      11.47,
-     11.63
+     11.87
+    ],
+    [
+     "den",
+     11.95,
+     12.03
+    ],
+    [
+     "holt",
+     12.11,
+     12.27
     ],
     [
      "der",
-     11.71,
-     11.79
+     12.35,
+     12.43
     ],
     [
      "Nachtkrapp.",
-     11.91,
-     12.63
+     12.55,
+     13.27
     ],
     [
      "[nervous]",
-     12.83,
-     12.894
+     13.47,
+     13.534
     ],
     [
      "Etwas",
-     12.91,
-     13.23
-    ],
-    [
-     "raschelte",
-     13.31,
-     13.63
-    ],
-    [
-     "in",
-     13.71,
-     13.79
-    ],
-    [
-     "der",
-     13.83,
+     13.55,
      13.87
     ],
     [
-     "Hecke.",
+     "raschelte",
      13.95,
-     14.39
-    ],
-    [
-     "Dann",
-     14.59,
-     14.75
-    ],
-    [
-     "fielen",
-     14.83,
-     15.07
-    ],
-    [
-     "Federn.",
-     15.15,
-     15.75
-    ],
-    [
-     "[cautiously]",
-     15.95,
-     16.064
-    ],
-    [
-     "Er",
-     16.087,
-     16.11
-    ],
-    [
-     "bog",
-     16.163,
-     16.27
+     14.27
     ],
     [
      "in",
-     16.35,
-     16.43
-    ],
-    [
-     "eine",
-     16.483,
-     16.59
-    ],
-    [
-     "Gasse",
-     16.67,
-     16.91
-    ],
-    [
-     "ab.",
-     16.99,
-     17.47
-    ],
-    [
-     "Eine",
-     17.55,
-     17.63
-    ],
-    [
-     "Abkürzung.",
-     17.71,
-     18.67
-    ],
-    [
-     "Doch",
-     18.723,
-     18.83
+     14.35,
+     14.43
     ],
     [
      "der",
-     18.91,
-     18.99
+     14.47,
+     14.51
+    ],
+    [
+     "Hecke.",
+     14.59,
+     15.03
+    ],
+    [
+     "Dann",
+     15.23,
+     15.39
+    ],
+    [
+     "fielen",
+     15.47,
+     15.71
+    ],
+    [
+     "Federn.",
+     15.79,
+     16.39
+    ],
+    [
+     "[cautiously]",
+     16.59,
+     16.704
+    ],
+    [
+     "Er",
+     16.727,
+     16.75
+    ],
+    [
+     "bog",
+     16.803,
+     16.91
+    ],
+    [
+     "in",
+     16.99,
+     17.07
+    ],
+    [
+     "eine",
+     17.123,
+     17.23
+    ],
+    [
+     "Gasse",
+     17.31,
+     17.55
+    ],
+    [
+     "ab.",
+     17.63,
+     18.11
+    ],
+    [
+     "Eine",
+     18.19,
+     18.27
+    ],
+    [
+     "Abkürzung.",
+     18.35,
+     19.31
+    ],
+    [
+     "Doch",
+     19.363,
+     19.47
+    ],
+    [
+     "der",
+     19.55,
+     19.63
     ],
     [
      "Nachtkrapp",
-     19.07,
-     19.55
+     19.71,
+     20.19
     ],
     [
      "wartete",
-     19.67,
-     19.95
+     20.31,
+     20.59
     ],
     [
      "schon.",
-     20.03,
-     20.47
+     20.67,
+     21.11
     ],
     [
      "[trembling",
-     20.67,
-     20.773
+     21.31,
+     21.413
     ],
     [
      "voice]",
-     20.784,
-     20.807
+     21.424,
+     21.447
     ],
     [
      "Sackgasse.",
-     20.819,
-     21.59
+     21.459,
+     22.23
     ],
     [
      "Kein",
-     21.79,
-     22.03
+     22.43,
+     22.67
     ],
     [
      "Ausweg.",
-     22.11,
-     22.91
+     22.75,
+     23.55
     ],
     [
      "Sein",
-     22.95,
-     23.07
+     23.59,
+     23.71
     ],
     [
      "Atem",
-     23.23,
-     23.47
+     23.87,
+     24.11
     ],
     [
      "im",
-     23.55,
-     23.63
+     24.19,
+     24.27
     ],
     [
      "Nacken.",
-     23.683,
-     24.35
+     24.323,
+     24.99
     ],
     [
      "[dramatically]",
-     24.41,
-     24.477
+     25.05,
+     25.117
     ],
     [
      "Der",
-     24.49,
-     24.65
+     25.13,
+     25.29
     ],
     [
      "Schnabel",
-     24.73,
-     25.21
+     25.37,
+     25.85
     ],
     [
      "öffnete",
-     25.29,
-     25.69
+     25.93,
+     26.33
     ],
     [
      "sich.",
-     25.77,
-     26.29
+     26.41,
+     26.93
     ],
     [
      "Akh",
-     26.57,
-     26.81
+     27.21,
+     27.45
     ],
     [
      "Ahmed",
-     26.89,
-     27.21
+     27.53,
+     27.85
     ],
     [
      "schloss",
-     27.29,
-     27.53
+     27.93,
+     28.17
     ],
     [
      "die",
-     27.61,
-     27.69
-    ],
-    [
-     "Augen.",
-     27.77,
+     28.25,
      28.33
     ],
     [
+     "Augen.",
+     28.41,
+     28.97
+    ],
+    [
      "Und",
-     28.57,
-     28.73
+     29.21,
+     29.37
     ],
     [
      "dann",
-     28.77,
-     29.05
+     29.41,
+     29.69
     ],
     [
      "…",
-     29.13,
-     29.45
+     29.77,
+     30.09
     ]
    ]
   },
