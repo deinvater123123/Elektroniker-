@@ -129,7 +129,8 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
   // ---------- düstere mexikanische Begleitung (ganz leise im Hintergrund, bei jeder Nennung von „Chupacabra“) ----------
   // a-Moll, andalusische Kadenz Am – G – F – E, je Takt sechs Achtel (3 + 3). Nylongitarre (Karplus-Strong) im Arpeggio, tiefer Guitarrón-Zupfer auf der Eins,
   // gedämpfte, ferne Trompete mit langsamem Anblasen und Halbtonfall (b – a, dann e), leises Güiro-Schaben. Sanfter Einsatz (0,35 s), langes Ausklingen (1,6 s).
-  // Ereignis ['mexdark', t, dauer, { bpm: 84, vol: 0.4, gain }]; vol 1 = Spitze 0,3 (wie die anderen Musikstücke), also deutlich leiser wählen.
+  // Ereignis ['mexdark', t, dauer, { bpm: 84, vol: 0.4, gain, intense: 0..1, arc: [[s, stufe], …], hits: [[s, stärke], …] }]; vol 1 = Spitze 0,3 (wie die anderen Musikstücke), also deutlich leiser wählen.
+  //   intense (2026-12-14, Wunsch des Nutzers: „eigene Musik, eindringlich und mexikanisch“): 0 = wie bisher, 1 = Gitarre im Tremolo (Rasgueado), Trompete laut und hell, Pauke auf der Eins; arc = Pegelkurve über die Zeit; hits = Trompetenstöße (a-Moll).
   const mexdark = (buf, t0, dur, o = {}) => {
     const bpm = o.bpm || 84, eb = 60 / bpm / 2, N = Math.round(dur * SR), W = new Float32Array(N), nz = noiseGen(4242);
     const put = (t, len, fn) => { const a = Math.round(t * SR), n = Math.min(len, N - a); for (let i = 0; i < n; i++) if (a + i >= 0) W[a + i] += fn(i / SR, i); };
@@ -138,12 +139,14 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
       put(t, Math.round(len * SR), (tt, i) => { const y = 0.9972 * 0.5 * (b[k] + b[(k + 1) % L]); b[k] = y; k = (k + 1) % L; lp += (y - lp) * 0.55; return g * lp * Math.min(1, i / 10) * Math.exp(-tt / (len * 0.5)); });
     };
     // gedämpfte Trompete: Sägezahn, Tiefpass, langsames Anblasen, Vibrato erst nach dem Einsatz, zweiter Ton fällt einen Halbton
+    const IN = o.intense || 0, arcL = o.arc || null;
+    const lev = t => { if (!arcL) return 1; for (let i = 1; i < arcL.length; i++) if (t <= arcL[i][0]) { const a = arcL[i - 1], b = arcL[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / Math.max(1e-6, b[0] - a[0]); } return arcL[arcL.length - 1][1]; };
     const horn = (t, m, len, g, from) => {
       const f = mtof(m), f0 = from ? mtof(from) : f; let ph = 0, lp = 0;
       put(t, Math.round((len + 0.5) * SR), (tt, i) => {
         const slide = from ? (tt < 0.35 ? f0 + (f - f0) * (tt / 0.35) : f) : f, vib = 1 + 0.01 * Math.sin(TAU * 5.2 * tt) * Math.min(1, tt / 0.6);
         ph += TAU * slide * vib / SR;
-        const x = (2 * ((ph / TAU) % 1) - 1) + 0.4 * Math.sin(2 * ph), fc = 500 + 900 * Math.min(1, tt / 0.5), a = 1 - Math.exp(-TAU * fc / SR); lp += a * (x - lp);
+        const x = (2 * ((ph / TAU) % 1) - 1) + 0.4 * Math.sin(2 * ph), fc = 500 + (900 + 2400 * IN) * Math.min(1, tt / 0.5), a = 1 - Math.exp(-TAU * fc / SR); lp += a * (x - lp);
         return g * lp * Math.min(1, tt / 0.28) * (tt < len ? 1 : Math.exp(-(tt - len) / 0.18));
       });
     };
@@ -152,14 +155,23 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
     const CH = { Am: [45, 52, 57, 60, 64], G: [43, 50, 55, 59, 62], F: [41, 48, 53, 57, 60], E: [40, 47, 52, 56, 59] }, PROG = ['Am', 'G', 'F', 'E'];
     const PAT = [0, 2, 3, 1, 3, 4];
     const steps = Math.floor(dur / eb);
+    // Pauke (Fell und Stoß) auf der Eins, nur bei intense
+    const timp = (t, f, g) => { let ph = 0; put(t, Math.round(0.5 * SR), (tt, i) => { ph += TAU * f * (1 + 0.5 * Math.exp(-tt / 0.05)) / SR; return g * Math.exp(-tt / 0.16) * (Math.sin(ph) + 0.3 * nz() * Math.exp(-tt / 0.02)); }); };
     for (let s = 0; s < steps; s++) {
-      const bar = Math.floor(s / 6), k = s % 6, ch = PROG[bar % 4], t = s * eb;
-      pluck(t, mtof(CH[ch][PAT[k]]), 0.9, k === 0 ? 0.9 : 0.55);
-      if (k === 0) pluck(t, mtof(CH[ch][0] - 12), 1.3, 0.8);
-      if (k === 2 || k === 5) guiro(t + eb * 0.5, k === 2 ? 0.25 : 0.16);
+      const bar = Math.floor(s / 6), k = s % 6, ch = PROG[bar % 4], t = s * eb, L = lev(t);
+      pluck(t, mtof(CH[ch][PAT[k]]), 0.9, (k === 0 ? 0.9 : 0.55) * L);
+      if (k === 0) pluck(t, mtof(CH[ch][0] - 12), 1.3, 0.8 * L);
+      if (k === 2 || k === 5) guiro(t + eb * 0.5, (k === 2 ? 0.25 : 0.16) * (1 + IN) * L);
+      if (IN > 0) {                               // Rasgueado: schneller Abschlag über die Akkordtöne, Pauke auf der Eins
+        [0, 2, 3, 4].forEach((j, q) => pluck(t + q * 0.012, mtof(CH[ch][j] + 12), 0.35, 0.5 * IN * L));
+        if (k === 0) timp(t, mtof(CH[ch][0] - 12), 0.9 * IN * L);
+      }
     }
-    horn(0.55, 69, 0.9, 0.5, 70);                 // b → a (Halbtonfall)
-    horn(2.05, 64, Math.max(0.4, dur - 3.7), 0.42);   // e, lang gehalten
+    horn(0.55, 69, 0.9, 0.5 * (1 + 0.8 * IN), 70);                 // b → a (Halbtonfall)
+    horn(2.05, 64, Math.max(0.4, Math.min(dur, 12) - 3.7), 0.42 * (1 + 0.8 * IN));   // e, lang gehalten
+    // wiederkehrendes Horn-Motiv (a – c – h – a) bei intense, danach jeweils zwei Takte Pause
+    if (IN > 0) for (let q = 0; q * 4 * eb * 6 + 4 < dur; q++) { const tq = 4 + q * 4 * eb * 6, L = lev(tq); [[69, 0], [72, 0.9], [71, 1.5], [69, 2.2]].forEach(([m, dt], j) => horn(tq + dt, m, j === 3 ? 1.6 : 0.7, 0.5 * IN * L)); }
+    (o.hits || []).forEach(([th, st = 1]) => [57, 60, 64, 69].forEach(m => horn(th, m, 0.55, 0.62 * (0.6 + 0.4 * st) * (1 + IN))));
     const fi = Math.round(0.35 * SR), fo = Math.round(1.6 * SR);
     const smp = []; for (let i = 0; i < N; i += 8) smp.push(Math.abs(W[i]));
     smp.sort((a, b) => a - b);

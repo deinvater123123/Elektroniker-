@@ -24,7 +24,7 @@
   // Yusuf von hinten (Kopf, Kapuzenpullover, zwei Arme mit Boxhandschuhen oder, mit o.bare, bloßen Ringer-Fäusten). Ursprung der Maße = Kopfmitte.
   // o: x, y (Kopfmitte), k (Maßstab), L, R (0..1 Schlag mit links/rechts), bump (0..1 beide Fäuste vor der Brust zusammen), guard (Wippen 0..1),
   //    rise (0..1 Fäuste von unten in die Deckung heben), target [x, y] Ziel der Schläge in Bildkoordinaten, shake (Zittern), fade (0..1 dunkler, z. B. im Schatten),
-  //    bare (true = bloße Ringer-Fäuste statt Boxhandschuhe, Chupacabra-Video)
+  //    bare (true = bloße Ringer-Fäuste statt Boxhandschuhe, Chupacabra-Video), hair (Haarfarbe), tim (true = Tim Gioh von hinten: Haarschwung, oranges Kopfhörerband)
   NK.hero = (lt, t, o = {}) => {
     const k = o.k || 1, rise = o.rise === undefined ? 1 : c01(o.rise), g = o.guard === undefined ? 1 : o.guard, L = c01(o.L || 0), R = c01(o.R || 0), bump = c01(o.bump || 0), tgt = o.target || [540, 1040];
     const bob = g * (5 * Math.sin(lt * 4.4) + 1.6 * Math.sin(lt * 15)), x0 = (o.x === undefined ? 330 : o.x) + (o.shake || 0) * 3 * Math.sin(lt * 70), y0 = (o.y === undefined ? 1560 : o.y) + bob;
@@ -56,10 +56,15 @@
     s += `<g transform="rotate(${f(lean * 0.6)} ${f(x0)} ${f(y0 + 80 * k)})">`;
     s += `<ellipse cx="${f(x0 - 104 * k)}" cy="${f(y0 + 12 * k)}" rx="${f(17 * k)}" ry="${f(31 * k)}" fill="${C.skin}" ${S(5)}/><ellipse cx="${f(x0 + 104 * k)}" cy="${f(y0 + 12 * k)}" rx="${f(17 * k)}" ry="${f(31 * k)}" fill="${C.skin}" ${S(5)}/>`;
     const head = `M ${tx(0, -116)} C ${tx(80, -116)} ${tx(110, -54)} ${tx(108, 20)} C ${tx(106, 80)} ${tx(68, 114)} ${tx(0, 118)} C ${tx(-68, 114)} ${tx(-106, 80)} ${tx(-108, 20)} C ${tx(-110, -54)} ${tx(-80, -116)} ${tx(0, -116)} Z`;
-    s += `<path d="${head}" fill="${C.hair}" ${S(7)}/><path d="${head}" fill="url(#nkH1)" opacity="0.35"/>`;
+    s += `<path d="${head}" fill="${o.hair || C.hair}" ${S(7)}/><path d="${head}" fill="url(#nkH1)" opacity="0.35"/>`;
     s += `<path d="M ${tx(-92, 42)} C ${tx(-70, 100)} ${tx(-30, 116)} ${tx(0, 118)} C ${tx(30, 116)} ${tx(70, 100)} ${tx(92, 42)} C ${tx(60, 64)} ${tx(-60, 64)} ${tx(-92, 42)} Z" fill="#2a1c14" opacity="0.85"/>`;
     for (let i = 0; i < 9; i++) { const a = -150 + i * 36, b = -96 + 8 * Math.sin(i * 1.7); s += `<path d="M ${tx(a * 0.55, 30)} Q ${tx(a * 0.62, b * 0.4)} ${tx(a * 0.7, b)}" stroke="#2c3252" stroke-width="${f(4 * k)}" fill="none" stroke-linecap="round" opacity="0.8"/>`; }
     s += `<path d="M ${tx(-108, 20)} C ${tx(-112, -54)} ${tx(-80, -116)} ${tx(0, -116)}" stroke="${C.rim}" stroke-width="${f(6 * k)}" fill="none" stroke-linecap="round" opacity="0.8"/><path d="M ${tx(108, 20)} C ${tx(110, -54)} ${tx(80, -116)} ${tx(10, -116)}" stroke="${C.warm}" stroke-width="${f(5 * k)}" fill="none" stroke-linecap="round" opacity="0.55"/>`;
+    if (o.tim) {   // Tim Gioh von hinten: Haarschwung oben, oranges Kopfhörerband im Nacken
+      s += `<path d="M ${tx(-106, -40)} C ${tx(-100, -150)} ${tx(10, -198)} ${tx(112, -80)} C ${tx(104, -58)} ${tx(80, -84)} ${tx(40, -104)} C ${tx(0, -116)} ${tx(-60, -106)} ${tx(-106, -40)} Z" fill="${o.hair || C.hair}" ${S(7)}/>`;
+      s += `<path d="M ${tx(-60, -112)} Q ${tx(-10, -170)} ${tx(70, -150)} M ${tx(-30, -100)} Q ${tx(30, -150)} ${tx(90, -122)}" stroke="#7a5a44" stroke-width="${f(6 * k)}" fill="none" stroke-linecap="round" opacity="0.7"/>`;
+      s += `<path d="M ${tx(-100, 84)} Q ${tx(0, 150)} ${tx(100, 84)}" stroke="${ink}" stroke-width="${f(34 * k)}" fill="none" stroke-linecap="round"/><path d="M ${tx(-100, 84)} Q ${tx(0, 150)} ${tx(100, 84)}" stroke="#ff8a1f" stroke-width="${f(20 * k)}" fill="none" stroke-linecap="round"/>`;
+    }
     s += `</g>`;
     // Arme und Handschuhe vor dem Körper (der Schlagarm über dem anderen)
     const first = L >= R ? aR : aL, second = L >= R ? aL : aR;

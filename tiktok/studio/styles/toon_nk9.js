@@ -7,6 +7,7 @@
 (() => {
   const NK = TOON.nk, f = TOON.f, C = NK.C, ink = C.ink;
   const c01 = x => Math.max(0, Math.min(1, x));
+  const lp = (a, b, k) => a + (b - a) * k;
   const TC = { skin: '#e8c4a8', skinSh: '#94675a', hair: '#3d2b21', hairHi: '#6e523f', hood: '#4b4d58', hoodSh: '#2a2b34', band: '#ff8a1f', bandHi: '#ffc27a', cup: '#13141c', pants: '#1a1c2b' };
   NK.TC = TC;
   const S = n => `stroke="${ink}" stroke-width="${n}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -74,6 +75,21 @@
       `<path d="M -166 -60 C -176 -250 -60 -268 0 -268" stroke="${TC.bandHi}" stroke-width="6" fill="none" stroke-linecap="round" opacity="0.8"/>`;
     if (hp === 'head') [-1, 1].forEach(sd => { g += `<g transform="translate(${sd * 172} 8)"><ellipse cx="0" cy="0" rx="46" ry="82" fill="${TC.cup}" ${S(7)}/><ellipse cx="${sd * -6}" cy="0" rx="26" ry="58" fill="#242633" ${S(4)}/><path d="M ${sd * -30} -52 Q ${sd * -44} 0 ${sd * -30} 52" stroke="${sd < 0 ? C.rim : C.warm}" stroke-width="5" fill="none" opacity="0.6" stroke-linecap="round"/></g>`; });
     return g + `</g>`;
+  };
+
+  // ---------- Kralle des Nachtkrapp: Bein von oben, drei Krallenzehen, die eine Schulter packen (grip 0 = offen .. 1 = zugepackt) ----------
+  // o: x, y (Mitte der Zehen), k, grip, from [x, y] (Ansatz des Beins oben), rise (Zug nach oben, Pixel)
+  NK.talon = (lt, t, o = {}) => {
+    const k = o.k || 1, gr = c01(o.grip === undefined ? 1 : o.grip), x = o.x === undefined ? 560 : o.x, y = (o.y === undefined ? 1730 : o.y) - (o.rise || 0), fr = o.from || [540, 960];
+    const tremble = gr > 0.5 ? 3 * Math.sin(lt * 60) : 0, leg = [[fr[0], fr[1]], [lp(fr[0], x, 0.55) + 36, lp(fr[1], y, 0.55)], [x + tremble, y - 90 * k]];
+    let s = TOON.limb(leg, 96 * k, 56 * k, '#161830', ink, 7) + TOON.limb(leg, 22 * k, 14 * k, '#4a5486', null, 0).replace('<path ', '<path opacity="0.6" ') +
+      `<path d="M ${f(leg[0][0] - 44 * k)} ${f(leg[0][1])} Q ${f(leg[1][0] - 40 * k)} ${f(leg[1][1])} ${f(leg[2][0] - 26 * k)} ${f(leg[2][1])}" stroke="#86a2ee" stroke-width="6" fill="none" opacity="0.8" stroke-linecap="round"/>`;
+    [-1, 0, 1].forEach(i => {
+      const bx = x + tremble + i * 30 * k, by = y - 80 * k, spread = (1 - gr) * 44 + 6, tx2 = bx + i * (spread + 24 * (1 - gr)) * k, ty2 = by + (96 + 34 * gr) * k;
+      s += `<path d="M ${f(bx - 18 * k)} ${f(by)} C ${f(bx - 20 * k)} ${f(by + 50 * k)} ${f(tx2 - 14 * k)} ${f(ty2 - 30 * k)} ${f(tx2 - i * 22 * gr * k)} ${f(ty2)} C ${f(tx2 + 8 * k)} ${f(ty2 - 26 * k)} ${f(bx + 18 * k)} ${f(by + 40 * k)} ${f(bx + 18 * k)} ${f(by)} Z" fill="#161830" ${S(6)}/>`;
+      s += `<path d="M ${f(tx2 - i * 22 * gr * k)} ${f(ty2)} l ${f(-i * 8 * k)} ${f(-24 * k)}" stroke="#dfe3f2" stroke-width="${f(5 * k)}" stroke-linecap="round" opacity="0.9"/>`;
+    });
+    return s;
   };
 
   // ---------- Tim klein, rennt von vorn auf die Kamera zu (Weitaufnahme), etwas kräftiger gebaut als Akh Ahmed ----------
