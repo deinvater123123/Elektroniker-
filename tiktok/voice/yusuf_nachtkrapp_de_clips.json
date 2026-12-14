@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal. | 2026-12-14: Akh Ahmeds Clips y1 bis y4 neu mit der raueren Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take, 104 Credits): Zeilen unverändert, Sprechtext „Remo“, „Tim Gioh“. | 2026-12-14 (Tim Gioh dazu): neue Clips n2b „Der Nachtkrapp schlug zurück. Seine Kralle packte zu.“ (34 Credits), t1 „Ich hab deinen Rücken, Ahmed.“ (21,5), n2 „Sie ballten die Fäuste.“ (19), t2 „Zusammen, Bruder.“ (15,5), n3 „Zwei Fäuste. Dann war es still.“ (23), narrB Teaser auf Teil 2 (64,5); Tim spricht mit Timon – Energetic & Clear (0i5UT3fATBWphA0jBZug), Erzähler Mike, je ein Take, zusammen 177,5 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14 (Wunsch des Nutzers): Clip n1 „Doch Akh Ahmed öffnete die Augen.“ entfällt (Szene gestrichen, die Datei n1.mp3 bleibt im Ordner); narrB neu: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“ ohne Monsternamen (Mike, ein Take, 55,5 Credits, Flow 99BMl1ZF5Nvsa42xcFTv). | 2026-12-14 (Wunsch des Nutzers: „Hinter ihnen“, immer Plural, und einmal „Tim Gioh war nonchalant“): in narrA drei Sätze durch neue Clips ersetzt (seg_splice.py: „Hinter ihnen: der …“, „Schaffen sie es?“, „Sie bogen in eine Gasse ab.“ bzw. „Sie rannten über den Dorfplatz.“; Clips pl1, pl3, yusuf_pl_schaffen.mp3, Mike, je ein Take, Zeiten der übrigen Wörter unverändert); neuer Clip n2d „Tim Gioh war nonchalant.“ (yusuf_nonchalant.mp3, ein Take für beide Videos, 19 Credits) zwischen n2b und t1. Zusammen 121 Credits. | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.4 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits).",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Nachtkrapp“ (Flow GB2zSfoAETq55H28PVQ9, eleven_v4, 1 Take je Clip). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y3 neu (Digga/Akh/Gundi/Haribo, 3 Clips, 105 Credits); Aussprache-Schreibweise im Sprechtext: Ach, im Untertitel: Akh. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Gundi/Remo, Sparring mit Tim Gioh, wie ne Eins). narrA = alter Clip mit zwei ersetzten Stellen (nk_voice_build.py: headA, tailA), neu erzeugt: headA, tailA, n1, n2, n3 (Mike) und y1, y2, y3 (Elias), zusammen 211 Credits, je Zeile einmal. | 2026-12-14: Akh Ahmeds Clips y1 bis y4 neu mit der raueren Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take, 104 Credits): Zeilen unverändert, Sprechtext „Remo“, „Tim Gioh“. | 2026-12-14 (Tim Gioh dazu): neue Clips n2b „Der Nachtkrapp schlug zurück. Seine Kralle packte zu.“ (34 Credits), t1 „Ich hab deinen Rücken, Ahmed.“ (21,5), n2 „Sie ballten die Fäuste.“ (19), t2 „Zusammen, Bruder.“ (15,5), n3 „Zwei Fäuste. Dann war es still.“ (23), narrB Teaser auf Teil 2 (64,5); Tim spricht mit Timon – Energetic & Clear (0i5UT3fATBWphA0jBZug), Erzähler Mike, je ein Take, zusammen 177,5 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14 (Wunsch des Nutzers): Clip n1 „Doch Akh Ahmed öffnete die Augen.“ entfällt (Szene gestrichen, die Datei n1.mp3 bleibt im Ordner); narrB neu: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“ ohne Monsternamen (Mike, ein Take, 55,5 Credits, Flow 99BMl1ZF5Nvsa42xcFTv). | 2026-12-14 (Wunsch des Nutzers: „Hinter ihnen“, immer Plural, und einmal „Tim Gioh war nonchalant“): in narrA drei Sätze durch neue Clips ersetzt (seg_splice.py: „Hinter ihnen: der …“, „Schaffen sie es?“, „Sie bogen in eine Gasse ab.“ bzw. „Sie rannten über den Dorfplatz.“; Clips pl1, pl3, yusuf_pl_schaffen.mp3, Mike, je ein Take, Zeiten der übrigen Wörter unverändert); neuer Clip n2d „Tim Gioh war nonchalant.“ (yusuf_nonchalant.mp3, ein Take für beide Videos, 19 Credits) zwischen n2b und t1. Zusammen 121 Credits. | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.4 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-14 (Wunsch des Nutzers): neuer Clip yusuf_lak.mp3 „Lak Tim, du bist doch mein Rücken.“ (Akh Ahmed, Marek, ein Take, 24 Credits, gleicher Clip für beide Videos) direkt nach Tims Zeile t1 in Szene 10b; t1 bekommt gap 0.2.",
  "gap": 1.0,
  "clips": [
   {
@@ -584,7 +584,56 @@
      1.12,
      1.92
     ]
-   ]
+   ],
+   "gap": 0.2
+  },
+  {
+   "file": "yusuf_lak_fast.mp3",
+   "voice": "yusuf",
+   "words": [
+    [
+     "[confidently]",
+     0.0,
+     0.05
+    ],
+    [
+     "Lak",
+     0.058,
+     0.23
+    ],
+    [
+     "Tim,",
+     0.288,
+     0.633
+    ],
+    [
+     "du",
+     0.748,
+     0.863
+    ],
+    [
+     "bist",
+     0.901,
+     0.978
+    ],
+    [
+     "doch",
+     1.035,
+     1.093
+    ],
+    [
+     "mein",
+     1.121,
+     1.265
+    ],
+    [
+     "Rücken.",
+     1.323,
+     1.84
+    ]
+   ],
+   "tempo": 1.4,
+   "gain": 3.3
   },
   {
    "file": "yusuf_nachtkrapp_de_n2.mp3",

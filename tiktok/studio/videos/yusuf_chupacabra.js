@@ -24,8 +24,8 @@ const hearts = (list, v0, v1) => list.map((x, i) => ['heart', x, +(v0 + (v1 - v0
 const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 3.45, 7.54, 4.85, 8.52, 2.58, 2.61, 3.75];
-const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 1.93], [0.2, 2.93, 5.18], [0.15, 2.22], [0.0, 1.73, 2.99, 3.95, 5.22, 6.66], [0.35, 1.5], [0.2], [0.4]];
+const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 3.45, 9.58, 4.85, 8.52, 2.58, 2.61, 3.81];
+const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 1.93], [0.2, 2.93, 5.18, 7.2], [0.15, 2.22], [0.0, 1.73, 2.99, 3.95, 5.22, 6.66], [0.35, 1.5], [0.2], [0.4]];
 const T = {
   chupa1: 6.89,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
   q2: 3.16,                                      // S2: „Schaffen sie es?“ (Wechsel zum nahenden Chupacabra)
@@ -35,6 +35,7 @@ const T = {
   gate6: 1.57, shadow6: 2.41,                    // S6: „Ausweg“ (Tor, Tasche fällt), „Heißer Atem“ (Schatten wächst)
   jaw7: 0.52, shut7: 2.15, then7: 4.33,            // S7: „Maul“, „Akh Ahmed schloss die Augen“, „dann“
   dive0: 1.45, catch10: 2.95,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
+  lak0: 7.2,                                        // S10b: Akh Ahmed „Lak Tim, du bist doch mein Rücken.“ (Heranfahren)
   non0: 2.93, non1: 5.11,                            // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
   face0: 2.14, face1: 3.17,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
   sp11: { squeeze: 0.45, lift: 3.3, up: 3.65, slam: 4.07 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
@@ -282,13 +283,14 @@ const SCENES = [
   },
   { // 10b (geändert 2026-12-14, Wunsch des Nutzers): Der Chupacabra wehrt sich nicht – er erstarrt, Akh Ahmed dominiert ihn; Tim: „Ich hab deinen Rücken, Ahmed.“
     dur: D[9], trans: 'cut',
-    cap: ['Der *Chupacabra* wehrte sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
+    cap: ['Der *Chupacabra* wehrte sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.', 'Lak Tim, du bist doch mein *Rücken.*'],
     capT: C[9],
     shots: [
       { at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) },
       { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während der Chupacabra erstarrt
         svg: (lt, t) => MX.wall(lt, t, {}) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
       { at: T.non1, z: [1.03, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.non1, t) },
+      { at: T.lak0, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.lak0, t) },   // Akh Ahmed: „Lak Tim, du bist doch mein Rücken.“ – langsames Heranfahren auf die beiden
     ],
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05),
     sfx: [
@@ -412,7 +414,7 @@ histVideo({
         hits: [[K1, 1], [EY, 1], [a(4) + T.chupa5, 0.9], [LD, 0.8], [TH, 1]] }],
       // Tuba-Gebläse (Wunsch des Nutzers 2026-12-14: unter der Musik, leicht, tief, eindringlich): folgt den Grundtönen der Jagdmusik Takt für Takt (gleiche bpm und sync wie dread) und verstummt beim Bruch
       ['tuba', 0, KO + 0.25, {
-        bpm: 96, vol: 0.6, until: T1 + 0.05,
+        bpm: 96, vol: 1.32, until: T1 + 0.05,
         arc: [[0, 0.5], [K1, 0.85], [a(1), 0.6], [P2, 0.8], [a(2) - 0.12, 0.9], [EY, 1], [a(3), 0.65], [ND, 0.9], [a(4), 0.7], [RF, 0.85], [LD, 1], [a(5), 0.85], [SH, 0.9], [a(6), 0.9], [TH, 1], [T1 - 0.02, 0.9], [T1 + 0.05, 0]],
         sync: [K1, a(1), P2, EY, a(3), ND, RF, LD, a(5), a(6), TH],
         gaps: [[a(2) - 0.03, a(2) + 0.35], [STILL - 0.1, STILL + 0.9]],
@@ -420,8 +422,8 @@ histVideo({
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
       ['anthem', E0, EE - E0, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(TPN), 0.8], [r(SL), 0.8], [r(a(11) + T.f12.grab), 0.5]], mix: {} }],
       // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
-      ['tuba', E0, EE - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.5 }],
-      ['tuba', a(13), a(14) - a(13), { bpm: 96, vol: 0.6, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(14) - a(13), 0.7]] }],
+      ['tuba', E0, EE - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 1.1 }],
+      ['tuba', a(13), a(14) - a(13), { bpm: 96, vol: 1.32, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(14) - a(13), 0.7]] }],
       ['dread', a(13), a(14) - a(13), { bpm: 96, arc: [[0, 0.3], [T.see14 - 0.1, 0.5], [T.see14, 1], [a(13) - a(12), 1]], hits: [[T.see14, 1]], mix: {} }],
     ];
   },

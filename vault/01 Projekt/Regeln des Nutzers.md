@@ -80,3 +80,8 @@ Wunsch des Nutzers: „Mach immer so. Wenn dann Ahmed gegen den Nachtkrab kämpf
 - Ab dem Bruch bei 40 s schlägt das Monster **nicht mehr zurück** (keine Kralle, kein Fellarm, kein Zappeln, Flattern oder Brüllen). Der Erzähler sagt: „Der Nachtkrapp wehrte sich nicht.“ bzw. „Der Chupacabra wehrte sich nicht.“ Akh Ahmed (und Tim) beherrschen den Kampf von Anfang an.
 - Alle Zeilen von **Akh Ahmed** (Marek) sind **1,4-mal schneller**, die Stimme und die Betonung bleiben (Tonhöhe unverändert). Tims Zeilen und der Erzähler bleiben im alten Tempo. Technik: [[Stimmen mit ElevenLabs]], Abschnitt „Akh Ahmed schneller“.
 - Tim schlägt weiter mit zu und sagt „Ich hab deinen Rücken, Ahmed.“ Ob Tims Schläge ebenfalls raus sollen, ist nicht gesagt (Deutung: bleiben). Ablauf und Szenen: [[Ahmed-Reihe]].
+
+## Ahmed antwortet Tim, Tuba lauter (2026-12-14, gilt für beide Videos)
+Wunsch des Nutzers: „Und mach die Tuba lauter. Wenn Tim Gio sagt, ich hab deinen Rücken, Ahmed, sagt Ahmed: Lak Tim, du bist doch mein Rücken.“
+- Nach Tims Zeile „Ich hab deinen Rücken, Ahmed.“ sagt **Akh Ahmed: „Lak Tim, du bist doch mein Rücken.“** (Szene 10b, beide Videos, Marek, im neuen Tempo 1,4-mal schneller, Untertitel „Lak Tim, du bist doch mein *Rücken.*“). Die Schreibweise „Lak“ stammt vom Nutzer.
+- Die **Tuba** unter der Musik ist jetzt etwa 2,2-mal so laut (Pegelfaktor, `vol` 1,32 / 1,1 / 1,32 statt 0,6 / 0,5 / 0,6). Details: [[Ton und Musik]], [[Ahmed-Reihe]].

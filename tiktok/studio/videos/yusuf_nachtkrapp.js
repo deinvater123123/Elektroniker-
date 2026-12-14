@@ -63,6 +63,7 @@ const T = {
   face0: 2.28, face1: 3.0,                // S11: Gesicht in Nahaufnahme von „Ich komm von“ bis kurz vor „Sparring“
   p1: 3.15, p2: 3.55, p3: 3.77,            // S11: drei Schläge bei „Sparring“ (3,68), „Tim“ (4,44), „Gioh“ (4,64)
   q1: 1.82, q2: 1.98, q3: 2.14, ko: 2.66,   // S12: Schlaghagel bei „hau“, „den“, „weg“, Schlussschlag bei „Eins!“ (1,35)
+  lak0: 6.88,                             // S10b: Akh Ahmed „Lak Tim, du bist doch mein Rücken.“ (Heranfahren)
   non0: 2.61, non1: 4.78,                  // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
   mx0: 4.25,                             // Teaser: die roten Augen öffnen sich in Mexiko bei „Augen“ (Wort bei 4,28 s)
 };
@@ -320,18 +321,19 @@ const SCENES = [
     shake: [[T.clap, 0.4, 9]],
   },
   { // 10b (geändert 2026-12-14, Wunsch des Nutzers): Der Nachtkrapp wehrt sich nicht – er erstarrt, die Flügel hängen, Akh Ahmed dominiert ihn; Tim: „Ich hab deinen Rücken, Ahmed.“
-    dur: 7.22, trans: 'cut',
-    cap: ['Der Nachtkrapp *wehrte* sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
-    capT: [0.2, 2.61, 4.86],
+    dur: 9.26, trans: 'cut',
+    cap: ['Der Nachtkrapp *wehrte* sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.', 'Lak Tim, du bist doch mein *Rücken.*'],
+    capT: [0.2, 2.61, 4.86, 6.88],
     shots: [
       { at: 0, z: [1.04, 1.0], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) },
       { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während der Nachtkrapp erstarrt
         svg: (lt, t) => NK.deadend(lt, t, { lamp: 1.12 }) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
       { at: T.non1, z: [1.02, 1.0], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.non1, t) },
+      { at: T.lak0, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.lak0, t) },   // Akh Ahmed: „Lak Tim, du bist doch mein Rücken.“ – langsames Heranfahren auf die beiden
     ],
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05),
     sfx: [
-      ['wind', 0, 7.22, 0.06], ['whoosh', 0.1, 0.35, 0.2], ['caw', 0.9, 0.2, 1.8],
+      ['wind', 0, 9.26, 0.06], ['whoosh', 0.1, 0.35, 0.2], ['caw', 0.9, 0.2, 1.8],
       ...hearts(hits(0.3, T.non0, 0.7), 0.5, 0.4),
     ],
   },
@@ -405,7 +407,7 @@ const SCENES = [
     shake: [[T.mx0, 0.5, 9]],
   },
   { // 15 (73,55 – 76,80 s) Abspann: Schwarz, zwei rote Augen blinzeln langsam, Herzschlag; „Folge mir für Teil zwei.“ (ohne den Namen des Monsters, Wunsch des Nutzers 2026-12-14)
-    dur: 3.26, trans: 'cut',
+    dur: 3.32, trans: 'cut',
     cap: ['Folge mir für Teil *zwei.*'],
     capT: [0.4],
     shots: [{ at: 0, z: [1.0, 1.04], pan: [0, 0, 0, 0], svg: (lt, t) => BLACK + NK.defs() + NK.eyes(540, 820, 360, 50, E(lt, 0, 0.4), ((lt * 0.55) % 1) > 0.88 ? 0.12 : 1) }],
@@ -429,7 +431,7 @@ histVideo({
   mute: at => [[at(7), at(8)]],     // 0,6 s völlige Stille vor dem Bruch
   music(at) {
     const a = i => at(i), T1 = a(8), R1 = 4.76, P2 = a(1) + 2.35, BELL = a(2) + 1.75, REV = a(2) + 3.95, R5 = a(4) + 4.03, F5 = a(4) + 5.65, L5 = a(4) + 6.4, D6 = a(5) + 1.5, S6 = a(5) + 2.55, B7 = a(6) + 4.4;
-    const CLAP = a(8) + T.clap, WALL = a(10) + T.p3 + 0.5, KO = a(11) + T.ko, EE = a(13) - 0.3, M0 = a(13), MD = a(14) + 3.26 - a(13), r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
+    const CLAP = a(8) + T.clap, WALL = a(10) + T.p3 + 0.5, KO = a(11) + T.ko, EE = a(13) - 0.3, M0 = a(13), MD = a(14) + 3.32 - a(13), r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
     return [
       // Grusel: unverändert bis 40 s, danach leise weiter unter der Heldenmusik und beim Schlussschlag abgeschnitten
       ['dread', 0, KO + 0.25 - 0, {
@@ -452,7 +454,7 @@ histVideo({
       }],
       // Tuba-Gebläse (Wunsch des Nutzers 2026-12-14: unter der Musik, leicht, tief, eindringlich): folgt den Grundtönen der Jagdmusik Takt für Takt (gleiche bpm und sync wie dread) und verstummt beim Bruch
       ['tuba', 0, KO + 0.25, {
-        bpm: 96, vol: 0.6, until: a(7) + 0.05,
+        bpm: 96, vol: 1.32, until: a(7) + 0.05,
         arc: [[0, 0.5], [R1, 0.85], [a(1), 0.65], [P2, 0.8], [a(2) - 0.12, 0.95], [REV, 1], [a(3), 0.7], [a(4), 0.6], [R5, 0.9], [L5, 1], [a(5), 0.85], [B7, 1], [a(7) - 0.02, 0.9], [a(7) + 0.05, 0]],
         sync: [R1, a(1), P2, BELL + 0.05, REV, a(3), R5, L5, a(5), a(6), B7],
         gaps: [[a(2) - 0.03, a(2) + 1.3]],
@@ -460,12 +462,12 @@ histVideo({
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
       ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(9) + T.non0), 0.4], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
       // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
-      ['tuba', T1, EE - T1, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.5 }],
+      ['tuba', T1, EE - T1, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 1.1 }],
       // Teaser auf Teil 2 (Wunsch des Nutzers 2026-12-14): die eindringliche Musik des Nachtkrapp (Orgel und Glocken, dahinter leise die Jagdmusik) zusammen mit dem mexikanischen Lied;
       // die roten Augen öffnen sich bei T.mx0, dazu schlägt die große Glocke; im Abspann läutet sie noch einmal leise
       ['mexdark', M0, MD, { vol: 0.5, intense: 0.8, arc: [[0, 0.6], [T.mx0 - 0.3, 0.85], [T.mx0, 1], [MD, 0.8]], hits: [[T.mx0, 1]] }],
       ['nkTheme', M0, MD, { vol: 0.5, bell: 98, arc: [[0, 0.5], [T.mx0 - 0.3, 0.8], [T.mx0, 1], [MD, 0.7]], hits: [[T.mx0, 1], [a(14) - M0 + 0.1, 0.5]] }],
-      ['tuba', M0, MD, { bpm: 96, vol: 0.6, arc: [[0, 0.5], [T.mx0 - 0.1, 0.75], [T.mx0, 1], [MD, 0.6]] }],
+      ['tuba', M0, MD, { bpm: 96, vol: 1.32, arc: [[0, 0.5], [T.mx0 - 0.1, 0.75], [T.mx0, 1], [MD, 0.6]] }],
       ['dread', M0, MD, { bpm: 96, arc: [[0, 0.3], [T.mx0 - 0.1, 0.5], [T.mx0, 1], [MD, 0.55]], hits: [[T.mx0, 1]], mix: {} }],
     ];
   },
