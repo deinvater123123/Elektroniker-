@@ -80,3 +80,9 @@ Weitere Funde: Firat `5T74vp31m9h8MBsFw71u` (deutsch-türkisch, warm, eher hell)
 
 ## Sätze im Erzählerclip ersetzen mit seg_splice.py (2026-12-14)
 Siehe [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14 (später)“. Kurz: neue Sätze einzeln erzeugen (ein Take), Skript passt Tempo, Pausen und Pegel an und setzt das Schlüsselwort auf die alte Zeit; die Gesamtlänge von `narrA` bleibt gleich. Einzeln erzeugte Sätze klingen langsamer als derselbe Satz im langen Take (hier 1,10 bis 1,24-faches Tempo nötig).
+
+## Akh Ahmed schneller (ahmed_fast.py, 2026-12-14)
+- `python3 -I tiktok/studio/ahmed_fast.py yusuf_<video> 1.4` streckt alle Clips mit `"voice":"yusuf"` in `tiktok/voice/<video>_de_clips.json` mit rubberband (`formant=preserved`, Tonhöhe bleibt), schreibt `<clip>_fast.mp3`, skaliert die Wortzeiten (`words`) mit dem echten Längenverhältnis und trägt `tempo` ein. Läuft zweimal gefahrlos (Clips mit `tempo` werden übersprungen).
+- **Pegel:** Gestreckte Clips sind etwa 3,3 bis 3,8 dB leiser. Das Skript gleicht danach über die LUFS-Differenz an (`gain`, `alimiter=limit=0.97`). Ohne diesen Schritt klingt Akh Ahmed gegen Erzähler und Musik zu leise. Ändert sich nur der Pegel, genügt `render.js … --audio-only`, das Bild bleibt.
+- **Danach:** `voice_clips.py <clips.json> tiktok/voice/<video>_de.mp3 …`, `dump_captions.js`, `align_voice.py` mit `WORDS_STRICT=1`; in der Video-Datei `T`, `D`, `C`/`capT` neu aus der Ausrichtung setzen (neu = neue Wortzeit + (alter T − alte Wortzeit)). Dann rendern und `bash tiktok/studio/loudnorm.sh in out -3.0`.
+- Messung: Tonhöhe der ruhigen Zeile 133 → 134 Hz (unverändert); bei den geschrienen Zeilen war die Messung zu ungenau, um etwas zu belegen.

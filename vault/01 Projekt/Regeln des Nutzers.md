@@ -74,3 +74,9 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 
 ## Tuba-Gebläse unter der Musik (2026-12-14)
 Der Nutzer wünscht unter der Musik beider Ahmed-Videos (Teil 1 Nachtkrapp, Teil 2 Chupacabra) ein **leichtes, tiefes, eindringliches Tuba-Gebläse**. Umgesetzt mit `MUSIC.tuba`, Details in [[Ahmed-Reihe]] und [[Ton und Musik]]. Ob es für künftige Folgen gilt, ist offen (Vorschlag: ja, bis er etwas anderes sagt).
+
+## Das Monster wehrt sich nicht, Ahmed redet deutlich schneller (2026-12-14, gilt für alle künftigen Ahmed-Folgen)
+Wunsch des Nutzers: „Mach immer so. Wenn dann Ahmed gegen den Nachtkrab kämpft oder auch gegen den Chupacabra, der Chupacabra wehrt sich nicht. Ahmed dominiert ihn einfach komplett und macht, dass Ahmed deutlich schneller redet danach und tu das so beibehalten, wie er redet, aber deutlich schneller.“
+- Ab dem Bruch bei 40 s schlägt das Monster **nicht mehr zurück** (keine Kralle, kein Fellarm, kein Zappeln, Flattern oder Brüllen). Der Erzähler sagt: „Der Nachtkrapp wehrte sich nicht.“ bzw. „Der Chupacabra wehrte sich nicht.“ Akh Ahmed (und Tim) beherrschen den Kampf von Anfang an.
+- Alle Zeilen von **Akh Ahmed** (Marek) sind **1,4-mal schneller**, die Stimme und die Betonung bleiben (Tonhöhe unverändert). Tims Zeilen und der Erzähler bleiben im alten Tempo. Technik: [[Stimmen mit ElevenLabs]], Abschnitt „Akh Ahmed schneller“.
+- Tim schlägt weiter mit zu und sagt „Ich hab deinen Rücken, Ahmed.“ Ob Tims Schläge ebenfalls raus sollen, ist nicht gesagt (Deutung: bleiben). Ablauf und Szenen: [[Ahmed-Reihe]].

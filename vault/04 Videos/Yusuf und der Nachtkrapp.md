@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, nachtkrapp]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 79,0 s (ohne die Augen-Szene, Teaser ohne Monsternamen, Erzähler im Plural, „Tim Gioh war nonchalant.“)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 73,9 s (ohne die Augen-Szene, Teaser ohne Monsternamen, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Nachtkrapp wehrt sich nicht, Akh Ahmed 1,4-mal schneller)
 updated: 2026-12-13
 ---
 # Yusuf und der Nachtkrapp (Video 1 der Serie)
@@ -61,3 +61,6 @@ Die Zeiten sind die **tatsächlichen** des fertigen Videos (Fassung vom 2026-12-
 
 ## Fassung mit Tim Gioh (2026-12-14)
 Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **79,0 s, 15 Szenen** (Stand 2026-12-14: ohne die Augen-Szene, Erzähler im Plural „Hinter ihnen“, dazu die Zeile „Tim Gioh war nonchalant.“; davor 81,4 s, 16 Szenen), Erzähler nennt am Anfang „Akh Ahmed und Tim Gioh“: Tim läuft von Anfang an neben Akh Ahmed, neue Szene 10b (die Kralle packt zu, Tim schlägt sie bei „Rücken“ los), Kampf zu zweit, Schlussschlag gemeinsam, dann Teaser (Kaktusfeld, zwei rote Augen, ohne den Namen des Monsters: „Doch weit weg, in Mexiko, öffneten sich zwei rote Augen. Folge mir für Teil zwei.“), dazu das Nachtkrapp-Thema zusammen mit dem mexikanischen Lied (Details in [[Ahmed-Reihe]], Abschnitt „Änderung 2026-12-14“). Eigene Musik `MUSIC.nkTheme` (läutet bei Nennung und Sichtung). Neue Clips 177,5 Credits.
+
+## Stand 2026-12-14 (später): wehrt sich nicht, Ahmed schneller
+**73,9 s**, 15 Szenen, −16,0 LUFS, Spitze −3,0 dBFS. Der Nachtkrapp steht ab dem Kampf-Beginn regungslos („Der Nachtkrapp wehrte sich nicht.“), keine Kralle mehr, Akh Ahmeds Zeilen laufen 1,4-mal schneller. Siehe [[Ahmed-Reihe]] (Abschnitt „Monster wehrt sich nicht“).

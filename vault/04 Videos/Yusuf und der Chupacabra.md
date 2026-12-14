@@ -1,6 +1,6 @@
 ---
 tags: [video, yusuf, chupacabra]
-status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 78,5 s (ohne die Augen-Szene, Erzähler im Plural, „Tim Gioh war nonchalant.“)
+status: fertig mit Tim Gioh (2026-12-14, nicht gepostet), 73,3 s (ohne die Augen-Szene, Erzähler im Plural, „Tim Gioh war nonchalant.“, der Chupacabra wehrt sich nicht, Akh Ahmed 1,4-mal schneller)
 updated: 2026-12-13
 ---
 # Yusuf und der Chupacabra (Video 2 der Serie)
@@ -73,3 +73,6 @@ Erzähler „Mike“ (`zfc8CJQpe8Kqyl0vvCzo`) und Akh Ahmed mit der tieferen Sti
 
 ## Fassung mit Tim Gioh (2026-12-14)
 Siehe [[Ahmed-Reihe]] (Abschnitt Umsetzung). **78,5 s, 15 Szenen** (Stand 2026-12-14, Erzähler im Plural und neue Zeile „Tim Gioh war nonchalant.“: die Szene „Doch Akh Ahmed öffnete die Augen.“ ist auf Wunsch des Nutzers gestrichen, der Kampf beginnt direkt nach dem schwarzen Bild; davor 79,7 s, 16 Szenen, siehe [[Ahmed-Reihe]]): Tim von Anfang an dabei, der Erzähler nennt beide Namen im ersten Satz („Akh Ahmed und Tim Gioh rannten um ihr Leben.“; die spätere Zeile „Neben ihm stand Tim Gioh.“ ist wieder gestrichen), neue **Szene 10b** („Der Chupacabra schlug zurück. Seine Krallen packten zu.“, Fellarm von links über Akh Ahmeds Schulter, Tim schlägt ihn bei „Rücken“ los), „Sie ballten die Fäuste.“, danach Dagestan-Suplex und Wurf wie vorher, dazu Tims Schläge und „Zusammen, Bruder.“. Eigene mexikanische Musik **durchgehend** bis zum Bruch (`mexdark` intense). Neue Clips 86 Credits (n2b 36, Eröffnungssatz 30 geteilt mit dem Nachtkrapp, n1b 20 ist verworfen), Tims Zeilen und „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen. Akh Ahmeds Zeile lautet im Untertitel jetzt „Ich putz mit dem den Boden.“ (Wort „den“ war im Untertitel vorher vergessen).
+
+## Stand 2026-12-14 (später): wehrt sich nicht, Ahmed schneller
+**73,3 s**, 15 Szenen, −16,0 LUFS, Spitze −2,7 dBFS. Der Chupacabra wehrt sich ab dem Kampf-Beginn nicht mehr („Der Chupacabra wehrte sich nicht.“), kein Fellarm, kein Zappeln, Akh Ahmed redet 1,4-mal schneller (die Dagestan-Zeilen sind jetzt auch im neuen Tempo). Siehe [[Ahmed-Reihe]].

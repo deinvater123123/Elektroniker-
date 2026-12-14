@@ -59,12 +59,11 @@ const roofRidge = (hh = 0) => `<path d="M -300 ${1000 + hh} L 1400 ${920 + hh} L
 
 // ---------- dritte Person ab 40 s (Fassung 2026-12-13): Zeiten in Szenenzeit, aus der Ausrichtung der Stimmen ----------
 const T = {
-  dive0: 1.4, clap: 3.5,                 // S10: Sturz des Nachtkrapp, die Fäuste klatschen bei „bin“ (3,51 s)
-  face0: 2.3, face1: 3.36,                // S11: Gesicht in Nahaufnahme von „Ich komm von“ bis kurz vor „Sparring“
-  p1: 3.51, p2: 4.12, p3: 4.38,            // S11: drei Schläge bei „Sparring“ (3,68), „Tim“ (4,44), „Gioh“ (4,64)
-  q1: 1.88, q2: 2.1, q3: 2.33, ko: 3.0,   // S12: Schlaghagel bei „hau“, „den“, „weg“, Schlussschlag bei „Eins!“ (1,35)
-  claw0: 2.0, grab: 3.1, tp: 7.37,       // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
-  non0: 4.53, non1: 6.7,                  // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
+  dive0: 1.2, clap: 2.6,                 // S10: Sturz des Nachtkrapp, die Fäuste klatschen bei „bin“ (3,51 s)
+  face0: 2.28, face1: 3.0,                // S11: Gesicht in Nahaufnahme von „Ich komm von“ bis kurz vor „Sparring“
+  p1: 3.15, p2: 3.55, p3: 3.77,            // S11: drei Schläge bei „Sparring“ (3,68), „Tim“ (4,44), „Gioh“ (4,64)
+  q1: 1.82, q2: 1.98, q3: 2.14, ko: 2.66,   // S12: Schlaghagel bei „hau“, „den“, „weg“, Schlussschlag bei „Eins!“ (1,35)
+  non0: 2.61, non1: 4.78,                  // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
   mx0: 4.25,                             // Teaser: die roten Augen öffnen sich in Mexiko bei „Augen“ (Wort bei 4,28 s)
 };
 const TH10 = [[T.p2, 'L', 1.8], [T.p3, 'R', 3]];                       // Tims Schläge in Szene 11 (zweiter und dritter Schlag)
@@ -80,7 +79,7 @@ const ots10 = (s, t) => {
   const rot = gone ? lerp(0, 60, p) + 20 * sl : r.rot;
   const eyes = gone && q > 0.5 ? 0.55 + 0.25 * Math.sin(s * 30) : 1, wing = gone ? lerp(0.4, -0.9, E(q, 0, 0.6)) : undefined;
   return NK.deadend(s, t, { lamp: 1.12, flicker: gone && q > 0.45 && q < 0.65 }) +
-    NK.raven(s, t, { x, y, k, rot, flap: 1.3, wing, eyes, mouth: gone ? (q < 0.5 ? 0.8 : 0.2) : 0.5, sack: false }) +
+    NK.raven(s, t, { x, y, k, rot, flap: 0.3, wing: gone ? wing : -0.9 + 0.04 * Math.sin(s * 3), eyes, mouth: gone ? (q < 0.5 ? 0.8 : 0.2) : 0.15, sack: false }) +
     (gone ? NK.feathers(q, t, { n: 9, t0: 0, k: 1.1, seed: 11 }) : '') +
     timB(s, t, { L: hands(s, TH10).L, R: hands(s, TH10).R, rise: E(s, 0.1, 0.8), guard: gone && q > 1.0 ? 0.5 : 1, shake: gone && q > 0.5 && q < 0.8 ? 1 : 0, target: [560, 980] }) +
     NK.hero(s, t, { L: h.L, R: h.R, rise: E(s, 0.2, 0.9), guard: gone && q > 1.0 ? 0.5 : 1, shake: gone && q > 0.5 && q < 0.8 ? 1 : 0 });
@@ -94,26 +93,22 @@ const act12 = (lt, t) => {
           const x = 540 + (ko ? 120 * flight : r.dx), y = ko ? lerp(960, 1080, flight) + 130 * fall : (lt < 0.3 ? lerp(1250, 940, sm) : 940 + r.dy);
           const k = ko ? lerp(1.5, 1.1, flight) : (lt < 0.3 ? lerp(0.9, 1.5, sm) : 1.5 + dk);
           const rot = ko ? lerp(0, 38, flight) + 40 * fall : (lt < 0.3 ? lerp(70, 0, sm) : r.rot);
-          const wing = ko ? lerp(0.5, -0.9, E(q, 0, 0.4)) : (lt < 0.3 ? lerp(-0.9, 0.5, sm) : 0.5 + 0.5 * Math.sin((lt - 0.3) * 20));
-          const eyes = ko ? Math.max(0, 1 - E(q, 0.05, 0.5)) * (0.7 + 0.3 * Math.sin(lt * 36)) : (lt < 0.2 ? 0.6 : 1);
-          const mouth = ko ? lerp(0.6, 0, E(q, 0, 0.4)) : (lt < 0.3 ? 0.4 : 0.55);
+          const wing = ko ? lerp(-0.9, -1.0, E(q, 0, 0.4)) : -0.9 + 0.04 * Math.sin(lt * 3);   // hängende Flügel, kein Flügelschlagen
+          const eyes = ko ? Math.max(0, 1 - E(q, 0.05, 0.5)) * (0.7 + 0.3 * Math.sin(lt * 36)) : 0.85;
+          const mouth = ko ? lerp(0.6, 0, E(q, 0, 0.4)) : 0.15;
           return NK.deadend(lt, t, { lamp: 1.15, flicker: ko && q < 0.3 }) + NK.raven(lt, t, { x, y, k, rot, wing, eyes, mouth, sack: false }) +
             (lt >= T.q3 && lt < T.ko + 0.4 ? NK.feathers(lt - T.q3, t, { n: 8, t0: 0, k: 1.2, seed: 5 }) : '') +
             timB(lt, t, { L: hands(lt, TH11).L, R: hands(lt, TH11).R, guard: q > 1.2 ? 0.4 : 1, rise: 1, shake: ko && q < 0.3 ? 1 : 0, target: [560, 980] }) +
             NK.hero(lt, t, { L: h.L, R: h.R, guard: q > 1.2 ? 0.4 : 1, rise: 1, shake: ko && q < 0.3 ? 1 : 0 });
 };
 
-// Szene 10b (Blick über Akh Ahmeds Schulter, Tim rechts neben ihm): der Nachtkrapp schlägt zurück, seine Kralle packt Akh Ahmeds Schulter und zieht ihn hoch; bei „Rücken“ schlägt Tim die Kralle los (lt = Szenenzeit)
+// Szene 10b (Blick über Akh Ahmeds Schulter, Tim rechts neben ihm): der Nachtkrapp wehrt sich nicht (Wunsch des Nutzers 2026-12-14): er erstarrt, die Flügel hängen, der Schnabel bleibt zu, die Augen flackern, Akh Ahmed tritt ruhig vor (lt = Szenenzeit)
 const act10b = (lt, t) => {
-  const g = ease.out(E(lt, T.claw0, T.grab)), q = lt - T.tp, hit = lt >= T.tp, rel = hit ? ease.out(E(q, 0, 0.3)) : 0, pull = g * (1 - rel);
-  const rx = 540 + (hit ? 0 : 14 * Math.sin(lt * 1.4)), ry = hit ? lerp(1010, 800, rel) : lerp(880, 1010, g), rk = hit ? lerp(1.75, 1.4, rel) : lerp(1.5, 1.75, g);
-  const rot = hit ? 8 * Math.sin(q * 20) * Math.exp(-q * 5) : 0, tpn = bump(lt - (T.tp - 0.08), 0.08, 0.17);
-  return NK.deadend(lt, t, { lamp: 1.12, flicker: hit && q < 0.25 }) +
-    NK.raven(lt, t, { x: rx, y: ry, k: rk, rot, flap: 1.3, wing: hit ? lerp(0.5, -0.8, rel) : 0.4 + 0.4 * Math.sin(lt * 9), eyes: 1, mouth: hit ? 0.8 : 0.4 + 0.4 * g, sack: false }) +
-    timB(lt, t, { R: tpn, rise: E(lt, 0, 0.6), guard: 1 - 0.4 * pull, target: [610, 1500], shake: hit && q < 0.3 ? 1 : 0 }) +
-    NK.hero(lt, t, { y: 1560 - 70 * pull, guard: 1 - 0.5 * pull, rise: E(lt, 0, 0.6), shake: pull > 0.5 ? 1 : 0 }) +
-    (lt >= T.claw0 ? NK.talon(lt, t, { x: 570, y: 1790, k: 1.35, grip: hit ? 1 - rel : g, rise: 70 * pull, from: [rx + 30, ry + 150 * rk] }) : '') +
-    (hit ? NK.feathers(q, t, { n: 6, t0: 0, k: 1.0, seed: 4 }) : '');
+  const c = ease.out(E(lt, 0.2, 1.6)), st = E(lt, 0.4, 2.2), tr = Math.sin(lt * 31) * (0.6 + 0.4 * c);
+  return NK.deadend(lt, t, { lamp: 1.12 }) +
+    NK.raven(lt, t, { x: 540 + 3.5 * tr, y: 900 + 70 * c, k: lerp(1.5, 1.36, c), rot: 1.2 * tr, wing: -0.9 + 0.04 * Math.sin(lt * 3), eyes: 0.72 + 0.18 * Math.sin(lt * 17), mouth: 0.12, sack: false }) +
+    timB(lt, t, { rise: E(lt, 0, 0.6), guard: 1, target: [560, 980] }) +
+    NK.hero(lt, t, { y: 1560 - 60 * st, guard: 1, rise: E(lt, 0, 0.6) });
 };
 
 const SCENES = [
@@ -294,9 +289,9 @@ const SCENES = [
     fx: () => '', sfx: [],
   },
   { // 9 (nach der Streichung der Szene „Augen öffnen“, Wunsch des Nutzers 2026-12-14) (43,23 – 47,82 s) Bruch (dritte Person, Blick über Yusufs Schulter, dieselbe Sackgasse, minimal heller): „Dieser dumme Gundi. Der weiß nicht, dass ich Remo bin.“ Der Nachtkrapp stürzt heran, bei „bin“ klatschen die Fäuste zusammen, er zuckt zurück
-    dur: 4.43, trans: 'cut',
+    dur: 3.39, trans: 'cut',
     cap: ['Dieser dumme *Gundi.*', 'Der weiß nicht,', 'dass ich *Remo* bin.'],
-    capT: [0.15, 1.91, 2.55],
+    capT: [0.15, 1.41, 1.87],
     shots: [
       { at: 0, z: [1.04, 1.0], pan: [0, 0, 0, 0],
         svg: (lt, t) => {
@@ -317,38 +312,33 @@ const SCENES = [
       (lt >= T.clap && lt < T.clap + 0.1 ? wash('#fff', 0.25 * (1 - (lt - T.clap) / 0.1)) : '') + (lt >= T.clap && lt < T.clap + 0.4 ? rays(lt, 46, '#fff', 0.2 * (1 - (lt - T.clap) / 0.4), 380) : ''),
     sfx: [
       ['whoosh', 0, 0.35, 0.22], ['sparkle', 0.08, 0.1],
-      ['wind', 0, 4.55, 0.06], ['flaps', 0, T.clap, 0.24, 1.3], ['roar', 0.4, 2.6, 0.2], ['riser', T.clap - 1.3, 1.3, 0.2],
+      ['wind', 0, 3.5, 0.06], ['flaps', 0, T.clap, 0.24, 1.3], ['roar', 0.4, 2.6, 0.2], ['riser', T.clap - 1.3, 1.3, 0.2],
       ...hearts(hits(0.25, T.clap, 0.5), 0.55, 0.85),
-      ['whoosh', T.clap - 0.2, 0.25, 0.3], ['smack', T.clap, 0.5], ['thud', T.clap, 0.45], ['caw', T.clap + 0.12, 0.3, 1.5], ['flaps', T.clap + 0.1, 1.4, 0.18, 1.0],
+      ['whoosh', T.clap - 0.2, 0.25, 0.3], ['smack', T.clap, 0.5], ['thud', T.clap, 0.45], ['caw', T.clap + 0.12, 0.3, 1.5], ['flaps', T.clap + 0.1, 0.65, 0.18, 1.0],
       ...hearts([T.clap + 0.3, T.clap + 0.8], 0.5, 0.4),
     ],
     shake: [[T.clap, 0.4, 9]],
   },
-  { // 10b (neu): Der Nachtkrapp schlägt zurück, seine Kralle packt Akh Ahmeds Schulter und zieht ihn hoch; Tim: „Ich hab deinen Rücken, Ahmed.“ – er schlägt die Kralle los
-    dur: 9.14, trans: 'cut',
-    cap: ['Der Nachtkrapp *schlug* zurück.', 'Seine Kralle packte *zu.*', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
-    capT: [0.2, 2.28, 4.53, 6.78],
+  { // 10b (geändert 2026-12-14, Wunsch des Nutzers): Der Nachtkrapp wehrt sich nicht – er erstarrt, die Flügel hängen, Akh Ahmed dominiert ihn; Tim: „Ich hab deinen Rücken, Ahmed.“
+    dur: 7.22, trans: 'cut',
+    cap: ['Der Nachtkrapp *wehrte* sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
+    capT: [0.2, 2.61, 4.86],
     shots: [
       { at: 0, z: [1.04, 1.0], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) },
-      { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während die Kralle zugreift
+      { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während der Nachtkrapp erstarrt
         svg: (lt, t) => NK.deadend(lt, t, { lamp: 1.12 }) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
       { at: T.non1, z: [1.02, 1.0], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.non1, t) },
     ],
-    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05) + (lt >= T.grab && lt < T.grab + 0.08 ? wash('#fff', 0.22 * (1 - (lt - T.grab) / 0.08)) : '') +
-      (lt >= T.tp && lt < T.tp + 0.1 ? wash('#fff', 0.3 * (1 - (lt - T.tp) / 0.1)) : '') + (lt >= T.tp && lt < T.tp + 0.4 ? rays(lt, 46, '#fff', 0.22 * (1 - (lt - T.tp) / 0.4), 380) : ''),
+    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05),
     sfx: [
-      ['wind', 0, 9.0, 0.06], ['flaps', 0, T.tp, 0.24, 1.3], ['roar', 0.3, 2.2, 0.22], ['riser', T.claw0, T.grab - T.claw0 + 0.3, 0.2],
-      ...hearts(hits(0.25, T.tp, 0.5), 0.55, 0.85),
-      ['whoosh', T.grab - 0.25, 0.3, 0.3], ['thud', T.grab, 0.5], ['scratch', T.grab, 0.25, 4], ['stinger', T.grab, 1.2, 0.16], ['caw', T.grab + 0.1, 0.4, 1.6],
-      ['whoosh', T.tp - 0.1, 0.3, 0.35], ['punch', T.tp, 0.9, 2.2], ['smack', T.tp + 0.02, 0.4], ['caw', T.tp + 0.08, 0.5, 1.7], ['flaps', T.tp + 0.1, 1.4, 0.2, 1.0],
-      ...hearts([T.tp + 0.4, T.tp + 1.0], 0.5, 0.4),
+      ['wind', 0, 7.22, 0.06], ['whoosh', 0.1, 0.35, 0.2], ['caw', 0.9, 0.2, 1.8],
+      ...hearts(hits(0.3, T.non0, 0.7), 0.5, 0.4),
     ],
-    shake: [[T.grab, 0.4, 9], [T.tp, 0.45, 12]],
   },
   { // 11 (47,82 – 54,11 s) „Er ballte die Fäuste.“ – Yusuf hebt die Fäuste, dann im Gesicht entschlossen (rote Augen im Spiegelbild), „Ich komm von zehn Runden Sparring mit Tim Gioh.“ – drei Schläge, der Nachtkrapp fliegt gegen die Wand und rutscht zu Boden
-    dur: 5.89, trans: 'cut',
+    dur: 5.07, trans: 'cut',
     cap: ['Sie ballten die *Fäuste.*', 'Ich komm von *zehn Runden*', '*Sparring* mit Tim Gioh.'],
-    capT: [0.15, 2.24, 3.44],
+    capT: [0.15, 2.22, 3.07],
     shots: [
       { at: 0, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => ots10(lt, t) },
       { at: T.face0, z: [1.0, 1.1], pan: [0, 0, 0, 0],
@@ -357,7 +347,7 @@ const SCENES = [
     ],
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.06) + impacts(lt, H10) + (lt >= T.p3 + 0.5 && lt < T.p3 + 0.62 ? wash('#fff', 0.3 * (1 - (lt - T.p3 - 0.5) / 0.12)) : ''),
     sfx: [
-      ['wind', 0, 6.25, 0.06], ['flaps', 0, T.face0, 0.16, 1.0], ['whoosh', 0.3, 0.3, 0.2],
+      ['wind', 0, 5.3, 0.06], ['whoosh', 0.3, 0.3, 0.2],
       ...hearts(hits(0.2, T.face1, 0.5), 0.55, 0.8),
       ['whoosh', T.p1 - 0.09, 0.3, 0.25], ['whoosh', T.p2 - 0.09, 0.3, 0.3], ['whoosh', T.p3 - 0.1, 0.3, 0.35],
       ['punch', T.p1, 0.5, 1], ['punch', T.p2, 0.6, 1.3], ['punch', T.p3, 0.95, 2.4], ['smack', T.p1 + 0.02, 0.3], ['smack', T.p2 + 0.02, 0.3], ['smack', T.p3 + 0.02, 0.4],
@@ -366,20 +356,19 @@ const SCENES = [
     shake: [[T.p1, 0.15, 5], [T.p2, 0.15, 6], [T.p3, 0.5, 15], [T.p3 + 0.5, 0.35, 10]],
   },
   { // 12 (54,11 – 59,89 s) „Ich hau den weg wie ne Eins!“ – der Nachtkrapp rappelt sich auf, Yusuf packt zu, Schlaghagel, Schlussschlag bei „Eins!“; „Ein Schlag. Dann war es still.“ – die roten Augen erlöschen
-    dur: 7.78, trans: 'cut',
+    dur: 7.21, trans: 'cut',
     cap: ['Zusammen, *Bruder.*', 'Ich hau den *weg*', 'wie ne *Eins!*', 'Zwei Fäuste.', 'Dann war es *still.*'],
-    capT: [-0, 1.75, 2.55, 4.16, 5.84],
+    capT: [0, 1.73, 2.3, 3.59, 5.27],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0], svg: (lt, t) => act12(lt, t) },
-      { at: 4.1, z: [1.0, 1.06], pan: [0, 0, 0, 0],      // „Zwei Fäuste.“ – die roten Augen flackern im Dunkeln und erlöschen
+      { at: 3.53, z: [1.0, 1.06], pan: [0, 0, 0, 0],      // „Zwei Fäuste.“ – die roten Augen flackern im Dunkeln und erlöschen
         svg: (lt, t) => BLACK + NK.defs() + NK.eyes(540, 960, 330, 48, 1 - E(lt, 0.45, 1.25), (0.7 + 0.3 * Math.sin(lt * 31)) * (1 - 0.8 * E(lt, 0.9, 1.25))) },
-      { at: 5.8, z: [1.0, 1.1], pan: [0, 0, 0, 0],      // „Dann war es still.“ – Yusuf mit gesenkten Fäusten, der Nachtkrapp liegt reglos
-        svg: (lt, t) => act12(lt + 5.8, t) },
+      { at: 5.23, z: [1.0, 1.1], pan: [0, 0, 0, 0],      // „Dann war es still.“ – Yusuf mit gesenkten Fäusten, der Nachtkrapp liegt reglos
+        svg: (lt, t) => act12(lt + 5.23, t) },
     ],
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.06 + 0.03 * E(lt, 1.2, 3.0)) + impacts(lt, H11),
     sfx: [
-      ['wind', 0, 5.75, 0.06], ['flaps', 0, 0.7, 0.22, 0.9], ['roar', 0.1, 0.8, 0.22],
-      ['flaps', 0.35, 1.2, 0.3, 3.0], ['caws', 0.35, 1.2, 0.6, 1.6],
+      ['wind', 0, 5.75, 0.06], ['thud', 0.1, 0.4], ['whoosh', 0.05, 0.4, 0.2],
       ['whoosh', T.q1 - 0.1, 0.3, 0.3], ['whoosh', T.q2 - 0.1, 0.3, 0.35], ['whoosh', T.q3 - 0.1, 0.3, 0.35], ['whoosh', T.ko - 0.1, 0.3, 0.45],
       ['punch', T.q1, 0.7, 1.5], ['punch', T.q2, 0.8, 1.8], ['punch', T.q3, 0.9, 2.0], ['smack', T.q1 + 0.02, 0.3], ['smack', T.q2 + 0.02, 0.35], ['smack', T.q3 + 0.02, 0.35],
       ['punch', T.ko, 1.0, 2.6], ['smack', T.ko + 0.02, 0.4], ['boom', T.ko, 0.7], ['caw', T.ko + 0.1, 0.5, 0.9], ['thud', T.ko + 0.65, 0.6],
@@ -388,16 +377,16 @@ const SCENES = [
     shake: [[T.q1, 0.2, 8], [T.q2, 0.25, 10], [T.q3, 0.3, 11], [T.ko, 0.7, 18], [T.ko + 0.65, 0.3, 8]],
   },
   { // 13 (59,89 – 63,28 s) Antwort auf die große Frage: Yusuf an der Haustür (dieselbe Nacht, Mond), Schlüssel, Tür geht auf
-    dur: 3.31, trans: 'cut',
+    dur: 2.58, trans: 'cut',
     cap: ['Zweihundert Meter.', '*Geschafft.*'],
-    capT: [0.35, 1.95],
+    capT: [0.35, 1.49],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0],
-        svg: (lt, t) => NK.doorNight(lt, t, { open: E(lt, 2.2, 2.7), keys: 0.75,
+        svg: (lt, t) => NK.doorNight(lt, t, { open: E(lt, 1.74, 2.24), keys: 0.75,
           front: NK.tim(lt, t, { x: 690, y: 1112, k: 0.56, mood: 'smirk', look: [12, 4] }) + NK.yusuf(lt, t, { x: 905, y: 1090, k: 0.62, fear: 0, pant: 0.25, run: false, smile: true, look: [-12, 4], bag: true }) }) },
     ],
-    fx: lt => (lt >= 1.95 && lt < 2.1 ? wash('#fff', 0.35 * (1 - (lt - 1.95) / 0.15)) : ''),
-    sfx: [['crickets', 0, 3.39, 0.05], ['keys', 0.75, 0.22, 1.2], ['sparkle', 1.95, 0.1], ['door', 2.2, 0.45]],
+    fx: lt => (lt >= 1.49 && lt < 1.64 ? wash('#fff', 0.35 * (1 - (lt - 1.49) / 0.15)) : ''),
+    sfx: [['crickets', 0, 2.65, 0.05], ['keys', 0.75, 0.22, 1.2], ['sparkle', 1.49, 0.1], ['door', 1.74, 0.45]],
     shake: [],
   },
   { // 14 (neu) Teaser auf Teil 2: Mexiko, Kakteenfeld bei Nacht, zwei rote Augen öffnen sich in der Dunkelheit (leise mexikanische Musik)
@@ -416,7 +405,7 @@ const SCENES = [
     shake: [[T.mx0, 0.5, 9]],
   },
   { // 15 (73,55 – 76,80 s) Abspann: Schwarz, zwei rote Augen blinzeln langsam, Herzschlag; „Folge mir für Teil zwei.“ (ohne den Namen des Monsters, Wunsch des Nutzers 2026-12-14)
-    dur: 3.28, trans: 'cut',
+    dur: 3.26, trans: 'cut',
     cap: ['Folge mir für Teil *zwei.*'],
     capT: [0.4],
     shots: [{ at: 0, z: [1.0, 1.04], pan: [0, 0, 0, 0], svg: (lt, t) => BLACK + NK.defs() + NK.eyes(540, 820, 360, 50, E(lt, 0, 0.4), ((lt * 0.55) % 1) > 0.88 ? 0.12 : 1) }],
@@ -440,7 +429,7 @@ histVideo({
   mute: at => [[at(7), at(8)]],     // 0,6 s völlige Stille vor dem Bruch
   music(at) {
     const a = i => at(i), T1 = a(8), R1 = 4.76, P2 = a(1) + 2.35, BELL = a(2) + 1.75, REV = a(2) + 3.95, R5 = a(4) + 4.03, F5 = a(4) + 5.65, L5 = a(4) + 6.4, D6 = a(5) + 1.5, S6 = a(5) + 2.55, B7 = a(6) + 4.4;
-    const CLAP = a(8) + T.clap, WALL = a(10) + T.p3 + 0.5, KO = a(11) + T.ko, EE = a(13) - 0.3, M0 = a(13), MD = a(14) + 3.28 - a(13), r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
+    const CLAP = a(8) + T.clap, WALL = a(10) + T.p3 + 0.5, KO = a(11) + T.ko, EE = a(13) - 0.3, M0 = a(13), MD = a(14) + 3.26 - a(13), r = x => +(x - T1).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
     return [
       // Grusel: unverändert bis 40 s, danach leise weiter unter der Heldenmusik und beim Schlussschlag abgeschnitten
       ['dread', 0, KO + 0.25 - 0, {
@@ -459,7 +448,7 @@ histVideo({
         vol: 0.5, bell: 98,
         arc: [[0, 0.55], [a(7) - 0.05, 0.8], [a(7) + 0.05, 0.1], [KO + 1.2, 0.1]],
         hits: [[R1, 1], [P2, 0.8], [REV, 1], [a(4) + 3.43, 0.4], [R5, 0.7], [F5, 0.6], [L5, 0.9], [S6, 0.6], [B7, 1],
-          [a(8) + T.dive0, 0.5], [a(9) + 0.44, 0.4], [a(9) + T.grab, 0.9], [KO, 1]],
+          [a(8) + T.dive0, 0.5], [a(9) + 0.44, 0.4], [KO, 1]],
       }],
       // Tuba-Gebläse (Wunsch des Nutzers 2026-12-14: unter der Musik, leicht, tief, eindringlich): folgt den Grundtönen der Jagdmusik Takt für Takt (gleiche bpm und sync wie dread) und verstummt beim Bruch
       ['tuba', 0, KO + 0.25, {
@@ -469,7 +458,7 @@ histVideo({
         gaps: [[a(2) - 0.03, a(2) + 1.3]],
       }],
       // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
-      ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(9) + T.grab), 0.7], [r(a(9) + T.tp), 0.8], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
+      ['anthem', T1, EE - T1, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(a(9) + T.non0), 0.4], [r(a(10) + T.p3), 0.8], [r(a(11) + T.q1), 0.5], [r(a(11) + T.q3), 0.6]], mix: {} }],
       // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
       ['tuba', T1, EE - T1, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.5 }],
       // Teaser auf Teil 2 (Wunsch des Nutzers 2026-12-14): die eindringliche Musik des Nachtkrapp (Orgel und Glocken, dahinter leise die Jagdmusik) zusammen mit dem mexikanischen Lied;

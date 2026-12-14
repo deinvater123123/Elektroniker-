@@ -24,8 +24,8 @@ const hearts = (list, v0, v1) => list.map((x, i) => ['heart', x, +(v0 + (v1 - v0
 const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 4.51, 8.98, 5.57, 9.78, 3.31, 2.61, 3.74];
-const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 2.63], [0.2, 2.36, 4.37, 6.62], [0.15, 2.24], [0.0, 1.75, 3.51, 4.84, 6.48, 7.92], [0.35, 1.95], [0.2], [0.4]];
+const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 3.45, 7.54, 4.85, 8.52, 2.58, 2.61, 3.75];
+const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 1.93], [0.2, 2.93, 5.18], [0.15, 2.22], [0.0, 1.73, 2.99, 3.95, 5.22, 6.66], [0.35, 1.5], [0.2], [0.4]];
 const T = {
   chupa1: 6.89,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
   q2: 3.16,                                      // S2: „Schaffen sie es?“ (Wechsel zum nahenden Chupacabra)
@@ -34,14 +34,13 @@ const T = {
   roof5: 3.07, jaw5: 4.05, leap5: 4.81,          // S5: „Doch“ (Dach), „wartete“ (Maul auf), Sprung (Landung 0,8 s später)
   gate6: 1.57, shadow6: 2.41,                    // S6: „Ausweg“ (Tor, Tasche fällt), „Heißer Atem“ (Schatten wächst)
   jaw7: 0.52, shut7: 2.15, then7: 4.33,            // S7: „Maul“, „Akh Ahmed schloss die Augen“, „dann“
-  dive0: 2.45, catch10: 3.95,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
-  claw0: 1.5, grab: 3.2, tp: 7.02,                 // S10b: Kralle taucht auf, packt zu, Tim schlägt sie los bei „Rücken“
-  non0: 4.37, non1: 6.55,                            // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
-  face0: 2.16, face1: 3.6,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
-  sp11: { squeeze: 0.45, lift: 3.8, up: 4.25, slam: 4.8 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
-  eyes12: 6.45, last12: 7.9,                     // S12: Schnitt auf die erlöschenden Augen („Ein Wurf.“), Schlussbild („Dann war es still.“)
-  f12: { grab: 2.0, top: 3.1, p1: 4.05, p2: 4.95, slam: 5.75 },       // S12: er steht auf, Griff bei „putz“, Wurf, Aufprall bei „den“
-  door13: 1.3,                                   // S13: Tür geht auf
+  dive0: 1.45, catch10: 2.95,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
+  non0: 2.93, non1: 5.11,                            // S10b: „Tim Gioh war nonchalant.“ (Nahaufnahme von Tim, danach zurück zur Szene)
+  face0: 2.14, face1: 3.17,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
+  sp11: { squeeze: 0.45, lift: 3.3, up: 3.65, slam: 4.07 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
+  eyes12: 5.19, last12: 6.64,                     // S12: Schnitt auf die erlöschenden Augen („Ein Wurf.“), Schlussbild („Dann war es still.“)
+  f12: { grab: 1.91, top: 2.7, p1: 3.37, p2: 4.01, slam: 4.6 },       // S12: er steht auf, Griff bei „putz“, Wurf, Aufprall bei „den“
+  door13: 0.85,                                   // S13: Tür geht auf
   chupa5: 3.33,                                  // S5: „Chupacabra“ (für die leise mexikanische Musik)
   wail14: 0.9, see14: 2.0,                       // S14: Weinen (ab „hörte“), Blick der Weinenden (bei „Weinen“)
 };
@@ -66,10 +65,10 @@ const ots11 = (s, t) => {
     if (s < P.slam - 0.34) { y = 1010 - 1750 * u; rot = -200 * u; hide = s >= P.up; }
     else { y = -740 + 2000 * v * v; rot = -200 - 70 * v; }
   } else if (s >= P.slam) { const q = s - P.slam; lying = true; y = 1250 - 40 * Math.sin(Math.min(1, q * 7) * Math.PI) * Math.exp(-q * 5); rot = 90; }
-  const hold = s < P.lift, wob = hold ? 1 : 0;
+  const hold = s < P.lift, wob = 0;   // er hängt schlaff im Griff (wehrt sich nicht, Wunsch des Nutzers 2026-12-14)
   const ext = s < P.up ? 1 : 1 - E(s, P.up, P.up + 0.3), ty = clamp(y + 130, 380, 1100);
   const shadow = s >= P.slam - 0.34 && s < P.slam ? `<ellipse cx="540" cy="1430" rx="${(120 + 340 * v).toFixed(0)}" ry="${(30 + 50 * v).toFixed(0)}" fill="#000" opacity="${(0.55 * v).toFixed(2)}"/>` : '';
-  const chupa = hide ? '' : MX.chupaFront(s, t, { x: 540 + 8 * Math.sin(s * 40) * wob, y, k: 1.7, rot, mouth: lying ? 0.7 : 0.55 + 0.25 * Math.sin(s * 11) * wob, tongue: lying ? 0.8 : 0.2,
+  const chupa = hide ? '' : MX.chupaFront(s, t, { x: 540 + 8 * Math.sin(s * 40) * wob, y, k: 1.7, rot, mouth: lying ? 0.7 : 0.15, tongue: lying ? 0.8 : 0.2,
     eyes: lying ? Math.max(0.15, 1 - E(s - P.slam, 0.1, 0.5)) : 1 });
   return MX.wall(s, t, { front: shadow + chupa + impactDust(s, P.slam, 540, 1430) + timB(s, t, { rise: 1, guard: 1, R: bump(s - (P.slam - 0.14), 0.08, 0.17), target: [600, 980], shake: s >= P.slam && s < P.slam + 0.25 ? 1 : 0 }) + NK.hero(s, t, { bare: true, L: ext, R: ext, target: [540, ty], rise: 1, guard: s >= P.slam ? 0.6 : 0.3, shake: s >= P.squeeze && s < P.squeeze + 0.25 ? 1 : 0 }) });
 };
@@ -78,24 +77,21 @@ const act12 = (lt, t) => {
   const F = T.f12, up = E(lt, 0.05, F.grab), sm = up * up * (3 - 2 * up), lift = ease.in(E(lt, F.grab + 0.15, F.top)), ko = lt >= F.slam, q = lt - F.slam, hold = lt >= F.grab && lt < F.slam - 0.3;
   const fall = ease.in(E(q, 0, 0.18));
   const y = lt < F.grab ? lerp(1250, 1000, sm) : (!ko ? lerp(1000, 380, lift) : lerp(380, 1250, fall));
-  const rot = lt < F.grab ? lerp(90, 0, sm) : (!ko ? (hold ? 7 * Math.sin(lt * 17) * (1 - lift) : 0) : lerp(0, 90, fall));
+  const rot = lt < F.grab ? lerp(90, 0, sm) : (!ko ? 0 : lerp(0, 90, fall));
   const k = lt < F.grab ? lerp(1.4, 1.7, sm) : (!ko ? lerp(1.7, 2.0, lift) : lerp(2.0, 1.7, fall));
   const ext = E(lt, F.grab - 0.15, F.grab + 0.05) * (1 - E(q, 0.05, 0.3)), ty = clamp(y + 130, 380, 1100);
-  const eyes = ko ? Math.max(0, 1 - E(q, 0.1, 0.55)) * (0.7 + 0.3 * Math.sin(lt * 36)) : 1, mouth = ko ? 0.7 : (hold ? 0.5 + 0.3 * Math.sin(lt * 11) : 0.5);
-  return MX.wall(lt, t, { front: MX.chupaFront(lt, t, { x: 540 + (hold ? 10 * Math.sin(lt * 29) * (1 - lift) : 0), y, k, rot, mouth, tongue: ko ? 0.8 : 0.2, eyes }) + impactDust(lt, F.slam, 540, 1430) +
+  const eyes = ko ? Math.max(0, 1 - E(q, 0.1, 0.55)) * (0.7 + 0.3 * Math.sin(lt * 36)) : 0.85, mouth = ko ? 0.7 : 0.15;
+  return MX.wall(lt, t, { front: MX.chupaFront(lt, t, { x: 540, y, k, rot, mouth, tongue: ko ? 0.8 : 0.2, eyes }) + impactDust(lt, F.slam, 540, 1430) +
     timB(lt, t, { rise: 1, guard: ko && q > 0.9 ? 0.4 : 1, L: Math.max(bump(lt - (F.grab - 0.1), 0.08, 0.17), bump(lt - (F.p1 - 0.08), 0.08, 0.17), bump(lt - (F.slam - 0.1), 0.08, 0.17)), R: Math.max(bump(lt - (F.top - 0.1), 0.08, 0.17), bump(lt - (F.p2 - 0.08), 0.08, 0.17), bump(lt - (F.slam - 0.1), 0.08, 0.17)), target: [600, 980], shake: ko && q < 0.3 ? 1 : 0 }) +
     NK.hero(lt, t, { bare: true, L: ext, R: ext, target: [540, ty], rise: 1, guard: ko && q > 0.9 ? 0.4 : 0.8, shake: ko && q < 0.3 ? 1 : 0 }) });
 };
 
-// Szene 10b (Blick über Akh Ahmeds Schulter, Tim rechts neben ihm): der Chupacabra schlägt zurück, seine Kralle packt Akh Ahmeds Schulter und zieht ihn hoch; bei „Rücken“ schlägt Tim die Kralle los (lt = Szenenzeit)
+// Szene 10b (Blick über Akh Ahmeds Schulter, Tim rechts neben ihm): der Chupacabra wehrt sich nicht (Wunsch des Nutzers 2026-12-14): er erstarrt, der Kiefer bleibt zu, die Augen flackern, Akh Ahmed tritt ruhig vor (lt = Szenenzeit)
 const act10b = (lt, t) => {
-  const g = ease.out(E(lt, T.claw0, T.grab)), q = lt - T.tp, hit = lt >= T.tp, rel = hit ? ease.out(E(q, 0, 0.3)) : 0, pull = g * (1 - rel);
-  const rx = 540 + (hit ? 0 : 14 * Math.sin(lt * 1.4)), ry = hit ? lerp(1010, 800, rel) : lerp(880, 1010, g), rk = hit ? lerp(1.75, 1.4, rel) : lerp(1.5, 1.75, g);
-  const rot = hit ? 8 * Math.sin(q * 20) * Math.exp(-q * 5) : 0, tpn = bump(lt - (T.tp - 0.08), 0.08, 0.17);
-  return MX.wall(lt, t, { front: MX.chupaFront(lt, t, { x: rx, y: ry, k: rk, rot, mouth: hit ? 0.8 : 0.4 + 0.4 * g, tongue: hit ? 0.6 : 0.2, eyes: 1 }) +
-    timB(lt, t, { R: tpn, rise: E(lt, 0, 0.6), guard: 1 - 0.4 * pull, target: [610, 1500], shake: hit && q < 0.3 ? 1 : 0 }) +
-    NK.hero(lt, t, { bare: true, y: 1560 - 70 * pull, guard: 1 - 0.5 * pull, rise: E(lt, 0, 0.6), shake: pull > 0.5 ? 1 : 0 }) +
-    (lt >= T.claw0 ? NK.talon(lt, t, { arm: true, x: 330, y: 1760, k: 1.25, grip: hit ? 1 - rel : g, rise: 70 * pull, from: [-80, 760 + 140 * g - 160 * rel] }) : '') + impactDust(lt, T.tp, 700, 1500, 5, 220) });
+  const c = ease.out(E(lt, 0.2, 1.6)), st = E(lt, 0.4, 2.2), tr = Math.sin(lt * 31) * (0.6 + 0.4 * c);
+  return MX.wall(lt, t, { front: MX.chupaFront(lt, t, { x: 540 + 3.5 * tr, y: 900 + 90 * c, k: lerp(1.55, 1.45, c), rot: 1.2 * tr, mouth: 0.12, tongue: 0.1, eyes: 0.72 + 0.18 * Math.sin(lt * 17) }) +
+    timB(lt, t, { rise: E(lt, 0, 0.6), guard: 1, target: [560, 980] }) +
+    NK.hero(lt, t, { bare: true, y: 1560 - 60 * st, guard: 1, rise: E(lt, 0, 0.6) }) });
 };
 
 const SCENES = [
@@ -284,25 +280,21 @@ const SCENES = [
     ],
     shake: [[T.catch10, 0.4, 9]],
   },
-  { // 10b Der Chupacabra schlägt zurück (dritte Person): seine Kralle packt Akh Ahmeds Schulter, Tim schlägt sie bei „Rücken“ los
+  { // 10b (geändert 2026-12-14, Wunsch des Nutzers): Der Chupacabra wehrt sich nicht – er erstarrt, Akh Ahmed dominiert ihn; Tim: „Ich hab deinen Rücken, Ahmed.“
     dur: D[9], trans: 'cut',
-    cap: ['Der *Chupacabra* schlug zurück.', 'Seine Krallen packten *zu.*', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
+    cap: ['Der *Chupacabra* wehrte sich nicht.', 'Tim Gioh war *nonchalant.*', 'Ich hab *deinen Rücken,* Ahmed.'],
     capT: C[9],
     shots: [
       { at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt, t) },
-      { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während die Krallen zugreifen
+      { at: T.non0, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ – Tim ganz ruhig, kaum ein Lächeln, während der Chupacabra erstarrt
         svg: (lt, t) => MX.wall(lt, t, {}) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
       { at: T.non1, z: [1.03, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act10b(lt + T.non1, t) },
     ],
-    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05) + (lt >= T.grab && lt < T.grab + 0.1 ? wash('#ff1020', 0.22 * (1 - (lt - T.grab) / 0.1)) : '') +
-      (lt >= T.tp && lt < T.tp + 0.06 ? NEG : '') + (lt >= T.tp + 0.02 && lt < T.tp + 0.42 ? rays(lt, 56, '#fff', 0.3 * (1 - (lt - T.tp - 0.02) / 0.4), 300) : ''),
+    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05),
     sfx: [
-      ['wind', 0, D[9], 0.06], ['roar', 0.1, 1.4, 0.24], ['whoosh', T.claw0, 0.5, 0.35], ['claws', T.claw0 + 0.1, 1.6, 0.2, 9],
-      ['smack', T.grab, 0.5], ['thud', T.grab, 0.45], ['hiss', T.grab, 0.5, 0.1],
-      ['whoosh', T.tp - 0.12, 0.3, 0.45], ['punch', T.tp, 1.0, 2.4], ['smack', T.tp + 0.02, 0.5], ['roar', T.tp + 0.06, 0.9, 0.24], ['crash', T.tp, 0.14],
-      ...hearts(hits(0.2, T.tp, 0.45), 0.6, 0.9),
+      ['wind', 0, D[9], 0.06], ['whoosh', 0.1, 0.35, 0.2], ['hiss', 0.7, 0.8, 0.05],
+      ...hearts(hits(0.3, T.non0, 0.7), 0.5, 0.4),
     ],
-    shake: [[T.grab, 0.35, 8], [T.tp, 0.5, 13]],
   },
   { // 11 Auflösung 1: „Er packte zu.“ – Griff; „Ich war zwei, drei Jahre in Dagestan.“ – Nahaufnahme von Akh Ahmeds Gesicht, bei „Dagestan“ hebt er ihn hoch, der Chupacabra fliegt nach oben aus dem Bild und kracht von oben auf den Boden (ernst, dieselbe Mauer)
     dur: D[10], trans: 'cut',
@@ -320,7 +312,7 @@ const SCENES = [
     },
     sfx: (() => {
       const P = T.sp11;
-      return [['wind', 0, D[10], 0.06], ['thud', P.squeeze, 0.5], ['smack', P.squeeze + 0.02, 0.35], ['roar', 0.2, 1.8, 0.2], ['whoosh', P.lift - 0.1, 0.5, 0.55], ['roar', P.lift, 0.8, 0.2],
+      return [['wind', 0, D[10], 0.06], ['thud', P.squeeze, 0.5], ['smack', P.squeeze + 0.02, 0.35], ['whoosh', P.lift - 0.1, 0.5, 0.55],
         ['whoosh', P.slam - 0.38, 0.4, 0.5], ['boom', P.slam, 0.9], ['punch', P.slam, 1.0, 2.6], ['smack', P.slam + 0.02, 0.5], ['crash', P.slam, 0.15], ['thud', P.slam + 0.4, 0.3],
         ...hearts(hits(0.2, P.lift, 0.5), 0.55, 0.85), ...hearts([P.slam + 0.4, P.slam + 0.9], 0.45, 0.4)];
     })(),
@@ -340,7 +332,7 @@ const SCENES = [
     fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.06 + 0.03 * E(lt, 1.2, 3.0)) + (lt >= T.f12.slam && lt < T.f12.slam + 0.06 ? NEG : '') + (lt >= T.f12.slam + 0.02 && lt < T.f12.slam + 0.48 ? rays(lt, 64, '#fff', 0.34 * (1 - (lt - T.f12.slam - 0.02) / 0.46), 300) : ''),
     sfx: (() => {
       const F = T.f12;
-      return [['wind', 0, D[11], 0.06], ['roar', 0.1, 0.8, 0.22], ['thud', F.grab, 0.5], ['smack', F.grab + 0.02, 0.35], ['whoosh', F.grab + 0.15, 0.9, 0.4], ['roar', F.grab + 0.3, 1.0, 0.22],
+      return [['wind', 0, D[11], 0.06], ['thud', F.grab, 0.5], ['smack', F.grab + 0.02, 0.35], ['whoosh', F.grab + 0.15, 0.9, 0.4],
         ['whoosh', F.slam - 0.3, 0.35, 0.5], ['boom', F.slam, 0.9], ['punch', F.slam, 1.0, 2.6], ['smack', F.slam + 0.02, 0.5], ['crash', F.slam, 0.15], ['thud', F.slam + 0.45, 0.3],
         ...hearts(hits(0.2, F.slam - 0.1, 0.55), 0.6, 0.8), ...hearts([F.slam + 0.6, F.slam + 1.2, F.slam + 1.9, F.slam + 2.6, F.slam + 3.4], 0.4, 0.3)];
     })(),
@@ -401,7 +393,7 @@ histVideo({
     const a = i => at(i), T1 = a(7);
     const K1 = T.chupa1, P2 = a(1) + T.q2, STILL = a(2) + T.still3, EY = a(2) + T.eyes3, ND = a(3) + T.needles4, EY4 = a(3) + T.eyes4;
     const RF = a(4) + T.roof5, LP = a(4) + T.leap5, LD = a(4) + T.leap5 + 0.8, SH = a(5) + T.shadow6, TH = a(6) + T.then7;
-    const CLAP = a(8) + T.catch10, TPN = a(9) + T.tp, SL = a(10) + T.sp11.slam, KO = a(11) + T.f12.slam, EE = a(13) - 0.3, E0 = a(8), r = x => +(x - E0).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
+    const CLAP = a(8) + T.catch10, TPN = a(9) + T.non0, SL = a(10) + T.sp11.slam, KO = a(11) + T.f12.slam, EE = a(13) - 0.3, E0 = a(8), r = x => +(x - E0).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
     const sc = (A, f) => A.map(([x, v]) => [x, +(v * f).toFixed(3)]);
     return [
       ['dread', 0, KO + 0.25, {
