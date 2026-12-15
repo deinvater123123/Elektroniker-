@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20). | 2026-12-14 (Tim Gioh dazu): neue Erzähler-Clips n1b „Neben ihm stand Tim Gioh.“ (20 Credits) und n2b „Der Chupacabra schlug zurück. Seine Krallen packten zu.“ (36), je ein Take; t1 „Ich hab deinen Rücken, Ahmed.“, t2 „Zusammen, Bruder.“ (Timon) und n2c „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen (gleicher Text, kostenlos); n2 „Er packte zu.“ entfällt. Zusammen 56 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14: n1b „Neben ihm stand Tim Gioh.“ entfällt wieder (Tim wird jetzt im Eröffnungssatz genannt, Wunsch des Nutzers); die Datei n1b.mp3 bleibt im Ordner. | 2026-12-14 (Wunsch des Nutzers): Clip n1 „Doch Akh Ahmed öffnete die Augen.“ entfällt (Szene gestrichen, die Datei n1.mp3 bleibt im Ordner). | 2026-12-14 (Wunsch des Nutzers: „Hinter ihnen“, immer Plural, und einmal „Tim Gioh war nonchalant“): in narrA drei Sätze durch neue Clips ersetzt (seg_splice.py: „Hinter ihnen: der …“, „Schaffen sie es?“, „Sie bogen in eine Gasse ab.“ bzw. „Sie rannten über den Dorfplatz.“; Clips pl1, pl3, yusuf_pl_schaffen.mp3, Mike, je ein Take, Zeiten der übrigen Wörter unverändert); neuer Clip n2d „Tim Gioh war nonchalant.“ (yusuf_nonchalant.mp3, ein Take für beide Videos, 19 Credits) zwischen n2b und t1. Zusammen 121 Credits. | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.4 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-14 (Wunsch des Nutzers): neuer Clip yusuf_lak.mp3 „Lak Tim, du bist doch mein Rücken.“ (Akh Ahmed, Marek, ein Take, 24 Credits, gleicher Clip für beide Videos) direkt nach Tims Zeile t1 in Szene 10b; t1 bekommt gap 0.2. | 2026-12-14 (Wunsch des Nutzers): Der Erzähler schweigt im Kampf (Clips n2e, n2d und n2/n2c entfallen aus der Kampfzeit); „Tim Gioh war nonchalant.“ (n2d) steht jetzt nach „… Dann war es still.“ (n3); Akh Ahmeds Tempo von 1,4 auf 1,2 zurückgenommen (klang robotisch), Clips neu aus den Originalen gestreckt.",
+ "_info": "ElevenLabs-Clips für „Yusuf und der Chupacabra“ (Flow QgrRlaGk8iuU1DIGLqyF, eleven_v4, 1 Take je Clip, 467 Credits). Erzähler: Stimme Mike (zfc8CJQpe8Kqyl0vvCzo), Yusuf: Stimme Timon (0i5UT3fATBWphA0jBZug). Gesprochen wurden die Schreibweisen „Tschupakabra“, „Abwela“, „Pinjata“ (Aussprache); in den Wortzeiten stehen die Untertitel-Schreibweisen. Wortzeiten stammen von ElevenLabs (creative_get_flow_run_status). Neu 2026-12-12: Yusuf-Clips y1 bis y4 neu (Ringer, Suplex, Akh/Gundi, Haribo; 4 Clips, 109 Credits), y5 = alte Zeile „Zweihundert Meter. Geschafft.“. | 2026-12-13: Yusuf-Clips neu mit der tieferen Stimme Elias (NFCTs2PEwMqIpAIvfdnd, Flow GIDREyTtJ49OI4ZMa5Lh), ohne Haribo-Zeile; Sprechtext „Ach“, Untertitel „Akh“. | 2026-12-13 (zweite Neufassung): Held heißt „Akh Ahmed“ (Sprechtext „Ach Ahmed“), ab 40 s Erzähler in der dritten Person und neue Yusuf-Zeilen (Hund/Gundi, Suplex, Hundebraten); Kopf und Ende des Erzählerclips aus dem Nachtkrapp-Clip gespleißt (cc_voice_build.py), n1 vom Nachtkrapp übernommen; neu erzeugt: y1, y2, y3, n2, n3 (Flow ZHpLCYLO72JAOWD8TojZ, 100 Credits, je einmal). | 2026-12-14: Akh Ahmed mit der Stimme Marek – Rough, Dry & Direct (VatflTWtrbEh3nBzvwpy, je ein Take); neue Zeilen nach Wunsch des Nutzers: y1 „Dieser Hund, dieser Gundi. Was will der mir?“, y2 „Ich war zwei, drei Jahre in Dagestan.“ (statt Suplex-Zeile), y3 „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ (statt Hundebraten-Zeile), y5 = Marek-Clip „Zweihundert Meter. Geschafft.“ (gleich wie Nachtkrapp y4). Credits: 29 + 25,5 + 40 (y5 geteilt, 20). | 2026-12-14 (Tim Gioh dazu): neue Erzähler-Clips n1b „Neben ihm stand Tim Gioh.“ (20 Credits) und n2b „Der Chupacabra schlug zurück. Seine Krallen packten zu.“ (36), je ein Take; t1 „Ich hab deinen Rücken, Ahmed.“, t2 „Zusammen, Bruder.“ (Timon) und n2c „Sie ballten die Fäuste.“ aus dem Nachtkrapp-Video übernommen (gleicher Text, kostenlos); n2 „Er packte zu.“ entfällt. Zusammen 56 Credits. | 2026-12-14: Eröffnungssatz im Erzählerclip narrA durch „Ach Ahmed und Tim Gioh rannten um ihr Leben.“ ersetzt (head_splice.py, neuer Clip yusuf_head_ahmed_tim.mp3, 30 Credits, ein Take für beide Videos). | 2026-12-14: n1b „Neben ihm stand Tim Gioh.“ entfällt wieder (Tim wird jetzt im Eröffnungssatz genannt, Wunsch des Nutzers); die Datei n1b.mp3 bleibt im Ordner. | 2026-12-14 (Wunsch des Nutzers): Clip n1 „Doch Akh Ahmed öffnete die Augen.“ entfällt (Szene gestrichen, die Datei n1.mp3 bleibt im Ordner). | 2026-12-14 (Wunsch des Nutzers: „Hinter ihnen“, immer Plural, und einmal „Tim Gioh war nonchalant“): in narrA drei Sätze durch neue Clips ersetzt (seg_splice.py: „Hinter ihnen: der …“, „Schaffen sie es?“, „Sie bogen in eine Gasse ab.“ bzw. „Sie rannten über den Dorfplatz.“; Clips pl1, pl3, yusuf_pl_schaffen.mp3, Mike, je ein Take, Zeiten der übrigen Wörter unverändert); neuer Clip n2d „Tim Gioh war nonchalant.“ (yusuf_nonchalant.mp3, ein Take für beide Videos, 19 Credits) zwischen n2b und t1. Zusammen 121 Credits. | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.4 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-14 (Wunsch des Nutzers): neuer Clip yusuf_lak.mp3 „Lak Tim, du bist doch mein Rücken.“ (Akh Ahmed, Marek, ein Take, 24 Credits, gleicher Clip für beide Videos) direkt nach Tims Zeile t1 in Szene 10b; t1 bekommt gap 0.2. | 2026-12-14 (Wunsch des Nutzers): Der Erzähler schweigt im Kampf (Clips n2e, n2d und n2/n2c entfallen aus der Kampfzeit); „Tim Gioh war nonchalant.“ (n2d) steht jetzt nach „… Dann war es still.“ (n3); Akh Ahmeds Tempo von 1,4 auf 1,2 zurückgenommen (klang robotisch), Clips neu aus den Originalen gestreckt. | 2026-12-15 (Wunsch des Nutzers: Airfryer-Ende statt Kampf): neue Erzählerclips nA „Tim Gioh war mal wieder nonchalant. Tim Gioh holte einen Airfryer hervor.“ (43,5 Credits), nB „Zweihundert Grad. Zwölf Minuten. Dann machte es: Ding.“ (34,5), nC „Dann gingen sie hinaus und verteilten den Tschupakabra an die Obdachlosen.“ (44), Mike, je ein Take, zusammen 122 Credits; die Kampfclips n3 („Ein Wurf. Dann war es still.“) und n2d („Tim Gioh war nonchalant.“) entfallen; Akh Ahmeds und Tims Zeilen bleiben dieselben Clips, nur in anderer Szenenfolge (y2, t2, y3 alle in Szene 12).",
  "gap": 1.0,
  "clips": [
   {
@@ -582,6 +582,77 @@
    "gain": 3.1
   },
   {
+   "file": "yusuf_chupacabra_de_nA.mp3",
+   "voice": "narrator",
+   "words": [
+    [
+     "[confidently]",
+     0,
+     0.069
+    ],
+    [
+     "Tim",
+     0.08,
+     0.24
+    ],
+    [
+     "Gioh",
+     0.32,
+     0.6
+    ],
+    [
+     "war",
+     0.64,
+     0.8
+    ],
+    [
+     "mal",
+     0.88,
+     0.96
+    ],
+    [
+     "wieder",
+     1.04,
+     1.2
+    ],
+    [
+     "nonchalant.",
+     1.28,
+     2.24
+    ],
+    [
+     "Tim",
+     2.48,
+     2.72
+    ],
+    [
+     "Gioh",
+     2.8,
+     3.04
+    ],
+    [
+     "holte",
+     3.12,
+     3.36
+    ],
+    [
+     "einen",
+     3.4,
+     3.6
+    ],
+    [
+     "Airfryer",
+     3.68,
+     4.16
+    ],
+    [
+     "hervor.",
+     4.2,
+     4.88
+    ]
+   ]
+  },
+  {
    "file": "yusuf_chupacabra_de_y2_fast.mp3",
    "voice": "yusuf",
    "words": [
@@ -627,7 +698,8 @@
     ]
    ],
    "tempo": 1.2,
-   "gain": 2.7
+   "gain": 2.7,
+   "gap": 0.2
   },
   {
    "file": "yusuf_chupacabra_de_t2.mp3",
@@ -721,54 +793,62 @@
      3.742
     ]
    ],
-   "gap": 0.25,
    "tempo": 1.2,
    "gain": 3.0
   },
   {
-   "file": "yusuf_chupacabra_de_n3.mp3",
+   "file": "yusuf_chupacabra_de_nB.mp3",
    "voice": "narrator",
    "words": [
     [
      "[dramatically]",
      0,
-     0.133
+     0.14
     ],
     [
-     "Ein",
+     "Zweihundert",
      0.16,
-     0.4
+     0.72
     ],
     [
-     "Wurf.",
-     0.48,
-     1.28
+     "Grad.",
+     0.8,
+     1.4
     ],
     [
-     "Dann",
+     "Zwölf",
      1.6,
      1.84
     ],
     [
-     "war",
-     2,
-     2.16
+     "Minuten.",
+     1.92,
+     2.72
     ],
     [
-     "es",
-     2.24,
-     2.32
+     "Dann",
+     2.96,
+     3.12
     ],
     [
-     "still.",
-     2.52,
-     2.96
+     "machte",
+     3.2,
+     3.44
+    ],
+    [
+     "es:",
+     3.56,
+     3.76
+    ],
+    [
+     "Ding.",
+     4.08,
+     4.8
     ]
-   ],
-   "gap": 0.25
+   ]
   },
   {
-   "file": "yusuf_chupacabra_de_n2d.mp3",
+   "file": "yusuf_chupacabra_de_nC.mp3",
    "voice": "narrator",
    "words": [
     [
@@ -777,24 +857,59 @@
      0.069
     ],
     [
-     "Tim",
+     "Dann",
      0.08,
      0.24
     ],
     [
-     "Gioh",
+     "gingen",
      0.32,
-     0.6
+     0.48
     ],
     [
-     "war",
-     0.64,
-     0.8
+     "sie",
+     0.56,
+     0.64
     ],
     [
-     "nonchalant.",
-     0.88,
+     "hinaus",
+     0.747,
+     1.2
+    ],
+    [
+     "und",
+     1.28,
+     1.36
+    ],
+    [
+     "verteilten",
+     1.44,
      1.92
+    ],
+    [
+     "den",
+     2.0,
+     2.08
+    ],
+    [
+     "Chupacabra",
+     2.12,
+     2.88
+    ],
+    [
+     "an",
+     2.96,
+     3.04
+    ],
+    [
+     "die",
+     3.12,
+     3.2
+    ],
+    [
+     "Obdachlosen.",
+     3.28,
+     4.24
     ]
    ]
   },

@@ -24,8 +24,8 @@ const hearts = (list, v0, v1) => list.map((x, i) => ['heart', x, +(v0 + (v1 - v0
 const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 3.89, 4.92, 3.63, 11.14, 2.89, 2.61, 3.73];
-const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 2.22], [0.2, 2.23], [0.7], [0.0, 1.74, 3.21, 4.32, 5.75, 7.19, 8.8], [0.35, 1.69], [0.2], [0.4]];
+const D = [8.45, 4.71, 6.19, 4.53, 5.88, 4.61, 5.04, 0.6, 3.89, 4.92, 5.7, 8.56, 5.44, 4.86, 2.89, 2.61, 3.74];
+const C = [[0.25, 2.36, 5.76], [0.3, 1.35, 3.16], [0.4, 2.04, 3.84], [0.45, 2.52], [0.45, 1.98, 3.07], [0.5, 1.25, 2.41], [0.4, 2.13, 4.13], [], [0.15, 2.22], [0.2, 2.23], [0.3, 2.7], [0.2, 2.55, 4.28, 5.75, 6.87], [0.3, 1.74, 3.1], [0.2, 1.4, 3.08], [0.35, 1.69], [0.2], [0.4]];
 const T = {
   chupa1: 6.89,                                  // S1: „Chupacabra“ (+0,62 s durch „und Tim Gioh“)
   q2: 3.16,                                      // S2: „Schaffen sie es?“ (Wechsel zum nahenden Chupacabra)
@@ -37,12 +37,11 @@ const T = {
   dive0: 1.65, catch10: 3.34,                      // S10: Sturz des Chupacabra, Akh Ahmed fängt ihn nach „mir?“ ab
   lak0: 2.23,                                       // S10b: Akh Ahmed „Lak Tim, du bist doch mein Rücken.“ (Heranfahren)
   non0: 0.5,                                        // S10b: Tim sagt „deinen Rücken, Ahmed.“ (Nahaufnahme von Tim)
-  non2: 8.8,                                        // S12: „Tim Gioh war nonchalant.“ nach dem Kampf (Nahaufnahme von Tim)
-  face0: 0.62, face1: 1.83,                        // S11: Gesicht in Nahaufnahme von „Ich war zwei, drei Jahre in“ bis kurz vor „Dagestan“
-  sp11: { squeeze: 0.45, lift: 1.96, up: 2.33, slam: 2.75 },   // S11: „packte“ (Griff), „Dagestan“ hebt ihn hoch (aus dem Bild), Aufprall am Ende des Wortes
-  eyes12: 5.71, last12: 7.16,                     // S12: Schnitt auf die erlöschenden Augen („Ein Wurf.“), Schlussbild („Dann war es still.“)
-  f12: { grab: 1.95, top: 2.83, p1: 3.65, p2: 4.4, slam: 5.08 },       // S12: er steht auf, Griff bei „putz“, Wurf, Aufprall bei „den“
-  door13: 0.93,                                   // S13: Tür geht auf
+  door13: 0.93,                                   // S15 (Abuela): Tür geht auf
+  air11: 3.9, rise11: 2.72, cut11: 2.5,           // S11: „Airfryer“ (Aufblitzen), Airfryer steigt ab „holte“, Schnitt von Tims Gesicht auf das Bild mit dem Airfryer
+  lift12: 1.56, down12: 2.55, in12: 3.4, shut12: 4.55, shut12b: 5.05, press12: 7.55,   // S12: „Dagestan“ (hebt ihn hoch), „Zusammen“ (senkt ihn in den Korb), im Korb, Korb schließt (4,55 bis 5,05), Startknopf bei „den“
+  hot13: 2.0, ding13: 4.22, open13: 4.4,          // S13: Zeit läuft schneller ab 2,0, „Ding“, Korb springt auf
+  barrel14: 1.4, plates14: 2.0, thumbs14: 3.4,    // S14: Schnitt zur Feuertonne, Teller werden gereicht, Daumen hoch
   chupa5: 3.33,                                  // S5: „Chupacabra“ (für die leise mexikanische Musik)
   wail14: 0.9, see14: 2.0,                       // S14: Weinen (ab „hörte“), Blick der Weinenden (bei „Weinen“)
 };
@@ -59,33 +58,38 @@ const impactDust = (lt, t0, x, y, n = 8, spread = 420) => {
 };
 
 // ---------- dritte Person ab 40 s: Blick über Akh Ahmeds Schulter auf den Chupacabra (s = Szenenzeit) ----------
-// Szene 11: Griff (er hält ihn fest), bei „Suplex“ hebt er ihn hoch (aus dem Bild), dann der Aufprall von oben
-const ots11 = (s, t) => {
-  const P = T.sp11, v = E(s, P.slam - 0.34, P.slam), u = ease.in(E(s, P.lift, P.up));
-  let y = 1010, rot = 0, lying = false, hide = false;
-  if (s >= P.lift && s < P.slam) {
-    if (s < P.slam - 0.34) { y = 1010 - 1750 * u; rot = -200 * u; hide = s >= P.up; }
-    else { y = -740 + 2000 * v * v; rot = -200 - 70 * v; }
-  } else if (s >= P.slam) { const q = s - P.slam; lying = true; y = 1250 - 40 * Math.sin(Math.min(1, q * 7) * Math.PI) * Math.exp(-q * 5); rot = 90; }
-  const hold = s < P.lift, wob = 0;   // er hängt schlaff im Griff (wehrt sich nicht, Wunsch des Nutzers 2026-12-14)
-  const ext = s < P.up ? 1 : 1 - E(s, P.up, P.up + 0.3), ty = clamp(y + 130, 380, 1100);
-  const shadow = s >= P.slam - 0.34 && s < P.slam ? `<ellipse cx="540" cy="1430" rx="${(120 + 340 * v).toFixed(0)}" ry="${(30 + 50 * v).toFixed(0)}" fill="#000" opacity="${(0.55 * v).toFixed(2)}"/>` : '';
-  const chupa = hide ? '' : MX.chupaFront(s, t, { x: 540 + 8 * Math.sin(s * 40) * wob, y, k: 1.7, rot, mouth: lying ? 0.7 : 0.15, tongue: lying ? 0.8 : 0.2,
-    eyes: lying ? Math.max(0.15, 1 - E(s - P.slam, 0.1, 0.5)) : 1 });
-  return MX.wall(s, t, { front: shadow + chupa + impactDust(s, P.slam, 540, 1430) + timB(s, t, { rise: 1, guard: 1, R: bump(s - (P.slam - 0.14), 0.08, 0.17), target: [600, 980], shake: s >= P.slam && s < P.slam + 0.25 ? 1 : 0 }) + NK.hero(s, t, { bare: true, L: ext, R: ext, target: [540, ty], rise: 1, guard: s >= P.slam ? 0.6 : 0.3, shake: s >= P.squeeze && s < P.squeeze + 0.25 ? 1 : 0 }) });
+// ---------- Airfryer-Ende (Wunsch des Nutzers 2026-12-15): Hilfen für die Szenen 11 bis 14 ----------
+const TCc = NK.TC;
+const sm = x => x * x * (3 - 2 * x);
+const timArm = (lt, t, o) => NK.armHold(lt, t, Object.assign({ sleeve: TCc.hood, band: false, skin: TCc.skin }, o));
+const mmss = sec => { const s = Math.max(0, Math.round(sec)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+// der Chupacabra als hundegroßes, schlaffes Wesen: gleiche Zeichnung wie sonst, kleiner, unten weich ausgeblendet (die Fellschleppe endet nicht hart)
+const chupaLimp = (lt, t, o) => {
+  const k = o.k || 0.52, y1 = o.y + 520 * k, y2 = o.y + 900 * k;
+  return `<defs><linearGradient id="fryFG" gradientUnits="userSpaceOnUse" x1="0" y1="${y1.toFixed(1)}" x2="0" y2="${y2.toFixed(1)}"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient>` +
+    `<mask id="fryFM" maskUnits="userSpaceOnUse" x="-600" y="-600" width="2400" height="3600"><rect x="-600" y="-600" width="2400" height="3600" fill="url(#fryFG)"/></mask></defs>` +
+    `<g mask="url(#fryFM)">${MX.chupaFront(lt, t, { x: o.x, y: o.y, k, rot: o.rot || 0, mouth: o.mouth === undefined ? 0.25 : o.mouth, tongue: o.tongue === undefined ? 0.5 : o.tongue, eyes: o.eyes === undefined ? 0.4 : o.eyes })}</g>`;
 };
-// Szene 12: der Chupacabra steht auf, Akh Ahmed packt zu, hebt ihn hoch und schmettert ihn bei „dem“ auf den Boden, die roten Augen erlöschen
-const act12 = (lt, t) => {
-  const F = T.f12, up = E(lt, 0.05, F.grab), sm = up * up * (3 - 2 * up), lift = ease.in(E(lt, F.grab + 0.15, F.top)), ko = lt >= F.slam, q = lt - F.slam, hold = lt >= F.grab && lt < F.slam - 0.3;
-  const fall = ease.in(E(q, 0, 0.18));
-  const y = lt < F.grab ? lerp(1250, 1000, sm) : (!ko ? lerp(1000, 380, lift) : lerp(380, 1250, fall));
-  const rot = lt < F.grab ? lerp(90, 0, sm) : (!ko ? 0 : lerp(0, 90, fall));
-  const k = lt < F.grab ? lerp(1.4, 1.7, sm) : (!ko ? lerp(1.7, 2.0, lift) : lerp(2.0, 1.7, fall));
-  const ext = E(lt, F.grab - 0.15, F.grab + 0.05) * (1 - E(q, 0.05, 0.3)), ty = clamp(y + 130, 380, 1100);
-  const eyes = ko ? Math.max(0, 1 - E(q, 0.1, 0.55)) * (0.7 + 0.3 * Math.sin(lt * 36)) : 0.85, mouth = ko ? 0.7 : 0.15;
-  return MX.wall(lt, t, { front: MX.chupaFront(lt, t, { x: 540, y, k, rot, mouth, tongue: ko ? 0.8 : 0.2, eyes }) + impactDust(lt, F.slam, 540, 1430) +
-    timB(lt, t, { rise: 1, guard: ko && q > 0.9 ? 0.4 : 1, L: Math.max(bump(lt - (F.grab - 0.1), 0.08, 0.17), bump(lt - (F.p1 - 0.08), 0.08, 0.17), bump(lt - (F.slam - 0.1), 0.08, 0.17)), R: Math.max(bump(lt - (F.top - 0.1), 0.08, 0.17), bump(lt - (F.p2 - 0.08), 0.08, 0.17), bump(lt - (F.slam - 0.1), 0.08, 0.17)), target: [600, 980], shake: ko && q < 0.3 ? 1 : 0 }) +
-    NK.hero(lt, t, { bare: true, L: ext, R: ext, target: [540, ty], rise: 1, guard: ko && q > 0.9 ? 0.4 : 0.8, shake: ko && q < 0.3 ? 1 : 0 }) });
+const FRY12 = { x: 500, y: 1560, k: 1.35 };   // Airfryer in Szene 12 (Mitte der Standfläche)
+// Szene 12: Akh Ahmed hebt den schlaffen Chupacabra an der Nackenmähne hoch, senkt ihn bei „Zusammen, Bruder.“ in den Korb, der Korb schließt, er drückt Start
+const act12f = (lt, t) => {
+  const F = FRY12, rimY = F.y - 238 * F.k, k = 0.52;
+  const open = 1 - sm(E(lt, T.shut12, T.shut12b));
+  const lift = sm(E(lt, T.lift12, T.lift12 + 0.8)), dn = sm(E(lt, T.down12, T.in12));
+  const hy = lerp(lerp(840, 610, lift), 1580, dn), swing = (1 - dn) * (5 * Math.sin(lt * 2.7) + 4 * (1 - lift) * Math.sin(lt * 5.1));
+  const mx = F.x + swing * 1.4, rel = sm(E(lt, T.in12 + 0.1, T.in12 + 0.9));
+  const fist = [lerp(mx - 8, -60, rel), lerp(hy - 125, 600, rel)];
+  const pa = sm(E(lt, 6.95, 7.45)) * (1 - sm(E(lt, 7.85, 8.35))), pr = E(lt, 7.45, 7.55), tgt = [lerp(1150, 690, pa), lerp(780, 1090 + 7 * pr, pa)];
+  const glow = sm(E(lt, T.press12, T.press12 + 0.7)), press = lt >= T.press12 ? 1 : 0;
+  const speak = lt > T.down12 && lt < T.down12 + 1.35 ? 0.5 + 0.5 * Math.sin(lt * 21) : 0;
+  const fry = part => NK.fry(lt, t, { x: F.x, y: F.y, k: F.k, part, open, glow, press, disp: { temp: '200', time: '12:00', lit: 1 } });
+  return MX.wall(lt, t, {}) +
+    NK.tim(lt, t, { x: 940, y: 1790, k: 0.95, mood: 'smirk', talk: speak, look: [-16, -4] }) +
+    fry('back') + NK.fryClip('fryClipA', -200, -200, 1400, rimY) +
+    `<g clip-path="url(#fryClipA)">${chupaLimp(lt, t, { x: mx, y: hy, k, rot: swing * 0.9, mouth: 0.2 + 0.1 * Math.sin(lt * 3), eyes: 0.42 })}</g>` +
+    fry('front') +
+    (rel < 0.98 ? NK.armHold(lt, t, { from: [-160, 640], to: fist, w: 124, bend: 56 }) : '') +
+    (pa > 0.01 ? NK.armHold(lt, t, { from: [1260, 860], to: tgt, w: 116, bend: -44 }) : '');
 };
 
 // Szene 10b (Blick über Akh Ahmeds Schulter, Tim rechts neben ihm): der Chupacabra wehrt sich nicht (Wunsch des Nutzers 2026-12-14): er erstarrt, der Kiefer bleibt zu, die Augen flackern, Akh Ahmed tritt ruhig vor (lt = Szenenzeit)
@@ -105,7 +109,7 @@ const SCENES = [
       { at: 0, z: [1.0, 1.14], pan: [0, 0, 0, 60],
         svg: (lt, t) => MX.street(lt, t, { mx: 700, my: 460, mr: 300,
           front: MX.roofRun(lt, t, { x: lerp(1240, 800, E(lt, 0.2, T.chupa1)), k: 0.85, roofY: 604, mouth: 0.55, tongue: 0.5 }) +
-            NK.timRunner(lt, t, { x: 700, y: 1318, k: 2.0, ph: 2.2 }) + NK.runner(lt, t, { x: 410, y: 1330, k: 2.15 }) }) },
+            NK.timRunner(lt, t, { pack: true, x: 700, y: 1318, k: 2.0, ph: 2.2 }) + NK.runner(lt, t, { x: 410, y: 1330, k: 2.15 }) }) },
       { at: T.chupa1, z: [1.4, 1.1], pan: [0, -40, 0, 20],
         svg: (lt, t) => NK.defs() + NK.sky(t, { mx: 760, my: 520, mr: 340 }) +
           MX.chupaFront(lt, t, { x: 540, y: 900, k: 1.0 + 0.3 * E(lt, 0, 1.2), mouth: 0.3 + 0.7 * clamp(lt / 0.25, 0, 1), tongue: E(lt, 0.2, 0.7) }) },
@@ -192,7 +196,7 @@ const SCENES = [
     capT: C[4],
     shots: [
       { at: 0, z: [1.0, 1.16], pan: [0, 0, 0, 30],
-        svg: (lt, t) => { const q = E(lt, 0, T.roof5); return MX.plaza(lt, t, { front: NK.timRunner(lt, t, { x: lerp(1040, 400, q), y: lerp(1306, 1386, q), k: lerp(1.4, 1.9, q), ph: 2.0 }) + NK.runner(lt, t, { x: lerp(900, 240, q), y: lerp(1320, 1400, q), k: lerp(1.5, 2.0, q) }) }); } },
+        svg: (lt, t) => { const q = E(lt, 0, T.roof5); return MX.plaza(lt, t, { front: NK.timRunner(lt, t, { pack: true, x: lerp(1040, 400, q), y: lerp(1306, 1386, q), k: lerp(1.4, 1.9, q), ph: 2.0 }) + NK.runner(lt, t, { x: lerp(900, 240, q), y: lerp(1320, 1400, q), k: lerp(1.5, 2.0, q) }) }); } },
       { at: T.roof5, z: [1.0, 1.25], pan: [0, 0, 0, -30],
         svg: (lt, t) => MX.roofPeek(lt, t, { rise: ease.out(E(lt, 0, 0.8)), mouth: E(lt, T.jaw5 - T.roof5, T.jaw5 - T.roof5 + 0.6), tongue: E(lt, T.jaw5 - T.roof5 + 0.2, T.jaw5 - T.roof5 + 0.8), eyes: E(lt, 0.2, 0.4) }) },
       { at: T.leap5, z: [1.0, 1.1], pan: [0, 0, 0, 0],
@@ -298,85 +302,127 @@ const SCENES = [
       ...hearts(hits(0.3, T.non0, 0.7), 0.5, 0.4),
     ],
   },
-  { // 11 Auflösung 1: „Er packte zu.“ – Griff; „Ich war zwei, drei Jahre in Dagestan.“ – Nahaufnahme von Akh Ahmeds Gesicht, bei „Dagestan“ hebt er ihn hoch, der Chupacabra fliegt nach oben aus dem Bild und kracht von oben auf den Boden (ernst, dieselbe Mauer)
+  { // 11 NEU (Airfryer-Ende, Wunsch des Nutzers 2026-12-15): Tim war mal wieder nonchalant, er holt einen Airfryer hervor
     dur: D[10], trans: 'cut',
-    cap: ['Ich war zwei, drei Jahre in *Dagestan.*'],
+    cap: ['Tim Gioh war mal wieder *nonchalant.*', 'Tim Gioh holte einen *Airfryer* hervor.'],
     capT: C[10],
     shots: [
-      { at: 0, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => ots11(lt, t) },
-      { at: T.face0, z: [1.0, 1.1], pan: [0, 0, 0, 0],
-        svg: (lt, t) => MX.wall(lt + T.face0, t, {}) + NK.tim(lt, t, { x: 800, y: 930, k: 1.45, mood: 'grim', look: [-20, -4] }) + NK.yusuf(lt, t, { x: 380, y: 900, k: 1.6, fear: 0, pant: 0.1, run: false, bag: false, grim: true, look: [20 + 3 * Math.sin(lt * 3), -6], red: 0.85 }) },
-      { at: T.face1, z: [1.0, 1.05], pan: [0, 0, 0, 0], svg: (lt, t) => ots11(lt + T.face1, t) },
-    ],
-    fx: lt => {
-      const P = T.sp11;
-      return NK.vignette(0.5) + wash('#9db6ff', 0.065) + (lt >= P.slam && lt < P.slam + 0.06 ? NEG : '') + (lt >= P.slam + 0.02 && lt < P.slam + 0.48 ? rays(lt, 64, '#fff', 0.34 * (1 - (lt - P.slam - 0.02) / 0.46), 300) : '');
-    },
-    sfx: (() => {
-      const P = T.sp11;
-      return [['wind', 0, D[10], 0.06], ['thud', P.squeeze, 0.5], ['smack', P.squeeze + 0.02, 0.35], ['whoosh', P.lift - 0.1, 0.5, 0.55],
-        ['whoosh', P.slam - 0.38, 0.4, 0.5], ['boom', P.slam, 0.9], ['punch', P.slam, 1.0, 2.6], ['smack', P.slam + 0.02, 0.5], ['crash', P.slam, 0.15], ['thud', P.slam + 0.4, 0.3],
-        ...hearts(hits(0.2, P.lift, 0.5), 0.55, 0.85), ...hearts([P.slam + 0.4, P.slam + 0.9], 0.45, 0.4)];
-    })(),
-    shake: [[T.sp11.squeeze, 0.3, 7], [T.sp11.slam, 0.7, 18]],
-  },
-  { // 12 Auflösung 2: „Ich putz mit dem den Boden. Dieser Scheißhund, dann frittier ich den.“ – er steht auf, Akh Ahmed packt zu, hebt ihn hoch und schmettert ihn bei „den“ auf den Boden; „Ein Wurf. Dann war es still.“ – die roten Augen erlöschen im Dunkeln, dann das Schlussbild
-    dur: D[11], trans: 'cut',
-    cap: ['Zusammen, *Bruder.*', 'Ich putz mit dem den *Boden.*', 'Dieser *Scheißhund,*', 'dann frittier ich *den.*', 'Ein Wurf.', 'Dann war es *still.*', 'Tim Gioh war *nonchalant.*'],
-    capT: C[11],
-    shots: [
-      { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0], svg: (lt, t) => act12(lt, t) },
-      { at: T.eyes12, z: [1.0, 1.06], pan: [0, 0, 0, 0],      // „Ein Wurf.“ – die roten Augen flackern im Dunkeln und erlöschen
-        svg: (lt, t) => BLACK + NK.defs() + NK.eyes(540, 960, 330, 48, 1 - E(lt, 0.45, 1.25), (0.7 + 0.3 * Math.sin(lt * 31)) * (1 - 0.8 * E(lt, 0.9, 1.25))) },
-      { at: T.last12, z: [1.0, 1.1], pan: [0, 0, 0, 0],       // „Dann war es still.“ – Akh Ahmed mit gesenkten Fäusten, der Chupacabra liegt reglos
-        svg: (lt, t) => act12(lt + T.last12, t) },
-      { at: T.non2, z: [1.0, 1.06], pan: [0, 0, 0, 0],       // „Tim Gioh war nonchalant.“ (der Erzähler spricht erst nach dem Kampf wieder) – Tim ganz ruhig, kaum ein Lächeln
+      { at: 0, z: [1.0, 1.07], pan: [0, 0, 0, 0],           // Nahaufnahme: Tim, völlig unbeeindruckt, vor der dunklen Mauer
         svg: (lt, t) => MX.wall(lt, t, {}) + NK.tim(lt, t, { x: 540, y: 1010, k: 1.7, mood: 'smirk', look: [14, 2] }) },
+      { at: T.cut11, z: [1.0, 1.05], pan: [0, 0, 0, 0],      // Tim etwas weiter weg, der Airfryer steigt von unten ins Bild (er hält ihn mit beiden Händen)
+        svg: (lt, t) => {
+          const u = sm(E(lt, T.rise11 - T.cut11, T.air11 - T.cut11)), fy = lerp(2100, 1300, u), fx = 540, fk = 1.2;
+          const side = sd => timArm(lt, t, { from: [540 + sd * 330, 960], to: [fx + sd * (176 * fk - 12), fy - 150 * fk], w: 88, bend: sd * 30 });
+          return MX.wall(lt, t, {}) + NK.tim(lt, t, { x: 540, y: 600, k: 1.1, mood: 'smirk', look: [0, 6] }) + side(-1) + side(1) +
+            NK.fry(lt, t, { x: fx, y: fy, k: fk, disp: { temp: '200', time: '12:00', lit: u }, cable: { end: [250, -8], sway: 1 } }) +
+            NK.fist(fx - (176 * fk - 12), fy - 150 * fk, 1.0, -8, { band: false, skin: TCc.skin }) + NK.fist(fx + (176 * fk - 12), fy - 150 * fk, 1.0, 8, { band: false, skin: TCc.skin });
+        } },
     ],
-    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.06 + 0.03 * E(lt, 1.2, 3.0)) + (lt >= T.f12.slam && lt < T.f12.slam + 0.06 ? NEG : '') + (lt >= T.f12.slam + 0.02 && lt < T.f12.slam + 0.48 ? rays(lt, 64, '#fff', 0.34 * (1 - (lt - T.f12.slam - 0.02) / 0.46), 300) : ''),
-    sfx: (() => {
-      const F = T.f12;
-      return [['wind', 0, D[11], 0.06], ['thud', F.grab, 0.5], ['smack', F.grab + 0.02, 0.35], ['whoosh', F.grab + 0.15, 0.9, 0.4],
-        ['whoosh', F.slam - 0.3, 0.35, 0.5], ['boom', F.slam, 0.9], ['punch', F.slam, 1.0, 2.6], ['smack', F.slam + 0.02, 0.5], ['crash', F.slam, 0.15], ['thud', F.slam + 0.45, 0.3],
-        ...hearts(hits(0.2, F.slam - 0.1, 0.55), 0.6, 0.8), ...hearts([F.slam + 0.6, F.slam + 1.2, F.slam + 1.9, F.slam + 2.6, F.slam + 3.4], 0.4, 0.3)];
-    })(),
-    shake: [[T.f12.grab, 0.3, 7], [T.f12.slam, 0.7, 18]],
+    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.05) + (lt >= T.air11 && lt < T.air11 + 0.2 ? wash('#fff', 0.3 * (1 - (lt - T.air11) / 0.2)) : ''),
+    sfx: [['wind', 0, D[10], 0.05], ['whoosh', T.rise11, 0.25, 0.9], ['thud', T.air11 - 0.15, 0.35], ['sparkle', T.air11, 0.14], ['tin', T.air11, 0.12]],
+    shake: [[T.air11 - 0.15, 0.25, 5]],
   },
-  { // 13 Antwort auf die große Frage: Haus von Abuela Rosa bei Nacht, die Tür geht auf, warmes Licht, Yusuf lächelt
+  { // 12 NEU: Akh Ahmed hebt den Chupacabra hoch, Tim: „Zusammen, Bruder.“, er kommt in den Korb, der Korb schließt, Startknopf
+    dur: D[11], trans: 'cut',
+    cap: ['Ich war zwei, drei Jahre in *Dagestan.*', 'Zusammen, *Bruder.*', 'Ich putz mit dem den *Boden.*', 'Dieser *Scheißhund,*', 'dann frittier ich *den.*'],
+    capT: C[11],
+    shots: [{ at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0], svg: (lt, t) => act12f(lt, t) }],
+    fx: lt => NK.vignette(0.5) + wash('#9db6ff', 0.04) + (lt >= T.press12 ? wash('#ff8a2a', 0.06 * sm(E(lt, T.press12, T.press12 + 0.8))) : ''),
+    sfx: [
+      ['wind', 0, D[11], 0.05], ['whoosh', T.lift12, 0.3, 0.45], ['whoosh', T.down12 - 0.05, 0.22, 0.6], ['thud', T.in12, 0.3], ['tin', T.in12 + 0.02, 0.14],
+      ['basket', T.shut12, 0.3, true], ['btn', T.press12 - 0.03, 0.4], ['airhum', T.press12 + 0.05, D[11] - T.press12 - 0.05, 0.1, 1, 1.15], ['hiss', T.press12 + 0.1, 0.8, 0.05],
+    ],
+    shake: [[T.in12, 0.3, 4], [T.press12, 0.25, 3]],
+  },
+  { // 13 NEU: der Airfryer läuft: 200 Grad, zwölf Minuten laufen ab, Ding, der Korb springt auf
     dur: D[12], trans: 'cut',
-    cap: ['Zweihundert Meter.', '*Geschafft.*'],
+    cap: ['Zweihundert *Grad.*', 'Zwölf *Minuten.*', 'Dann machte es: *Ding.*'],
     capT: C[12],
+    shots: [{ at: 0, z: [1.0, 1.1], pan: [0, 0, 0, 0],
+      svg: (lt, t) => {
+        const rem = 720 * (1 - E(lt, T.hot13, T.ding13 - 0.05)), op = sm(E(lt, T.open13, T.open13 + 0.35)), dn = bump(lt - T.ding13, 0.04, 0.5);
+        const shake = 0.8 * E(lt, T.hot13, T.ding13) * (lt < T.ding13 ? 1 : 0), glow = sm(E(lt, 0, 1.5));
+        const FX = 540, FY = 1500, FK = 2.05;
+        let puff = '';
+        if (lt >= T.open13) for (let i = 0; i < 9; i++) { const ph = clamp((lt - T.open13) * 0.9 + i * 0.07, 0, 1.4), x0 = FX - 150 + i * 38 + 14 * Math.sin(lt * 3 + i), y0 = FY - 238 * FK - ph * (240 + 40 * (i % 3)); puff += `<circle cx="${x0.toFixed(1)}" cy="${y0.toFixed(1)}" r="${(26 + 44 * ph).toFixed(1)}" fill="#ffe8a8" opacity="${(0.32 * Math.max(0, 1 - ph / 1.4)).toFixed(3)}"/>`; }
+        return MX.wall(lt, t, {}) +
+          NK.fry(lt, t, { x: FX, y: FY, k: FK, open: op, glow: lt < T.open13 ? glow : 1, steam: (0.35 + 0.6 * E(lt, 0.5, 3.6)) * (lt < T.open13 ? 1 : 0.5), press: 1, shake,
+            disp: { temp: '200', time: mmss(rem), lit: lt >= T.ding13 && lt < T.ding13 + 0.5 ? 0.5 + 0.5 * Math.sin(lt * 50) : 1 }, ding: dn, cable: { end: [300, -6], sway: 0.6 } }) + puff;
+      } }],
+    fx: lt => NK.vignette(0.5) + wash('#ff8a2a', 0.05 + 0.04 * Math.sin(lt * 9)) + (lt >= T.ding13 && lt < T.ding13 + 0.18 ? wash('#fff6d0', 0.4 * (1 - (lt - T.ding13) / 0.18)) : ''),
+    sfx: [
+      ['airhum', 0, T.ding13, 0.11, 1.1, 1.9], ...hits(T.hot13, T.ding13 - 0.1, 0.5).map(x => ['clocktick', x, 0.1]), ['sizzle', 0.5, T.ding13 - 0.5, 0.09], ['hiss', 0.9, 3.0, 0.05],
+      ['ding', T.ding13, 0.3], ['gdong', T.ding13 + 0.02, 0.16], ['basket', T.open13, 0.3], ['whoosh', T.open13 + 0.05, 0.14, 0.7], ['sparkle', T.open13 + 0.15, 0.12],
+    ],
+    shake: [[T.ding13, 0.3, 6]],
+  },
+  { // 14 NEU: sie gehen mit den Tellern hinaus und verteilen den Chupacabra an die Obdachlosen an der Feuertonne
+    dur: D[13], trans: 'cut',
+    cap: ['Dann gingen sie *hinaus*', 'und verteilten den *Chupacabra*', 'an die *Obdachlosen.*'],
+    capT: C[13],
+    shots: [
+      { at: 0, z: [1.0, 1.1], pan: [0, 0, 0, 0],            // sie kommen mit dampfenden Papptellern über den Dorfplatz
+        svg: (lt, t) => MX.plaza(lt, t, { front:
+          NK.yusuf(lt, t, { x: 330, y: 1060, k: 1.1, fear: 0, pant: 0, run: false, smile: true, look: [8, 4], bag: false }) +
+          NK.tim(lt, t, { x: 760, y: 1090, k: 1.1, mood: 'smirk', look: [-8, 4] }) +
+          NK.plate(lt, t, { x: 330, y: 1500, k: 0.95, n: 2, food: 1, steam: 1 }) + NK.plate(lt, t, { x: 760, y: 1520, k: 0.95, n: 2, food: 1, steam: 1 }) }) },
+      { at: T.barrel14, z: [1.0, 1.08], pan: [0, 0, 0, 0],   // Blick über die beiden hinweg auf die Feuertonne: vier freundliche Menschen nehmen die Teller
+        svg: (lt, t) => {
+          const P = (i, o) => NK.person(lt, t, Object.assign({ ph: i * 1.7, plate: sm(E(lt, 0.7 + 0.35 * i, 1.3 + 0.35 * i)) }, o));
+          const th = sm(E(lt, T.thumbs14 - T.barrel14, T.thumbs14 - T.barrel14 + 0.4)), up = sm(E(lt, 0.0, 0.7));
+          const armA = lerp(2040, 1590, up), armB = lerp(2060, 1610, up);
+          return MX.wall(lt, t, {}) +
+            P(3, { x: 925, y: 960, k: 1.05, hat: 'none', hair: '#2a1c14', beard: true, scarf: '#c9862a', coat: '#3a4f6a', mood: 'laugh' }) +
+            P(2, { x: 700, y: 1000, k: 1.05, hat: 'shawl', hatCol: '#7a4b8c', coat: '#5a3a3a', mood: 'smile', look: [-8, 3] }) +
+            P(1, { x: 450, y: 960, k: 1.05, hat: 'cap', hatCol: '#3d6f8e', coat: '#3c4a3a', glasses: true, mood: 'laugh', thumb: th }) +
+            P(0, { x: 190, y: 1030, k: 1.05, hat: 'beanie', hatCol: '#b8442f', coat: '#4a3b52', beard: true, mood: 'smile', look: [10, 2], thumb: th }) +
+            NK.barrel(lt, t, { x: 540, y: 1730, k: 1.75, glow: 1 }) +
+            NK.armHold(lt, t, { from: [-120, 2100], to: [300, armA], w: 112, bend: 40 }) + NK.plate(lt, t, { x: 300, y: armA - 28, k: 0.95, n: 3, food: 1, steam: 1 }) +
+            timArm(lt, t, { from: [1200, 2120], to: [790, armB], w: 112, bend: -40 }) + NK.plate(lt, t, { x: 790, y: armB - 28, k: 0.95, n: 3, food: 1, steam: 1 });
+        } },
+    ],
+    fx: lt => NK.vignette(0.45) + (lt >= T.barrel14 ? wash('#ff8a2a', 0.07 + 0.03 * Math.sin(lt * 13) * Math.sin(lt * 4.1)) : wash('#9db6ff', 0.04)),
+    sfx: [
+      ...steps(0, T.barrel14, 0.42, 0.2, 0.2), ['wind', 0, D[13], 0.04], ['sizzle', T.barrel14, D[13] - T.barrel14, 0.05], ['whoosh', T.barrel14 + 0.05, 0.14, 0.5],
+      ['sparkle', T.thumbs14, 0.12], ['cheer', T.thumbs14 - 0.1, 1.6, 0.1],
+    ],
+    shake: [],
+  },
+  { // 15 (alt 13) Antwort auf die große Frage: Haus von Abuela Rosa bei Nacht, die Tür geht auf, warmes Licht, Yusuf lächelt
+    dur: D[14], trans: 'cut',
+    cap: ['Zweihundert Meter.', '*Geschafft.*'],
+    capT: C[14],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0],
         svg: (lt, t) => MXB.abuelaNight(lt, t, { open: E(lt, T.door13, T.door13 + 0.5),
           front: NK.tim(lt, t, { x: 740, y: 1612, k: 0.96, mood: 'smirk', look: [10, 4] }) + NK.yusuf(lt, t, { x: 380, y: 1590, k: 1.0, fear: 0, pant: 0.25, run: false, smile: true, look: [0, 4], bag: true }) }) },
     ],
-    fx: lt => (lt >= C[12][1] && lt < C[12][1] + 0.15 ? wash('#fff', 0.35 * (1 - (lt - C[12][1]) / 0.15)) : ''),
-    sfx: [['keys', 0.5, 0.22, 1.2], ['sparkle', C[12][1], 0.1], ['door', T.door13, 0.45]],
+    fx: lt => (lt >= C[14][1] && lt < C[14][1] + 0.15 ? wash('#fff', 0.35 * (1 - (lt - C[14][1]) / 0.15)) : ''),
+    sfx: [['keys', 0.5, 0.22, 1.2], ['sparkle', C[14][1], 0.1], ['door', T.door13, 0.45]],
     shake: [],
   },
-  { // 14 Re-Hook: wieder dunkel, Fluss, Nebel, eine weiße Gestalt mit langem schwarzem Haar am Ufer hebt den Kopf – La Llorona
-    dur: D[13], trans: 'cut',
+  { // 16 (alt 14) Re-Hook: wieder dunkel, Fluss, Nebel, eine weiße Gestalt mit langem schwarzem Haar am Ufer hebt den Kopf – La Llorona
+    dur: D[15], trans: 'cut',
     cap: ['Doch vom Fluss hörte man ein *Weinen.*'],
-    capT: C[13],
+    capT: C[15],
     shots: [
       { at: 0, z: [1.0, 1.14], pan: [0, 0, 0, -20],
         svg: (lt, t) => MX.river(lt, t, { raise: E(lt, 0.6, T.see14) }) },
     ],
     fx: lt => NK.vignette(0.65) + (lt >= T.see14 && lt < T.see14 + 0.18 ? wash('#7fe0ff', 0.2 * (1 - (lt - T.see14) / 0.18)) : ''),
     sfx: [
-      ['wind', 0, D[13], 0.1], ['wail', T.wail14, D[13] - T.wail14, 0.3], ...hearts(hits(0.3, T.see14, 0.4), 0.6, 0.8),
+      ['wind', 0, D[15], 0.1], ['wail', T.wail14, D[15] - T.wail14, 0.3], ...hearts(hits(0.3, T.see14, 0.4), 0.6, 0.8),
       ['stinger', T.see14, 1.5, 0.24], ['boom', T.see14, 0.7],
     ],
     shake: [[T.see14, 0.5, 8]],
   },
-  { // 15 Abspann: Schwarz, zwei kalte Augen blinzeln langsam, Herzschlag; „Folge mir für Folge drei.“
-    dur: D[14], trans: 'cut',
+  { // 17 (alt 15) Abspann: Schwarz, zwei kalte Augen blinzeln langsam, Herzschlag; „Folge mir für Folge drei.“
+    dur: D[16], trans: 'cut',
     cap: ['Folge mir für Folge *drei.*'],
-    capT: C[14],
+    capT: C[16],
     shots: [{ at: 0, z: [1.0, 1.04], pan: [0, 0, 0, 0], svg: (lt, t) => BLACK + MX.eyesCold(540, 820, 360, 50, E(lt, 0, 0.4), ((lt * 0.55) % 1) > 0.88 ? 0.12 : 1) }],
     fx: () => NK.vignette(0.5),
-    sfx: [['wind', 0, D[14], 0.06], ...hearts(hits(0.3, D[14] - 0.2, 0.8), 0.5, 0.45)],
+    sfx: [['wind', 0, D[16], 0.06], ...hearts(hits(0.3, D[16] - 0.2, 0.8), 0.5, 0.45)],
     shake: [],
   },
 ];
@@ -387,23 +433,23 @@ histVideo({
   mix: { sfx: 0.95, vox: 0.8, music: 2.0, master: 0.95, duckMusic: 0.45 },   // Stimme/Musik/Effekte im selben Verhältnis wie beim Nachtkrapp (Stems: Effekte −21,1, Musik −18,2, Stimme −14,7 LUFS)
   // Stimmen: Erzähler bis 40 s, Yusuf ab 40 s; Szene 8 (Index 7) ist stumm und fest verankert (39,4 s), Szene 9 beginnt bei 40,0 s
   voice: {
-    pause: [0.35, 0.8, 1.3, 1.3, 1.5, 1.0, 0.2, 0, 0, 0, 0, 0, 0, 0, 0],
-    firstWord: { 0: 0.25, 1: 0.3, 2: 0.4, 3: 0.45, 4: 0.45, 5: 0.5, 6: 0.4, 8: 0.15, 9: 0.2, 10: 0.7, 11: 0.0, 12: 0.35, 13: 0.2, 14: 0.4 },
+    pause: [0.35, 0.8, 1.3, 1.3, 1.5, 1.0, 0.2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    firstWord: { 0: 0.25, 1: 0.3, 2: 0.4, 3: 0.45, 4: 0.45, 5: 0.5, 6: 0.4, 8: 0.15, 9: 0.2, 10: 0.3, 11: 0.2, 12: 0.3, 13: 0.2, 14: 0.35, 15: 0.2, 16: 0.4 },
     anchors: { 7: 39.4 },
-    tail: { 8: 0.6, 9: 0.6, 10: 0.85, 11: 0.5, 12: 0.4, 13: 0.25 },
+    tail: { 8: 0.6, 9: 0.6, 10: 0.6, 11: 0.6, 12: 0.5, 13: 0.5, 14: 0.4, 15: 0.25 },
   },
   mute: at => [[at(7), at(8)]],     // 0,6 s völlige Stille vor dem Bruch
   music(at) {
     const a = i => at(i), T1 = a(7);
     const K1 = T.chupa1, P2 = a(1) + T.q2, STILL = a(2) + T.still3, EY = a(2) + T.eyes3, ND = a(3) + T.needles4, EY4 = a(3) + T.eyes4;
     const RF = a(4) + T.roof5, LP = a(4) + T.leap5, LD = a(4) + T.leap5 + 0.8, SH = a(5) + T.shadow6, TH = a(6) + T.then7;
-    const CLAP = a(8) + T.catch10, TPN = a(9) + T.non0, SL = a(10) + T.sp11.slam, KO = a(11) + T.f12.slam, EE = a(13) - 0.3, E0 = a(8), r = x => +(x - E0).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
+    const CLAP = a(8) + T.catch10, TPN = a(9) + T.non0, AIR = a(10) + T.air11, LIFT = a(11) + T.lift12, DWN = a(11) + T.down12, KO = a(11) + T.press12, DING = a(12) + T.ding13, MA0 = a(13) + 0.2, MA1 = a(14) + 0.35, E0 = a(8), r = x => +(x - E0).toFixed(3);   // r(): Zeit relativ zum Beginn der Heldenmusik
     const sc = (A, f) => A.map(([x, v]) => [x, +(v * f).toFixed(3)]);
     return [
       ['dread', 0, KO + 0.25, {
         bpm: 96,
         arc: sc([[0, 0.55], [K1 - 0.05, 0.62], [K1, 0.92], [a(1) - 0.05, 0.8], [a(1), 0.62], [P2 - 0.05, 0.72], [P2, 0.82], [a(2) - 0.12, 0.96], [a(2) - 0.03, 0.1],
-          [STILL - 0.1, 0.18], [STILL, 0.08], [EY - 0.05, 0.3], [EY, 1], [a(3) - 0.02, 0.9], [a(3), 0.6], [EY4, 0.66], [ND - 0.05, 0.72], [ND, 0.95], [a(4), 0.7], [RF, 0.85], [LP - 0.05, 0.9], [LP, 0.95], [LD, 1], [a(5) - 0.05, 0.9], [a(5), 0.85], [SH, 0.92], [a(6), 0.96], [TH, 1], [T1 - 0.02, 1], [T1 + 0.05, 0.12], [CLAP, 0.12], [SL, 0.14], [KO - 0.05, 0.15], [KO + 0.2, 0.1]], 0.8),
+          [STILL - 0.1, 0.18], [STILL, 0.08], [EY - 0.05, 0.3], [EY, 1], [a(3) - 0.02, 0.9], [a(3), 0.6], [EY4, 0.66], [ND - 0.05, 0.72], [ND, 0.95], [a(4), 0.7], [RF, 0.85], [LP - 0.05, 0.9], [LP, 0.95], [LD, 1], [a(5) - 0.05, 0.9], [a(5), 0.85], [SH, 0.92], [a(6), 0.96], [TH, 1], [T1 - 0.02, 1], [T1 + 0.05, 0.12], [CLAP, 0.12], [KO - 0.05, 0.15], [KO + 0.2, 0.1]], 0.8),
         sync: [K1, a(1), P2, EY, a(3), ND, RF, LD, a(5), a(6), TH],
         hits: [[0, 0.5], [K1, 1], [a(1), 0.5], [P2, 0.5], [EY, 1], [a(3), 0.4], [ND, 0.8], [RF, 0.6], [LP, 0.5], [LD, 1], [a(5), 0.6], [SH, 0.6], [a(6), 0.7], [TH, 1]],
         shepard: [[P2, a(2) - 0.12], [STILL + 0.3, EY + 0.1], [a(4) + 1.2, LD], [SH, T1 - 0.3]],
@@ -428,16 +474,22 @@ histVideo({
         sync: [K1, a(1), P2, EY, a(3), ND, RF, LD, a(5), a(6), TH],
         gaps: [[a(2) - 0.03, a(2) + 0.35], [STILL - 0.1, STILL + 0.9]],
       }],
-      // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft bis zum Schlussschlag (KO liegt auf einem Taktanfang), danach warme Auflösung
-      ['anthem', E0, EE - E0, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(TPN), 0.8], [r(SL), 0.8], [r(a(11) + T.f12.grab), 0.5]], mix: {} }],
+      // Kampfmusik „Anthem“ (Wunsch des Nutzers 2026-12-14: eindringlich, cool, Ohrwurm): ab dem Bruch dauerhaft; Airfryer-Ende (2026-12-15): der Schlussschlag liegt auf dem Druck auf den Startknopf (KO auf einem Taktanfang),
+      // danach klingt der warme A-Dur-Akkord noch gut 2,5 s nach, dann ist es still bis auf Gebläse und Zeitanzeige
+      ['anthem', E0, KO + 2.6 - E0, { bpm: 140, vol: 1, hookBar: 2, ko: r(KO), lock: r(KO), hits: [[r(CLAP), 0.5], [r(TPN), 0.8], [r(AIR), 0.6], [r(LIFT), 0.7], [r(DWN), 0.5]], mix: {} }],
       // Tuba unter der Kampfmusik: pro Takt ein Ton (A, A, A, B), beim Schlussschlag ein langer Ton auf A (gleiche bpm, lock und ko wie anthem)
-      ['tuba', E0, EE - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 1.1 }],
+      ['tuba', E0, KO + 2.6 - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 1.1 }],
       // Geigen zur Tuba (Wunsch des Nutzers 2026-12-14: in derselben Lautstärke ungefähr): gleiche Töne, Zeiten und Stufen wie die Tuba, Pegel per A/B abgeglichen
-      ['violins', E0, EE - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.84 }],
-      ['tuba', a(13), a(14) - a(13), { bpm: 96, vol: 1.32, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(14) - a(13), 0.7]] }],
+      ['violins', E0, KO + 2.6 - E0, { mode: 'fight', bpm: 140, lock: r(KO), ko: r(KO), vol: 0.84 }],
+      // beim „Ding“ ein langer, warmer A-Akkord aus Tuba und Geigen (Auflösung nach dem Airfryer)
+      ['tuba', DING, 3.4, { mode: 'fight', bpm: 140, ko: 0, vol: 0.8 }],
+      ['violins', DING, 3.4, { mode: 'fight', bpm: 140, ko: 0, vol: 0.62 }],
+      // leise, warme mexikanische Musik zum Verteilen (Gitarre, Trompeten im Polka-Takt) bis in die Abuela-Szene
+      ['mariachi', MA0, MA1 - MA0, { vol: 0.5, stop: MA1 - MA0 - 0.5 }],
+      ['tuba', a(15), a(16) - a(15), { bpm: 96, vol: 1.32, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(16) - a(15), 0.7]] }],
       // Geigen zur Tuba (Wunsch des Nutzers 2026-12-14: in derselben Lautstärke ungefähr): gleiche Töne, Zeiten und Stufen wie die Tuba, Pegel per A/B abgeglichen
-      ['violins', a(13), a(14) - a(13), { bpm: 96, vol: 0.94, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(14) - a(13), 0.7]] }],
-      ['dread', a(13), a(14) - a(13), { bpm: 96, arc: [[0, 0.3], [T.see14 - 0.1, 0.5], [T.see14, 1], [a(13) - a(12), 1]], hits: [[T.see14, 1]], mix: {} }],
+      ['violins', a(15), a(16) - a(15), { bpm: 96, vol: 0.94, arc: [[0, 0.45], [T.see14 - 0.1, 0.7], [T.see14, 1], [a(16) - a(15), 0.7]] }],
+      ['dread', a(15), a(16) - a(15), { bpm: 96, arc: [[0, 0.3], [T.see14 - 0.1, 0.5], [T.see14, 1], [a(16) - a(15), 1]], hits: [[T.see14, 1]], mix: {} }],
     ];
   },
   scenes: SCENES,

@@ -22,3 +22,5 @@ Beide Yusuf-Videos liegen nur im Repository und sind **nicht gepostet**; Kanal u
 **Stand (2026-12-14, mit Tim Gioh und ohne die Augen-Szene: Nachtkrapp 73,4 s und Chupacabra 72,8 s, je 15 Szenen (später: Monster wehrt sich nicht, Akh Ahmed 1,2-mal schneller, „Lak Tim, du bist doch mein Rücken.“, Tuba lauter, Erzähler schweigt im Kampf, Geigen zur Tuba), Erzähler im Plural, siehe [[Ahmed-Reihe]]; davor 2026-12-13, zweite und dritte Absprache):** Beide Videos sind nach „Akh Ahmed“, keine Ego-Sicht ab 40 s, Erzähler er/sie ab 40 s und den neuen Zeilen umgebaut (erst der Nachtkrapp, danach auf Wunsch der Chupacabra).
 
 - [[100 Liegestütze 100 Tage]] (Erklär-Kanal, 30 s, Drehbuch-Entwurf, wartet auf Freigabe)
+
+**Stand (2026-12-15, Airfryer-Ende):** [[Yusuf und der Chupacabra]] ist neu gebaut: Tim holt einen Airfryer, sie frittieren den Chupacabra und verteilen ihn an Obdachlose, **82,6 s**, 17 Szenen, −16,0 LUFS, Spitze −4,1 dBFS, nicht gepostet. Nachtkrapp unverändert (73,4 s).
