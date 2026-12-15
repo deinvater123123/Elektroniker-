@@ -59,3 +59,10 @@ Alle Zugfolgen mit python-chess geprüft.
 - **Schäfermatt stoppen:** 1.e4 e5 2.Dh5 Sc6 3.Lc4 Sf6?? 4.Dxf7# (Matt bestätigt), Abwehr 3...g6. Hook: „Dieser Anfängerfehler kostet dich in vier Zügen das Spiel.“ Etwa 30 s. Lebensraum: Korallenriff mit Haien.
 - **Italienische Eröffnung, ein Plan:** 1.e4 e5 2.Sf3 Sc6 3.Lc4 Lc5 4.c3 Sf6 5.d4 exd4 6.cxd4 Lb4+. Hook: „Spiel diese vier Züge, und du kennst deinen Plan bis Zug 10.“ Etwa 40 s. Lebensraum: Regenwald.
 - **Elefantenfalle (du spielst Schwarz):** 1.d4 d5 2.c4 e6 3.Sc3 Sf6 4.Lg5 Sbd7 5.cxd5 exd5 6.Sxd5? Sxd5 7.Lxd8 Lb4+ 8.Dd2 Lxd2+ 9.Kxd2 Kxd8, danach hat Schwarz eine Figur gegen einen Bauern mehr. Funktioniert nur, wenn der Gegner hereinfällt. Hook: „Greif diesen Bauern an, und du verlierst deine Dame.“ Etwa 35 s. Lebensraum: Arktis.
+
+## Morgen-Vorschläge 2026-12-15 (nächstes Schach-Video, noch nicht gewählt)
+Die drei vom 2026-12-14 (Schäfermatt, Italienische, Elefantenfalle) sind weiter offen, diese sind neu. Alle Zugfolgen mit python-chess geprüft (legal, Matt bestätigt).
+- **Narrenmatt:** 1.f3 e5 2.g4 Dh4# (Matt bestätigt). Hook: „So verlierst du in nur zwei Zügen.“ Etwa 20 s. Lebensraum: Alpen (Steinbock, Murmeltier, Steinadler, Gämse, Edelweiß, Enzian, Latschenkiefer).
+- **Blackburne-Shilling-Falle (du spielst Schwarz):** 1.e4 e5 2.Sf3 Sc6 3.Lc4 Sd4 4.Sxe5? Dg5 5.Sxf7 Dxg2 6.Tf1 Dxe4+ 7.Le2 Sf3# (Matt bestätigt). Funktioniert nur, wenn Weiß 4.Sxe5 spielt, nach 4.Sxd4 exd4 gibt es keine Falle (Bewertung nicht geprüft). Hook: „Er schlägt den Bauern, und du setzt in sieben Zügen matt.“ Etwa 35 s. Lebensraum: Mangrovensumpf (Alligator, Reiher, Seekuh, Schlammspringer, Krabben, Mangroven).
+- **Londoner System (du spielst Weiß):** 1.d4 d5 2.Lf4 Sf6 3.e3 e6 4.Sf3 Ld6 5.Lg3 O-O 6.Sbd2 c5 7.c3 Sc6 8.Ld3 (Folge ist legal, der Gegner kann anders ziehen). Hook: „Mit diesem Aufbau musst du fast nichts auswendig lernen.“ Etwa 40 s. Lebensraum: Taiga (Elch, Wolf, Luchs, Braunbär, Eule, Fichten, Birken, Moos).
+
