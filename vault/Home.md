@@ -17,7 +17,7 @@ Dies ist der Obsidian-Vault des TikTok-Projekts. Der Ordner `vault/` im Reposito
 6. Dramaturgie vor jedem neuen Drehbuch: [[Story Loop]]
 
 ## Karte
-- **Projekt:** [[Projekt und Ziel]] · [[Regeln des Nutzers]] · [[Arbeitsablauf]] · [[Kanäle und Posting]] · [[Konten und Monetarisierung]] · [[Offene Fragen]]
+- **Projekt:** [[Projekt und Ziel]] · [[Regeln des Nutzers]] · [[Arbeitsablauf]] · [[Kanäle und Posting]] · [[Konten und Monetarisierung]] · [[Geld verdienen – Einschätzung]] · [[Offene Fragen]]
 - **Stil:** [[Yusuf-Stil Nachtkrapp]] (aktueller Look, nur SVG) · [[Referenzvideo]]
 - **Dramaturgie:** [[Story Loop]]
 - **Videos:** [[Videos Übersicht]] · [[Yusuf und der Nachtkrapp]] · [[Yusuf und der Chupacabra]] · [[Schach-Reihe]] · [[Schach-Versuch Légal-Falle]]

@@ -53,3 +53,6 @@ Der geplante Erklär-Kanal (Studien, Fitness, Geschichte, DE und EN, Kanal 4 und
 - **Profilbild:** `tiktok/channel/profilbild_ahmed_und_tim.png` (1024 × 1024, Akh Ahmed und Tim Gioh vor dem Mond, Zeichnung `videos/profil_ahmed.js`). Hochladen muss der Nutzer selbst in der TikTok-App (der Buffer-Connector kann kein Profilbild ändern).
 - **Einschätzung (nicht belegt, keine Messwerte):** Ein Sprachwechsel auf einem kleinen Konto ist ein leichter Nachteil, weil TikTok neue Videos zuerst einer kleinen Gruppe zeigt und die Zuschauer der englischen Videos nicht passen. Die Sprache der neuen Videos (Sprechtext, Untertitel, Hashtags) zählt für die Empfehlung mehr als der Verlauf. Mögliche Maßnahme: alte englische Videos auf „privat“ stellen, wenn sie wenig Aufrufe haben.
 - **Offen:** Kanalname (geplant „Ahmed und seine Geschichte“, nicht bestätigt), was mit den englischen Videos passiert.
+
+## Siehe auch (2026-12-15)
+Ehrliche Einschätzung aller Wege, online Geld zu verdienen, mit Rechnungen und Quellen: [[Geld verdienen – Einschätzung]]. Kurz: Videos sind ein billiges Los, kein Plan; Basis sind Beruf und Sparplan; Trading am schlechtesten.
