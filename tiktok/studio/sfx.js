@@ -607,7 +607,7 @@ function renderAudioInner(events, total, mixOpt = null, narr = null) {
   const nv = MX.narrReverb ? reverb(narr, MX.narrReverb) : narr;           // optional: Hall auf der Stimme (mystischer)
   for (let i = 0; i < N; i++) {
     const dk = Math.min(1, env[i] / eref);                         // 0 = keine Sprache, 1 = Sprache
-    const bg = (sfx[i] * MX.sfx * (1 - 0.45 * dk) + v[i] * MX.vox * (1 - 0.5 * dk) + m[i] * MX.music * (1 - MX.duckMusic * dk)) * g * MX.master * 0.8;
+    const bg = (sfx[i] * MX.sfx * (1 - (MX.duckSfx === undefined ? 0.45 : MX.duckSfx) * dk) + v[i] * MX.vox * (1 - 0.5 * dk) + m[i] * MX.music * (1 - MX.duckMusic * dk)) * g * MX.master * 0.8;
     mix[i] = 0.95 * Math.tanh(1.2 * (bg + (nv[i] || 0) * gn)) / sc;
   }
   return mix;

@@ -185,14 +185,17 @@
   };
 
   // ---------- Handy mit Anzeige (ohne Logo) ----------
-  // Ursprung = Mitte des Handys, Größe 330 × 640 × k. o: sold (0..1), typing (0..1)
+  // Ursprung = Mitte des Handys, Größe 330 × 640 × k. o: sold (0..1), typing (0..1), item ('llorona' = La Llorona im Foto statt der Glizzy)
   PK.phone = (lt, t, o = {}) => {
     const k = o.k || 1, sold = c01(o.sold || 0);
     let g = `<g transform="translate(${f(o.x === undefined ? 700 : o.x)} ${f(o.y === undefined ? 1000 : o.y)}) rotate(${f(o.rot || 0)}) scale(${k})">`;
     g += `<rect x="-175" y="-330" width="350" height="660" rx="48" fill="#0b0d18" ${S(8)}/><rect x="-156" y="-306" width="312" height="612" rx="30" fill="#f4f6fb"/>`;
     g += `<rect x="-156" y="-306" width="312" height="62" rx="30" fill="#17b3a5"/><rect x="-156" y="-270" width="312" height="26" fill="#17b3a5"/><text x="-130" y="-264" font-family="${FONT}" font-weight="900" font-size="26" fill="#fff">Anzeige</text>`;
-    g += `<rect x="-156" y="-244" width="312" height="230" fill="#242a4a"/>` + PK.glizzy(-8, -128, 0.62, -6, { water: 0.8 }) + `<path d="M -156 -244 L 156 -244" stroke="#0b0d18" stroke-width="2"/>`;
-    g += `<text x="-136" y="30" font-family="${FONT}" font-weight="900" font-size="23" fill="#1a1c2e">Glizzy, kaum benutzt</text><text x="-136" y="64" font-family="${FONT}" font-weight="700" font-size="24" fill="#6b7396">30 Schuss, wie neu</text>`;
+    const ll = o.item === 'llorona';   // 2026-12-15: Tim verkauft La Llorona statt der Glizzy
+    g += `<clipPath id="pkPhoneClip"><rect x="-156" y="-244" width="312" height="230"/></clipPath><rect x="-156" y="-244" width="312" height="230" fill="#242a4a"/>`;
+    g += ll ? `<g clip-path="url(#pkPhoneClip)">${MX.llorona(0, -26, 0.6, t, 0.3)}</g>` : PK.glizzy(-8, -128, 0.62, -6, { water: 0.8 });
+    g += `<path d="M -156 -244 L 156 -244" stroke="#0b0d18" stroke-width="2"/>`;
+    g += `<text x="-136" y="30" font-family="${FONT}" font-weight="900" font-size="${ll ? 20 : 23}" fill="#1a1c2e">${ll ? 'La Llorona, kaum benutzt' : 'Glizzy, kaum benutzt'}</text><text x="-136" y="64" font-family="${FONT}" font-weight="700" font-size="24" fill="#6b7396">${ll ? 'Weint nicht mehr' : '30 Schuss, wie neu'}</text>`;
     g += `<text x="-136" y="132" font-family="${FONT}" font-weight="900" font-size="58" fill="#17b3a5">25 €</text><rect x="-136" y="170" width="272" height="64" rx="18" fill="${sold > 0.5 ? '#8a90ad' : '#17b3a5'}" ${S(5)}/><text x="0" y="214" text-anchor="middle" font-family="${FONT}" font-weight="900" font-size="30" fill="#fff">${sold > 0.5 ? 'Verkauft' : 'Kaufen'}</text>`;
     g += `<text x="-136" y="272" font-family="${FONT}" font-weight="700" font-size="22" fill="#6b7396">Versand möglich</text>`;
     if (sold > 0) { const s2 = 1.6 - 0.6 * sm(c01(sold * 1.6)); g += `<g transform="translate(0 20) rotate(-14) scale(${s2.toFixed(3)})" opacity="${c01(sold * 2.4).toFixed(2)}"><rect x="-190" y="-48" width="380" height="96" rx="14" fill="none" stroke="#e0182d" stroke-width="12"/><text x="0" y="22" text-anchor="middle" font-family="${FONT}" font-weight="900" font-size="64" fill="#e0182d" letter-spacing="3">VERKAUFT</text></g>`; }

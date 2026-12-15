@@ -38,17 +38,28 @@ module.exports = function (SFX, MUSIC, { SR, TAU, noiseGen, add }) {
         add(buf, s0, i, vol * env * ((1.2 * f1(x) + 0.9 * f2(x) + 0.7 * f3(x)) * am + 0.05 * nz()));
       }
     },
-    // Klagegesang (La Llorona): dünner, schwebender „Aah“-Ton mit Vibrato, gleitet hoch und wieder herunter, dazu Atem
-    wail(buf, t, dur = 2.4, vol = 0.35) {
-      const s0 = Math.round(t * SR), n = Math.round(dur * SR), nz = noiseGen(Math.round(t * 191) + 3), f1 = bp(750, 7), f2 = bp(1250, 8), f3 = bp(2900, 9); let ph = 0, ph2 = 0, br = 0;
+    // Klagegesang (La Llorona): dünner, schwebender „Aah“-Ton mit Vibrato, gleitet hoch und wieder herunter, dazu Atem.
+    // 2026-12-15 (Wunsch des Nutzers: viel lauter und eindringlicher): drei Stimmen (Grundton, leicht verstimmt, Quinte darüber), schnellerer Einsatz,
+    // weiter Tonsprung bis zu einem Schrei, stärkeres Vibrato, Obertonglanz bei hoher Stufe (inten), weiche Sättigung und drei Echos (Hall).
+    //   wail(buf, t, dur, vol, inten = 1): inten 0 = wie früher, 1 = Standard, 1,5 = Schrei
+    wail(buf, t, dur = 2.4, vol = 0.35, inten = 1) {
+      const s0 = Math.round(t * SR), n = Math.round(dur * SR), tail = Math.round(0.9 * SR), tmp = new Float32Array(n + tail), nz = noiseGen(Math.round(t * 191) + 3);
+      const f1 = bp(750, 7), f2 = bp(1250, 8), f3 = bp(2900, 9), f4 = bp(4300, 6); let ph = 0, ph2 = 0, ph3 = 0, br = 0;
       for (let i = 0; i < n; i++) {
-        const tt = i / SR, q = tt / dur, glide = q < 0.35 ? 520 + 330 * (q / 0.35) : q < 0.6 ? 850 - 60 * ((q - 0.35) / 0.25) : 790 - 330 * ((q - 0.6) / 0.4);
-        const vib = 1 + (0.012 + 0.02 * q) * Math.sin(TAU * 5.4 * tt);
-        ph += TAU * glide * vib / SR; ph2 += TAU * glide * 1.004 * vib / SR;
-        let x = 0; for (let h = 1; h <= 14; h++) x += (Math.sin(h * ph) + Math.sin(h * ph2)) / (h * 1.3);
+        const tt = i / SR, q = tt / dur;
+        const glide = q < 0.3 ? 480 + 440 * (q / 0.3) : q < 0.62 ? 920 + 150 * ((q - 0.3) / 0.32) : 1070 - 590 * ((q - 0.62) / 0.38);
+        const vib = 1 + (0.02 + 0.03 * q) * Math.sin(TAU * (5.4 + 1.1 * q) * tt) + 0.005 * Math.sin(TAU * 11.3 * tt);
+        ph += TAU * glide * vib / SR; ph2 += TAU * glide * 1.006 * vib / SR; ph3 += TAU * glide * 1.5 * vib / SR;
+        let x = 0; for (let h = 1; h <= 18; h++) x += (Math.sin(h * ph) + 0.9 * Math.sin(h * ph2) + 0.45 * Math.sin(h * ph3)) / (h * 1.15);
         br += (nz() - br) * 0.35;
-        const env = Math.min(1, tt / 0.35) * (q > 0.8 ? (1 - q) / 0.2 : 1) * (0.85 + 0.15 * Math.sin(TAU * 2.2 * tt));
-        add(buf, s0, i, vol * env * (0.9 * f1(x) + 0.7 * f2(x) + 0.35 * f3(x) + 0.16 * br));
+        const scream = inten * Math.sin(Math.PI * Math.min(1, Math.max(0, (q - 0.25) / 0.5)));   // Spitze mitten im Klagen
+        const env = Math.min(1, tt / 0.16) * (q > 0.85 ? (1 - q) / 0.15 : 1) * (0.82 + 0.18 * Math.sin(TAU * 2.6 * tt));
+        const body = 0.9 * f1(x) + 0.75 * f2(x) + 0.5 * f3(x) + 0.32 * scream * f4(x) + 0.2 * br * (0.6 + scream);
+        tmp[i] = vol * env * Math.tanh(body * (1 + 0.5 * inten) * 0.9) * 2.7;   // 2,7 = etwa +6,7 dB gegenüber dem alten Heulen bei gleichem vol
+      }
+      for (let i = 0; i < n + tail; i++) {   // Echos (0,19 s, 0,37 s, 0,56 s)
+        let v = tmp[i]; [[0.19, 0.5], [0.37, 0.3], [0.56, 0.18]].forEach(([d, a]) => { const k = i - Math.round(d * SR * (inten > 0 ? 1 : 0)); if (k >= 0) v += a * tmp[k]; });
+        add(buf, s0, i, v * (inten > 0 ? 0.8 : 1));
       }
     },
     // ein Stachel pfeift vorbei

@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf Teil 3: La Llorona“ (2026-12-15, eleven_v4, 1 Take je Clip, zusammen etwa 620 Credits). Erzähler Mike (zfc8CJQpe8Kqyl0vvCzo), Akh Ahmed Marek (VatflTWtrbEh3nBzvwpy, Tempo 1,2 per ahmed_fast.py), Tim Timon (0i5UT3fATBWphA0jBZug). Gesprochen: „Ach Ahmed“, „La Jorona“, „Mein Ach“; in den Wortzeiten stehen die Untertitel-Schreibweisen („Akh“, „La Llorona“). Wortzeiten von ElevenLabs (creative_get_flow_run_status). | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.2 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert, Pegel an die Originale angeglichen); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits).",
+ "_info": "ElevenLabs-Clips für „Yusuf Teil 3: La Llorona“ (2026-12-15, eleven_v4, 1 Take je Clip, zusammen etwa 620 Credits). Erzähler Mike (zfc8CJQpe8Kqyl0vvCzo), Akh Ahmed Marek (VatflTWtrbEh3nBzvwpy, Tempo 1,2 per ahmed_fast.py), Tim Timon (0i5UT3fATBWphA0jBZug). Gesprochen: „Ach Ahmed“, „La Jorona“, „Mein Ach“; in den Wortzeiten stehen die Untertitel-Schreibweisen („Akh“, „La Llorona“). Wortzeiten von ElevenLabs (creative_get_flow_run_status). | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.2 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert, Pegel an die Originale angeglichen); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-15 (Wunsch des Nutzers): Tim hat jetzt eine Kinderstimme (Manni – Youthful Know-It-All, KP4GbmyDmwaoy5dUlvZY, eleven_v4, ein Take je Zeile, t2 29, t4 18,5, t9 14,5, t12 11 Credits, Pegel auf etwa -22,5 LUFS angeglichen); Erzähler n7 „Hinter ihnen: La Llorona. Die Binnits hatten riesengroße Angst. Doch dann …“ (statt „Schaffen sie es?“, 44,5 Credits) und n12 „Und Tim Gioh verkaufte La Llorona auf Vinted.“ (statt Glizzy, 22 Credits); gesprochen „La Jorona“. Die alten Clips liegen im Git-Verlauf.",
  "gap": 1.0,
  "clips": [
   {
@@ -118,7 +118,7 @@
     ],
     [
      "man",
-     0.44,
+     0.4,
      0.56
     ],
     [
@@ -129,26 +129,26 @@
     [
      "trotzdem",
      1.52,
-     1.92
+     2.0
     ],
     [
      "kriegst",
-     2.0,
-     2.2
+     2.08,
+     2.28
     ],
     [
      "du",
-     2.24,
-     2.32
+     2.32,
+     2.4
     ],
     [
      "keine",
-     2.36,
-     2.56
+     2.48,
+     2.72
     ],
     [
      "Binnits.",
-     2.64,
+     2.8,
      3.36
     ]
    ]
@@ -244,28 +244,28 @@
     ],
     [
      "Akh,",
-     0.88,
-     1.32
+     0.64,
+     1.12
     ],
     [
      "das",
-     1.52,
-     1.68
+     1.28,
+     1.44
     ],
     [
      "ist",
-     1.76,
-     1.84
+     1.56,
+     1.68
     ],
     [
      "kein",
-     1.92,
-     2.08
+     1.72,
+     1.92
     ],
     [
      "Wind.",
-     2.16,
-     2.8
+     2.0,
+     2.55
     ]
    ]
   },
@@ -428,27 +428,47 @@
     [
      "La",
      1.2,
-     1.28
+     1.36
     ],
     [
      "Llorona.",
-     1.36,
-     2.0
+     1.44,
+     2.24
     ],
     [
-     "Schaffen",
-     2.32,
-     2.64
+     "Die",
+     2.48,
+     2.56
     ],
     [
-     "sie",
-     2.72,
-     2.8
+     "Binnits",
+     2.64,
+     2.96
     ],
     [
-     "es?",
-     2.88,
-     3.36
+     "hatten",
+     3.067,
+     3.28
+    ],
+    [
+     "riesengroße",
+     3.36,
+     4.16
+    ],
+    [
+     "Angst.",
+     4.24,
+     4.96
+    ],
+    [
+     "Doch",
+     5.0,
+     5.2
+    ],
+    [
+     "dann…",
+     5.24,
+     5.9
     ]
    ]
   },
@@ -517,21 +537,21 @@
     [
      "Zeit",
      0.16,
-     0.4
+     0.48
     ],
     [
      "für",
-     0.48,
-     0.56
+     0.56,
+     0.64
     ],
     [
      "die",
-     0.64,
-     0.72
+     0.72,
+     0.8
     ],
     [
      "Glizzy.",
-     0.76,
+     0.88,
      1.68
     ]
    ]
@@ -645,27 +665,27 @@
     [
      "verkaufte",
      1.04,
-     1.44
+     1.52
     ],
     [
-     "die",
-     1.52,
-     1.6
+     "La",
+     1.6,
+     1.68
     ],
     [
-     "Glizzy",
-     1.68,
-     2.0
+     "Llorona",
+     1.72,
+     2.16
     ],
     [
      "auf",
-     2.08,
-     2.24
+     2.28,
+     2.4
     ],
     [
      "Vinted.",
-     2.28,
-     3.04
+     2.44,
+     3.15
     ]
    ],
    "gap": 0.2
@@ -682,12 +702,12 @@
     [
      "Kaum",
      0.16,
-     0.32
+     0.4
     ],
     [
      "benutzt.",
-     0.4,
-     1.12
+     0.48,
+     1.44
     ]
    ]
   },
