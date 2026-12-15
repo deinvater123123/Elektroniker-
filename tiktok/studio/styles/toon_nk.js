@@ -326,8 +326,8 @@ TOON.nk = (() => {
     else g += `<path d="M -54 128 C -30 106 30 106 54 128 C 46 ${f1(128 + mh * 2.1)} -46 ${f1(128 + mh * 2.1)} -54 128 Z" fill="#2a0a12" ${S(6)}/>` +
       `<path d="M -44 126 C -20 112 20 112 44 126 L 40 ${f1(126 + 14)} C 20 ${f1(126 + 6)} -20 ${f1(126 + 6)} -40 ${f1(126 + 14)} Z" fill="#e9e4d8" ${S(3)}/>` +
       `<ellipse cx="0" cy="${f1(128 + mh * 1.5)}" rx="26" ry="${f1(6 + mh * 0.2)}" fill="#8a2c3a"/>`;
-    // Schweiß
-    [[-128, -118, 0.0], [134, -70, 0.45], [-120, 20, 0.7]].forEach(([dx, dy, p0]) => { const q = (lt * 0.95 + p0) % 1; g += `<g transform="translate(${dx} ${f1(dy + q * 130)}) scale(${(1 - 0.3 * q).toFixed(2)})" opacity="${(1 - q * q).toFixed(2)}"><path d="M 0 -26 C 13 -8 20 6 13 18 C 6 29 -6 29 -13 18 C -20 6 -13 -8 0 -26 Z" fill="#b6e2ff" ${S(3)}/></g>`; });
+    // Schweiß (o.dry = ohne Schweiß, für ruhige Bilder)
+    if (!o.dry) [[-128, -118, 0.0], [134, -70, 0.45], [-120, 20, 0.7]].forEach(([dx, dy, p0]) => { const q = (lt * 0.95 + p0) % 1; g += `<g transform="translate(${dx} ${f1(dy + q * 130)}) scale(${(1 - 0.3 * q).toFixed(2)})" opacity="${(1 - q * q).toFixed(2)}"><path d="M 0 -26 C 13 -8 20 6 13 18 C 6 29 -6 29 -13 18 C -20 6 -13 -8 0 -26 Z" fill="#b6e2ff" ${S(3)}/></g>`; });
     // Haare: kurz, schwarz, Seiten ausrasiert (Schraffur), Strähnen mit Mondrand
     g += `<defs><clipPath id="nkHairClip"><path d="M -150 -52 C -168 -170 -92 -246 0 -248 C 92 -246 168 -170 150 -52 C 142 -92 134 -134 112 -156 C 72 -184 30 -180 0 -160 C -30 -180 -72 -184 -112 -156 C -134 -134 -142 -92 -150 -52 Z"/></clipPath></defs><path d="M -150 -52 C -168 -170 -92 -246 0 -248 C 92 -246 168 -170 150 -52 C 142 -92 134 -134 112 -156 C 72 -184 30 -180 0 -160 C -30 -180 -72 -184 -112 -156 C -134 -134 -142 -92 -150 -52 Z" fill="${C.hair}" ${S(7)}/><g clip-path="url(#nkHairClip)">`;
     for (let i = 0; i < 11; i++) { const x = -130 + i * 26, y = -190 - 30 * Math.sin((i / 10) * Math.PI); g += `<path d="M ${x} ${f1(y + 50)} Q ${f1(x + 6)} ${f1(y)} ${f1(x + 22)} ${f1(y - 42)}" stroke="#2c3252" stroke-width="4.5" fill="none" stroke-linecap="round" opacity="0.8"/>`; }
