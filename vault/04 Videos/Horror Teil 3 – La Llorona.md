@@ -11,7 +11,7 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 ## Story-Loop
 - **Stakes:** Akh Ahmed und Tim wollen die Latina Binnits beeindrucken. Dann weint etwas am Fluss.
 - **Big Question:** Wer weint am Fluss, und kommen die beiden heil davon?
-- **Gepflanzt:** (1) Tims Rucksack steht offen, ein schwarzer Griff schaut heraus (Szene 1); (2) Ahmeds Klimmzug-Zähler „15 von 65“ (Szene 2, Ziel 65 = 15 plus die 50, die er später nennt); (3) Tims trockener Spruch „Sagt man Chai, trotzdem kriegst du keine Binnits.“ als erste Probe seiner Nonchalance (Szene 2).
+- **Gepflanzt:** (1) Tims Rucksack steht offen, ein schwarzer Griff schaut heraus (Szene 1); (2) Ahmeds Klimmzug-Zähler „30 von 80“ (Szene 2, Ziel 80 = 30 plus die 50, die er später nennt); (3) Tims trockener Spruch „Sagt man Chai, trotzdem kriegst du keine Binnits.“ als erste Probe seiner Nonchalance (Szene 2).
 - **Head Fake bei 40 s:** Du erwartest wie in Teil 1 und 2 einen ernsten Kampf. Tim zieht die Glizzy und erledigt sie in 2 Sekunden.
 - **Re-Hook:** Teaser auf Teil 4 ohne Namen.
 
@@ -21,7 +21,7 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 | A Beeindrucken | 0 s | 64 s | Klappt das bei den Latina Binnits? (Tim zweifelt in Szene 2, die Binnits klatschen in Szene 13) |
 | E Rucksack | 1 s | 46 s | Was ist in Tims Rucksack? |
 | F Tims Nonchalance | 8 s | 49 s | Gerät Tim je aus der Ruhe? |
-| D Klimmzüge | 5 s | 62 s | Schafft Ahmed die 50 restlichen Klimmzüge (65 von 65)? |
+| D Klimmzüge | 5 s | 62 s | Schafft Ahmed die 50 restlichen Klimmzüge (80 von 80)? |
 | B Weinen | 11 s | 49 s | Wer weint, und was will sie? |
 | C Flucht | 29 s | 40 s, dann 49 s | Entkommen sie? (Finte: sie fliehen nicht, sie kämpfen) |
 | G Verkauf | 46 s | 58 s | Was macht Tim mit der Glizzy? |
@@ -31,9 +31,9 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 | Nr | Zeit | Bild | Sprache | Ton |
 |---|---|---|---|---|
 | 1 | 0–5 | Calisthenics-Park bei Nacht am Fluss, Laternen, Mond. Akh Ahmed am Reck, Tim lehnt daneben, auf der Bank drei Latina Binnits. Tims Rucksack offen, schwarzer Griff schaut heraus | Erzähler: „Akh Ahmed und Tim Gioh wollten die Latina Binnits beeindrucken.“ | leise mexikanische Gitarre, Grillen |
-| 2 | 5–11 | Nahaufnahme am Reck, Zähler „15 von 65“, die Binnits kichern, Tim nonchalant | Ahmed: „Lak Tim Gioh, fünfzehn Klimmzüge.“ Tim: „Sagt man Chai, trotzdem kriegst du keine Binnits.“ | Metall knarrt, Atmen |
+| 2 | 5–11 | Nahaufnahme am Reck, Zähler „30 von 80“, die Binnits kichern, Tim nonchalant | Ahmed: „Lak Tim Gioh, dreißig Klimmzüge.“ Tim: „Sagt man Chai, trotzdem kriegst du keine Binnits.“ | Metall knarrt, Atmen |
 | 3 | 11–16 | Laternen flackern, Wind steht, Grillen verstummen, die Binnits drehen die Köpfe zum Fluss | Erzähler: „Doch dann hörten sie es.“ | Stille, fernes Weinen |
-| 4 | 16–22 | Nebel auf dem Fluss, Weinen wird lauter, die Binnits stehen auf | Ahmed: „Das ist nur der Wind.“ Tim: „Das ist kein Wind, du Gundi.“ | Weinen, mexikanisches Thema wächst |
+| 4 | 16–22 | Nebel auf dem Fluss, Weinen wird lauter, die Binnits stehen auf | Ahmed: „Das ist nur der Wind.“ Tim: „Mein Akh, das ist kein Wind.“ | Weinen, mexikanisches Thema wächst |
 | 5 | 22–29 | Die Binnits rennen weg. Am Ufer erscheint eine weiße Gestalt mit langem schwarzem Haar (La Llorona), kalte Augen | Erzähler: „Der Legende nach ertränkte sie ihre Kinder. Seitdem sucht sie am Wasser nach ihnen.“ | Weinen, Streicher |
 | 6 | 29–35 | Sie gleitet über das Wasser, Nebel kriecht über den Rasen, Ahmed und Tim weichen bis zum Reck zurück | Erzähler: „Und sie nimmt jeden mit, der ihr Weinen hört.“ | Weinen ganz nah, Herzschlag, Tuba |
 | 7 | 35–39,4 | Ganz nah: ihr Gesicht, die Hände ragen zur Kamera, die beiden Rücken an Rücken | Erzähler: „Hinter ihnen: La Llorona. Schaffen sie es?“ | Höhepunkt, danach Schwarz und Stille bis 40,0 s |
@@ -42,7 +42,7 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 | 10 | 46–49 | Schnellfeuer: 30 Wasserstrahlen in 2 s, Zähler 1 bis 30, La Llorona zerfließt zu Wasser, Tim bleibt ruhig | Erzähler (Wunsch des Nutzers): „Tim Gioh war komplett nonchalant.“ | 30 Impulse, Zischen, Platschen |
 | 11 | 49–52 | Stille, Pfütze, die Glizzy tropft, Tim pustet über die Düse | Erzähler: „Zwei Sekunden. Dreißig Schuss. Der Fluss war still.“ | Grillen kehren zurück |
 | 12 | 52–58 | Tim am Handy, Verkaufs-App ohne Logo: „Glizzy, kaum benutzt, 30 Schuss, 25 €“, dann „Verkauft“ | Erzähler: „Und Tim Gioh verkaufte die Glizzy auf Vinted.“ Tim: „Kaum benutzt.“ | Ding, Plattenkratzer |
-| 13 | 58–64 | Ahmed hängt schon wieder am Reck, Zähler „65 von 65“. Die Binnits schauen hinter einem Baum hervor und klatschen | Ahmed (zur Kamera): „Egal was ist. Ihr müsst trainieren, oder euer Onkel hat ein Eierkopf.“ | Kampfmusik, triumphierend |
+| 13 | 58–64 | Ahmed hängt schon wieder am Reck, Zähler „80 von 80“. Die Binnits schauen hinter einem Baum hervor und klatschen | Ahmed (zur Kamera): „Egal was ist. Ihr müsst trainieren, oder euer Onkel hat ein Eierkopf.“ | Kampfmusik, triumphierend |
 | 14 | 64–70 | Beide gehen heim, die Kamera schwenkt zu fernen Bergen im Schnee, Ketten und Glocken (Teaser, Monster noch offen) | Erzähler: „Doch weit weg, im Schnee der Alpen, rasselten Ketten. Folge mir für Teil vier.“ | Glocken, Ketten |
 
 ## Annahmen, Grenzen, Aufwand
@@ -60,3 +60,7 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 - Szene 8: Ahmed sagt „Diese Heulsuse. Ich muss noch fünfzig Klimmzüge machen.“ (statt „zwei Sätze“); dadurch zählt der Zähler Klimmzüge statt Sätze, Ziel 65 (15 plus 50, Annahme von Claude).
 - Szene 13: Ahmed sagt „Egal was ist. Ihr müsst trainieren, oder euer Onkel hat ein Eierkopf.“ („ist“ aus der ersten Diktatfassung übernommen).
 - Teaser auf Krampus bleibt Vorschlag, Entscheidung offen.
+
+## Weitere Änderungen des Nutzers (2026-12-15, später)
+- Szene 2: Ahmed sagt **dreißig statt fünfzehn** Klimmzüge („Lak Tim Gioh, dreißig Klimmzüge.“); der Zähler heißt dadurch „30 von 80“ (30 plus die 50 aus Szene 8, Annahme von Claude), in Szene 13 „80 von 80“.
+- Szene 4: Tim sagt **„Mein Akh, das ist kein Wind.“** statt „… du Gundi.“
