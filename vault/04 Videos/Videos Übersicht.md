@@ -25,4 +25,4 @@ Beide Yusuf-Videos liegen nur im Repository und sind **nicht gepostet**; Kanal u
 
 **Stand (2026-12-15, Airfryer-Ende):** [[Yusuf und der Chupacabra]] ist neu gebaut: Tim holt einen Airfryer, sie frittieren den Chupacabra und verteilen ihn an Obdachlose, **82,6 s**, 17 Szenen, −16,0 LUFS, Spitze −4,1 dBFS, nicht gepostet. Nachtkrapp unverändert (73,4 s).
 
-- **Alltag 1 „1000 Liegestütze“** (Akh Ahmed und Tim Gioh, neue Alltags-Serie): Drehbuch Fassung 2 und Vorschau der ersten 10 s gebaut (`tiktok/videos/alltag1_preview_de.mp4`), heller Comic-Look, Musik `MUSIC.vibe`; wartet auf Freigabe, siehe [[Alltag 1 – 1000 Liegestütze]].
+- **Alltag 1 „1000 Liegestütze“** (Akh Ahmed und Tim Gioh, neue Alltags-Serie): Drehbuch Fassung 2 und Vorschau der ersten 10 s gebaut (`tiktok/videos/alltag1_preview_de.mp4`), heller Comic-Look, Musik `MUSIC.vibe`; **verworfen am 2026-12-15**, siehe [[Alltag 1 – 1000 Liegestütze]].
