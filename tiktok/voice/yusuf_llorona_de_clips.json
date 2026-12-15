@@ -1,5 +1,5 @@
 {
- "_info": "ElevenLabs-Clips für „Yusuf Teil 3: La Llorona“ (2026-12-15, eleven_v4, 1 Take je Clip, zusammen etwa 620 Credits). Erzähler Mike (zfc8CJQpe8Kqyl0vvCzo), Akh Ahmed Marek (VatflTWtrbEh3nBzvwpy, Tempo 1,2 per ahmed_fast.py), Tim Timon (0i5UT3fATBWphA0jBZug). Gesprochen: „Ach Ahmed“, „La Jorona“, „Mein Ach“; in den Wortzeiten stehen die Untertitel-Schreibweisen („Akh“, „La Llorona“). Wortzeiten von ElevenLabs (creative_get_flow_run_status). | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.2 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert, Pegel an die Originale angeglichen); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-15 (Wunsch des Nutzers): Tim hat jetzt eine Kinderstimme (Manni – Youthful Know-It-All, KP4GbmyDmwaoy5dUlvZY, eleven_v4, ein Take je Zeile, t2 29, t4 18,5, t9 14,5, t12 11 Credits, Pegel auf etwa -22,5 LUFS angeglichen); Erzähler n7 „Hinter ihnen: La Llorona. Die Binnits hatten riesengroße Angst. Doch dann …“ (statt „Schaffen sie es?“, 44,5 Credits) und n12 „Und Tim Gioh verkaufte La Llorona auf Vinted.“ (statt Glizzy, 22 Credits); gesprochen „La Jorona“. Die alten Clips liegen im Git-Verlauf.",
+ "_info": "ElevenLabs-Clips für „Yusuf Teil 3: La Llorona“ (2026-12-15, eleven_v4, 1 Take je Clip, zusammen etwa 620 Credits). Erzähler Mike (zfc8CJQpe8Kqyl0vvCzo), Akh Ahmed Marek (VatflTWtrbEh3nBzvwpy, Tempo 1,2 per ahmed_fast.py), Tim Timon (0i5UT3fATBWphA0jBZug). Gesprochen: „Ach Ahmed“, „La Jorona“, „Mein Ach“; in den Wortzeiten stehen die Untertitel-Schreibweisen („Akh“, „La Llorona“). Wortzeiten von ElevenLabs (creative_get_flow_run_status). | 2026-12-14 (Wunsch des Nutzers: Akh Ahmed deutlich schneller): alle Clips von Akh Ahmed (Marek) mit ahmed_fast.py um den Faktor 1.2 beschleunigt (ffmpeg rubberband, Tonhöhe und Klangfarbe bleiben, Wortzeiten skaliert, Pegel an die Originale angeglichen); Dateien *_fast.mp3, die Originale bleiben im Ordner. Neuer Erzählerclip n2e „Der Nachtkrapp/Chupacabra wehrte sich nicht.“ statt n2b (Mike, ein Take, 24 und 25 Credits). | 2026-12-15 (Wunsch des Nutzers): Tim hat jetzt eine Kinderstimme (Manni – Youthful Know-It-All, KP4GbmyDmwaoy5dUlvZY, eleven_v4, ein Take je Zeile, t2 29, t4 18,5, t9 14,5, t12 11 Credits, Pegel auf etwa -22,5 LUFS angeglichen); Erzähler n7 „Hinter ihnen: La Llorona. Die Binnits hatten riesengroße Angst. Doch dann …“ (statt „Schaffen sie es?“, 44,5 Credits) und n12 „Und Tim Gioh verkaufte La Llorona auf Vinted.“ (statt Glizzy, 22 Credits); gesprochen „La Jorona“. Die alten Clips liegen im Git-Verlauf. | 2026-12-15 (spätere Korrektur des Nutzers): Tims Zeile in Szene 2 heißt wörtlich „Chai, trotzdem kriegst du Binnits.“ (ohne „Sagt man“ und ohne „keine“); neuer Clip t2 (Manni, ein Take, 21,5 Credits), Pegel auf −22,8 LUFS angeglichen; der alte Clip liegt im Git-Verlauf. | 2026-12-15 (später): Tims Zeilen jetzt mit „Skylo – Crazy & Funny“ (jNcIGmn4T3ZFrZDsIroj, hohe männliche Falsett-Comicstimme, de), weil der Nutzer „keine Frauenstimme, eine hohe männliche Kinderstimme“ wollte; Manni liegt bei etwa 190 bis 256 Hz. Die Erzeugung einer eigenen Kinderstimme (Voice Design) hat ElevenLabs aus Sicherheitsgründen blockiert. Zeile in Szene 2 wörtlich „Chai, trotzdem kriegst du keine Binnits.“ (t2 24,5, t4 18,5, t9 14,5, t12 11 Credits, ein Take; Pegel auf −22,8 LUFS angeglichen).",
  "gap": 1.0,
  "clips": [
   {
@@ -109,47 +109,37 @@
     [
      "[calmly]",
      0.0,
-     0.069
-    ],
-    [
-     "Sagt",
-     0.08,
-     0.32
-    ],
-    [
-     "man",
-     0.4,
-     0.56
+     0.137
     ],
     [
      "Chai,",
-     0.64,
-     1.28
+     0.16,
+     0.88
     ],
     [
      "trotzdem",
-     1.52,
-     2.0
+     1.12,
+     1.68
     ],
     [
      "kriegst",
-     2.08,
-     2.28
+     1.76,
+     2.0
     ],
     [
      "du",
-     2.32,
-     2.4
+     2.04,
+     2.08
     ],
     [
      "keine",
-     2.48,
-     2.72
+     2.16,
+     2.4
     ],
     [
      "Binnits.",
-     2.8,
-     3.36
+     2.44,
+     3.28
     ]
    ]
   },
@@ -240,12 +230,12 @@
     [
      "Mein",
      0.16,
-     0.48
+     0.4
     ],
     [
      "Akh,",
-     0.64,
-     1.12
+     0.56,
+     1.08
     ],
     [
      "das",
@@ -254,18 +244,18 @@
     ],
     [
      "ist",
-     1.56,
+     1.52,
      1.68
     ],
     [
      "kein",
-     1.72,
+     1.76,
      1.92
     ],
     [
      "Wind.",
      2.0,
-     2.55
+     2.72
     ]
    ]
   },
@@ -532,27 +522,27 @@
     [
      "[calmly]",
      0.0,
-     0.137
+     0.208
     ],
     [
      "Zeit",
-     0.16,
-     0.48
+     0.24,
+     0.56
     ],
     [
      "für",
-     0.56,
-     0.64
+     0.64,
+     0.72
     ],
     [
      "die",
-     0.72,
-     0.8
+     0.8,
+     0.88
     ],
     [
      "Glizzy.",
-     0.88,
-     1.68
+     0.96,
+     1.84
     ]
    ]
   },
@@ -707,7 +697,7 @@
     [
      "benutzt.",
      0.48,
-     1.44
+     1.52
     ]
    ]
   },

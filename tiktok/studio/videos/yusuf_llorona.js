@@ -17,11 +17,11 @@ const E = (x, a, b) => clamp((x - a) / (b - a), 0, 1);
 const sm = x => x * x * (3 - 2 * x);
 
 // ---------- Zeiten: Szenenlängen (nach der Stimme), Satzanfänge der Untertitel und Schlüsselwörter (Szenenzeit) ----------
-const D = [4.983, 6.97, 3.657, 5.693, 6.954, 4.446, 6.697, 0.6, 3.967, 2.22, 3.18, 4.78, 5.46, 4.363, 4.91, 3.72];
-const C = [[0.25, 1.85], [0.3, 2.831], [0.4], [0.45, 2.126], [0.449, 3.489], [0.5, 2.1], [0.4, 2.8, 5.32], [], [0.15, 1.56], [0.2], [0.2], [0.2, 2.92], [0.2, 3.68], [0.2, 1.2, 2.13], [0.35, 3.23], [0.4]];
+const D = [4.978, 6.879, 3.639, 5.845, 6.933, 4.432, 6.694, 0.6, 3.967, 2.3, 3.18, 4.78, 5.54, 4.363, 4.91, 3.66];
+const C = [[0.25, 1.85], [0.3, 2.911], [0.4], [0.45, 2.126], [0.449, 3.489], [0.5, 2.1], [0.4, 2.8, 5.32], [], [0.15, 1.56], [0.2], [0.2], [0.2, 2.92], [0.2, 3.68], [0.2, 1.2, 2.13], [0.35, 3.23], [0.4]];
 const T = {
   bin1: 2.89,                                    // S1: „Binnits“ (die Mädchen drehen sich um)
-  cnt2: 1.23, tim2: 2.83,                        // S2: „dreißig“ (Zähler springt auf 30), Tims Zeile beginnt
+  cnt2: 1.23, tim2: 2.911,                        // S2: „dreißig“ (Zähler springt auf 30), Tims Zeile beginnt
   weep3: 1.9,                                    // S3: das Weinen setzt ein („es“)
   tim4: 2.12,                                    // S4: Tims Zeile „Mein Akh, das ist kein Wind.“
   appear5: 0.9, search5: 3.4, react5: 5.8,       // S5: sie taucht am Ufer auf, „Seitdem sucht sie“, Schnitt auf die Gruppe
@@ -31,7 +31,7 @@ const T = {
   rise10: 0.2,                                   // S10: die Glizzy steigt ins Bild
   fire11: 0.35, fireEnd11: 2.35, face11: 1.15, melt11: 1.9,   // S11: 30 Schuss von 0,35 bis 2,35 s, Nahaufnahme Tim, sie löst sich auf
   still12: 2.9,                                  // S12: „Der Fluss war still.“
-  sold13: 2.61, kaum13: 3.56,                     // S13: „Vinted“ (VERKAUFT-Stempel), „Kaum benutzt.“
+  sold13: 2.64, kaum13: 3.56,                     // S13: „Vinted“ (VERKAUFT-Stempel), „Kaum benutzt.“
   cnt14a: 0.25, cnt14b: 3.3,                     // S14: Zähler läuft von 30 auf 80
   walk15: 0, alps15: 1.7, chain15: 3.2, eyes15: 4.2,   // S15: beide gehen, Schnitt auf die Alpen, Ketten, rote Augen
 };
@@ -64,18 +64,18 @@ const SCENES = [
     fx: lt => NK.vignette(0.5),
     sfx: [['crickets', 0, D[0], 0.05], ['wind', 0, D[0], 0.04], ['pop', T.bin1, 0.1], ['sparkle', T.bin1 + 0.05, 0.08]],
   },
-  { // 2 Ahmed „dreißig Klimmzüge“, Zähler 30 von 80; Tim: „Sagt man Chai, trotzdem kriegst du keine Binnits.“
+  { // 2 Ahmed „dreißig Klimmzüge“, Zähler 30 von 80; Tim: „Chai, trotzdem kriegst du keine Binnits.“
     dur: D[1], trans: 'cut',
-    cap: ['Lak Tim Gioh, *dreißig* Klimmzüge.', 'Sagt man Chai, trotzdem kriegst du keine *Binnits.*'],
+    cap: ['Lak Tim Gioh, *dreißig* Klimmzüge.', 'Chai, trotzdem kriegst du keine *Binnits.*'],
     capT: C[1],
     shots: [
       { at: 0, z: [1.7, 1.85], pan: [80, -50, 80, -40], svg: (lt, t) => wide(lt, t, { up: 0.5 - 0.5 * Math.cos(lt * 5.2), turn: 0.5 }) },
       { at: T.tim2 - 0.1, z: [1.0, 1.0], pan: [0, 0, 0, 0],
-        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'smirk', look: [18, 4], talk: lt + T.tim2 - 0.1 < 6.15 ? 0.35 + 0.35 * Math.abs(Math.sin(lt * 13)) : 0 }) }) },
-      { at: 6.3, z: [1.0, 1.1], pan: [0, 0, 10, 10], svg: (lt, t) => wide(lt, t, { up: 0.04, turn: 0 }) },
+        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'smirk', look: [18, 4], talk: lt + T.tim2 - 0.1 < 6.05 ? 0.35 + 0.35 * Math.abs(Math.sin(lt * 13)) : 0 }) }) },
+      { at: 6.2, z: [1.0, 1.1], pan: [0, 0, 10, 10], svg: (lt, t) => wide(lt, t, { up: 0.04, turn: 0 }) },
     ],
     fx: lt => NK.vignette(0.5) + (lt < 0.1 ? '' : counter(lt < T.cnt2 ? Math.min(29, Math.floor(1 + 28 * E(lt, 0.1, T.cnt2))) : 30, 80, lt >= T.cnt2 && lt < T.cnt2 + 0.25 ? 1 - (lt - T.cnt2) / 0.25 : 0)),
-    sfx: [['crickets', 0, D[1], 0.04], ['wind', 0, D[1], 0.04], ...hits(0.2, T.cnt2, 0.24).map(x => ['pop', x, 0.05]), ['ding', T.cnt2, 0.12], ['pop', T.tim2 + 2.2, 0.08]],
+    sfx: [['crickets', 0, D[1], 0.04], ['wind', 0, D[1], 0.04], ...hits(0.2, T.cnt2, 0.24).map(x => ['pop', x, 0.05]), ['ding', T.cnt2, 0.12], ['pop', T.tim2 + 2.28, 0.08]],
   },
   { // 3 „Doch dann hörten sie es.“: Laternen flackern, die Grillen verstummen, das Weinen setzt ein
     dur: D[2], trans: 'cut',
@@ -95,7 +95,7 @@ const SCENES = [
       { at: 0, z: [1.0, 1.06], pan: [0, 0, 0, 0],
         svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0.5, fog: 0.5, front: NK.yusuf(lt, t, { x: 540, y: 1000, k: 1.5, fear: 0.2, pant: 0.3, run: false, bag: false, look: [-16, -4] }) }) },
       { at: T.tim4 - 0.1, z: [1.0, 1.08], pan: [0, 0, 0, 0],
-        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0.6, fog: 0.6, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'grim', fear: 0.3, look: [-18, 2], talk: 0.35 + 0.35 * Math.abs(Math.sin(lt * 13)) * (lt < 2.5 ? 1 : 0) }) }) },
+        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0.6, fog: 0.6, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'grim', fear: 0.3, look: [-18, 2], talk: 0.35 + 0.35 * Math.abs(Math.sin(lt * 13)) * (lt < 2.65 ? 1 : 0) }) }) },
       { at: 4.8, z: [1.0, 1.14], pan: [0, 0, -120, 30], svg: (lt, t) => river(lt, t, { flick: 0.5, fog: 0.9, llorona: { x: 250, y: 1212, k: 1.0, raise: 0, a: 0.5 * E(lt, 0.4, 1.4) } }) },
     ],
     fx: lt => NK.vignette(0.55) + wash('#9db6ff', 0.04),
@@ -165,7 +165,7 @@ const SCENES = [
     capT: C[9],
     shots: [
       { at: 0, z: [1.0, 1.08], pan: [0, 0, 0, 0],
-        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, fog: 0.3, front: NK.tim(lt, t, { x: 520, y: 880, k: 1.5, mood: 'smirk', look: [20, 6], talk: lt > 0.2 && lt < 1.75 ? 0.3 + 0.3 * Math.abs(Math.sin(lt * 13)) : 0 }) +
+        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, fog: 0.3, front: NK.tim(lt, t, { x: 520, y: 880, k: 1.5, mood: 'smirk', look: [20, 6], talk: lt > 0.2 && lt < 1.85 ? 0.3 + 0.3 * Math.abs(Math.sin(lt * 13)) : 0 }) +
           PK.glizzy(lerp(930, 780, sm(E(lt, T.rise10, 1.0))), lerp(1860, 1330, sm(E(lt, T.rise10, 1.0))), 1.5, lerp(30, -12, sm(E(lt, T.rise10, 1.0))), { water: 0.9, flip: false }) }) },
     ],
     fx: lt => NK.vignette(0.5) + wash('#cfe0ff', 0.1 * Math.exp(-lt * 6)),
@@ -214,7 +214,7 @@ const SCENES = [
         svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, fog: 0.2, front: NK.tim(lt, t, { x: 330, y: 930, k: 1.35, mood: 'smirk', look: [20, 6], talk: 0 }) +
           PK.phone(lt, t, { x: 730, y: 930, k: 1.04, rot: -5, item: 'llorona', sold: E(lt, T.sold13, T.sold13 + 0.5) }) }) },
       { at: T.kaum13 - 0.05, z: [1.0, 1.08], pan: [0, 0, 0, 0],
-        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, fog: 0.2, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'smirk', look: [0, 4], talk: 0.3 + 0.3 * Math.abs(Math.sin(lt * 13)) * (lt < 1.4 ? 1 : 0) }) }) },
+        svg: (lt, t) => PK.park(lt, t, { bar: false, bench: false, flick: 0, fog: 0.2, front: NK.tim(lt, t, { x: 540, y: 1000, k: 1.7, mood: 'smirk', look: [0, 4], talk: 0.3 + 0.3 * Math.abs(Math.sin(lt * 13)) * (lt < 1.55 ? 1 : 0) }) }) },
     ],
     fx: lt => NK.vignette(0.45),
     sfx: [['click', 0.3, 0.2], ...hits(0.4, 2.2, 0.35).map(x => ['tick', x, 0.12]), ['stamp', T.sold13, 0.5], ['ding', T.sold13 + 0.1, 0.2], ['pop', T.kaum13 + 0.1, 0.1]],
