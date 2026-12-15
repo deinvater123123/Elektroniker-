@@ -4,7 +4,7 @@ status: Drehbuch-Entwurf (2026-12-15), wartet auf Freigabe und Grafik-Absprache
 ---
 # Akh Ahmed und Tim Gioh: Alltag, Folge 1 „1000 Liegestütze“
 
-**Wunsch des Nutzers (2026-12-15):** neue Serienart „alltäglich“ statt Monsterjagd, Story-Loop wie gewohnt. Tim fragt nach der einen „Bint“ (gedeutet: das Mädchen), Ahmed schafft keine 20 Liegestütze, Tim plant 100, 200 … bis 1000 am 10. Tag, Zeitraffer, Ahmed wird breiter, Tim schaut nonchalant zu („Tim Gioh war einfach zu nonchalant.“), Schule, Ahmeds Crush, Date-Frage, Absage: „Ich will Tim Gioh.“
+**Wunsch des Nutzers (2026-12-15):** neue Serienart „alltäglich“ statt Monsterjagd, Story-Loop wie gewohnt. Tim fragt nach „dieser einen Binnit“ (Schreibweise des Nutzers, 2026-12-15), Ahmed schafft keine 20 Liegestütze, Tim plant 100, 200 … bis 1000 am 10. Tag, Zeitraffer, Ahmed wird breiter, Tim schaut nonchalant zu („Tim Gioh war einfach zu nonchalant.“), Schule, Ahmeds Crush, Date-Frage, Absage: „Ich will Tim Gioh.“
 
 **Name des Crush:** vom Nutzer „Sharmutarina“ gewünscht. „Sharmuta“ ist ein arabisches Schimpfwort für Frauen (Hure); Claude schlägt einen anderen Namen vor (Platzhalter **Rina**), Entscheidung des Nutzers offen.
 
@@ -12,7 +12,7 @@ status: Drehbuch-Entwurf (2026-12-15), wartet auf Freigabe und Grafik-Absprache
 
 | Nr | Zeit | Bild | Sprache |
 |---|---|---|---|
-| 1 | 0–6 | Ahmed bricht bei Liegestütz 19 zusammen, Zähler „19“, Tim sitzt lässig daneben | Tim: „Akh, hör mal zu. Was war mit dieser einen Bint?“ |
+| 1 | 0–6 | Ahmed bricht bei Liegestütz 19 zusammen, Zähler „19“, Tim sitzt lässig daneben | Tim: „Akh, hör mal zu. Was war mit dieser einen Binnit?“ |
 | 2 | 6–12 | Ahmed liegt flach, zeigt aufs Handy (Foto von Rina, sie schaut im Hintergrund zu Tim) | Ahmed: „Ey, das ist tot, ja. Schau, wie ich aussehe. Ich schaff nicht mal zwanzig Liegestütze.“ |
 | 3 | 12–19 | Tim steht auf, Kalender mit 10 Kästchen, 100 bis 1000 | Tim: „Akh, dann machen wir das so. Jeden Tag trainieren wir. Heute hundert, morgen zweihundert. Am zehnten Tag tausend.“ |
 | 4 | 19–24 | Zeitraffer Tag 1 bis 3 (Zimmer, Park, Regen), Zähler rast, Ahmed schwitzt | Erzähler: „Tag eins. Hundert. Tag drei. Dreihundert.“ |
@@ -26,4 +26,4 @@ status: Drehbuch-Entwurf (2026-12-15), wartet auf Freigabe und Grafik-Absprache
 | 12 | 64–68 | Ahmed dreht sich zu Tim, Abspann „Teil 2“ | Ahmed: „Tim … morgen zweitausend.“ Erzähler: „Folge mir für Teil zwei.“ |
 
 **Stimmen:** Erzähler Mike, Ahmed Marek (Tempo 1,2), Tim Timon, Rina neue weibliche Stimme (noch zu wählen). Geschätzt 250 bis 300 Credits.
-**Offen:** Name des Crush, Grafikstil, ob „Bint“ so gemeint war, Serienname und Nummerierung.
+**Offen:** Name des Crush, Grafikstil, Serienname und Nummerierung.
