@@ -77,3 +77,6 @@ Geigengruppe zur Tuba (Wunsch des Nutzers: „in derselben Lautstärke ungefähr
 ## Effekte des Airfryer-Endes (2026-12-15, `tiktok/studio/sfx_fry.js`)
 - `['airhum', t, dauer, vol, from, to]` Heißluft-Gebläse (tiefer Motorton, Luftrauschen, Tonhöhe steigt), `['basket', t, vol, closing]` Korb gleitet auf oder zu mit Klack, `['btn', t, vol]` Startknopf (Klick, Piepton), `['gdong', t, vol]` warmer Glöckchen-Akkord nach dem „Ding“.
 - Musik im Chupacabra-Video: `anthem` mit Schlussschlag (`ko`) auf dem Druck auf den Startknopf, danach 2,6 s Nachklang, beim „Ding“ ein langer A-Akkord aus `tuba` und `violins` im Modus 'fight' mit `ko: 0`, zum Verteilen leise `mariachi`. Vor dem Rendern die Stems messen: nach dem Schlussschlag soll die Musik still sein, sonst klingt das Garen nicht „leise“.
+
+## MUSIC.vibe (2026-12-15, Alltags-Folgen)
+`sfx_vibe.js`, Ereignis `['vibe', t, dauer, { bpm: 105, vol, swing, intro, drums, sub, pad, keys, pump, hits: [[s, stärke]], swells: [s], end }]`. Am–F–C–G, Pad mit Sidechain-Pumpen auf dem Kick (`pump` 0,45), 808-Sub mit Gleiten und Sättigung, Klatschen, rollende Hi-Hats, Glocken-Plucks. Takt = 2,286 s bei 105 bpm; Schnitte auf Taktanfänge legen, dort `hits` und davor `swells`. Normiert wie die anderen Stücke auf p99,7 = 0,3 · vol. Vorschau Alltag 1: Musik allein −13,6 LUFS, Effekte allein −16,0 LUFS (vor der Endnormierung).

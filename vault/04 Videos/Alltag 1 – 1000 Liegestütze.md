@@ -1,6 +1,6 @@
 ---
 tags: [video, ahmed, alltag, drehbuch, entwurf]
-status: Drehbuch Fassung 2 (2026-12-15), wartet auf Freigabe und Grafik-Absprache
+status: Drehbuch Fassung 2, Vorschau der ersten 10 s gebaut (2026-12-15), wartet auf Freigabe
 ---
 # Akh Ahmed und Tim Gioh: Alltag, Folge 1 „1000 Liegestütze“
 
@@ -53,3 +53,9 @@ Prüfung: Zwischen 7 und 59 s ist nie länger als etwa 10 s keine Frage offen. D
 **Stimmen:** Erzähler Mike, Ahmed Marek (Tempo 1,2), Tim Timon, eine neue weibliche Stimme für Sharmutini und die Mädchen im Traum. Geschätzt 250 bis 300 Credits.
 
 **Offen:** Grafikstil, Serienname und Nummerierung, ob der Traum wirklich 4 s Lachen-Szene braucht.
+
+## Look und Musik (Wunsch des Nutzers 2026-12-15, Vorschau gebaut)
+- **Grafik:** wie bisher (Comic mit dicken Konturen und Schraffur), aber **heller, weniger duster, mit Farbakzenten, wie die echte Welt im Comic-Stil**, ohne fal.ai. Helles Zimmer mit Fenster und Sonnenstrahl, Teal-Paneel, Koralle-Vorhänge, Poster „NO PAIN NO GAIN“, Pflanze, Stehlampe, Holzboden, flieder Sitzsack. Der Traum ist eigen: Flieder bis Rosa, Sterne, Scheinwerferkegel, Wolkenboden. Ahmed und Tim kommen weiter aus `NK.yusuf` und `NK.tim`; neue Datei `styles/toon_nkz_alltag.js` (`NK.at`: `room`, `beanbag`, `dream`, `dreamFog`, `girl`, `haha`, `burst`, `pants`, `lyingClip`). Ahmed liegt am Boden, indem `NK.yusuf` um 90° gedreht und bei der Hüfte abgeschnitten wird (`AT.lyingClip`), dazu Hose und Sneaker (`AT.pants`).
+- **Plakette:** `series: { label: 'ALLTAG', part: 1, light: true }` in `histVideo` zeichnet eine gelbe Plakette statt der dunkelroten. Serienname noch offen.
+- **Musik:** neues Stück `MUSIC.vibe` in `sfx_vibe.js` nach dem Referenzvideo (Bildschirmaufnahme, 15 s, −17,5 LUFS **mit Sprecher**; gemessen wurde ein Bass-Puls um 105 bpm, die Musik ließ sich von der Stimme nicht trennen, die Tonart war nicht eindeutig). Moderner leichter Beat: Pad-Akkorde Am–F–C–G mit Pumpen auf dem Kick, tiefer 808-Bass, Klatschen auf 2 und 4, rollende Hi-Hats, Glocken-Plucks, Riser vor Schnitten (`swells`) und Schläge (`hits`). Wirkung nicht hörbar prüfbar, nur gemessen.
+- **Vorschau:** `videos/alltag1.js` → `tiktok/videos/alltag1_preview_de.mp4` (10 s, −15,9 LUFS, Spitze −2,9 dBFS, ohne Stimme, 7,8 MB, ohne Kosten). Szene 1 Traum (2 Takte), Szene 2 Aufwachen mit Zähler „19“, Szene 3 Tim fragt nach der Binnit. Ohne Stimme zeigt die Vorschau die Sätze als Untertitel; das Lachen der Mädchen fehlt noch (kommt mit der Stimme).

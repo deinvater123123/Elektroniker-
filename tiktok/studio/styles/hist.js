@@ -43,7 +43,11 @@ function histVideo(cfg) {
     return o;
   };
   // Reihen-Plakette (cfg.series = { label, part }): „HORROR-STORIES · TEIL 1“, oben mittig und durchgehend sichtbar, damit die Nummer auch im Cover-Bild steht
-  const series = () => (!cfg.series || window.NO_SERIES) ? '' :
+  const series = () => (!cfg.series || window.NO_SERIES) ? '' : cfg.series.light ?
+    // helle Fassung für die Alltags-Folgen: gelbe Plakette mit dunkler Kontur (cfg.series.light = true)
+    `<g><rect x="330" y="200" width="420" height="118" rx="22" fill="#ffcf3f" stroke="#05040b" stroke-width="8"/>` +
+    txt(540, 234, cfg.series.label, { size: 26, family: 'Montserrat', weight: 900, fill: '#05040b', sw: 0, ls: 6 }) +
+    txt(540, 286, `${tr('PART', 'TEIL')} ${cfg.series.part}`, { size: 58, family: 'Montserrat', weight: 900, fill: '#fff', stroke: '#05040b', sw: 9 }) + '</g>' :
     `<g opacity="0.94"><rect x="330" y="200" width="420" height="118" rx="16" fill="#0a070b" fill-opacity="0.74" stroke="#b3121c" stroke-width="5"/>` +
     txt(540, 234, cfg.series.label, { size: 26, family: 'Montserrat', weight: 800, fill: '#e9e2d4', sw: 0, ls: 6 }) +
     txt(540, 286, `${tr('PART', 'TEIL')} ${cfg.series.part}`, { size: 58, family: 'Montserrat', weight: 900, fill: '#fff', stroke: '#7a0008', sw: 7 }) + '</g>';
