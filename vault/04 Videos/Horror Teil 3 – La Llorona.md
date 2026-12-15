@@ -1,6 +1,6 @@
 ---
-tags: [video, ahmed, horror-stories, teil3, drehbuch, entwurf]
-status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), wartet auf Freigabe
+tags: [video, ahmed, horror-stories, teil3, gebaut]
+status: Gebaut am 2026-12-15 (72,1 s, 16 Szenen, nicht gepostet), wartet auf die Rückmeldung des Nutzers
 ---
 # Horror-Stories Teil 3: La Llorona (Akh Ahmed und Tim Gioh)
 
@@ -64,3 +64,13 @@ status: Drehbuch-Entwurf, Fassung 2 mit den Zeilen des Nutzers (2026-12-15), war
 ## Weitere Änderungen des Nutzers (2026-12-15, später)
 - Szene 2: Ahmed sagt **dreißig statt fünfzehn** Klimmzüge („Lak Tim Gioh, dreißig Klimmzüge.“); der Zähler heißt dadurch „30 von 80“ (30 plus die 50 aus Szene 8, Annahme von Claude), in Szene 13 „80 von 80“.
 - Szene 4: Tim sagt **„Mein Akh, das ist kein Wind.“** statt „… du Gundi.“
+
+## Umsetzung (2026-12-15, Wunsch des Nutzers: „bauen wir das Video“, dazu Geigen, Tuba, leichte Salsa die ganze Zeit und das Heulen von La Llorona)
+- **Datei:** `tiktok/videos/yusuf_llorona_de.mp4`, **72,1 s**, 16 Szenen, 1080×1920, −16,0 LUFS, Spitze −2,8 dBFS, Schwarz und Stille genau bei 39,4 bis 40,0 s, Stimme an allen 130 Wortanfängen, 45 MB (GitHub warnt ab 50 MB). **Nicht gepostet, kein fal.ai.**
+- **Szenenlängen (D):** 5,11 | 7,25 | 4,12 | 6,41 | 7,49 | 4,80 | 4,23 | 0,60 (Schwarz) | 3,97 | 2,22 | 3,18 | 4,78 | 4,98 | 4,36 | 4,91 | 3,70. Die Szenen heißen jetzt S1 bis S16 (Schwarz ist Szene 8).
+- **Stimmen:** 18 Clips, je ein Take (Erzähler Mike 10, Akh Ahmed Marek 4 im Tempo 1,2, Tim Timon 4), zusammen etwa 620 Credits (≈ 12 ¢). Dateien `tiktok/voice/yusuf_llorona_de_*.mp3` und `yusuf_llorona_de_clips.json`. Gesprochen „Ach Ahmed“, „La Jorona“, „Mein Ach“; in den Wortzeiten stehen „Akh“ und „La Llorona“.
+- **Musik:** `MUSIC.salsa` (`sfx_salsa.js`, neu) läuft durchgehend: 192 bpm bis zum Bruch (doppelt so schnell wie `dread`, gleiches Raster), 140 bpm ab dem Bruch (Tempo der Kampfmusik), beim Weinen und im Kampf gedämpft, danach wieder voll. Darunter ab dem Weinen `dread` mit **Tuba (vol 0,95) und Geigen (vol 0,78)** ein wenig im Hintergrund, ab dem Bruch `anthem` mit Tuba und Geigen (mode „fight“) bis zum Auflösen von La Llorona (KO bei etwa 48,4 s), im Teaser wieder `dread` mit Tuba und Geigen. `mix.music` 1,12; Stems: Musik etwa −18 LUFS, Effekte −21,3, Stimme −14,8.
+- **Das Heulen von La Llorona:** SFX `wail` bei jedem Auftauchen und jeder Nennung (S3 beim Weinen, S4 zweimal, S5, S6, S7 mit Schlag und Stinger, S9 Angriff, S11 beim Zerfließen); Wasserstrahlen als `squirt` (30 in 2 s), `splash` beim Auflösen.
+- **Zeichenhelfer:** neue Datei `styles/toon_nkz_park.js` (`NK.pk`: `park`, `ahmedBar`, `girls`, `girlRun`, `glizzy`, `jets`, `puddle`, `phone`, `count`, `alps`, `walkers`), dazu `MX.llorona` aus `toon_nk5.js` jetzt ausgeführt. Details im Vault `05 Technik/Zeichenhelfer toon_nk`.
+- **Abweichungen vom Drehbuch:** S5 zeigt die Gruppe wieder statt wegrennender Binnits (die Mädchen sitzen und drehen die Köpfe, `girlRun` ist gebaut, aber nicht eingesetzt); Pfütze statt tropfender Düse; im Teaser gehen beide in der Silhouette, die Alpen mit Schnee, Ketten und zwei roten Augen am Ende (kein Name).
+- **Offen:** ob Tims Zeile wirklich „Sagt man Chai, …“ heißt; welches Monster Teil 4 wird (Krampus nur Vorschlag, Teaser nennt nichts); Cover für Teil 3 noch nicht gebaut; der raue Erzähler ist weiter offen.

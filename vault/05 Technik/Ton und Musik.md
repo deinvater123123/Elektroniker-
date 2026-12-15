@@ -80,3 +80,6 @@ Geigengruppe zur Tuba (Wunsch des Nutzers: „in derselben Lautstärke ungefähr
 
 ## MUSIC.vibe (2026-12-15, Alltags-Folgen)
 `sfx_vibe.js`, Ereignis `['vibe', t, dauer, { bpm: 105, vol, swing, intro, drums, sub, pad, keys, pump, hits: [[s, stärke]], swells: [s], end }]`. Am–F–C–G, Pad mit Sidechain-Pumpen auf dem Kick (`pump` 0,45), 808-Sub mit Gleiten und Sättigung, Klatschen, rollende Hi-Hats, Glocken-Plucks. Takt = 2,286 s bei 105 bpm; Schnitte auf Taktanfänge legen, dort `hits` und davor `swells`. Normiert wie die anderen Stücke auf p99,7 = 0,3 · vol. Vorschau Alltag 1: Musik allein −13,6 LUFS, Effekte allein −16,0 LUFS (vor der Endnormierung).
+
+## MUSIC.salsa (2026-12-15, Horror-Stories Teil 3)
+`sfx_salsa.js`, Ereignis `['salsa', t, dauer, { bpm: 176, vol, arc: [[s, stufe]], fade, clave, conga, bass, piano, guiro }]`. Am–Dm–E7–Am (je ein Takt), Clave 3–2, Conga-Tumbao, Bass-Tumbao (Vorwegnahme auf der 4), E-Piano-Montuno, Güiro. Wunsch des Nutzers: leichte Salsa-Tanzmusik die ganze Zeit unter dem Video. In Teil 3 mit 192 bpm vor dem Bruch (doppelt so schnell wie `dread`, damit die Raster passen) und 140 bpm danach (wie `anthem`), `arc` dämpft sie beim Weinen und im Kampf.

@@ -730,6 +730,8 @@ require('./sfx_hard')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 require('./sfx_anthem')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Leichtes, tiefes Tuba-Gebläse unter der Musik der Ahmed-Videos (MUSIC.tuba), siehe sfx_tuba.js
 require('./sfx_tuba')(SFX, MUSIC, { SR, TAU, noiseGen, add });
+// Leichte Salsa-Tanzmusik für Horror-Stories Teil 3 (MUSIC.salsa), siehe sfx_salsa.js
+require('./sfx_salsa')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Moderne Hintergrundmusik der Alltags-Folgen (MUSIC.vibe), siehe sfx_vibe.js
 require('./sfx_vibe')(SFX, MUSIC, { SR, TAU, noiseGen, add });
 // Geigen unter der Musik der Ahmed-Videos (MUSIC.violins), zusammen mit der Tuba, siehe sfx_violins.js

@@ -1,0 +1,435 @@
+{
+ "source": "yusuf_llorona_de.mp3",
+ "total": 72.1,
+ "sceneDur": [
+  5.107,
+  7.254,
+  4.119,
+  6.405,
+  7.487,
+  4.801,
+  4.228,
+  0.6,
+  3.967,
+  2.22,
+  3.18,
+  4.78,
+  4.98,
+  4.363,
+  4.91,
+  3.7
+ ],
+ "segments": [
+  {
+   "scene": 0,
+   "src": 0.044,
+   "end": 4.39,
+   "dst": 0.214
+  },
+  {
+   "scene": 1,
+   "src": 5.106,
+   "end": 11.267,
+   "dst": 5.207
+  },
+  {
+   "scene": 2,
+   "src": 12.077,
+   "end": 14.507,
+   "dst": 12.561
+  },
+  {
+   "scene": 3,
+   "src": 15.424,
+   "end": 20.09,
+   "dst": 16.729
+  },
+  {
+   "scene": 4,
+   "src": 20.82,
+   "end": 26.37,
+   "dst": 23.134
+  },
+  {
+   "scene": 5,
+   "src": 27.02,
+   "end": 30.33,
+   "dst": 30.671
+  },
+  {
+   "scene": 6,
+   "src": 30.98,
+   "end": 34.61,
+   "dst": 35.372
+  },
+  {
+   "scene": 8,
+   "src": 35.247,
+   "end": 38.814,
+   "dst": 39.95
+  },
+  {
+   "scene": 9,
+   "src": 39.54,
+   "end": 41.41,
+   "dst": 43.967
+  },
+  {
+   "scene": 10,
+   "src": 42.22,
+   "end": 45.05,
+   "dst": 46.187
+  },
+  {
+   "scene": 11,
+   "src": 45.86,
+   "end": 50.29,
+   "dst": 49.367
+  },
+  {
+   "scene": 12,
+   "src": 50.86,
+   "end": 55.49,
+   "dst": 54.147
+  },
+  {
+   "scene": 13,
+   "src": 56.513,
+   "end": 60.526,
+   "dst": 59.127
+  },
+  {
+   "scene": 14,
+   "src": 61.193,
+   "end": 65.703,
+   "dst": 63.64
+  },
+  {
+   "scene": 15,
+   "src": 66.513,
+   "end": 69.103,
+   "dst": 68.6
+  }
+ ],
+ "captions": [
+  {
+   "text": "Akh Ahmed und Tim Gioh",
+   "start": 0.25,
+   "words": [
+    0.25,
+    0.57,
+    1.05,
+    1.25,
+    1.45
+   ],
+   "end": 1.83
+  },
+  {
+   "text": "wollten die Latina Binnits *beeindrucken.*",
+   "start": 1.85,
+   "words": [
+    1.85,
+    2.21,
+    2.33,
+    2.89,
+    3.37
+   ],
+   "end": 5.11
+  },
+  {
+   "text": "Lak Tim Gioh, *dreißig* Klimmzüge.",
+   "start": 5.407,
+   "words": [
+    5.407,
+    5.706,
+    5.839,
+    6.337,
+    6.802
+   ],
+   "end": 7.918
+  },
+  {
+   "text": "Sagt man Chai, trotzdem kriegst du keine *Binnits.*",
+   "start": 7.938,
+   "words": [
+    7.938,
+    8.298,
+    8.498,
+    9.378,
+    9.858,
+    10.098,
+    10.218,
+    10.498
+   ],
+   "end": 11.918
+  },
+  {
+   "text": "Doch dann hörten sie *es.*",
+   "start": 12.761,
+   "words": [
+    12.761,
+    13.321,
+    13.641,
+    14.041,
+    14.361
+   ],
+   "end": 15.541
+  },
+  {
+   "text": "Das ist nur der *Wind.*",
+   "start": 16.929,
+   "words": [
+    16.929,
+    17.129,
+    17.329,
+    17.495,
+    17.595
+   ],
+   "end": 18.585
+  },
+  {
+   "text": "Mein Akh, das ist kein *Wind.*",
+   "start": 18.605,
+   "words": [
+    18.605,
+    19.325,
+    19.965,
+    20.205,
+    20.365,
+    20.605
+   ],
+   "end": 21.945
+  },
+  {
+   "text": "Der Legende nach ertränkte sie ihre *Kinder.*",
+   "start": 23.334,
+   "words": [
+    23.334,
+    23.614,
+    24.054,
+    24.454,
+    25.014,
+    25.134,
+    25.414
+   ],
+   "end": 26.354
+  },
+  {
+   "text": "Seitdem sucht sie am *Wasser* nach ihnen.",
+   "start": 26.374,
+   "words": [
+    26.374,
+    27.014,
+    27.214,
+    27.334,
+    27.494,
+    27.787,
+    27.974
+   ],
+   "end": 29.234
+  },
+  {
+   "text": "Und sie nimmt jeden mit,",
+   "start": 30.871,
+   "words": [
+    30.871,
+    31.111,
+    31.271,
+    31.591,
+    31.991
+   ],
+   "end": 32.451
+  },
+  {
+   "text": "der ihr *Weinen* hört.",
+   "start": 32.471,
+   "words": [
+    32.471,
+    32.604,
+    32.791,
+    33.191
+   ],
+   "end": 34.531
+  },
+  {
+   "text": "Hinter ihnen: *La Llorona.*",
+   "start": 35.572,
+   "words": [
+    35.572,
+    35.972,
+    36.692,
+    36.852
+   ],
+   "end": 37.792
+  },
+  {
+   "text": "Schaffen sie es?",
+   "start": 37.812,
+   "words": [
+    37.812,
+    38.212,
+    38.372
+   ],
+   "end": 39.552
+  },
+  {
+   "text": "Diese *Heulsuse.*",
+   "start": 40.15,
+   "words": [
+    40.15,
+    40.552
+   ],
+   "end": 41.538
+  },
+  {
+   "text": "Ich muss noch fünfzig Klimmzüge machen.",
+   "start": 41.558,
+   "words": [
+    41.558,
+    41.658,
+    41.859,
+    42.027,
+    42.429,
+    42.988
+   ],
+   "end": 44.067
+  },
+  {
+   "text": "Zeit für die *Glizzy.*",
+   "start": 44.167,
+   "words": [
+    44.167,
+    44.487,
+    44.647,
+    44.767
+   ],
+   "end": 46.367
+  },
+  {
+   "text": "Tim Gioh war komplett *nonchalant.*",
+   "start": 46.387,
+   "words": [
+    46.387,
+    46.667,
+    47.027,
+    47.427,
+    47.987
+   ],
+   "end": 49.547
+  },
+  {
+   "text": "Zwei Sekunden. *Dreißig* Schuss.",
+   "start": 49.567,
+   "words": [
+    49.567,
+    49.807,
+    50.927,
+    51.407
+   ],
+   "end": 52.267
+  },
+  {
+   "text": "Der Fluss war *still.*",
+   "start": 52.287,
+   "words": [
+    52.287,
+    52.447,
+    52.767,
+    53.007
+   ],
+   "end": 54.327
+  },
+  {
+   "text": "Und Tim Gioh verkaufte die Glizzy auf *Vinted.*",
+   "start": 54.347,
+   "words": [
+    54.347,
+    54.667,
+    54.947,
+    55.387,
+    55.867,
+    56.027,
+    56.427,
+    56.627
+   ],
+   "end": 57.647
+  },
+  {
+   "text": "*Kaum* benutzt.",
+   "start": 57.667,
+   "words": [
+    57.667,
+    57.907
+   ],
+   "end": 59.307
+  },
+  {
+   "text": "Egal was ist.",
+   "start": 59.327,
+   "words": [
+    59.327,
+    59.693,
+    59.86
+   ],
+   "end": 60.306
+  },
+  {
+   "text": "Ihr müsst *trainieren,*",
+   "start": 60.326,
+   "words": [
+    60.326,
+    60.503,
+    60.692
+   ],
+   "end": 61.238
+  },
+  {
+   "text": "oder euer Onkel hat ein *Eierkopf.*",
+   "start": 61.258,
+   "words": [
+    61.258,
+    61.525,
+    61.791,
+    62.057,
+    62.191,
+    62.324
+   ],
+   "end": 63.69
+  },
+  {
+   "text": "Doch weit weg, im Schnee der Alpen,",
+   "start": 63.84,
+   "words": [
+    63.84,
+    64.16,
+    64.64,
+    65.2,
+    65.44,
+    65.76,
+    65.92
+   ],
+   "end": 66.7
+  },
+  {
+   "text": "rasselten *Ketten.*",
+   "start": 66.72,
+   "words": [
+    66.72,
+    67.36
+   ],
+   "end": 68.7
+  },
+  {
+   "text": "Folge mir für Teil *vier.*",
+   "start": 68.8,
+   "words": [
+    68.8,
+    69.2,
+    69.76,
+    70.0,
+    70.32
+   ],
+   "end": 72.08
+  }
+ ]
+}

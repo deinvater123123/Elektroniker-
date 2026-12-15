@@ -25,7 +25,7 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 |---|---|---|---|
 | Teil 1 | Nachtkrapp | Sage aus Süddeutschland und Österreich | gebaut, nicht gepostet |
 | Teil 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, nicht gepostet |
-| Teil 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | Drehbuch-Entwurf liegt vor, siehe [[Horror Teil 3 – La Llorona]], wartet auf Freigabe |
+| Teil 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | gebaut am 2026-12-15 (72,1 s), siehe [[Horror Teil 3 – La Llorona]], nicht gepostet |
 | Teil 4 | offen | Der Nutzer wählt aus den Morgen-Vorschlägen, Teaser kommt ans Ende von Folge 3 | offen |
 
 ## Offene Punkte

@@ -161,6 +161,7 @@
     return g + `</g>`;
   };
 
+  MX.llorona = llorona;   // 2026-12-15: auch für Teil 3 (Park am Fluss) nutzbar
   // ---------- Fluss bei Nacht mit der weinenden Frau am Ufer ----------
   // o: raise (0..1 Kopf hebt sich), mx/my/mr, front
   MX.river = (lt, t, o = {}) => {
