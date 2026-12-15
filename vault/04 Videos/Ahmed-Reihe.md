@@ -129,3 +129,9 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 
 - **Tims Stimme ab Teil 3 (2026-12-15, Wunsch des Nutzers):** eine Kinderstimme, **„Manni – Youthful Know-It-All“** (`KP4GbmyDmwaoy5dUlvZY`), Akh Ahmed bleibt Marek. Teil 1 und 2 haben noch Timon (offen, ob sie nachziehen). Details im Vault `04 Videos/Horror Teil 3 – La Llorona`.
 - **Teil 3:** der Erzähler schließt Szene 7 ohne Frage („Die Binnits hatten riesengroße Angst. Doch dann …“), Tim verkauft **La Llorona** (nicht die Glizzy) auf Vinted, das Heulen von La Llorona ist um etwa 6,7 dB lauter und eindringlicher (`MIX.duckSfx`).
+
+## Gepostet (2026-12-15)
+- **Teil 1 (Nachtkrapp)** wurde auf Wunsch des Nutzers sofort über Buffer an „Explanation by Me“ geschickt (Post-ID `6b2152cf78173da2d33b3062`, Modus „shareNow“, KI-Label an). Datei: `tiktok/videos/yusuf_nachtkrapp_de.mp4` aus Commit `282179a` (73,4 s, 65,7 MB), **mit der alten Tim-Stimme (Timon)**.
+- Beschreibung: „POV: Du rennst nachts um dein Leben und hinter dir kreischt der Nachtkrapp. … Teil 1 der Horror-Stories. Folge mir für Teil 2. (KI-generierte Animation, frei nach der Sage vom Nachtkrapp aus Süddeutschland und Österreich.)“ mit `#pov #horrorstories #nachtkrapp #gruselgeschichte #sage #animation #deutsch`. Tim Gioh steht nicht in Beschreibung und Hashtags.
+- Stand beim Anlegen: Status „sending“ (Buffer lädt die Datei zu TikTok hoch).
+- Teil 2 und Teil 3 sind noch nicht gepostet.
