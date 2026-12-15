@@ -133,5 +133,5 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 ## Gepostet (2026-12-15)
 - **Teil 1 (Nachtkrapp)** wurde auf Wunsch des Nutzers sofort über Buffer an „Explanation by Me“ geschickt (Post-ID `6b2152cf78173da2d33b3062`, Modus „shareNow“, KI-Label an). Datei: `tiktok/videos/yusuf_nachtkrapp_de.mp4` aus Commit `282179a` (73,4 s, 65,7 MB), **mit der alten Tim-Stimme (Timon)**.
 - Beschreibung: „POV: Du rennst nachts um dein Leben und hinter dir kreischt der Nachtkrapp. … Teil 1 der Horror-Stories. Folge mir für Teil 2. (KI-generierte Animation, frei nach der Sage vom Nachtkrapp aus Süddeutschland und Österreich.)“ mit `#pov #horrorstories #nachtkrapp #gruselgeschichte #sage #animation #deutsch`. Tim Gioh steht nicht in Beschreibung und Hashtags.
-- Stand beim Anlegen: Status „sending“ (Buffer lädt die Datei zu TikTok hoch).
+- **Ergebnis:** Status „sent“ um 15:48 Uhr (Berlin), etwa 1,7 Minuten nach dem Anlegen. TikTok-Link: `tiktok.com/@explanationbyme/video/7719542323356470561`.
 - Teil 2 und Teil 3 sind noch nicht gepostet.
