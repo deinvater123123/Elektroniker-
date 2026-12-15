@@ -8,7 +8,7 @@ status: Drehbuch-Entwurf (2026-12-15), wartet auf Freigabe und Grafik-Absprache
 
 **Name des Crush:** vom Nutzer „Sharmutarina“ gewünscht. „Sharmuta“ ist ein arabisches Schimpfwort für Frauen (Hure); Claude schlägt einen anderen Namen vor (Platzhalter **Rina**), Entscheidung des Nutzers offen.
 
-**Story-Loop:** Stakes: Ahmed will seinen Crush, schafft aber nicht mal 20 Liegestütze. Big Question: Bekommt er mit 1000 Liegestützen das Date? Gepflanzt: Auf Ahmeds Handyfoto vom Crush schaut sie im Hintergrund schon zu Tim. Head Fake: Erwartung Date, Wirklichkeit „Ich will Tim Gioh.“ Re-Hook: Ahmed: „Tim … morgen zweitausend.“
+**Story-Loop:** Stakes: Ahmed will seinen Crush, schafft aber nicht mal 20 Liegestütze. Big Question: Bekommt er mit 1000 Liegestützen das Date? Gepflanzt: Auf Ahmeds Handyfoto vom Crush schaut sie im Hintergrund schon zu Tim. Head Fake: Erwartung Date, Wirklichkeit: sie lässt Ahmed abblitzen und geht mit Tim. Re-Hook: „Tim Gioh. Maximale Aura.“ und Teil 2.
 
 | Nr | Zeit | Bild | Sprache |
 |---|---|---|---|
@@ -21,9 +21,11 @@ status: Drehbuch-Entwurf (2026-12-15), wartet auf Freigabe und Grafik-Absprache
 | 7 | 36–41 | Tag 10: Liegestütz 1000, Kapuzenpulli reißt an den Schultern, Blitz | Erzähler: „Tag zehn. Tausend.“ |
 | 8 | 41–46 | Schule am Morgen, beide gehen rein, Rina am Spind | Erzähler: „Am nächsten Morgen in der Schule.“ |
 | 9 | 46–54 | Ahmed vor Rina, spannt die Arme an | Ahmed: „Ey, hör mal zu. Schau mal, ich kann jetzt tausend Liegestütze. Wollen wir auf ein Date gehen?“ |
-| 10 | 54–59 | Kurze Stille, dann Rina schaut an ihm vorbei | Rina: „Bah, geh mal weg. Ich will Tim Gioh.“ |
-| 11 | 59–64 | Ahmed erstarrt, Tim zuckt nur mit den Schultern | (Plattenkratzer, Stille) |
-| 12 | 64–68 | Ahmed dreht sich zu Tim, Abspann „Teil 2“ | Ahmed: „Tim … morgen zweitausend.“ Erzähler: „Folge mir für Teil zwei.“ |
+| 10 | 54–59 | Kurze Stille, sie verzieht das Gesicht | Rina: „Bah, geh mal weg, Muruk. Du Sirto.“ |
+| 11 | 59–63 | Sie zwinkert Tim zu, Tim nimmt sie ganz ruhig an der Hand, beide gehen weg, Ahmed bleibt erstarrt stehen | (Plattenkratzer, dann lässiger Beat) |
+| 12 | 63–68 | Tim und Rina von hinten im Gegenlicht, Ahmed klein im Vordergrund, Abspann „Teil 2“ | Erzähler: „Tim Gioh. Maximale Aura.“ Dann: „Folge mir für Teil zwei.“ |
+
+**Änderung des Nutzers (2026-12-15):** Statt „Ich will Tim Gioh“ sagt sie „Bah, geh mal weg, Muruk. Du Sirto.“, zwinkert Tim zu, Tim nimmt sie nonchalant an der Hand und haut mit ihr ab, Erzähler: „Tim Gioh. Maximale Aura.“ Die Zeile „Tim … morgen zweitausend.“ ist gestrichen. „Muruk“ und „Sirto“ bleiben wörtlich (Bedeutung offen, siehe [[Slang für Akh Ahmed]]).
 
 **Stimmen:** Erzähler Mike, Ahmed Marek (Tempo 1,2), Tim Timon, Rina neue weibliche Stimme (noch zu wählen). Geschätzt 250 bis 300 Credits.
 **Offen:** Name des Crush, Grafikstil, Serienname und Nummerierung.
