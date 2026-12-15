@@ -47,3 +47,9 @@ Der Nutzer will **Affiliate** (fremde Schachbretter bewerben, Provision, kein ei
 
 ## Erklär-Kanal verworfen (2026-12-13, später, Entscheidung des Nutzers: „also kommen keine Erklärvideos“)
 Der geplante Erklär-Kanal (Studien, Fitness, Geschichte, DE und EN, Kanal 4 und 5 oben) kommt **nicht**. Es bleiben drei Kanäle: Schach EN, Schach DE, Ahmed (nur Deutsch), also genau die Zahl, die Buffer kostenlos erlaubt. Die Schach-Lehrvideos gehören zu den Schach-Kanälen und bleiben davon unberührt. Das fertige Video „100 Liegestütze, 100 Tage“ bleibt im Repo, wird aber nicht gepostet, solange der Nutzer nichts anderes sagt.
+
+## Änderung 2026-12-15 (Wunsch des Nutzers)
+- **Der Kanal „Explanation by Me“ wird jetzt doch zum Ahmed-Konto** (deutsche Horror-Stories mit Akh Ahmed und Tim Gioh), weil der Nutzer ihn schon benutzt hat und er über TikTok aktiviert ist. Bisher liefen dort englische Videos (Wolf, Katze). Der Plan vom 2026-12-13 („Explanation by Me wird Schach Englisch“) ist damit überholt; wohin Schach Englisch kommt, ist offen.
+- **Profilbild:** `tiktok/channel/profilbild_ahmed_und_tim.png` (1024 × 1024, Akh Ahmed und Tim Gioh vor dem Mond, Zeichnung `videos/profil_ahmed.js`). Hochladen muss der Nutzer selbst in der TikTok-App (der Buffer-Connector kann kein Profilbild ändern).
+- **Einschätzung (nicht belegt, keine Messwerte):** Ein Sprachwechsel auf einem kleinen Konto ist ein leichter Nachteil, weil TikTok neue Videos zuerst einer kleinen Gruppe zeigt und die Zuschauer der englischen Videos nicht passen. Die Sprache der neuen Videos (Sprechtext, Untertitel, Hashtags) zählt für die Empfehlung mehr als der Verlauf. Mögliche Maßnahme: alte englische Videos auf „privat“ stellen, wenn sie wenig Aufrufe haben.
+- **Offen:** Kanalname (geplant „Ahmed und seine Geschichte“, nicht bestätigt), was mit den englischen Videos passiert.
