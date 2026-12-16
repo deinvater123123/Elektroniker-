@@ -49,6 +49,7 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 - Für die Ahmed-Videos offen: Kanalname im Abspann ([[Offene Fragen]]). „POV“ steht in jeder Beschreibung.
 - KI-Label in Buffer immer setzen, aber **keinen Satz „KI-generiert“ in die Beschreibung schreiben** (Wunsch des Nutzers 2026-12-16).
 - Beschreibungen **kurz** halten und in der Ahmed-Reihe **„Tim Gioh“ nennen** (Wunsch des Nutzers 2026-12-16, „Mach bitte die Bio kürzer und der Name Tim Gioh muss fallen“, gedeutet als: der Name wird genannt). Den Namen des nächsten Monsters nicht verraten. Teil 2 ist so geändert (siehe [[Ahmed-Reihe]], Abschnitt „Gepostet“).
+- Für Teil 2 hat der Nutzer danach den **Wortlaut selbst diktiert** (2026-12-16, 11:10): „Akh Ahmed, Tim Gioh und der Chupacabra🌵 #timgioh #horrorstories #airfryer“, ohne „POV:“ und ohne `#pov`. Das weicht von der POV-Regel ab; offen, ob sie künftig weiter gilt.
 
 ## Sicherheit
 - **Schlüssel nie im Chat** und nie ins Repo. Der Nutzer hat früher fal.ai-Schlüssel in den Chat geschrieben; sie wurden nicht benutzt, gespeichert oder wiederholt ([[Zugänge und Schlüssel]]).
