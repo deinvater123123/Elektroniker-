@@ -95,5 +95,5 @@ status: Gebaut am 2026-12-15, am selben Tag umgebaut (72,6 s, 16 Szenen, nicht g
 
 ## Posting (2026-12-16)
 - In Buffer **für 2026-12-17 09:30 Uhr (Berlin)** auf „Explanation by Me“ geplant, Post-ID `6b2301c795c98ae7d49f3a39`, KI-Label an. Datei aus Commit `99fd827` (Skylo-Fassung, 72,8 s).
-- Beschreibung (von Claude in der Form des Teil-2-Textes gewählt, bis 09:30 änderbar): „Akh Ahmed, Tim Gioh und La Llorona😭 #timgioh #horrorstories #lallorona“.
+- Beschreibung (vom Nutzer diktiert am 2026-12-16 um 22:27, bis 09:30 änderbar): „Akh Ahmed und Tim Gioh wollten die Binnits beeindrucken, doch dann... #horrorstories #timgioh“. Ohne „POV:“ und ohne `#pov`, ohne `#lallorona`, weil der Nutzer diesen Hashtag nicht genannt hat.
 - Das gezeichnete Cover kann Buffer nicht mitschicken, TikTok nimmt ein Bild aus dem Video; ein Cover für Teil 3 ist noch nicht gebaut.
