@@ -92,3 +92,8 @@ status: Gebaut am 2026-12-15, am selben Tag umgebaut (72,6 s, 16 Szenen, nicht g
 - **Neue Zeiten:** `D` = 4,978 | 6,879 | 3,639 | 5,845 | 6,933 | 4,432 | 6,694 | 0,6 | 3,967 | 2,3 | 3,18 | 4,78 | 5,54 | 4,363 | 4,91 | 3,66; `C[1]` = [0,3; 2,911]; `T.tim2` 2,911, `T.sold13` 2,64; Tims Mundbewegung S2 bis 6,05 s (Schnitt auf die Weitaufnahme bei 6,2 s, Pop auf „Binnits“ bei `T.tim2 + 2,28`), S4 bis 2,65, S10 bis 1,85, S13 bis 1,55.
 - **Datei:** `tiktok/videos/yusuf_llorona_de.mp4`, **72,8 s**, 16 Szenen, −16,0 LUFS (`bash tiktok/studio/loudnorm.sh … -3.0`; die rohe Ausgabe von `render.js` liegt bei −12,9 LUFS mit Spitze +0,3 dBFS und muss immer normiert werden), Spitze −2,9 dBFS, Schwarz und Stille 39,4 bis 40,0 s, Stimme an 132 von 132 Wortanfängen, 46,4 MB. Nicht gepostet.
 - **Nur Teil 3:** Teil 1 (gepostet) und Teil 2 haben für Tim weiter Timon.
+
+## Posting (2026-12-16)
+- In Buffer **für 2026-12-17 09:30 Uhr (Berlin)** auf „Explanation by Me“ geplant, Post-ID `6b2301c795c98ae7d49f3a39`, KI-Label an. Datei aus Commit `99fd827` (Skylo-Fassung, 72,8 s).
+- Beschreibung (von Claude in der Form des Teil-2-Textes gewählt, bis 09:30 änderbar): „Akh Ahmed, Tim Gioh und La Llorona😭 #timgioh #horrorstories #lallorona“.
+- Das gezeichnete Cover kann Buffer nicht mitschicken, TikTok nimmt ein Bild aus dem Video; ein Cover für Teil 3 ist noch nicht gebaut.

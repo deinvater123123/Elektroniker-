@@ -25,7 +25,7 @@ Dies ist der Obsidian-Vault des TikTok-Projekts. Der Ordner `vault/` im Reposito
 
 ## Aktueller Stand (2026-12-16)
 - **Serie „Horror-Stories“** mit **Akh Ahmed** (früher Yusuf) und **Tim Gioh**, Grusel bis etwa Sekunde 40, dann der ernste Bruch ([[Regeln des Nutzers]], [[Ahmed-Reihe]]). Komplett Deutsch, Grafik nur als SVG-Zeichnung, ohne fal.ai.
-- **Folgen:** Teil 1 [[Yusuf und der Nachtkrapp]] ist seit 2026-12-15 auf „Explanation by Me“ gepostet. Teil 2 [[Yusuf und der Chupacabra]] (82,6 s, Airfryer-Ende) und Teil 3 [[Horror Teil 3 – La Llorona]] (72,8 s) sind gebaut, nicht gepostet. Teil 4: Monster noch nicht gewählt, Morgen-Vorschläge in [[Ahmed-Reihe]].
+- **Folgen:** Teil 1 [[Yusuf und der Nachtkrapp]] ist seit 2026-12-15 auf „Explanation by Me“ gepostet. Teil 2 [[Yusuf und der Chupacabra]] (82,6 s, Airfryer-Ende) ist seit 2026-12-16 11:32 gesendet, Teil 3 [[Horror Teil 3 – La Llorona]] (72,8 s) ist in Buffer für 2026-12-17 09:30 geplant. Teil 4: Monster noch nicht gewählt, Morgen-Vorschläge in [[Ahmed-Reihe]].
 - **Schach:** Tipp 1 (Légal-Falle, 2D, EN und DE, mit Stimme und Musik) ist gebaut, nicht gepostet; Themen-Vorschläge in [[Schach-Reihe]].
 - **Geld:** ehrliche Einschätzung in [[Geld verdienen – Einschätzung]] (Videos nur als billiges Los).
 - Offen: [[Offene Fragen]].
