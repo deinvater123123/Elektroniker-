@@ -24,7 +24,7 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 | Nr | Monster | Herkunft der Legende | Stand |
 |---|---|---|---|
 | Teil 1 | Nachtkrapp | Sage aus Süddeutschland und Österreich | **gepostet am 2026-12-15** (Abschnitt „Gepostet“ unten) |
-| Teil 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, nicht gepostet |
+| Teil 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, **in Buffer geplant für 2026-12-16 11:30** (Abschnitt „Gepostet“ unten) |
 | Teil 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | gebaut am 2026-12-15 (jetzt 72,8 s), siehe [[Horror Teil 3 – La Llorona]], nicht gepostet |
 | Teil 4 | offen | Der Nutzer wählt aus den Morgen-Vorschlägen, Teaser kommt ans Ende von Folge 3 | offen |
 
@@ -141,4 +141,7 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 - **Teil 1 (Nachtkrapp)** wurde auf Wunsch des Nutzers sofort über Buffer an „Explanation by Me“ geschickt (Post-ID `6b2152cf78173da2d33b3062`, Modus „shareNow“, KI-Label an). Datei: `tiktok/videos/yusuf_nachtkrapp_de.mp4` aus Commit `282179a` (73,4 s, 65,7 MB), **mit der alten Tim-Stimme (Timon)**.
 - Beschreibung: „POV: Du rennst nachts um dein Leben und hinter dir kreischt der Nachtkrapp. … Teil 1 der Horror-Stories. Folge mir für Teil 2. (KI-generierte Animation, frei nach der Sage vom Nachtkrapp aus Süddeutschland und Österreich.)“ mit `#pov #horrorstories #nachtkrapp #gruselgeschichte #sage #animation #deutsch`. Tim Gioh steht nicht in Beschreibung und Hashtags.
 - **Ergebnis:** Status „sent“ um 15:48 Uhr (Berlin), etwa 1,7 Minuten nach dem Anlegen. TikTok-Link: `tiktok.com/@explanationbyme/video/7719542323356470561`.
-- Teil 2 und Teil 3 sind noch nicht gepostet.
+- **Teil 2 (Chupacabra)** wurde am 2026-12-16 um 10:24 Uhr (Berlin) auf Wunsch des Nutzers („poste bitte um 11:30 Uhr. Teil 2 als Chupacabra“) in Buffer **für 2026-12-16 11:30 Uhr geplant** (Post-ID `6b2258bd529d146d62989076`, Modus `customScheduled`, Status „scheduled“, `dueAt` 10:30 UTC, KI-Label an). Datei: `tiktok/videos/yusuf_chupacabra_de.mp4` aus Commit `49e9767` (Airfryer-Ende, 82,6 s, 63,7 MB, −16,0 LUFS, Spitze −4,1 dBFS), Tim noch mit der alten Stimme (Timon). Vorher geprüft: Datei committet und gepusht, Raw-Link antwortet mit 200 und der richtigen Größe, keine anderen geplanten Beiträge in Buffer.
+- **Neue Regel für Beschreibungen (2026-12-16, Wunsch des Nutzers: „gib es als KI generiert an, aber schreib es nicht noch extra in die TikTok-Bio rein“):** Das KI-Label kommt **nur über Buffer** (`isAiGenerated`), in der Beschreibung steht **kein** Satz wie „KI-generierte Animation“. Gelesen als Beschreibung unter dem Video (die Profil-Bio kann Claude über Buffer nicht ändern). Teil 1 trägt den Satz noch, weil er vorher gepostet wurde.
+- Beschreibung Teil 2: „POV: Du rennst nachts um dein Leben und hinter dir faucht der Chupacabra. 🌵 Teil 2 der Horror-Stories. Folge mir für Teil 3. (Frei nach der Legende vom Chupacabra.)“ mit `#pov #horrorstories #chupacabra #gruselgeschichte #legende #animation #deutsch`. Tim Gioh und der Name des nächsten Monsters stehen nicht darin.
+- Teil 3 ist noch nicht gepostet.
