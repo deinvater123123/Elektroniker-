@@ -48,6 +48,7 @@ Jede Regel hat ein Datum. Ältere Regeln gelten weiter, wenn sie nicht ausdrück
 - Der Kanal „Explanation by Me“ ist seit 2026-12-15 das Ahmed-Konto mit deutschen Videos ([[Konten und Monetarisierung]], [[Kanäle und Posting]]); die frühere Regel „bis zur Umbenennung nur englische Videos“ gilt nicht mehr.
 - Für die Ahmed-Videos offen: Kanalname im Abspann ([[Offene Fragen]]). „POV“ steht in jeder Beschreibung.
 - KI-Label in Buffer immer setzen, aber **keinen Satz „KI-generiert“ in die Beschreibung schreiben** (Wunsch des Nutzers 2026-12-16).
+- Beschreibungen **kurz** halten und in der Ahmed-Reihe **„Tim Gioh“ nennen** (Wunsch des Nutzers 2026-12-16, „Mach bitte die Bio kürzer und der Name Tim Gioh muss fallen“, gedeutet als: der Name wird genannt). Den Namen des nächsten Monsters nicht verraten. Teil 2 ist so geändert (siehe [[Ahmed-Reihe]], Abschnitt „Gepostet“).
 
 ## Sicherheit
 - **Schlüssel nie im Chat** und nie ins Repo. Der Nutzer hat früher fal.ai-Schlüssel in den Chat geschrieben; sie wurden nicht benutzt, gespeichert oder wiederholt ([[Zugänge und Schlüssel]]).
