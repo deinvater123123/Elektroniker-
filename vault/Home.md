@@ -23,10 +23,11 @@ Dies ist der Obsidian-Vault des TikTok-Projekts. Der Ordner `vault/` im Reposito
 - **Videos:** [[Videos Übersicht]] · [[Yusuf und der Nachtkrapp]] · [[Yusuf und der Chupacabra]] · [[Schach-Reihe]] · [[Schach-Versuch Légal-Falle]]
 - **Technik:** [[Studio-Engine]] · [[Zeichenhelfer toon_nk]] · [[Ton und Musik]] · [[Stimmen mit ElevenLabs]] · [[Rendern und Prüfen]] · [[Zugänge und Schlüssel]]
 
-## Aktueller Stand (2026-12-13)
-- **Serie:** Monster jagen den Jungen **Yusuf** (20), Grusel bis etwa Sekunde 40, dann der Bruch. Referenz wird ungefähr nachgebaut, nie 1:1 ([[Referenzvideo]]). Komplett Deutsch, Grafik nur als SVG-Zeichnung durch Claude, ohne fal.ai.
-- **Neue Regel zum Bruch (2026-12-13):** Es wird **nicht komisch**. Die Story bleibt, Yusuf ist auf einmal ein **Macher** und besiegt das Monster. **Kein kompletter Cut:** dieselbe Szene, das Licht nur **minimal heller**, das Monster sieht **unverändert** aus und wird von Yusuf fertig gemacht ([[Regeln des Nutzers]]).
-- **Video 1** [[Yusuf und der Nachtkrapp]] (69,9 s) und **Video 2** [[Yusuf und der Chupacabra]] (68,2 s) sind fertig und **nach der neuen Regel und der zweiten Absprache umgebaut** (2026-12-13: Akh Ahmed, ab 40 s dritte Person mit Erzähler, ernster Bruch, dieselbe Szene minimal heller, Monster unverändert, Heldenmusik hinter dem Grusel, Yusuf tiefer; zwei ElevenLabs-Stimmen, −16 LUFS, Bruch bei 40,0 s). Nichts gepostet.
+## Aktueller Stand (2026-12-16)
+- **Serie „Horror-Stories“** mit **Akh Ahmed** (früher Yusuf) und **Tim Gioh**, Grusel bis etwa Sekunde 40, dann der ernste Bruch ([[Regeln des Nutzers]], [[Ahmed-Reihe]]). Komplett Deutsch, Grafik nur als SVG-Zeichnung, ohne fal.ai.
+- **Folgen:** Teil 1 [[Yusuf und der Nachtkrapp]] ist seit 2026-12-15 auf „Explanation by Me“ gepostet. Teil 2 [[Yusuf und der Chupacabra]] (82,6 s, Airfryer-Ende) und Teil 3 [[Horror Teil 3 – La Llorona]] (72,8 s) sind gebaut, nicht gepostet. Teil 4: Monster noch nicht gewählt, Morgen-Vorschläge in [[Ahmed-Reihe]].
+- **Schach:** Tipp 1 (Légal-Falle, 2D, EN und DE, mit Stimme und Musik) ist gebaut, nicht gepostet; Themen-Vorschläge in [[Schach-Reihe]].
+- **Geld:** ehrliche Einschätzung in [[Geld verdienen – Einschätzung]] (Videos nur als billiges Los).
 - Offen: [[Offene Fragen]].
 
 ## Vault in Obsidian öffnen (für den Nutzer)
