@@ -26,7 +26,7 @@ Tägliche Reihe über **Akh Ahmed** und ein Monster pro Folge. Allgemeine Regeln
 | Teil 1 | Nachtkrapp | Sage aus Süddeutschland und Österreich | **gepostet am 2026-12-15** (Abschnitt „Gepostet“ unten) |
 | Teil 2 | Chupacabra | Berichte seit den 1990er Jahren (Puerto Rico), nach meinem Wissen, nicht neu geprüft | gebaut, **gesendet am 2026-12-16 um 11:32** (Abschnitt „Gepostet“ unten) |
 | Teil 3 | La Llorona | mexikanische Legende, die weinende Frau am Ufer (am Ende von Folge 2 angeteasert) | gebaut am 2026-12-15 (jetzt 72,8 s), siehe [[Horror Teil 3 – La Llorona]], **in Buffer geplant für 2026-12-17 09:30** (Abschnitt „Gepostet“ unten) |
-| Teil 4 | offen | Der Nutzer wählt aus den Morgen-Vorschlägen, Teaser kommt ans Ende von Folge 3 | offen |
+| Teil 4 | Yuki-onna | japanische Schneefrau, bekannt durch Lafcadio Hearn („Kwaidan“, 1904), am 2026-12-18 vom Nutzer gewählt | Drehbuch-Entwurf bis 40 s, siehe [[Horror Teil 4 – Yuki-onna]] |
 
 ## Offene Punkte
 - Bei jeder Folge muss das nächste Monster schon gewählt sein, damit der Teaser am Ende stehen kann. Die Morgen-Vorschläge gelten deshalb immer für die **übernächste** Folge.
