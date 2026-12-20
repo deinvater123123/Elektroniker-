@@ -155,3 +155,8 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 - **Wendigo** (Algonkin-Völker, Kanada und Große Seen): Wesen aus Winter, Hunger und Gier; wer im Hungerwinter zum Kannibalen wird, wird selbst zum Wendigo. Belegt bei The Canadian Encyclopedia und EBSCO. Geweih und Skelettkörper sind eine moderne Darstellung, nicht Teil der alten Erzählung.
 - **Aswang** (Philippinen): Gestaltwandler, Hexe und Leichenfresser, tagsüber ein normaler Mensch. Wort aus dem Zentralphilippinischen („Vampir, böser Geist, Hexe“). Herkunft vorkolonial, Einzelheiten je nach Region verschieden.
 - **El Coco** (Nordportugal und Galicien, wohl 17. Jh., nicht sicher): Schreckgestalt, die ungehorsame Kinder holt, bekannt aus einem Wiegenlied. Name wohl von „Kopf, Schädel“.
+
+## Vorschläge 2026-12-20 (für Teil 5, noch nicht gewählt; die vom 2026-12-19 sind weiter offen)
+- **Bunyip** (Australien, Aborigines in Victoria): Wesen in Sümpfen, Billabongs und Wasserlöchern. Wort aus den Sprachen Wemba-Wemba oder Wergaia, heute oft mit „böser Geist“ übersetzt. Aussehen je nach Gruppe verschieden, Herkunft ungeklärt (Theorien: Erinnerung an ausgestorbene Riesenbeuteltiere, Robben).
+- **Strigoi** (Rumänien): Untote und lebende Wiedergänger, die nachts Lebende heimsuchen. Frühe Beschreibung bei Wilhelm Schmidt 1865 (Siebenbürgen). Name wohl vom lateinischen „strix“ (Eule, Hexe), nicht sicher.
+- **Nuckelavee** (Orkney, Schottland): Seeteufel, halb Pferd, halb Reiter, ohne Haut. Aufgeschrieben von Walter Traill Dennison (Scottish Antiquary, 1891). Dass er kein fließendes Wasser überqueren kann, steht in späteren Nacherzählungen, im Original nicht geprüft.

@@ -76,3 +76,8 @@ Die sechs vom 2026-12-14 und 2026-12-15 sind weiter offen, diese drei sind neu. 
 - **Angelfalle (du spielst Schwarz):** 1.e4 e5 2.Sf3 Sc6 3.Lb5 Sf6 4.O-O Sg4 5.h3 h5 6.hxg4 hxg4 7.Sxe5? Dh4 8.Sxc6 Dh1#. Klappt nur, wenn Weiß den Springer schlägt. Lebensraum: Kanadischer Seenwald (Biber, Elch, Seetaucher, Hecht, Fischadler, Seerosen).
 - **Englund-Gambit-Falle (du spielst Schwarz):** 1.d4 e5 2.dxe5 Sc6 3.Sf3 De7 4.Lf4 Db4+ 5.Ld2 Dxb2 6.Lc3 Lb4 7.Dd2 Lxc3 8.Dxc3 Dc1#. Lebensraum: Korallenriff (Clownfisch, Meeresschildkröte, Rochen, Riffhai, Seeanemone).
 - **Kieninger-Falle (Budapester Gambit, du spielst Schwarz):** 1.d4 Sf6 2.c4 e5 3.dxe5 Sg4 4.Lf4 Sc6 5.Sf3 Lb4+ 6.Sbd2 De7 7.a3 Sgxe5 8.axb4?? Sd3#. Lebensraum: Regenwald am Amazonas (Jaguar, Tukan, Faultier, Pfeilgiftfrosch, Riesenseerose).
+
+## Vorschläge 2026-12-20 (mit python-chess geprüft)
+- **Sibirische Falle (Smith-Morra, du spielst Schwarz):** 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3 Sc6 5.Sf3 e6 6.Lc4 Dc7 7.O-O Sf6 8.De2 Sg4 9.h3?? Sd4 10.Sxd4 Dh2# (Matt bestätigt). Lebensraum: Sibirische Tundra (Rentier, Polarfuchs, Schneeeule, Lemming, Moose, Flechten).
+- **Lasker-Falle (Albin-Gegengambit, du spielst Schwarz):** 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3 Lb4+ 5.Ld2 dxe3 6.Lxb4 exf2+ 7.Ke2 fxg1=S+ 8.Txg1 Lg4+ (legal, danach greift der Läufer die weiße Dame an, gewinnt die Dame). Lebensraum: Gebirgsbach im Himalaya (Schneeleopard, Blauschaf, Bartgeier, Rhododendron).
+- **Stafford-Gambit-Falle (du spielst Schwarz):** 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sc6 4.Sxc6 dxc6 5.d3 Lc5 6.Lg5?? Sxe4 7.Lxd8 Lxf2+ 8.Ke2 Lg4# (Matt bestätigt). Lebensraum: Steppe der Mongolei (Przewalski-Pferd, Steppenadler, Murmeltier, Federgras).
