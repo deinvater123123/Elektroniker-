@@ -81,3 +81,8 @@ Die sechs vom 2026-12-14 und 2026-12-15 sind weiter offen, diese drei sind neu. 
 - **Sibirische Falle (Smith-Morra, du spielst Schwarz):** 1.e4 c5 2.d4 cxd4 3.c3 dxc3 4.Sxc3 Sc6 5.Sf3 e6 6.Lc4 Dc7 7.O-O Sf6 8.De2 Sg4 9.h3?? Sd4 10.Sxd4 Dh2# (Matt bestätigt). Lebensraum: Sibirische Tundra (Rentier, Polarfuchs, Schneeeule, Lemming, Moose, Flechten).
 - **Lasker-Falle (Albin-Gegengambit, du spielst Schwarz):** 1.d4 d5 2.c4 e5 3.dxe5 d4 4.e3 Lb4+ 5.Ld2 dxe3 6.Lxb4 exf2+ 7.Ke2 fxg1=S+ 8.Txg1 Lg4+ (legal, danach greift der Läufer die weiße Dame an, gewinnt die Dame). Lebensraum: Gebirgsbach im Himalaya (Schneeleopard, Blauschaf, Bartgeier, Rhododendron).
 - **Stafford-Gambit-Falle (du spielst Schwarz):** 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sc6 4.Sxc6 dxc6 5.d3 Lc5 6.Lg5?? Sxe4 7.Lxd8 Lxf2+ 8.Ke2 Lg4# (Matt bestätigt). Lebensraum: Steppe der Mongolei (Przewalski-Pferd, Steppenadler, Murmeltier, Federgras).
+
+## Vorschläge 2026-12-21 (mit python-chess geprüft)
+- **Petrow-Damenfalle (du spielst Weiß):** 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4?? 4.De2 Sf6?? 5.Sc6+ (Abzugsschach, die schwarze Dame auf d8 hängt; geprüft). Lebensraum: Nordsee-Felsküste (Papageitaucher, Basstölpel, Kegelrobbe, Grasnelke).
+- **Owen-Falle (du spielst Weiß):** 1.e4 b6 2.d4 Lb7 3.Ld3 f5 4.exf5 Lxg2 5.Dh5+ g6 6.fxg6 Sf6 7.gxh7+ Sxh5 8.Lg6# (Matt bestätigt). Lebensraum: Afrikanischer Bergnebelwald (Berggorilla, Goldmeerkatze, Chamäleon, Baumfarn).
+- **Magnus-Smith-Falle (Sizilianisch, du spielst Weiß):** 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 Sc6 6.Lc4 g6 7.Sxc6 bxc6 8.e5 dxe5?? 9.Lxf7+ Kxf7 10.Dxd8 (Damengewinn, legal). Lebensraum: Lavendel- und Olivenhain am Mittelmeer (Wiedehopf, Smaragdeidechse, Zikade, Steinkauz).

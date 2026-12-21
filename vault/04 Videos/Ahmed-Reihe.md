@@ -160,3 +160,9 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 - **Bunyip** (Australien, Aborigines in Victoria): Wesen in Sümpfen, Billabongs und Wasserlöchern. Wort aus den Sprachen Wemba-Wemba oder Wergaia, heute oft mit „böser Geist“ übersetzt. Aussehen je nach Gruppe verschieden, Herkunft ungeklärt (Theorien: Erinnerung an ausgestorbene Riesenbeuteltiere, Robben).
 - **Strigoi** (Rumänien): Untote und lebende Wiedergänger, die nachts Lebende heimsuchen. Frühe Beschreibung bei Wilhelm Schmidt 1865 (Siebenbürgen). Name wohl vom lateinischen „strix“ (Eule, Hexe), nicht sicher.
 - **Nuckelavee** (Orkney, Schottland): Seeteufel, halb Pferd, halb Reiter, ohne Haut. Aufgeschrieben von Walter Traill Dennison (Scottish Antiquary, 1891). Dass er kein fließendes Wasser überqueren kann, steht in späteren Nacherzählungen, im Original nicht geprüft.
+
+## Vorschläge 2026-12-21 (für Teil 5, noch nicht gewählt; die vom 19. und 20. sind weiter offen)
+- **Tokoloshe** (Südafrika, Zulu und Xhosa): kleiner, koboldartiger Wassergeist, den böse Menschen auf andere hetzen; kann durch Wasser oder einen verschluckten Stein unsichtbar werden. Brauch: Betten auf Ziegelsteine stellen. Herkunft der Legende kaum erforscht.
+- **Penanggalan** (Malaysia): schwebender Frauenkopf, der nachts seinen Körper verlässt, Opfer sind Schwangere und Neugeborene; Schutz: Ananaspflanzen unter dem Stelzenhaus. Ursprungsgeschichten widersprechen sich. Ausweiden nur angedeutet zeichnen.
+- **Leschi** (Slawen, Russland und Polen): Herr des Waldes, kann Menschen- oder Tiergestalt annehmen, führt Wanderer in die Irre; mit Respekt oder einem Pakt kann man ihn besänftigen.
+- Bewusst nicht vorgeschlagen: Golem von Prag (in der Legende ein Beschützer der jüdischen Gemeinde, als Gegner heikel).
