@@ -86,3 +86,8 @@ Die sechs vom 2026-12-14 und 2026-12-15 sind weiter offen, diese drei sind neu. 
 - **Petrow-Damenfalle (du spielst Weiß):** 1.e4 e5 2.Sf3 Sf6 3.Sxe5 Sxe4?? 4.De2 Sf6?? 5.Sc6+ (Abzugsschach, die schwarze Dame auf d8 hängt; geprüft). Lebensraum: Nordsee-Felsküste (Papageitaucher, Basstölpel, Kegelrobbe, Grasnelke).
 - **Owen-Falle (du spielst Weiß):** 1.e4 b6 2.d4 Lb7 3.Ld3 f5 4.exf5 Lxg2 5.Dh5+ g6 6.fxg6 Sf6 7.gxh7+ Sxh5 8.Lg6# (Matt bestätigt). Lebensraum: Afrikanischer Bergnebelwald (Berggorilla, Goldmeerkatze, Chamäleon, Baumfarn).
 - **Magnus-Smith-Falle (Sizilianisch, du spielst Weiß):** 1.e4 c5 2.Sf3 d6 3.d4 cxd4 4.Sxd4 Sf6 5.Sc3 Sc6 6.Lc4 g6 7.Sxc6 bxc6 8.e5 dxe5?? 9.Lxf7+ Kxf7 10.Dxd8 (Damengewinn, legal). Lebensraum: Lavendel- und Olivenhain am Mittelmeer (Wiedehopf, Smaragdeidechse, Zikade, Steinkauz).
+
+## Vorschläge 2026-12-22 (mit python-chess geprüft)
+- **Ersticktes Matt (Tipp):** selbst gebaute Stellung Weiß Kg1, Dc4, Sg5, Bauern f2 g2 h2; Schwarz Kh8, Ta8, Tf8, Bauern g7 h7. 1.Sf7+ Kg8 2.Sh6+ (Doppelschach) Kh8 3.Dg8+ Txg8 4.Sf7# (Matt bestätigt). Lebensraum: Flussdelta der Okavango (Flusspferd, Elefant, Schreiseeadler, Papyrus).
+- **Mortimer-Falle (Spanisch, du spielst Schwarz):** 1.e4 e5 2.Sf3 Sc6 3.Lb5 Sf6 4.d3 Se7 5.Sxe5? c6 6.Lc4? Da5+ (Schach und Angriff auf den Springer e5; legal geprüft, Springergewinn nicht per Motor bewertet). Lebensraum: Antarktis (Kaiserpinguin, Seeleopard, Weddellrobbe, Krill).
+- **Quadratregel (Tipp, Bauernendspiel):** Beispielstellung Weiß Kf2, Schwarz Ka1, Bauer a5 (gültig). Regel: Erreicht der König das Quadrat des Bauern, holt er ihn ein. Allgemeines Schachwissen, nicht per Endspieldatenbank geprüft. Lebensraum: Galapagos (Riesenschildkröte, Meerechse, Blaufußtölpel, Opuntie).

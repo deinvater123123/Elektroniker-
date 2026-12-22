@@ -166,3 +166,8 @@ Idee aus der vidIQ-Recherche (bei den erfolgreichsten Horror-Animationen wählt 
 - **Penanggalan** (Malaysia): schwebender Frauenkopf, der nachts seinen Körper verlässt, Opfer sind Schwangere und Neugeborene; Schutz: Ananaspflanzen unter dem Stelzenhaus. Ursprungsgeschichten widersprechen sich. Ausweiden nur angedeutet zeichnen.
 - **Leschi** (Slawen, Russland und Polen): Herr des Waldes, kann Menschen- oder Tiergestalt annehmen, führt Wanderer in die Irre; mit Respekt oder einem Pakt kann man ihn besänftigen.
 - Bewusst nicht vorgeschlagen: Golem von Prag (in der Legende ein Beschützer der jüdischen Gemeinde, als Gegner heikel).
+
+## Vorschläge 2026-12-22 (für Teil 5, noch nicht gewählt; die vom 19. bis 21. sind weiter offen)
+- **Draugr** (Island, Sagas der Isländer, im 13. und 14. Jh. aufgeschrieben): wiederbelebter Toter in seinem Grabhügel. In der Grettis saga heißt Kárr der Alte ausdrücklich Draugr; Glámr (dort „Troll“ genannt) ist der bekannteste Wiedergänger. Glámr war am 2026-12-16 schon einmal vorgeschlagen.
+- **Rusalka** (Slawen, Russland, Ukraine, Polen): Wassergeist; nach Volksglauben des 19. Jh. der Geist einer jung verstorbenen Frau, in polnischen Erzählungen lockt sie bei Neumond junge Männer und tanzt sie zu Tode. Früher eher Fruchtbarkeitsgeist (nach Propp). Achtung: weinende Frau am Wasser ist nah an La Llorona.
+- **Dullahan** (Irland): kopfloser Reiter auf schwarzem Pferd, trägt seinen Kopf in der Hand, gilt als Todesbote. Der Name für kopflose Wesen ist zuerst bei Thomas Crofton Croker belegt (Fairy Legends, 1825/1828); ob er alte irische Volksüberlieferung ist, wird bezweifelt.
