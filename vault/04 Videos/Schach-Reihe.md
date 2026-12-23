@@ -91,3 +91,8 @@ Die sechs vom 2026-12-14 und 2026-12-15 sind weiter offen, diese drei sind neu. 
 - **Ersticktes Matt (Tipp):** selbst gebaute Stellung Weiß Kg1, Dc4, Sg5, Bauern f2 g2 h2; Schwarz Kh8, Ta8, Tf8, Bauern g7 h7. 1.Sf7+ Kg8 2.Sh6+ (Doppelschach) Kh8 3.Dg8+ Txg8 4.Sf7# (Matt bestätigt). Lebensraum: Flussdelta der Okavango (Flusspferd, Elefant, Schreiseeadler, Papyrus).
 - **Mortimer-Falle (Spanisch, du spielst Schwarz):** 1.e4 e5 2.Sf3 Sc6 3.Lb5 Sf6 4.d3 Se7 5.Sxe5? c6 6.Lc4? Da5+ (Schach und Angriff auf den Springer e5; legal geprüft, Springergewinn nicht per Motor bewertet). Lebensraum: Antarktis (Kaiserpinguin, Seeleopard, Weddellrobbe, Krill).
 - **Quadratregel (Tipp, Bauernendspiel):** Beispielstellung Weiß Kf2, Schwarz Ka1, Bauer a5 (gültig). Regel: Erreicht der König das Quadrat des Bauern, holt er ihn ein. Allgemeines Schachwissen, nicht per Endspieldatenbank geprüft. Lebensraum: Galapagos (Riesenschildkröte, Meerechse, Blaufußtölpel, Opuntie).
+
+## Vorschläge 2026-12-23 (mit python-chess geprüft)
+- **Damenopfer mit Doppelschach (Caro-Kann, du spielst Weiß):** 1.e4 c6 2.d4 d5 3.Sc3 dxe4 4.Sxe4 Sf6 5.Dd3 e5 6.dxe5 Da5+ 7.Ld2 Dxe5 8.O-O-O Sxe4?? 9.Dd8+ Kxd8 10.Lg5+ Kc7 11.Ld8# (Matt bestätigt; bekannt aus Réti gegen Tartakower 1910). Lebensraum: Schottisches Hochland (Rothirsch, Steinadler, Hochlandrind, Heidekraut).
+- **From-Gambit-Falle (du spielst Schwarz):** 1.f4 e5 2.fxe5 d6 3.exd6 Lxd6 4.Sc3?? Dh4+ 5.g3 Dxg3+ 6.hxg3 Lxg3# (Matt bestätigt). Lebensraum: Australisches Outback (Känguru, Emu, Dingo, Eukalyptus).
+- **Opposition (Tipp, Bauernendspiel):** Beispiel Weiß Ke4, Be3, Schwarz Ke6 (gültig). Allgemeines Schachwissen, nicht per Endspieldatenbank geprüft. Lebensraum: Nordischer Fjord (Orca, Seeadler, Papageitaucher).
