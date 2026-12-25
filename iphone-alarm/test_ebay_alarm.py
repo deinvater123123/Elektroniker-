@@ -11,8 +11,8 @@ from pathlib import Path
 import ebay_alarm as ea
 
 EINST = ea.Einstellungen()
-P14 = [ea.Preis("14 pro", 128, dict(zip(ea.STUFEN, map(D, (400, 380, 350, 300, 150))))),
-       ea.Preis("14 pro", 256, dict(zip(ea.STUFEN, map(D, (450, 430, 400, 340, 170)))))]
+P14 = [ea.Preis("14 pro", 128, dict(zip(ea.STUFEN, map(D, (500, 400, 380, 350, 300, 150))))),
+       ea.Preis("14 pro", 256, dict(zip(ea.STUFEN, map(D, (550, 450, 430, 400, 340, 170)))))]
 
 
 def angebot(titel="Apple iPhone 14 Pro 128GB", preis="250.00", nr="1", **mehr):
@@ -40,6 +40,7 @@ class Titel(unittest.TestCase):
             "iPhone XS Max 64GB": "xs max",
             "iPhone XR": "xr",
             "iPhone Air 256GB": "air",
+            "Apple iPhone Duo 512GB": "duo",
             "iPhone 17 Air 256GB": "air",
             "Apple iPhone SE 2020 64GB": "se 2020",
             "Apple iPhone SE (3. Generation) 128GB": "se 2022",
@@ -65,34 +66,41 @@ class Titel(unittest.TestCase):
 class Zustand(unittest.TestCase):
     def test_stufen(self):
         for text, soll in {
-            "Das Handy ist wie neu.": "ohne_spuren",
-            "Zustand neuwertig, keine Kratzer oder Dellen": "ohne_spuren",
-            "Keine Kratzer, Risse oder Dellen vorhanden.": "minimale_spuren",
-            "Sehr guter Zustand": "minimale_spuren",
-            "Leichte Gebrauchsspuren am Rahmen, Display ohne Kratzer": "minimale_spuren",
-            "Wie neu, nur minimale Gebrauchsspuren": "minimale_spuren",
-            "Guter Zustand mit normalen Gebrauchsspuren": "spuerbare_spuren",
-            "Leichte Kratzer auf dem Display": "spuerbare_spuren",
-            "Eine kleine Macke am Rahmen": "spuerbare_spuren",
-            "Keine Kratzer auf dem Display, aber der Rahmen hat Kratzer": "spuerbare_spuren",
-            "Ohne OVP, Kratzer am Rahmen": "spuerbare_spuren",
-            "Starke Gebrauchsspuren": "viele_spuren",
-            "Viele tiefe Kratzer": "viele_spuren",
-            "Rahmen hat Dellen, sonst sehr guter Zustand": "viele_spuren",
+            "Das Handy ist wie neu.": "wie_neu",
+            "Zustand neuwertig, keine Kratzer oder Dellen": "wie_neu",
+            "Keine Kratzer, Risse oder Dellen vorhanden.": "sehr_gut",
+            "Sehr guter Zustand": "sehr_gut",
+            "Leichte Gebrauchsspuren am Rahmen, Display ohne Kratzer": "sehr_gut",
+            "Wie neu, nur minimale Gebrauchsspuren": "sehr_gut",
+            "Guter Zustand mit normalen Gebrauchsspuren": "gut",
+            "Leichte Kratzer auf dem Display": "gut",
+            "Eine kleine Macke am Rahmen": "gut",
+            "Keine Kratzer auf dem Display, aber der Rahmen hat Kratzer": "gut",
+            "Ohne OVP, Kratzer am Rahmen": "gut",
+            "Starke Gebrauchsspuren": "gebraucht",
+            "Viele tiefe Kratzer": "gebraucht",
+            "Rahmen hat Dellen, sonst sehr guter Zustand": "gebraucht",
             "Display hat einen Riss": "defekt",
             "Face ID funktioniert leider nicht": "defekt",
             "Für Bastler": "defekt",
             "Sehr guter Zustand, Akku 78%": "defekt",
-            "Voll funktionsfähig, kein Defekt, sehr guter Zustand": "minimale_spuren",
-            "Nicht defekt. Wie neu!": "ohne_spuren",
-            "Akku wie neu, Gehäuse mit Kratzern": "spuerbare_spuren",
-            "Verkaufe mein iPhone": "spuerbare_spuren",
+            "Voll funktionsfähig, kein Defekt, sehr guter Zustand": "sehr_gut",
+            "Nicht defekt. Wie neu!": "wie_neu",
+            "Akku wie neu, Gehäuse mit Kratzern": "gut",
+            "Verkaufe mein iPhone": "gut",
         }.items():
             with self.subTest(text):
                 self.assertEqual(ea.erkenne_zustand(text)[0], soll)
 
     def test_ebay_zustand_zaehlt_mit(self):
-        self.assertEqual(ea.erkenne_zustand("iPhone 14", "1000")[0], "ohne_spuren")
+        for text, nr, soll in (
+                ("iPhone 14", "1000", "wie_neu"), ("Neu und versiegelt", "1000", "neu"),
+                ("Originalverschweißt", "", "neu"), ("ungeöffnet", "1000", "neu"),
+                ("Neu, nicht mehr versiegelt", "1000", "wie_neu"), ("unversiegelt", "1000", "wie_neu"),
+                ("war versiegelt, leichte Kratzer", "3000", "gut"),
+                ("versiegelt", "3000", "wie_neu"), ("Display hat einen Riss", "1000", "defekt")):
+            with self.subTest(text, nr=nr):
+                self.assertEqual(ea.erkenne_zustand(text, nr)[0], soll)
         self.assertEqual(ea.erkenne_zustand("wie neu", "7000")[0], "defekt")
 
     def test_akku(self):
@@ -118,7 +126,7 @@ class Zustand(unittest.TestCase):
     def test_html(self):
         t = ea.html_zu_text("<style>.kratzer{}</style><p>Sehr guter Zustand</p><b>Akku&nbsp;88%</b>")
         self.assertNotIn("kratzer", t)
-        self.assertEqual(ea.erkenne_zustand(t)[0], "minimale_spuren")
+        self.assertEqual(ea.erkenne_zustand(t)[0], "sehr_gut")
 
 
 class Bewertung(unittest.TestCase):
@@ -176,15 +184,15 @@ class Preisliste(unittest.TestCase):
     def lade(self, zeilen, kodierung="utf-8"):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "preise.csv"
-            p.write_bytes(("modell;speicher;ohne_spuren\n" + zeilen).encode(kodierung))
+            p.write_bytes(("modell;speicher;neu\n" + zeilen).encode(kodierung))
             return ea.lade_preise(p)
 
     def test_laden(self):
-        a, b = self.lade("iPhone 14 Pro;128 GB;1.099,50 €;400;350;300;150\n"
+        a, b = self.lade("iPhone 14 Pro;128 GB;1.099,50 €;400;350;300;200;150\n"
                          "# Notiz ü\n13 mini;256;;200;;;\n", "cp1252")
-        self.assertEqual((a.modell, a.speicher, a.fuer("ohne_spuren")), ("14 pro", 128, D("1099.50")))
-        self.assertEqual(b.fuer("ohne_spuren"), D(200))  # nächst schlechtere Stufe
-        self.assertIsNone(b.fuer("viele_spuren"))
+        self.assertEqual((a.modell, a.speicher, a.fuer("neu")), ("14 pro", 128, D("1099.50")))
+        self.assertEqual(b.fuer("neu"), D(200))  # nächst schlechtere Stufe
+        self.assertIsNone(b.fuer("sehr_gut"))
 
     def test_fehler(self):
         for zeile, text in {
@@ -268,7 +276,7 @@ class Ablauf(unittest.TestCase):
     def test_suche_ist_richtig_gefiltert(self):
         self.alarm.runde(P14)
         q = self.s.suchen[0]
-        self.assertEqual(q["filter"], ["price:[30..400],priceCurrency:EUR,buyingOptions:{FIXED_PRICE}"])
+        self.assertEqual(q["filter"], ["price:[30..500],priceCurrency:EUR,buyingOptions:{FIXED_PRICE}"])
         self.assertEqual((q["sort"], q["q"]), (["newlyListed"], ["iPhone 14 Pro"]))
 
     def test_viele_treffer_werden_zusammengefasst(self):

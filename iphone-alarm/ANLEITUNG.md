@@ -16,29 +16,37 @@ Es läuft auf deinem Computer, solange er an ist und das Fenster offen bleibt.
    Programm speichert keine eBay-Daten auf der Festplatte, dafür gibt es dort die
    Auswahl „Not persisting eBay data“. Ob eBay das annimmt, entscheidet eBay.
 3. **App „ntfy“** auf dem Handy installieren (App Store oder Google Play).
-4. **`start.bat` doppelklicken.** Beim ersten Mal fragt das Programm nach App ID
-   und Cert ID und zeigt dir das Thema für die ntfy-App an.
-   Auf Mac und Linux: `python3 ebay_alarm.py einrichten`
-5. **Preise eintragen:** `preise.csv` öffnen und pro Modell und Speicher eine
-   Zeile ausfüllen (siehe unten).
-6. **`start.bat` noch einmal starten.** Ab jetzt läuft der Alarm.
-   Auf Mac und Linux: `python3 ebay_alarm.py`
+4. **Starten:** Auf dem Mac `start.command` doppelklicken, unter Windows
+   `start.bat`. Beim ersten Mal fragt das Programm nach App ID und Cert ID und
+   zeigt dir das Thema für die ntfy-App an.
+5. **Preise prüfen:** In `preise.csv` steht pro Modell und Speicher eine Zeile
+   (siehe unten).
+6. **Noch einmal starten.** Ab jetzt läuft der Alarm.
+
+**Mac:** Blockiert macOS die Datei beim ersten Öffnen, erlaube sie unter
+Systemeinstellungen > Datenschutz & Sicherheit mit „Dennoch öffnen“. Meldet das
+Programm einen Fehler mit „CERTIFICATE_VERIFY_FAILED“, öffne im Ordner
+Programme > Python einmal „Install Certificates.command“. Das MacBook muss
+aufgeklappt bleiben, zugeklappt schläft es ein.
 
 ## Preisliste
 
-Clevertronic sperrt Programme aus. Die Preise musst du deshalb selbst von
-<https://www.clevertronic.de/verkaufen/handy-verkaufen/apple> übernehmen. Wähle
-dort Modell und Speicher und klicke die Zustände einmal durch (Akku ab 81 %,
-alles funktioniert):
+Clevertronic lässt automatische Abrufe nicht durch (Sicherheitsabfrage auf der
+Seite). Die Preise musst du deshalb selbst von
+<https://www.clevertronic.de/verkaufen/handy-verkaufen/apple> übernehmen. Die
+Spalten heißen wie die Zustände dort:
 
-| Spalte | Display bei Clevertronic | Gehäuse bei Clevertronic |
-|---|---|---|
-| `ohne_spuren` | Keine Schäden | keine Gebrauchsspuren |
-| `minimale_spuren` | Einzelne minimale Schäden | Einzelne minimale Gebrauchsspuren |
-| `spuerbare_spuren` | Einzelne spürbare Schäden | Viele minimale / einzelne spürbare Gebrauchsspuren |
-| `viele_spuren` | Viele spürbare Kratzer | Viele spürbare Gebrauchsspuren |
-| `defekt` | Preis für ein defektes Gerät | |
+| Spalte | Zustand bei Clevertronic |
+|---|---|
+| `neu` | Neu: originalversiegelt in Originalverpackung |
+| `wie_neu` | Wie neu: keine Gebrauchsspuren |
+| `sehr_gut` | Sehr gut: Display höchstens minimale Spuren, Rahmen und Rückseite vereinzelt Kratzer |
+| `gut` | Gut: sichtbare Gebrauchsspuren |
+| `gebraucht` | Gebraucht: deutliche Spuren wie Kratzer oder Dellen |
+| `defekt` | der niedrigere Preis aus „Beschädigt“ und „Nein – Einschränkungen vorhanden oder Akku unter 81 %“ |
 
+- „Gebraucht“ lag im Dezember 2026 bei allen 15 geprüften Geräten bei 80 % von „Gut“.
+- Ist `defekt` leer, meldet das Programm keine defekten Geräte.
 - Leere Spalten sind erlaubt. Dann zählt der nächst schlechtere Preis.
 - Änderungen gelten sofort, das Programm muss nicht neu starten.
 - Nach 7 Tagen erinnert dich das Programm daran, die Preise aufzufrischen.
@@ -46,9 +54,10 @@ alles funktioniert):
 ## So wird der Zustand bestimmt
 
 - Es zählt immer die schlechteste Angabe. „Sehr guter Zustand, Rahmen hat
-  Dellen“ gilt als `viele_spuren`.
+  Dellen“ gilt als `gebraucht`.
+- `neu` gilt nur, wenn der Verkäufer „versiegelt“ oder „ungeöffnet“ schreibt.
 - Akku unter 81 %, Risse oder Funktionsfehler gelten als `defekt`.
-- Steht nichts zum Zustand da, rechnet das Programm mit `spuerbare_spuren`.
+- Steht nichts zum Zustand da, rechnet das Programm mit `gut`.
 - Geräte mit iCloud-Sperre, Auktionen, Hüllen und leere Kartons fallen raus.
 
 Das Programm liest nur Text, keine Fotos. Schau dir vor dem Kauf die Bilder an

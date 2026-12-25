@@ -53,13 +53,15 @@ DETAILS_PRO_RUNDE = 30     # je Modell, die aussichtsreichsten zuerst
 MAX_EINZELMELDUNGEN = 5    # mehr neue Treffer auf einmal -> eine Übersicht
 PREISE_ALT_NACH = 7 * 86400  # Clevertronic garantiert Preise 7 Tage
 
-# Stufen wie im Ankauf von Clevertronic, von gut nach schlecht
+# Die Stufen von Clevertronic, von gut nach schlecht. "defekt" steht für
+# "Beschädigt" und für "Einschränkungen vorhanden oder Akku unter 81 %".
 STUFEN = {
-    "ohne_spuren": "keine Schäden",
-    "minimale_spuren": "einzelne minimale Spuren",
-    "spuerbare_spuren": "einzelne spürbare Spuren",
-    "viele_spuren": "viele spürbare Spuren",
-    "defekt": "defekt",
+    "neu": "Neu",
+    "wie_neu": "Wie neu",
+    "sehr_gut": "Sehr gut",
+    "gut": "Gut",
+    "gebraucht": "Gebraucht",
+    "defekt": "beschädigt oder defekt",
 }
 REIHENFOLGE = list(STUFEN)
 
@@ -89,7 +91,7 @@ def _norm(text):
 _MODELL = re.compile(
     r"iphone ?(?:"
     r"(?P<nr>\d{1,2})(?!\d)(?! ?(?:gb|tb))(?P<art>[sc]\b| ?e\b(?! ?sim))?"
-    r"|(?P<name>xs max|xs|xr|x|se|air|ultra|fold)\b)"
+    r"|(?P<name>xs max|xs|xr|x|se|air|ultra|fold|duo)\b)"
     r"(?: ?(?P<zusatz>pro max|pro|plus|mini|air|max|ultra)\b)?")
 _WEITERE_NR = re.compile(
     r" ?(?:und |oder )?(?:1\d|2\d|[5-9])\b(?! ?(?:gb|tb|%|mp|zoll|monate|€|euro|\.))")
@@ -203,11 +205,12 @@ _SPUERBAR = re.compile(
     r"|\bgut erhalten")
 _WIE_NEU = re.compile(
     r"(?<!akku )(?<!batterie )\bwie neu\b|\bneuwertig\w*|\bmakellos\w*|\btadellos\w*"
-    r"|\bunbenutzt\w*|\bungeöffnet\w*|\bversiegelt\w*")
+    r"|\bunbenutzt\w*")
+_VERSIEGELT = re.compile(r"(?<!nicht )(?<!nicht mehr )\b(?:original)?(?:versiegelt|verschweißt)\w*|(?<!nicht )\bungeöffnet\w*")
 _EBAY_ZUSTAND = {
-    "1000": "ohne_spuren", "1500": "ohne_spuren", "1750": "ohne_spuren",
-    "2000": "minimale_spuren", "2010": "minimale_spuren", "2020": "minimale_spuren",
-    "2030": "spuerbare_spuren", "2500": "spuerbare_spuren", "7000": "defekt"}
+    "1000": "wie_neu", "1500": "wie_neu", "1750": "wie_neu",
+    "2000": "sehr_gut", "2010": "sehr_gut", "2020": "sehr_gut",
+    "2030": "gut", "2500": "gut", "7000": "defekt"}
 
 
 def ist_gesperrt(text):
@@ -219,17 +222,25 @@ def erkenne_zustand(text, ebay_nr=""):
     """(Stufe, Textstellen, Hinweise). Es zählt immer die schlechteste Angabe."""
     t = _satz(text)
     stufen, stellen, hinweise = [], [], []
-    if ebay_nr in _EBAY_ZUSTAND:
+    versiegelt = _VERSIEGELT.search(t)
+    if versiegelt:
+        # "Neu" zahlt Clevertronic nur für originalversiegelte Geräte.
+        stufen.append("neu" if ebay_nr in ("", "1000") else "wie_neu")
+        stellen.append(versiegelt[0])
+    elif ebay_nr == "1000":
+        hinweise.append("als neu verkauft, aber nichts von versiegelt geschrieben")
+    if ebay_nr in _EBAY_ZUSTAND and not (versiegelt and ebay_nr == "1000"):
         stufen.append(_EBAY_ZUSTAND[ebay_nr])
 
     akku = _AKKU.search(t)
+    neuware = stufen in (["neu"], ["wie_neu"]) and ebay_nr == "1000"
     if akku and 1 <= int(akku[1] or akku[2]) <= 100:
         prozent = int(akku[1] or akku[2])
         stellen.append(f"Akku {prozent} %")
         if prozent < 81:  # kauft Clevertronic nur als teildefekt oder defekt
             stufen.append("defekt")
             hinweise.append("Akku unter 81 %")
-    else:
+    elif not neuware:
         hinweise.append("Akkuzustand nicht angegeben")
     if re.search(r"\b" + _SIMLOCK, re.sub(_VERNEINT + _SIMLOCK, " ", t)):
         hinweise.append("SIM-Lock erwähnt")
@@ -241,20 +252,20 @@ def erkenne_zustand(text, ebay_nr=""):
         stellen.append(verneint[0].strip(" ,"))
         t = _VERNEINTE_MAENGEL.sub(" . ", t)
     if m := _WIE_NEU.search(t):
-        stufen.append("ohne_spuren")
+        stufen.append("wie_neu")
         stellen.append(m[0])
     t = _KLEINE_DELLE.sub("kratzer", t)
-    for stufe, muster in (("defekt", _DEFEKT), ("viele_spuren", _VIELE),
-                          ("minimale_spuren", _MINIMAL), ("spuerbare_spuren", _SPUERBAR)):
+    for stufe, muster in (("defekt", _DEFEKT), ("gebraucht", _VIELE),
+                          ("sehr_gut", _MINIMAL), ("gut", _SPUERBAR)):
         if m := muster.search(t):
             stufen.append(stufe)
             stellen.append(m[0])
             t = muster.sub(" . ", t)
     if not stufen and verneint:
         # Nur "keine Kratzer" reicht nicht für die beste Stufe.
-        stufen = ["minimale_spuren"]
+        stufen = ["sehr_gut"]
     if not stufen:
-        stufen = ["spuerbare_spuren"]
+        stufen = ["gut"]
         hinweise.append("Zustand nicht beschrieben, vorsichtig geschätzt")
     return max(stufen, key=REIHENFOLGE.index), stellen, hinweise
 
