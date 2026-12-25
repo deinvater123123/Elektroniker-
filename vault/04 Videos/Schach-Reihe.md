@@ -101,3 +101,8 @@ Die sechs vom 2026-12-14 und 2026-12-15 sind weiter offen, diese drei sind neu. 
 - **Tarrasch-Falle (Spanisch, offene Variante, du spielst Weiß):** 1.e4 e5 2.Sf3 Sc6 3.Lb5 a6 4.La4 Sf6 5.O-O Sxe4 6.d4 b5 7.Lb3 d5 8.dxe5 Le6 9.c3 Le7 10.Te1 O-O 11.Sd4 Dd7?? 12.Sxe6 fxe6 13.Txe4 dxe4?? 14.Lxe6+ (Schach, danach fällt die Dame d7; legal geprüft). Lebensraum: Japanischer Ahornwald im Herbst (Japanmakak, Mandarinente, Kranich).
 - **Wiener Springerausflug (du spielst Weiß):** 1.e4 e5 2.Sc3 Sf6 3.Lc4 Sxe4 4.Dh5 Sd6 5.Lb3 Sc6 6.Sb5 g6 7.Df3 f5 8.Dd5 De7 9.Sxc7+ Kd8 10.Sxa8 (Turmgewinn, legal geprüft; die Stellung danach ist scharf, nicht per Motor bewertet). Lebensraum: Nil-Ufer (Nilkrokodil, Ibis, Nilpferd, Papyrus).
 - **Springergabel (Tipp):** Beispiel Weiß Kg1, Sb5; Schwarz Ke8, Ta8: 1.Sc7+ greift König und Turm an (geprüft). Lebensraum: Wüste Namib (Oryx, Wüstenfuchs, Welwitschia, Dünen).
+
+## Vorschläge 2026-12-25 (Mattbilder, Stellungen selbst gebaut, mit python-chess geprüft)
+- **Arabisches Matt (Turm und Springer):** Weiß Kg1, Ta7, Sf6; Schwarz Kh8. 1.Th7# (Matt bestätigt). Lebensraum: Arabische Wüste mit Oase (Dromedar, Arabische Oryx, Wüstenfuchs, Dattelpalme).
+- **Anastasias Matt:** Weiß Kg1, Tb5, Se7; Schwarz Kh7, Bauer g7. 1.Th5# (Matt bestätigt). Lebensraum: Seychellen-Strand (Riesenschildkröte, Fregattvogel, Palmen).
+- **Bodens Matt (zwei Läufer):** Weiß Kg1, Lf4, Le2; Schwarz Kc8, Td8, Sd7, Bauer a7. 1.La6# (Matt bestätigt). Lebensraum: Patagonien (Guanako, Kondor, Puma, Südbuche).
